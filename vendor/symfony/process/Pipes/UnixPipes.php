@@ -33,13 +33,18 @@ class UnixPipes extends AbstractPipes
      */
     private $haveReadSupport;
     /**
+     * @var bool
+     */
+    private $stdioInherited = \false;
+    /**
      * @param mixed $input
      */
-    public function __construct(?bool $ttyMode, bool $ptyMode, $input, bool $haveReadSupport)
+    public function __construct(?bool $ttyMode, bool $ptyMode, $input, bool $haveReadSupport, bool $stdioInherited = \false)
     {
         $this->ttyMode = $ttyMode;
         $this->ptyMode = $ptyMode;
         $this->haveReadSupport = $haveReadSupport;
+        $this->stdioInherited = $stdioInherited;
         parent::__construct($input);
     }
     public function __serialize(): array
@@ -56,6 +61,9 @@ class UnixPipes extends AbstractPipes
     }
     public function getDescriptors(): array
     {
+        if ($this->stdioInherited) {
+            return $this->getInheritedStdioDescriptors();
+        }
         if (!$this->haveReadSupport) {
             $nullstream = fopen('/dev/null', 'c');
             return [['pipe', 'r'], $nullstream, $nullstream];

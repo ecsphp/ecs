@@ -356,6 +356,7 @@ return array(
     'ECSPrefix202611\\Symfony\\Component\\Process\\Pipes\\UnixPipes' => $vendorDir . '/symfony/process/Pipes/UnixPipes.php',
     'ECSPrefix202611\\Symfony\\Component\\Process\\Pipes\\WindowsPipes' => $vendorDir . '/symfony/process/Pipes/WindowsPipes.php',
     'ECSPrefix202611\\Symfony\\Component\\Process\\Process' => $vendorDir . '/symfony/process/Process.php',
+    'ECSPrefix202611\\Symfony\\Component\\Process\\ProcessBundle' => $vendorDir . '/symfony/process/ProcessBundle.php',
     'ECSPrefix202611\\Symfony\\Component\\Process\\ProcessUtils' => $vendorDir . '/symfony/process/ProcessUtils.php',
     'ECSPrefix202611\\Webmozart\\Assert\\Assert' => $vendorDir . '/webmozart/assert/src/Assert.php',
     'ECSPrefix202611\\Webmozart\\Assert\\HasAssert' => $vendorDir . '/webmozart/assert/src/HasAssert.php',

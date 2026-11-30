@@ -195,7 +195,7 @@ final class Path
         } else {
             $scheme = '';
         }
-        $firstCharacter = $path[0];
+        $firstCharacter = $path[0] ?? '';
         if ('/' === $firstCharacter) {
             return $scheme . '/';
         }
@@ -231,8 +231,11 @@ final class Path
             return '';
         }
         if (null !== $extension) {
-            // remove extension and trailing dot
-            return rtrim(basename($path, $extension), '.');
+            $filename = basename($path);
+            if (strncmp($extension, '.', strlen('.')) === 0 || substr_compare($filename, '.' . $extension, -strlen('.' . $extension)) === 0) {
+                $filename = basename($filename, $extension);
+            }
+            return rtrim($filename, '.');
         }
         return pathinfo($path, \PATHINFO_FILENAME);
     }
@@ -305,7 +308,7 @@ final class Path
             return $path;
         }
         // No actual extension in path
-        if (!$actualExtension) {
+        if ('' === $actualExtension) {
             return $path . (substr_compare($path, '.', -strlen('.')) === 0 ? '' : '.') . $extension;
         }
         return substr($path, 0, -\strlen($actualExtension)) . $extension;
@@ -632,6 +635,9 @@ final class Path
      */
     public static function isBasePath(string $basePath, string $ofPath): bool
     {
+        if ('' === $basePath) {
+            trigger_deprecation('symfony/filesystem', '8.2', 'Passing an empty string as the base path to "%s()" is deprecated, pass "/" instead.', __METHOD__);
+        }
         $basePath = self::canonicalize($basePath);
         $ofPath = self::canonicalize($ofPath);
         // Append slashes to prevent false positives when two paths have

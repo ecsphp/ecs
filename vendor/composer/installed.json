@@ -231,17 +231,17 @@
         },
         {
             "name": "composer\/xdebug-handler",
-            "version": "3.0.5",
-            "version_normalized": "3.0.5.0",
+            "version": "3.1.0",
+            "version_normalized": "3.1.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/composer\/xdebug-handler.git",
-                "reference": "6c1925561632e83d60a44492e0b344cf48ab85ef"
+                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/composer\/xdebug-handler\/zipball\/6c1925561632e83d60a44492e0b344cf48ab85ef",
-                "reference": "6c1925561632e83d60a44492e0b344cf48ab85ef",
+                "url": "https:\/\/api.github.com\/repos\/composer\/xdebug-handler\/zipball\/9ade436e94b5a869a88b8306d993c25538d3b478",
+                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478",
                 "shasum": ""
             },
             "require": {
@@ -250,12 +250,12 @@
                 "psr\/log": "^1 || ^2 || ^3"
             },
             "require-dev": {
-                "phpstan\/phpstan": "^1.0",
-                "phpstan\/phpstan-strict-rules": "^1.1",
+                "phpstan\/phpstan": "^1.11 || ^2.0",
+                "phpstan\/phpstan-strict-rules": "^1.1 || ^2.0",
                 "phpunit\/phpunit": "^8.5 || ^9.6 || ^10.5"
             },
-            "time": "2024-05-06T16:37:16+00:00",
-            "published-time": "2024-05-06T17:01:42+00:00",
+            "time": "2026-11-25T19:20:28+00:00",
+            "published-time": "2026-11-25T19:31:20+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -281,7 +281,7 @@
             "support": {
                 "irc": "ircs:\/\/irc.libera.chat:6697\/composer",
                 "issues": "https:\/\/github.com\/composer\/xdebug-handler\/issues",
-                "source": "https:\/\/github.com\/composer\/xdebug-handler\/tree\/3.0.5"
+                "source": "https:\/\/github.com\/composer\/xdebug-handler\/tree\/3.1.0"
             },
             "funding": [
                 {
@@ -291,10 +291,6 @@
                 {
                     "url": "https:\/\/github.com\/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https:\/\/tidelift.com\/funding\/github\/packagist\/composer\/composer",
-                    "type": "tidelift"
                 }
             ],
             "install-path": ".\/xdebug-handler"
@@ -1603,17 +1599,17 @@
         },
         {
             "name": "symfony\/filesystem",
-            "version": "v8.1.11",
-            "version_normalized": "8.1.11.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/symfony\/filesystem.git",
-                "reference": "58f57b6a33e3495f7f41e01258f1ae5ef76cccd2"
+                "reference": "3225b1890286c7f8f1b48aac013e8762b97679e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/symfony\/filesystem\/zipball\/58f57b6a33e3495f7f41e01258f1ae5ef76cccd2",
-                "reference": "58f57b6a33e3495f7f41e01258f1ae5ef76cccd2",
+                "url": "https:\/\/api.github.com\/repos\/symfony\/filesystem\/zipball\/3225b1890286c7f8f1b48aac013e8762b97679e7",
+                "reference": "3225b1890286c7f8f1b48aac013e8762b97679e7",
                 "shasum": ""
             },
             "require": {
@@ -1625,8 +1621,8 @@
             "require-dev": {
                 "symfony\/process": "^7.4|^8.0"
             },
-            "time": "2026-11-04T08:39:20+00:00",
-            "published-time": "2026-11-04T11:32:01+00:00",
+            "time": "2026-11-27T13:28:56+00:00",
+            "published-time": "2026-11-28T12:12:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1654,7 +1650,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https:\/\/symfony.com",
             "support": {
-                "source": "https:\/\/github.com\/symfony\/filesystem\/tree\/v8.1.11"
+                "source": "https:\/\/github.com\/symfony\/filesystem\/tree\/v8.2.0"
             },
             "funding": [
                 {
@@ -1678,17 +1674,17 @@
         },
         {
             "name": "symfony\/finder",
-            "version": "v7.4.23",
-            "version_normalized": "7.4.23.0",
+            "version": "v7.4.25",
+            "version_normalized": "7.4.25.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/symfony\/finder.git",
-                "reference": "c723f990aefe8c1053b18374faf4231eba84f518"
+                "reference": "9e170627d10f300da6854be9efbfe3040f17716e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/symfony\/finder\/zipball\/c723f990aefe8c1053b18374faf4231eba84f518",
-                "reference": "c723f990aefe8c1053b18374faf4231eba84f518",
+                "url": "https:\/\/api.github.com\/repos\/symfony\/finder\/zipball\/9e170627d10f300da6854be9efbfe3040f17716e",
+                "reference": "9e170627d10f300da6854be9efbfe3040f17716e",
                 "shasum": ""
             },
             "require": {
@@ -1697,8 +1693,8 @@
             "require-dev": {
                 "symfony\/filesystem": "^6.4|^7.0|^8.0"
             },
-            "time": "2026-11-02T10:56:49+00:00",
-            "published-time": "2026-11-04T11:28:12+00:00",
+            "time": "2026-11-27T13:38:24+00:00",
+            "published-time": "2026-11-27T14:43:29+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1726,7 +1722,7 @@
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https:\/\/symfony.com",
             "support": {
-                "source": "https:\/\/github.com\/symfony\/finder\/tree\/v7.4.23"
+                "source": "https:\/\/github.com\/symfony\/finder\/tree\/v7.4.25"
             },
             "funding": [
                 {
@@ -1750,25 +1746,25 @@
         },
         {
             "name": "symfony\/options-resolver",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/symfony\/options-resolver.git",
-                "reference": "68cc43038d234c69d510c62f37bd0058b40d548a"
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/symfony\/options-resolver\/zipball\/68cc43038d234c69d510c62f37bd0058b40d548a",
-                "reference": "68cc43038d234c69d510c62f37bd0058b40d548a",
+                "url": "https:\/\/api.github.com\/repos\/symfony\/options-resolver\/zipball\/0a2aa769aced59924bbf5a370aa3def83c836a0f",
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4.1",
                 "symfony\/deprecation-contracts": "^2.5|^3"
             },
-            "time": "2026-10-18T14:56:39+00:00",
-            "published-time": "2026-10-28T18:24:07+00:00",
+            "time": "2026-11-06T11:00:24+00:00",
+            "published-time": "2026-11-28T12:11:55+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1801,7 +1797,7 @@
                 "options"
             ],
             "support": {
-                "source": "https:\/\/github.com\/symfony\/options-resolver\/tree\/v8.1.10"
+                "source": "https:\/\/github.com\/symfony\/options-resolver\/tree\/v8.2.0"
             },
             "funding": [
                 {
@@ -2257,24 +2253,31 @@
         },
         {
             "name": "symfony\/process",
-            "version": "v8.1.10",
-            "version_normalized": "8.1.10.0",
+            "version": "v8.2.0",
+            "version_normalized": "8.2.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/symfony\/process.git",
-                "reference": "08aa69fa0998bb65a089f9e148a2c0f8b391398e"
+                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/symfony\/process\/zipball\/08aa69fa0998bb65a089f9e148a2c0f8b391398e",
-                "reference": "08aa69fa0998bb65a089f9e148a2c0f8b391398e",
+                "url": "https:\/\/api.github.com\/repos\/symfony\/process\/zipball\/2c176461fd9614ffa1bb292ca7c95205d0e928c9",
+                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4.1"
             },
-            "time": "2026-10-25T14:40:25+00:00",
-            "published-time": "2026-10-28T18:25:20+00:00",
+            "conflict": {
+                "symfony\/dependency-injection": "<8.1"
+            },
+            "require-dev": {
+                "symfony\/config": "^7.4|^8.0",
+                "symfony\/dependency-injection": "^8.1"
+            },
+            "time": "2026-11-23T09:50:06+00:00",
+            "published-time": "2026-11-28T12:12:23+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2302,7 +2305,7 @@
             "description": "Executes commands in sub-processes",
             "homepage": "https:\/\/symfony.com",
             "support": {
-                "source": "https:\/\/github.com\/symfony\/process\/tree\/v8.1.10"
+                "source": "https:\/\/github.com\/symfony\/process\/tree\/v8.2.0"
             },
             "funding": [
                 {

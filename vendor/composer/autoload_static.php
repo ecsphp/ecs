@@ -532,6 +532,7 @@ class ComposerStaticInit739d3c93a22a0301d00831cb9c963967
         'ECSPrefix202611\\Symfony\\Component\\Process\\Pipes\\UnixPipes' => __DIR__ . '/..' . '/symfony/process/Pipes/UnixPipes.php',
         'ECSPrefix202611\\Symfony\\Component\\Process\\Pipes\\WindowsPipes' => __DIR__ . '/..' . '/symfony/process/Pipes/WindowsPipes.php',
         'ECSPrefix202611\\Symfony\\Component\\Process\\Process' => __DIR__ . '/..' . '/symfony/process/Process.php',
+        'ECSPrefix202611\\Symfony\\Component\\Process\\ProcessBundle' => __DIR__ . '/..' . '/symfony/process/ProcessBundle.php',
         'ECSPrefix202611\\Symfony\\Component\\Process\\ProcessUtils' => __DIR__ . '/..' . '/symfony/process/ProcessUtils.php',
         'ECSPrefix202611\\Webmozart\\Assert\\Assert' => __DIR__ . '/..' . '/webmozart/assert/src/Assert.php',
         'ECSPrefix202611\\Webmozart\\Assert\\HasAssert' => __DIR__ . '/..' . '/webmozart/assert/src/HasAssert.php',
