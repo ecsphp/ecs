@@ -29,7 +29,7 @@ final class PhpdocNoAccessFixer extends AbstractProxyFixer
         return new FixerDefinition('`@access` annotations must be removed from PHPDoc.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 class Foo
 {
@@ -39,7 +39,7 @@ class Foo
     */
     private $bar;
 }
-\class_alias('ECSPrefix202611\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
 
 PHP
 )]);

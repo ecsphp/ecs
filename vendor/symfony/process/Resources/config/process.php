@@ -8,9 +8,9 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202611\Symfony\Component\DependencyInjection\Loader\Configurator;
+namespace ECSPrefix202612\Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use ECSPrefix202611\Symfony\Component\Process\Messenger\RunProcessMessageHandler;
+use ECSPrefix202612\Symfony\Component\Process\Messenger\RunProcessMessageHandler;
 return static function (ContainerConfigurator $container) {
     $container->services()->set('process.messenger.process_message_handler', RunProcessMessageHandler::class)->tag('messenger.message_handler', ['sign' => \true]);
 };

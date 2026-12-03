@@ -29,7 +29,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Clue\\React\\NDJson\\": "src\/"
+                    "ECSPrefix202612\\Clue\\React\\NDJson\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -111,7 +111,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Composer\\Pcre\\": "src"
+                    "ECSPrefix202612\\Composer\\Pcre\\": "src"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -181,7 +181,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Composer\\Semver\\": "src"
+                    "ECSPrefix202612\\Composer\\Semver\\": "src"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -260,7 +260,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Composer\\XdebugHandler\\": "src"
+                    "ECSPrefix202612\\Composer\\XdebugHandler\\": "src"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -297,17 +297,17 @@
         },
         {
             "name": "entropy\/entropy",
-            "version": "0.4.37",
-            "version_normalized": "0.4.37.0",
+            "version": "0.4.40",
+            "version_normalized": "0.4.40.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/TomasVotruba\/entropy.git",
-                "reference": "57bd06e1652f3c38148944b4880ee3b6e6284da3"
+                "reference": "935a08f76d82c08d27831131e60305f62774f780"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/TomasVotruba\/entropy\/zipball\/57bd06e1652f3c38148944b4880ee3b6e6284da3",
-                "reference": "57bd06e1652f3c38148944b4880ee3b6e6284da3",
+                "url": "https:\/\/api.github.com\/repos\/TomasVotruba\/entropy\/zipball\/935a08f76d82c08d27831131e60305f62774f780",
+                "reference": "935a08f76d82c08d27831131e60305f62774f780",
                 "shasum": ""
             },
             "require": {
@@ -330,13 +330,13 @@
                 "tomasvotruba\/type-coverage": "^2.2",
                 "tracy\/tracy": "^2.12"
             },
-            "time": "2026-11-14T16:57:42+00:00",
-            "published-time": "2026-11-14T16:57:58+00:00",
+            "time": "2026-12-01T18:48:32+00:00",
+            "published-time": "2026-12-01T18:50:52+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Entropy\\": "src"
+                    "ECSPrefix202612\\Entropy\\": "src"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -346,7 +346,7 @@
             "description": "Entropy framework",
             "support": {
                 "issues": "https:\/\/github.com\/TomasVotruba\/entropy\/issues",
-                "source": "https:\/\/github.com\/TomasVotruba\/entropy\/tree\/0.4.37"
+                "source": "https:\/\/github.com\/TomasVotruba\/entropy\/tree\/0.4.40"
             },
             "install-path": "..\/entropy\/entropy"
         },
@@ -400,7 +400,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Ergebnis\\AgentDetector\\": "src\/"
+                    "ECSPrefix202612\\Ergebnis\\AgentDetector\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -450,7 +450,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Evenement\\": "src\/"
+                    "ECSPrefix202612\\Evenement\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -476,17 +476,17 @@
         },
         {
             "name": "fidry\/cpu-core-counter",
-            "version": "1.4.1",
-            "version_normalized": "1.4.1.0",
+            "version": "1.5.0",
+            "version_normalized": "1.5.0.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/theofidry\/cpu-core-counter.git",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032"
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/theofidry\/cpu-core-counter\/zipball\/d384a7d0d6e67aa497327260ca95023e92dc2032",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032",
+                "url": "https:\/\/api.github.com\/repos\/theofidry\/cpu-core-counter\/zipball\/89ae8704b52a5a762789503878ed632fc172b3cc",
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc",
                 "shasum": ""
             },
             "require": {
@@ -504,13 +504,13 @@
                 "symfony\/polyfill-mbstring": "^1.33",
                 "webmozarts\/strict-phpunit": "^7.5"
             },
-            "time": "2026-09-29T22:11:39+00:00",
-            "published-time": "2026-09-29T22:12:43+00:00",
+            "time": "2026-12-02T09:50:32+00:00",
+            "published-time": "2026-12-02T09:53:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Fidry\\CpuCoreCounter\\": "src\/"
+                    "ECSPrefix202612\\Fidry\\CpuCoreCounter\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -530,7 +530,7 @@
             ],
             "support": {
                 "issues": "https:\/\/github.com\/theofidry\/cpu-core-counter\/issues",
-                "source": "https:\/\/github.com\/theofidry\/cpu-core-counter\/tree\/1.4.1"
+                "source": "https:\/\/github.com\/theofidry\/cpu-core-counter\/tree\/1.5.0"
             },
             "funding": [
                 {
@@ -697,7 +697,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Nette\\": "src"
+                    "ECSPrefix202612\\Nette\\": "src"
                 },
                 "classmap": [
                     "src\/"
@@ -772,7 +772,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Psr\\Log\\": "src"
+                    "ECSPrefix202612\\Psr\\Log\\": "src"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -825,7 +825,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\Cache\\": "src\/"
+                    "ECSPrefix202612\\React\\Cache\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -905,7 +905,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\ChildProcess\\": "src\/"
+                    "ECSPrefix202612\\React\\ChildProcess\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -984,7 +984,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\Dns\\": "src\/"
+                    "ECSPrefix202612\\React\\Dns\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -1062,7 +1062,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\EventLoop\\": "src\/"
+                    "ECSPrefix202612\\React\\EventLoop\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -1139,7 +1139,7 @@
                     "src\/functions_include.php"
                 ],
                 "psr-4": {
-                    "ECSPrefix202611\\React\\Promise\\": "src\/"
+                    "ECSPrefix202612\\React\\Promise\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -1220,7 +1220,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\Socket\\": "src\/"
+                    "ECSPrefix202612\\React\\Socket\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -1299,7 +1299,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\React\\Stream\\": "src\/"
+                    "ECSPrefix202612\\React\\Stream\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
@@ -1627,7 +1627,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Symfony\\Component\\Filesystem\\": ""
+                    "ECSPrefix202612\\Symfony\\Component\\Filesystem\\": ""
                 },
                 "exclude-from-classmap": [
                     "\/Tests\/"
@@ -1699,7 +1699,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Symfony\\Component\\Finder\\": ""
+                    "ECSPrefix202612\\Symfony\\Component\\Finder\\": ""
                 },
                 "exclude-from-classmap": [
                     "\/Tests\/"
@@ -1769,7 +1769,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Symfony\\Component\\OptionsResolver\\": ""
+                    "ECSPrefix202612\\Symfony\\Component\\OptionsResolver\\": ""
                 },
                 "exclude-from-classmap": [
                     "\/Tests\/"
@@ -2282,7 +2282,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Symfony\\Component\\Process\\": ""
+                    "ECSPrefix202612\\Symfony\\Component\\Process\\": ""
                 },
                 "exclude-from-classmap": [
                     "\/Tests\/"
@@ -2368,7 +2368,7 @@
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
-                    "ECSPrefix202611\\Webmozart\\Assert\\": "src\/"
+                    "ECSPrefix202612\\Webmozart\\Assert\\": "src\/"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",

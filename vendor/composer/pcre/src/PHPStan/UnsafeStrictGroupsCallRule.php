@@ -1,22 +1,22 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Composer\Pcre\PHPStan;
+namespace ECSPrefix202612\Composer\Pcre\PHPStan;
 
-use ECSPrefix202611\Composer\Pcre\Preg;
-use ECSPrefix202611\Composer\Pcre\Regex;
-use ECSPrefix202611\PhpParser\Node;
-use ECSPrefix202611\PhpParser\Node\Expr\StaticCall;
-use ECSPrefix202611\PhpParser\Node\Name\FullyQualified;
-use ECSPrefix202611\PHPStan\Analyser\Scope;
-use ECSPrefix202611\PHPStan\Analyser\SpecifiedTypes;
-use ECSPrefix202611\PHPStan\Rules\Rule;
-use ECSPrefix202611\PHPStan\Rules\RuleErrorBuilder;
-use ECSPrefix202611\PHPStan\TrinaryLogic;
-use ECSPrefix202611\PHPStan\Type\ObjectType;
-use ECSPrefix202611\PHPStan\Type\Type;
-use ECSPrefix202611\PHPStan\Type\TypeCombinator;
-use ECSPrefix202611\PHPStan\Type\Php\RegexArrayShapeMatcher;
+use ECSPrefix202612\Composer\Pcre\Preg;
+use ECSPrefix202612\Composer\Pcre\Regex;
+use ECSPrefix202612\PhpParser\Node;
+use ECSPrefix202612\PhpParser\Node\Expr\StaticCall;
+use ECSPrefix202612\PhpParser\Node\Name\FullyQualified;
+use ECSPrefix202612\PHPStan\Analyser\Scope;
+use ECSPrefix202612\PHPStan\Analyser\SpecifiedTypes;
+use ECSPrefix202612\PHPStan\Rules\Rule;
+use ECSPrefix202612\PHPStan\Rules\RuleErrorBuilder;
+use ECSPrefix202612\PHPStan\TrinaryLogic;
+use ECSPrefix202612\PHPStan\Type\ObjectType;
+use ECSPrefix202612\PHPStan\Type\Type;
+use ECSPrefix202612\PHPStan\Type\TypeCombinator;
+use ECSPrefix202612\PHPStan\Type\Php\RegexArrayShapeMatcher;
 use function sprintf;
 /**
  * @implements Rule<StaticCall>

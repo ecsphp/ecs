@@ -30,7 +30,7 @@ final class LogicalOperatorsFixer extends AbstractFixer
         return new FixerDefinition('Use `&&` and `||` logical operators instead of `and` and `or`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 if ($a == "foo" and ($b == "bar" or $c == "baz")) {
 }

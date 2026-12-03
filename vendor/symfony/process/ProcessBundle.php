@@ -8,13 +8,13 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202611\Symfony\Component\Process;
+namespace ECSPrefix202612\Symfony\Component\Process;
 
-use ECSPrefix202611\Symfony\Component\DependencyInjection\ContainerBuilder;
-use ECSPrefix202611\Symfony\Component\DependencyInjection\Kernel\AbstractBundle;
-use ECSPrefix202611\Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
-use ECSPrefix202611\Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
-use ECSPrefix202611\Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use ECSPrefix202612\Symfony\Component\DependencyInjection\ContainerBuilder;
+use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\AbstractBundle;
+use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
+use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
+use ECSPrefix202612\Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 class ProcessBundle extends AbstractBundle
 {
     public function getPath(): string

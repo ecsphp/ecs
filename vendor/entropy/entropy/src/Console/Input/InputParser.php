@@ -1,15 +1,15 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\Input;
+namespace ECSPrefix202612\Entropy\Console\Input;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Console\CommandRegistry;
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Entropy\Console\ValueObject\CLIRequest;
-use ECSPrefix202611\Entropy\Reflection\ParameterOptionMarkerResolver;
-use ECSPrefix202611\Entropy\Reflection\ValueOptionNameResolver;
-use ECSPrefix202611\Entropy\Tests\Console\Input\InputParserTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Console\CommandRegistry;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Entropy\Console\ValueObject\CLIRequest;
+use ECSPrefix202612\Entropy\Reflection\ParameterOptionMarkerResolver;
+use ECSPrefix202612\Entropy\Reflection\ValueOptionNameResolver;
+use ECSPrefix202612\Entropy\Tests\Console\Input\InputParserTest;
 use ReflectionMethod;
 /**
  * @see \Entropy\Tests\Console\Input\InputParserTest

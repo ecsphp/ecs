@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\EventLoop\Timer;
+namespace ECSPrefix202612\React\EventLoop\Timer;
 
-use ECSPrefix202611\React\EventLoop\TimerInterface;
+use ECSPrefix202612\React\EventLoop\TimerInterface;
 /**
  * The actual connection implementation for TimerInterface
  *

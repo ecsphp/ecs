@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\React\EventLoop;
+namespace ECSPrefix202612\React\EventLoop;
 
 /**
  * The `Loop` class exists as a convenient way to get the currently relevant loop

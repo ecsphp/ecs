@@ -52,19 +52,19 @@ final class SingleImportPerStatementFixer extends AbstractFixer implements Confi
         return new FixerDefinition('There MUST be one use keyword per declaration.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\Foo, ECSPrefix202611\Sample, ECSPrefix202611\Sample\Sample as Sample2;
+use ECSPrefix202612\Foo, ECSPrefix202612\Sample, ECSPrefix202612\Sample\Sample as Sample2;
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\Space\Models\TestModelA;
-use ECSPrefix202611\Space\Models\TestModelB;
-use ECSPrefix202611\Space\Models\TestModel;
+use ECSPrefix202612\Space\Models\TestModelA;
+use ECSPrefix202612\Space\Models\TestModelB;
+use ECSPrefix202612\Space\Models\TestModel;
 
 PHP
 , ['group_to_single_imports' => \true])]);

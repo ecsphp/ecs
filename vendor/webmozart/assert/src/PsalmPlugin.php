@@ -1,13 +1,13 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Webmozart\Assert;
+namespace ECSPrefix202612\Webmozart\Assert;
 
-use ECSPrefix202611\Psalm\Internal\Analyzer\Statements\Expression\ExpressionIdentifier;
-use ECSPrefix202611\Psalm\Plugin\EventHandler\AfterMethodCallAnalysisInterface;
-use ECSPrefix202611\Psalm\Plugin\EventHandler\Event\AfterMethodCallAnalysisEvent;
-use ECSPrefix202611\Psalm\Plugin\PluginEntryPointInterface;
-use ECSPrefix202611\Psalm\PluginRegistrationSocket;
+use ECSPrefix202612\Psalm\Internal\Analyzer\Statements\Expression\ExpressionIdentifier;
+use ECSPrefix202612\Psalm\Plugin\EventHandler\AfterMethodCallAnalysisInterface;
+use ECSPrefix202612\Psalm\Plugin\EventHandler\Event\AfterMethodCallAnalysisEvent;
+use ECSPrefix202612\Psalm\Plugin\PluginEntryPointInterface;
+use ECSPrefix202612\Psalm\PluginRegistrationSocket;
 use SimpleXMLElement;
 final class PsalmPlugin implements PluginEntryPointInterface, AfterMethodCallAnalysisInterface
 {

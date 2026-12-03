@@ -30,13 +30,13 @@ final class SingleTraitInsertPerStatementFixer extends AbstractFixer
         return new FixerDefinition('Each trait `use` must be done as single statement.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 final class Example
 {
     use Foo, Bar;
 }
-\class_alias('ECSPrefix202611\Example', 'Example', \false);
+\class_alias('ECSPrefix202612\Example', 'Example', \false);
 
 PHP
 )]);

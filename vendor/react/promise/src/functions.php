@@ -1,10 +1,10 @@
 <?php
 
-namespace ECSPrefix202611\React\Promise;
+namespace ECSPrefix202612\React\Promise;
 
-use ECSPrefix202611\React\Promise\Exception\CompositeException;
-use ECSPrefix202611\React\Promise\Internal\FulfilledPromise;
-use ECSPrefix202611\React\Promise\Internal\RejectedPromise;
+use ECSPrefix202612\React\Promise\Exception\CompositeException;
+use ECSPrefix202612\React\Promise\Internal\FulfilledPromise;
+use ECSPrefix202612\React\Promise\Internal\RejectedPromise;
 /**
  * Creates a promise for the supplied `$promiseOrValue`.
  *

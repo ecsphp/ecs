@@ -1,9 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\Output;
+namespace ECSPrefix202612\Entropy\Console\Output;
 
-use ECSPrefix202611\Entropy\Console\CommandRegistry;
+use ECSPrefix202612\Entropy\Console\CommandRegistry;
+use ECSPrefix202612\Entropy\Console\Contract\AliasedCommandInterface;
 final class HelpPrinter
 {
     private const MIN_WIDTH = 10;
@@ -27,7 +28,11 @@ final class HelpPrinter
         $firstColumnWith = max(self::MIN_WIDTH, $maxCommandNameLength) + 3;
         foreach ($this->commandRegistry->getVisible() as $command) {
             $commandName = str_pad($command->getName(), $firstColumnWith);
-            $this->outputPrinter->writeln(sprintf('  <fg=green>%s</>  %s', $commandName, $command->getDescription()));
+            $description = $command->getDescription();
+            if ($command instanceof AliasedCommandInterface) {
+                $description = sprintf('[%s] %s', implode('|', $command->getAliases()), $description);
+            }
+            $this->outputPrinter->writeln(sprintf('  <fg=green>%s</>  %s', $commandName, $description));
         }
         $this->outputPrinter->newline();
         $this->outputPrinter->yellow('Options:');

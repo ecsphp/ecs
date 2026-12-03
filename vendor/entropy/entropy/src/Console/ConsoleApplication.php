@@ -1,18 +1,18 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console;
+namespace ECSPrefix202612\Entropy\Console;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Entropy\Console\Enum\ExitCode;
-use ECSPrefix202611\Entropy\Console\Exception\ConsoleInputMappingException;
-use ECSPrefix202611\Entropy\Console\Input\InputParser;
-use ECSPrefix202611\Entropy\Console\Mapper\CLIRequestMapper;
-use ECSPrefix202611\Entropy\Console\Output\CommandHelpFactory;
-use ECSPrefix202611\Entropy\Console\Output\HelpPrinter;
-use ECSPrefix202611\Entropy\Console\Output\OutputPrinter;
-use ECSPrefix202611\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Entropy\Console\Enum\ExitCode;
+use ECSPrefix202612\Entropy\Console\Exception\ConsoleInputMappingException;
+use ECSPrefix202612\Entropy\Console\Input\InputParser;
+use ECSPrefix202612\Entropy\Console\Mapper\CLIRequestMapper;
+use ECSPrefix202612\Entropy\Console\Output\CommandHelpFactory;
+use ECSPrefix202612\Entropy\Console\Output\HelpPrinter;
+use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
+use ECSPrefix202612\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationTest;
 use Throwable;
 final class ConsoleApplication
 {
@@ -82,6 +82,18 @@ final class ConsoleApplication
             }
             $commandName = $defaultCommand->getName();
         }
+        // "help" or "list" shows help, like symfony/console - checked before the default command fallback swallows it
+        if ($this->isHelpToken($commandName)) {
+            $arguments = $cliRequest->getArguments();
+            // "help <command>" shows that command's help
+            if (isset($arguments[0]) && $this->commandRegistry->has((string) $arguments[0])) {
+                $command = $this->commandRegistry->get((string) $arguments[0]);
+                $this->outputPrinter->writeln($this->commandHelpFactory->build($command));
+                return ExitCode::SUCCESS;
+            }
+            $this->helpPrinter->print();
+            return ExitCode::SUCCESS;
+        }
         if (!$this->commandRegistry->has($commandName)) {
             $defaultCommand = $this->commandRegistry->getDefault();
             // with a default command, an unknown leading token is its first argument (e.g. "ecs src")
@@ -113,5 +125,20 @@ final class ConsoleApplication
             $this->outputPrinter->writeln($throwable->getTraceAsString());
             return ExitCode::ERROR;
         }
+    }
+    /**
+     * A command registered under the exact same name wins
+     */
+    private function isHelpToken(string $commandName): bool
+    {
+        if (!in_array($commandName, ['help', 'list'], \true)) {
+            return \false;
+        }
+        foreach ($this->commandRegistry->all() as $command) {
+            if ($command->getName() === $commandName) {
+                return \false;
+            }
+        }
+        return \true;
     }
 }

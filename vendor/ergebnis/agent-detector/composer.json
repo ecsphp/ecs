@@ -38,12 +38,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\Ergebnis\\AgentDetector\\": "src\/"
+            "ECSPrefix202612\\Ergebnis\\AgentDetector\\": "src\/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202611\\Ergebnis\\AgentDetector\\Test\\": "test\/"
+            "ECSPrefix202612\\Ergebnis\\AgentDetector\\Test\\": "test\/"
         }
     },
     "config": {

@@ -32,7 +32,7 @@ final class MagicMethodCasingFixer extends AbstractFixer
         return new FixerDefinition('Magic method definitions and calls must be using the correct casing.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 class Foo
 {
@@ -40,13 +40,13 @@ class Foo
     {
     }
 }
-\class_alias('ECSPrefix202611\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 $foo->__INVOKE(1);
 

@@ -33,7 +33,7 @@ final class UseArrowFunctionsFixer extends AbstractFixer
         return new FixerDefinition('Anonymous functions with return as the only statement must use arrow functions.', [new CodeSample(<<<'SAMPLE'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 foo(function ($a) use ($b) {
     return $a + $b;

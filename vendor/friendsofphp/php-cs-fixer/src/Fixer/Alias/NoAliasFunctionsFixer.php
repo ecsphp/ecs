@@ -55,7 +55,7 @@ final class NoAliasFunctionsFixer extends AbstractFixer implements ConfigurableF
         return new FixerDefinition('Master functions shall be used instead of aliases.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 $a = \chop($b);
 close($b);
@@ -83,7 +83,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 $a = \is_double($b);
 \mbereg_search_getregs();

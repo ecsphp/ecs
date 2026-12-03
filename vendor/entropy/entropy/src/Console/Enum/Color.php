@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\Enum;
+namespace ECSPrefix202612\Entropy\Console\Enum;
 
 final class Color
 {

@@ -1,17 +1,17 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\Mapper;
+namespace ECSPrefix202612\Entropy\Console\Mapper;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Entropy\Console\Exception\InvalidCommandException;
-use ECSPrefix202611\Entropy\Console\ValueObject\Argument;
-use ECSPrefix202611\Entropy\Console\ValueObject\ArgumentsAndOptions;
-use ECSPrefix202611\Entropy\Console\ValueObject\Option;
-use ECSPrefix202611\Entropy\Reflection\ParameterDescriptionResolver;
-use ECSPrefix202611\Entropy\Reflection\ParameterOptionMarkerResolver;
-use ECSPrefix202611\Entropy\Tests\Console\Mapper\CommandRunParametersMapperTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Entropy\Console\Exception\InvalidCommandException;
+use ECSPrefix202612\Entropy\Console\ValueObject\Argument;
+use ECSPrefix202612\Entropy\Console\ValueObject\ArgumentsAndOptions;
+use ECSPrefix202612\Entropy\Console\ValueObject\Option;
+use ECSPrefix202612\Entropy\Reflection\ParameterDescriptionResolver;
+use ECSPrefix202612\Entropy\Reflection\ParameterOptionMarkerResolver;
+use ECSPrefix202612\Entropy\Tests\Console\Mapper\CommandRunParametersMapperTest;
 use ReflectionMethod;
 use ReflectionNamedType;
 /**

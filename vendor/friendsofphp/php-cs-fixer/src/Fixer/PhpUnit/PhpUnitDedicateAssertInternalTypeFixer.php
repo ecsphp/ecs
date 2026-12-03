@@ -51,7 +51,7 @@ final class PhpUnitDedicateAssertInternalTypeFixer extends AbstractPhpUnitFixer 
         return new FixerDefinition('PHPUnit assertions like `assertIsArray` should be used over `assertInternalType`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 final class MyTest extends \PHPUnit\Framework\TestCase
 {
@@ -61,13 +61,13 @@ final class MyTest extends \PHPUnit\Framework\TestCase
         $this->assertInternalType("boolean", $var);
     }
 }
-\class_alias('ECSPrefix202611\MyTest', 'MyTest', \false);
+\class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 final class MyTest extends \PHPUnit\Framework\TestCase
 {
@@ -77,7 +77,7 @@ final class MyTest extends \PHPUnit\Framework\TestCase
         $this->assertInternalType("boolean", $var);
     }
 }
-\class_alias('ECSPrefix202611\MyTest', 'MyTest', \false);
+\class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP
 , ['target' => \PhpCsFixer\Fixer\PhpUnit\PhpUnitTargetVersion::VERSION_7_5])], null, 'Risky when PHPUnit methods are overridden or when project has PHPUnit incompatibilities.');

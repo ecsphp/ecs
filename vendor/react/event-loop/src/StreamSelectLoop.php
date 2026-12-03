@@ -1,10 +1,10 @@
 <?php
 
-namespace ECSPrefix202611\React\EventLoop;
+namespace ECSPrefix202612\React\EventLoop;
 
-use ECSPrefix202611\React\EventLoop\Tick\FutureTickQueue;
-use ECSPrefix202611\React\EventLoop\Timer\Timer;
-use ECSPrefix202611\React\EventLoop\Timer\Timers;
+use ECSPrefix202612\React\EventLoop\Tick\FutureTickQueue;
+use ECSPrefix202612\React\EventLoop\Timer\Timer;
+use ECSPrefix202612\React\EventLoop\Timer\Timers;
 /**
  * A `stream_select()` based event loop.
  *

@@ -34,9 +34,9 @@ final class PhpUnitAssertNewNamesFixer extends AbstractPhpUnitFixer
         return new FixerDefinition('Rename deprecated PHPUnit assertions like `assertFileNotExists` to new methods like `assertFileDoesNotExist`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-final class MyTest extends \ECSPrefix202611\PHPUnit_Framework_TestCase
+final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
     public function testSomeTest()
     {
@@ -44,7 +44,7 @@ final class MyTest extends \ECSPrefix202611\PHPUnit_Framework_TestCase
         $this->assertNotIsWritable("path.php");
     }
 }
-\class_alias('ECSPrefix202611\MyTest', 'MyTest', \false);
+\class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP
 )], null, 'Fixer could be risky if one is overriding PHPUnit\'s native methods.');

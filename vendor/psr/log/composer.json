@@ -19,7 +19,7 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\Psr\\Log\\": "src"
+            "ECSPrefix202612\\Psr\\Log\\": "src"
         }
     },
     "extra": {

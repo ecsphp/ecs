@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 /*
  * This file is part of the Symfony package.
@@ -10,7 +10,7 @@ namespace ECSPrefix202611;
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-if (!\function_exists('ECSPrefix202611\trigger_deprecation')) {
+if (!\function_exists('ECSPrefix202612\trigger_deprecation')) {
     /**
      * Triggers a silenced deprecation notice.
      *

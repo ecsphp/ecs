@@ -14,7 +14,7 @@ $loader = (static function () {
     // Restore the backup and ensure the excluded files are properly marked as loaded
     $GLOBALS['__composer_autoload_files'] = \array_merge(
         $existingComposerAutoloadFiles,
-        \array_fill_keys(['9eaa6b0f3f04e58e17ae5ecb754ea313', '320cde22f66dd4f5d3fd621d3e88b98f', '5928a00fa978807cf85d90ec3f4b0147', 'e4e9c4430b5a6c815e77a26074c8155a', '0e6d7bf4a5811bfa5cf40c5ccd6fae6a', 'a4a119a56e50fbb293281d9a48007e0e', '23c18046f52bef3eea034657bafda50f', 'c18d2008c6f2fa913c7bba17deb24ff5', '7bfbed8d216c917b4d3e46b319a08b5c', '9d2b9fc6db0f153a0a149fefb182415e', 'f49032536fdd06afd9df7191c3f21453', '7bdb062931f6e7102434c3ad28423eb6', '18e965175c6bcd96deba6bc791a44373', '7edcabe1b67fbb38f4972a722bbbb429', '51421aa3e5e8003b70a289762d146a2a', 'd1fb64fd99fc22e28e29a95cc0ea533a', '7b0b5d7b98f96ad751222ae5cc98cfcb', '72e758a5054532edb6cb9ed0d015e600', '88eb642bc60ad56d36dcb0cbcddc74f4', '3e593131d33cca33b86e55317d2bc0b3', 'f9fd4d0bdd191df87ed0092ea696bcbc', 'ed74e3668930207f1a4ac3f94099e2e6', '0e1fff5a03ce8edfa2fa9b52d709372a', '5a966bedfea587acd3f5a140d050c889', '87005e5d70a864da11374798fc217696', '79ae8b3fe21b90a128627e3871279d1b'], true)
+        \array_fill_keys(['9eaa6b0f3f04e58e17ae5ecb754ea313', '320cde22f66dd4f5d3fd621d3e88b98f', '5928a00fa978807cf85d90ec3f4b0147', '0e6d7bf4a5811bfa5cf40c5ccd6fae6a', 'e4e9c4430b5a6c815e77a26074c8155a', 'a4a119a56e50fbb293281d9a48007e0e', '23c18046f52bef3eea034657bafda50f', '9d2b9fc6db0f153a0a149fefb182415e', '7bfbed8d216c917b4d3e46b319a08b5c', 'c18d2008c6f2fa913c7bba17deb24ff5', 'f49032536fdd06afd9df7191c3f21453', '7edcabe1b67fbb38f4972a722bbbb429', '7bdb062931f6e7102434c3ad28423eb6', '51421aa3e5e8003b70a289762d146a2a', '18e965175c6bcd96deba6bc791a44373', '7b0b5d7b98f96ad751222ae5cc98cfcb', 'd1fb64fd99fc22e28e29a95cc0ea533a', '72e758a5054532edb6cb9ed0d015e600', 'f9fd4d0bdd191df87ed0092ea696bcbc', '3e593131d33cca33b86e55317d2bc0b3', '5a966bedfea587acd3f5a140d050c889', '0e1fff5a03ce8edfa2fa9b52d709372a', 'ed74e3668930207f1a4ac3f94099e2e6', '88eb642bc60ad56d36dcb0cbcddc74f4', '79ae8b3fe21b90a128627e3871279d1b', '87005e5d70a864da11374798fc217696'], true)
     );
 
     return $loader;
@@ -29,142 +29,142 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
         }
     }
 }
-humbug_phpscoper_expose_class('ECSAutoloadIncluder', 'ECSPrefix202611\ECSAutoloadIncluder');
-humbug_phpscoper_expose_class('ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967', 'ECSPrefix202611\ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967');
-humbug_phpscoper_expose_class('Sample1', 'ECSPrefix202611\Sample1');
-humbug_phpscoper_expose_class('Sample2', 'ECSPrefix202611\Sample2');
-humbug_phpscoper_expose_class('Foo', 'ECSPrefix202611\Foo');
-humbug_phpscoper_expose_class('Sample', 'ECSPrefix202611\Sample');
-humbug_phpscoper_expose_class('Bar', 'ECSPrefix202611\Bar');
-humbug_phpscoper_expose_class('MyApp', 'ECSPrefix202611\MyApp');
-humbug_phpscoper_expose_class('AbstractMachine', 'ECSPrefix202611\AbstractMachine');
-humbug_phpscoper_expose_class('ClassName', 'ECSPrefix202611\ClassName');
-humbug_phpscoper_expose_class('ValueObject', 'ECSPrefix202611\ValueObject');
-humbug_phpscoper_expose_class('Example', 'ECSPrefix202611\Example');
-humbug_phpscoper_expose_class('SomeClass', 'ECSPrefix202611\SomeClass');
-humbug_phpscoper_expose_class('MyTest', 'ECSPrefix202611\MyTest');
-humbug_phpscoper_expose_class('FooTest', 'ECSPrefix202611\FooTest');
-humbug_phpscoper_expose_class('Test', 'ECSPrefix202611\Test');
-humbug_phpscoper_expose_class('DocBlocks', 'ECSPrefix202611\DocBlocks');
-humbug_phpscoper_expose_class('Baz', 'ECSPrefix202611\Baz');
-humbug_phpscoper_expose_class('Attribute', 'ECSPrefix202611\Attribute');
-humbug_phpscoper_expose_class('PhpToken', 'ECSPrefix202611\PhpToken');
-humbug_phpscoper_expose_class('Stringable', 'ECSPrefix202611\Stringable');
-humbug_phpscoper_expose_class('UnhandledMatchError', 'ECSPrefix202611\UnhandledMatchError');
-humbug_phpscoper_expose_class('ValueError', 'ECSPrefix202611\ValueError');
-humbug_phpscoper_expose_class('CURLStringFile', 'ECSPrefix202611\CURLStringFile');
-humbug_phpscoper_expose_class('ReturnTypeWillChange', 'ECSPrefix202611\ReturnTypeWillChange');
-humbug_phpscoper_expose_class('Deprecated', 'ECSPrefix202611\Deprecated');
-humbug_phpscoper_expose_class('RoundingMode', 'ECSPrefix202611\RoundingMode');
-humbug_phpscoper_expose_class('ReflectionConstant', 'ECSPrefix202611\ReflectionConstant');
+humbug_phpscoper_expose_class('ECSAutoloadIncluder', 'ECSPrefix202612\ECSAutoloadIncluder');
+humbug_phpscoper_expose_class('ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967', 'ECSPrefix202612\ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967');
+humbug_phpscoper_expose_class('Sample1', 'ECSPrefix202612\Sample1');
+humbug_phpscoper_expose_class('Sample2', 'ECSPrefix202612\Sample2');
+humbug_phpscoper_expose_class('Foo', 'ECSPrefix202612\Foo');
+humbug_phpscoper_expose_class('Sample', 'ECSPrefix202612\Sample');
+humbug_phpscoper_expose_class('Bar', 'ECSPrefix202612\Bar');
+humbug_phpscoper_expose_class('MyApp', 'ECSPrefix202612\MyApp');
+humbug_phpscoper_expose_class('AbstractMachine', 'ECSPrefix202612\AbstractMachine');
+humbug_phpscoper_expose_class('ClassName', 'ECSPrefix202612\ClassName');
+humbug_phpscoper_expose_class('ValueObject', 'ECSPrefix202612\ValueObject');
+humbug_phpscoper_expose_class('Example', 'ECSPrefix202612\Example');
+humbug_phpscoper_expose_class('SomeClass', 'ECSPrefix202612\SomeClass');
+humbug_phpscoper_expose_class('MyTest', 'ECSPrefix202612\MyTest');
+humbug_phpscoper_expose_class('FooTest', 'ECSPrefix202612\FooTest');
+humbug_phpscoper_expose_class('Test', 'ECSPrefix202612\Test');
+humbug_phpscoper_expose_class('DocBlocks', 'ECSPrefix202612\DocBlocks');
+humbug_phpscoper_expose_class('Baz', 'ECSPrefix202612\Baz');
+humbug_phpscoper_expose_class('Attribute', 'ECSPrefix202612\Attribute');
+humbug_phpscoper_expose_class('PhpToken', 'ECSPrefix202612\PhpToken');
+humbug_phpscoper_expose_class('Stringable', 'ECSPrefix202612\Stringable');
+humbug_phpscoper_expose_class('UnhandledMatchError', 'ECSPrefix202612\UnhandledMatchError');
+humbug_phpscoper_expose_class('ValueError', 'ECSPrefix202612\ValueError');
+humbug_phpscoper_expose_class('CURLStringFile', 'ECSPrefix202612\CURLStringFile');
+humbug_phpscoper_expose_class('ReturnTypeWillChange', 'ECSPrefix202612\ReturnTypeWillChange');
+humbug_phpscoper_expose_class('Deprecated', 'ECSPrefix202612\Deprecated');
+humbug_phpscoper_expose_class('RoundingMode', 'ECSPrefix202612\RoundingMode');
+humbug_phpscoper_expose_class('ReflectionConstant', 'ECSPrefix202612\ReflectionConstant');
 
 // Function aliases. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/docs/further-reading.md#function-aliases
-if (!function_exists('A')) { function A() { return \ECSPrefix202611\A(...func_get_args()); } }
-if (!function_exists('a')) { function a() { return \ECSPrefix202611\a(...func_get_args()); } }
-if (!function_exists('aaa')) { function aaa() { return \ECSPrefix202611\aaa(...func_get_args()); } }
-if (!function_exists('array_all')) { function array_all() { return \ECSPrefix202611\array_all(...func_get_args()); } }
-if (!function_exists('array_any')) { function array_any() { return \ECSPrefix202611\array_any(...func_get_args()); } }
-if (!function_exists('array_find')) { function array_find() { return \ECSPrefix202611\array_find(...func_get_args()); } }
-if (!function_exists('array_find_key')) { function array_find_key() { return \ECSPrefix202611\array_find_key(...func_get_args()); } }
-if (!function_exists('array_is_list')) { function array_is_list() { return \ECSPrefix202611\array_is_list(...func_get_args()); } }
-if (!function_exists('b')) { function b() { return \ECSPrefix202611\b(...func_get_args()); } }
-if (!function_exists('bar')) { function bar() { return \ECSPrefix202611\bar(...func_get_args()); } }
-if (!function_exists('baz')) { function baz() { return \ECSPrefix202611\baz(...func_get_args()); } }
-if (!function_exists('bbb')) { function bbb() { return \ECSPrefix202611\bbb(...func_get_args()); } }
-if (!function_exists('bcceil')) { function bcceil() { return \ECSPrefix202611\bcceil(...func_get_args()); } }
-if (!function_exists('bcdivmod')) { function bcdivmod() { return \ECSPrefix202611\bcdivmod(...func_get_args()); } }
-if (!function_exists('bcfloor')) { function bcfloor() { return \ECSPrefix202611\bcfloor(...func_get_args()); } }
-if (!function_exists('bcround')) { function bcround() { return \ECSPrefix202611\bcround(...func_get_args()); } }
-if (!function_exists('cache')) { function cache() { return \ECSPrefix202611\cache(...func_get_args()); } }
-if (!function_exists('ccc')) { function ccc() { return \ECSPrefix202611\ccc(...func_get_args()); } }
-if (!function_exists('close')) { function close() { return \ECSPrefix202611\close(...func_get_args()); } }
-if (!function_exists('ctype_alnum')) { function ctype_alnum() { return \ECSPrefix202611\ctype_alnum(...func_get_args()); } }
-if (!function_exists('ctype_alpha')) { function ctype_alpha() { return \ECSPrefix202611\ctype_alpha(...func_get_args()); } }
-if (!function_exists('ctype_cntrl')) { function ctype_cntrl() { return \ECSPrefix202611\ctype_cntrl(...func_get_args()); } }
-if (!function_exists('ctype_digit')) { function ctype_digit() { return \ECSPrefix202611\ctype_digit(...func_get_args()); } }
-if (!function_exists('ctype_graph')) { function ctype_graph() { return \ECSPrefix202611\ctype_graph(...func_get_args()); } }
-if (!function_exists('ctype_lower')) { function ctype_lower() { return \ECSPrefix202611\ctype_lower(...func_get_args()); } }
-if (!function_exists('ctype_print')) { function ctype_print() { return \ECSPrefix202611\ctype_print(...func_get_args()); } }
-if (!function_exists('ctype_punct')) { function ctype_punct() { return \ECSPrefix202611\ctype_punct(...func_get_args()); } }
-if (!function_exists('ctype_space')) { function ctype_space() { return \ECSPrefix202611\ctype_space(...func_get_args()); } }
-if (!function_exists('ctype_upper')) { function ctype_upper() { return \ECSPrefix202611\ctype_upper(...func_get_args()); } }
-if (!function_exists('ctype_xdigit')) { function ctype_xdigit() { return \ECSPrefix202611\ctype_xdigit(...func_get_args()); } }
-if (!function_exists('doSomething')) { function doSomething() { return \ECSPrefix202611\doSomething(...func_get_args()); } }
-if (!function_exists('ecs_normalize_argv')) { function ecs_normalize_argv() { return \ECSPrefix202611\ecs_normalize_argv(...func_get_args()); } }
-if (!function_exists('enum_exists')) { function enum_exists() { return \ECSPrefix202611\enum_exists(...func_get_args()); } }
-if (!function_exists('example')) { function example() { return \ECSPrefix202611\example(...func_get_args()); } }
-if (!function_exists('f')) { function f() { return \ECSPrefix202611\f(...func_get_args()); } }
-if (!function_exists('f1')) { function f1() { return \ECSPrefix202611\f1(...func_get_args()); } }
-if (!function_exists('f2')) { function f2() { return \ECSPrefix202611\f2(...func_get_args()); } }
-if (!function_exists('f9')) { function f9() { return \ECSPrefix202611\f9(...func_get_args()); } }
-if (!function_exists('fdiv')) { function fdiv() { return \ECSPrefix202611\fdiv(...func_get_args()); } }
-if (!function_exists('fnc')) { function fnc() { return \ECSPrefix202611\fnc(...func_get_args()); } }
-if (!function_exists('foo')) { function foo() { return \ECSPrefix202611\foo(...func_get_args()); } }
-if (!function_exists('fpow')) { function fpow() { return \ECSPrefix202611\fpow(...func_get_args()); } }
-if (!function_exists('generate')) { function generate() { return \ECSPrefix202611\generate(...func_get_args()); } }
-if (!function_exists('getValues')) { function getValues() { return \ECSPrefix202611\getValues(...func_get_args()); } }
-if (!function_exists('get_debug_type')) { function get_debug_type() { return \ECSPrefix202611\get_debug_type(...func_get_args()); } }
-if (!function_exists('get_resource_id')) { function get_resource_id() { return \ECSPrefix202611\get_resource_id(...func_get_args()); } }
-if (!function_exists('giveMeData')) { function giveMeData() { return \ECSPrefix202611\giveMeData(...func_get_args()); } }
-if (!function_exists('grapheme_str_split')) { function grapheme_str_split() { return \ECSPrefix202611\grapheme_str_split(...func_get_args()); } }
-if (!function_exists('logger')) { function logger() { return \ECSPrefix202611\logger(...func_get_args()); } }
-if (!function_exists('m')) { function m() { return \ECSPrefix202611\m(...func_get_args()); } }
-if (!function_exists('mb_check_encoding')) { function mb_check_encoding() { return \ECSPrefix202611\mb_check_encoding(...func_get_args()); } }
-if (!function_exists('mb_chr')) { function mb_chr() { return \ECSPrefix202611\mb_chr(...func_get_args()); } }
-if (!function_exists('mb_convert_case')) { function mb_convert_case() { return \ECSPrefix202611\mb_convert_case(...func_get_args()); } }
-if (!function_exists('mb_convert_encoding')) { function mb_convert_encoding() { return \ECSPrefix202611\mb_convert_encoding(...func_get_args()); } }
-if (!function_exists('mb_convert_variables')) { function mb_convert_variables() { return \ECSPrefix202611\mb_convert_variables(...func_get_args()); } }
-if (!function_exists('mb_decode_mimeheader')) { function mb_decode_mimeheader() { return \ECSPrefix202611\mb_decode_mimeheader(...func_get_args()); } }
-if (!function_exists('mb_decode_numericentity')) { function mb_decode_numericentity() { return \ECSPrefix202611\mb_decode_numericentity(...func_get_args()); } }
-if (!function_exists('mb_detect_encoding')) { function mb_detect_encoding() { return \ECSPrefix202611\mb_detect_encoding(...func_get_args()); } }
-if (!function_exists('mb_detect_order')) { function mb_detect_order() { return \ECSPrefix202611\mb_detect_order(...func_get_args()); } }
-if (!function_exists('mb_encode_mimeheader')) { function mb_encode_mimeheader() { return \ECSPrefix202611\mb_encode_mimeheader(...func_get_args()); } }
-if (!function_exists('mb_encode_numericentity')) { function mb_encode_numericentity() { return \ECSPrefix202611\mb_encode_numericentity(...func_get_args()); } }
-if (!function_exists('mb_encoding_aliases')) { function mb_encoding_aliases() { return \ECSPrefix202611\mb_encoding_aliases(...func_get_args()); } }
-if (!function_exists('mb_get_info')) { function mb_get_info() { return \ECSPrefix202611\mb_get_info(...func_get_args()); } }
-if (!function_exists('mb_http_input')) { function mb_http_input() { return \ECSPrefix202611\mb_http_input(...func_get_args()); } }
-if (!function_exists('mb_http_output')) { function mb_http_output() { return \ECSPrefix202611\mb_http_output(...func_get_args()); } }
-if (!function_exists('mb_internal_encoding')) { function mb_internal_encoding() { return \ECSPrefix202611\mb_internal_encoding(...func_get_args()); } }
-if (!function_exists('mb_language')) { function mb_language() { return \ECSPrefix202611\mb_language(...func_get_args()); } }
-if (!function_exists('mb_lcfirst')) { function mb_lcfirst() { return \ECSPrefix202611\mb_lcfirst(...func_get_args()); } }
-if (!function_exists('mb_list_encodings')) { function mb_list_encodings() { return \ECSPrefix202611\mb_list_encodings(...func_get_args()); } }
-if (!function_exists('mb_ltrim')) { function mb_ltrim() { return \ECSPrefix202611\mb_ltrim(...func_get_args()); } }
-if (!function_exists('mb_ord')) { function mb_ord() { return \ECSPrefix202611\mb_ord(...func_get_args()); } }
-if (!function_exists('mb_output_handler')) { function mb_output_handler() { return \ECSPrefix202611\mb_output_handler(...func_get_args()); } }
-if (!function_exists('mb_parse_str')) { function mb_parse_str() { return \ECSPrefix202611\mb_parse_str(...func_get_args()); } }
-if (!function_exists('mb_rtrim')) { function mb_rtrim() { return \ECSPrefix202611\mb_rtrim(...func_get_args()); } }
-if (!function_exists('mb_scrub')) { function mb_scrub() { return \ECSPrefix202611\mb_scrub(...func_get_args()); } }
-if (!function_exists('mb_str_pad')) { function mb_str_pad() { return \ECSPrefix202611\mb_str_pad(...func_get_args()); } }
-if (!function_exists('mb_str_split')) { function mb_str_split() { return \ECSPrefix202611\mb_str_split(...func_get_args()); } }
-if (!function_exists('mb_stripos')) { function mb_stripos() { return \ECSPrefix202611\mb_stripos(...func_get_args()); } }
-if (!function_exists('mb_stristr')) { function mb_stristr() { return \ECSPrefix202611\mb_stristr(...func_get_args()); } }
-if (!function_exists('mb_strlen')) { function mb_strlen() { return \ECSPrefix202611\mb_strlen(...func_get_args()); } }
-if (!function_exists('mb_strpos')) { function mb_strpos() { return \ECSPrefix202611\mb_strpos(...func_get_args()); } }
-if (!function_exists('mb_strrchr')) { function mb_strrchr() { return \ECSPrefix202611\mb_strrchr(...func_get_args()); } }
-if (!function_exists('mb_strrichr')) { function mb_strrichr() { return \ECSPrefix202611\mb_strrichr(...func_get_args()); } }
-if (!function_exists('mb_strripos')) { function mb_strripos() { return \ECSPrefix202611\mb_strripos(...func_get_args()); } }
-if (!function_exists('mb_strrpos')) { function mb_strrpos() { return \ECSPrefix202611\mb_strrpos(...func_get_args()); } }
-if (!function_exists('mb_strstr')) { function mb_strstr() { return \ECSPrefix202611\mb_strstr(...func_get_args()); } }
-if (!function_exists('mb_strtolower')) { function mb_strtolower() { return \ECSPrefix202611\mb_strtolower(...func_get_args()); } }
-if (!function_exists('mb_strtoupper')) { function mb_strtoupper() { return \ECSPrefix202611\mb_strtoupper(...func_get_args()); } }
-if (!function_exists('mb_strwidth')) { function mb_strwidth() { return \ECSPrefix202611\mb_strwidth(...func_get_args()); } }
-if (!function_exists('mb_substitute_character')) { function mb_substitute_character() { return \ECSPrefix202611\mb_substitute_character(...func_get_args()); } }
-if (!function_exists('mb_substr')) { function mb_substr() { return \ECSPrefix202611\mb_substr(...func_get_args()); } }
-if (!function_exists('mb_substr_count')) { function mb_substr_count() { return \ECSPrefix202611\mb_substr_count(...func_get_args()); } }
-if (!function_exists('mb_trim')) { function mb_trim() { return \ECSPrefix202611\mb_trim(...func_get_args()); } }
-if (!function_exists('mb_ucfirst')) { function mb_ucfirst() { return \ECSPrefix202611\mb_ucfirst(...func_get_args()); } }
-if (!function_exists('myGlobalFunction')) { function myGlobalFunction() { return \ECSPrefix202611\myGlobalFunction(...func_get_args()); } }
-if (!function_exists('my_foo')) { function my_foo() { return \ECSPrefix202611\my_foo(...func_get_args()); } }
-if (!function_exists('preg_last_error_msg')) { function preg_last_error_msg() { return \ECSPrefix202611\preg_last_error_msg(...func_get_args()); } }
-if (!function_exists('returnClassName')) { function returnClassName() { return \ECSPrefix202611\returnClassName(...func_get_args()); } }
-if (!function_exists('sample')) { function sample() { return \ECSPrefix202611\sample(...func_get_args()); } }
-if (!function_exists('sample2')) { function sample2() { return \ECSPrefix202611\sample2(...func_get_args()); } }
-if (!function_exists('str_contains')) { function str_contains() { return \ECSPrefix202611\str_contains(...func_get_args()); } }
-if (!function_exists('str_ends_with')) { function str_ends_with() { return \ECSPrefix202611\str_ends_with(...func_get_args()); } }
-if (!function_exists('str_starts_with')) { function str_starts_with() { return \ECSPrefix202611\str_starts_with(...func_get_args()); } }
-if (!function_exists('trigger_deprecation')) { function trigger_deprecation() { return \ECSPrefix202611\trigger_deprecation(...func_get_args()); } }
-if (!function_exists('uv_poll_init_socket')) { function uv_poll_init_socket() { return \ECSPrefix202611\uv_poll_init_socket(...func_get_args()); } }
-if (!function_exists('xyz')) { function xyz() { return \ECSPrefix202611\xyz(...func_get_args()); } }
+if (!function_exists('A')) { function A() { return \ECSPrefix202612\A(...func_get_args()); } }
+if (!function_exists('a')) { function a() { return \ECSPrefix202612\a(...func_get_args()); } }
+if (!function_exists('aaa')) { function aaa() { return \ECSPrefix202612\aaa(...func_get_args()); } }
+if (!function_exists('array_all')) { function array_all() { return \ECSPrefix202612\array_all(...func_get_args()); } }
+if (!function_exists('array_any')) { function array_any() { return \ECSPrefix202612\array_any(...func_get_args()); } }
+if (!function_exists('array_find')) { function array_find() { return \ECSPrefix202612\array_find(...func_get_args()); } }
+if (!function_exists('array_find_key')) { function array_find_key() { return \ECSPrefix202612\array_find_key(...func_get_args()); } }
+if (!function_exists('array_is_list')) { function array_is_list() { return \ECSPrefix202612\array_is_list(...func_get_args()); } }
+if (!function_exists('b')) { function b() { return \ECSPrefix202612\b(...func_get_args()); } }
+if (!function_exists('bar')) { function bar() { return \ECSPrefix202612\bar(...func_get_args()); } }
+if (!function_exists('baz')) { function baz() { return \ECSPrefix202612\baz(...func_get_args()); } }
+if (!function_exists('bbb')) { function bbb() { return \ECSPrefix202612\bbb(...func_get_args()); } }
+if (!function_exists('bcceil')) { function bcceil() { return \ECSPrefix202612\bcceil(...func_get_args()); } }
+if (!function_exists('bcdivmod')) { function bcdivmod() { return \ECSPrefix202612\bcdivmod(...func_get_args()); } }
+if (!function_exists('bcfloor')) { function bcfloor() { return \ECSPrefix202612\bcfloor(...func_get_args()); } }
+if (!function_exists('bcround')) { function bcround() { return \ECSPrefix202612\bcround(...func_get_args()); } }
+if (!function_exists('cache')) { function cache() { return \ECSPrefix202612\cache(...func_get_args()); } }
+if (!function_exists('ccc')) { function ccc() { return \ECSPrefix202612\ccc(...func_get_args()); } }
+if (!function_exists('close')) { function close() { return \ECSPrefix202612\close(...func_get_args()); } }
+if (!function_exists('ctype_alnum')) { function ctype_alnum() { return \ECSPrefix202612\ctype_alnum(...func_get_args()); } }
+if (!function_exists('ctype_alpha')) { function ctype_alpha() { return \ECSPrefix202612\ctype_alpha(...func_get_args()); } }
+if (!function_exists('ctype_cntrl')) { function ctype_cntrl() { return \ECSPrefix202612\ctype_cntrl(...func_get_args()); } }
+if (!function_exists('ctype_digit')) { function ctype_digit() { return \ECSPrefix202612\ctype_digit(...func_get_args()); } }
+if (!function_exists('ctype_graph')) { function ctype_graph() { return \ECSPrefix202612\ctype_graph(...func_get_args()); } }
+if (!function_exists('ctype_lower')) { function ctype_lower() { return \ECSPrefix202612\ctype_lower(...func_get_args()); } }
+if (!function_exists('ctype_print')) { function ctype_print() { return \ECSPrefix202612\ctype_print(...func_get_args()); } }
+if (!function_exists('ctype_punct')) { function ctype_punct() { return \ECSPrefix202612\ctype_punct(...func_get_args()); } }
+if (!function_exists('ctype_space')) { function ctype_space() { return \ECSPrefix202612\ctype_space(...func_get_args()); } }
+if (!function_exists('ctype_upper')) { function ctype_upper() { return \ECSPrefix202612\ctype_upper(...func_get_args()); } }
+if (!function_exists('ctype_xdigit')) { function ctype_xdigit() { return \ECSPrefix202612\ctype_xdigit(...func_get_args()); } }
+if (!function_exists('doSomething')) { function doSomething() { return \ECSPrefix202612\doSomething(...func_get_args()); } }
+if (!function_exists('ecs_normalize_argv')) { function ecs_normalize_argv() { return \ECSPrefix202612\ecs_normalize_argv(...func_get_args()); } }
+if (!function_exists('enum_exists')) { function enum_exists() { return \ECSPrefix202612\enum_exists(...func_get_args()); } }
+if (!function_exists('example')) { function example() { return \ECSPrefix202612\example(...func_get_args()); } }
+if (!function_exists('f')) { function f() { return \ECSPrefix202612\f(...func_get_args()); } }
+if (!function_exists('f1')) { function f1() { return \ECSPrefix202612\f1(...func_get_args()); } }
+if (!function_exists('f2')) { function f2() { return \ECSPrefix202612\f2(...func_get_args()); } }
+if (!function_exists('f9')) { function f9() { return \ECSPrefix202612\f9(...func_get_args()); } }
+if (!function_exists('fdiv')) { function fdiv() { return \ECSPrefix202612\fdiv(...func_get_args()); } }
+if (!function_exists('fnc')) { function fnc() { return \ECSPrefix202612\fnc(...func_get_args()); } }
+if (!function_exists('foo')) { function foo() { return \ECSPrefix202612\foo(...func_get_args()); } }
+if (!function_exists('fpow')) { function fpow() { return \ECSPrefix202612\fpow(...func_get_args()); } }
+if (!function_exists('generate')) { function generate() { return \ECSPrefix202612\generate(...func_get_args()); } }
+if (!function_exists('getValues')) { function getValues() { return \ECSPrefix202612\getValues(...func_get_args()); } }
+if (!function_exists('get_debug_type')) { function get_debug_type() { return \ECSPrefix202612\get_debug_type(...func_get_args()); } }
+if (!function_exists('get_resource_id')) { function get_resource_id() { return \ECSPrefix202612\get_resource_id(...func_get_args()); } }
+if (!function_exists('giveMeData')) { function giveMeData() { return \ECSPrefix202612\giveMeData(...func_get_args()); } }
+if (!function_exists('grapheme_str_split')) { function grapheme_str_split() { return \ECSPrefix202612\grapheme_str_split(...func_get_args()); } }
+if (!function_exists('logger')) { function logger() { return \ECSPrefix202612\logger(...func_get_args()); } }
+if (!function_exists('m')) { function m() { return \ECSPrefix202612\m(...func_get_args()); } }
+if (!function_exists('mb_check_encoding')) { function mb_check_encoding() { return \ECSPrefix202612\mb_check_encoding(...func_get_args()); } }
+if (!function_exists('mb_chr')) { function mb_chr() { return \ECSPrefix202612\mb_chr(...func_get_args()); } }
+if (!function_exists('mb_convert_case')) { function mb_convert_case() { return \ECSPrefix202612\mb_convert_case(...func_get_args()); } }
+if (!function_exists('mb_convert_encoding')) { function mb_convert_encoding() { return \ECSPrefix202612\mb_convert_encoding(...func_get_args()); } }
+if (!function_exists('mb_convert_variables')) { function mb_convert_variables() { return \ECSPrefix202612\mb_convert_variables(...func_get_args()); } }
+if (!function_exists('mb_decode_mimeheader')) { function mb_decode_mimeheader() { return \ECSPrefix202612\mb_decode_mimeheader(...func_get_args()); } }
+if (!function_exists('mb_decode_numericentity')) { function mb_decode_numericentity() { return \ECSPrefix202612\mb_decode_numericentity(...func_get_args()); } }
+if (!function_exists('mb_detect_encoding')) { function mb_detect_encoding() { return \ECSPrefix202612\mb_detect_encoding(...func_get_args()); } }
+if (!function_exists('mb_detect_order')) { function mb_detect_order() { return \ECSPrefix202612\mb_detect_order(...func_get_args()); } }
+if (!function_exists('mb_encode_mimeheader')) { function mb_encode_mimeheader() { return \ECSPrefix202612\mb_encode_mimeheader(...func_get_args()); } }
+if (!function_exists('mb_encode_numericentity')) { function mb_encode_numericentity() { return \ECSPrefix202612\mb_encode_numericentity(...func_get_args()); } }
+if (!function_exists('mb_encoding_aliases')) { function mb_encoding_aliases() { return \ECSPrefix202612\mb_encoding_aliases(...func_get_args()); } }
+if (!function_exists('mb_get_info')) { function mb_get_info() { return \ECSPrefix202612\mb_get_info(...func_get_args()); } }
+if (!function_exists('mb_http_input')) { function mb_http_input() { return \ECSPrefix202612\mb_http_input(...func_get_args()); } }
+if (!function_exists('mb_http_output')) { function mb_http_output() { return \ECSPrefix202612\mb_http_output(...func_get_args()); } }
+if (!function_exists('mb_internal_encoding')) { function mb_internal_encoding() { return \ECSPrefix202612\mb_internal_encoding(...func_get_args()); } }
+if (!function_exists('mb_language')) { function mb_language() { return \ECSPrefix202612\mb_language(...func_get_args()); } }
+if (!function_exists('mb_lcfirst')) { function mb_lcfirst() { return \ECSPrefix202612\mb_lcfirst(...func_get_args()); } }
+if (!function_exists('mb_list_encodings')) { function mb_list_encodings() { return \ECSPrefix202612\mb_list_encodings(...func_get_args()); } }
+if (!function_exists('mb_ltrim')) { function mb_ltrim() { return \ECSPrefix202612\mb_ltrim(...func_get_args()); } }
+if (!function_exists('mb_ord')) { function mb_ord() { return \ECSPrefix202612\mb_ord(...func_get_args()); } }
+if (!function_exists('mb_output_handler')) { function mb_output_handler() { return \ECSPrefix202612\mb_output_handler(...func_get_args()); } }
+if (!function_exists('mb_parse_str')) { function mb_parse_str() { return \ECSPrefix202612\mb_parse_str(...func_get_args()); } }
+if (!function_exists('mb_rtrim')) { function mb_rtrim() { return \ECSPrefix202612\mb_rtrim(...func_get_args()); } }
+if (!function_exists('mb_scrub')) { function mb_scrub() { return \ECSPrefix202612\mb_scrub(...func_get_args()); } }
+if (!function_exists('mb_str_pad')) { function mb_str_pad() { return \ECSPrefix202612\mb_str_pad(...func_get_args()); } }
+if (!function_exists('mb_str_split')) { function mb_str_split() { return \ECSPrefix202612\mb_str_split(...func_get_args()); } }
+if (!function_exists('mb_stripos')) { function mb_stripos() { return \ECSPrefix202612\mb_stripos(...func_get_args()); } }
+if (!function_exists('mb_stristr')) { function mb_stristr() { return \ECSPrefix202612\mb_stristr(...func_get_args()); } }
+if (!function_exists('mb_strlen')) { function mb_strlen() { return \ECSPrefix202612\mb_strlen(...func_get_args()); } }
+if (!function_exists('mb_strpos')) { function mb_strpos() { return \ECSPrefix202612\mb_strpos(...func_get_args()); } }
+if (!function_exists('mb_strrchr')) { function mb_strrchr() { return \ECSPrefix202612\mb_strrchr(...func_get_args()); } }
+if (!function_exists('mb_strrichr')) { function mb_strrichr() { return \ECSPrefix202612\mb_strrichr(...func_get_args()); } }
+if (!function_exists('mb_strripos')) { function mb_strripos() { return \ECSPrefix202612\mb_strripos(...func_get_args()); } }
+if (!function_exists('mb_strrpos')) { function mb_strrpos() { return \ECSPrefix202612\mb_strrpos(...func_get_args()); } }
+if (!function_exists('mb_strstr')) { function mb_strstr() { return \ECSPrefix202612\mb_strstr(...func_get_args()); } }
+if (!function_exists('mb_strtolower')) { function mb_strtolower() { return \ECSPrefix202612\mb_strtolower(...func_get_args()); } }
+if (!function_exists('mb_strtoupper')) { function mb_strtoupper() { return \ECSPrefix202612\mb_strtoupper(...func_get_args()); } }
+if (!function_exists('mb_strwidth')) { function mb_strwidth() { return \ECSPrefix202612\mb_strwidth(...func_get_args()); } }
+if (!function_exists('mb_substitute_character')) { function mb_substitute_character() { return \ECSPrefix202612\mb_substitute_character(...func_get_args()); } }
+if (!function_exists('mb_substr')) { function mb_substr() { return \ECSPrefix202612\mb_substr(...func_get_args()); } }
+if (!function_exists('mb_substr_count')) { function mb_substr_count() { return \ECSPrefix202612\mb_substr_count(...func_get_args()); } }
+if (!function_exists('mb_trim')) { function mb_trim() { return \ECSPrefix202612\mb_trim(...func_get_args()); } }
+if (!function_exists('mb_ucfirst')) { function mb_ucfirst() { return \ECSPrefix202612\mb_ucfirst(...func_get_args()); } }
+if (!function_exists('myGlobalFunction')) { function myGlobalFunction() { return \ECSPrefix202612\myGlobalFunction(...func_get_args()); } }
+if (!function_exists('my_foo')) { function my_foo() { return \ECSPrefix202612\my_foo(...func_get_args()); } }
+if (!function_exists('preg_last_error_msg')) { function preg_last_error_msg() { return \ECSPrefix202612\preg_last_error_msg(...func_get_args()); } }
+if (!function_exists('returnClassName')) { function returnClassName() { return \ECSPrefix202612\returnClassName(...func_get_args()); } }
+if (!function_exists('sample')) { function sample() { return \ECSPrefix202612\sample(...func_get_args()); } }
+if (!function_exists('sample2')) { function sample2() { return \ECSPrefix202612\sample2(...func_get_args()); } }
+if (!function_exists('str_contains')) { function str_contains() { return \ECSPrefix202612\str_contains(...func_get_args()); } }
+if (!function_exists('str_ends_with')) { function str_ends_with() { return \ECSPrefix202612\str_ends_with(...func_get_args()); } }
+if (!function_exists('str_starts_with')) { function str_starts_with() { return \ECSPrefix202612\str_starts_with(...func_get_args()); } }
+if (!function_exists('trigger_deprecation')) { function trigger_deprecation() { return \ECSPrefix202612\trigger_deprecation(...func_get_args()); } }
+if (!function_exists('uv_poll_init_socket')) { function uv_poll_init_socket() { return \ECSPrefix202612\uv_poll_init_socket(...func_get_args()); } }
+if (!function_exists('xyz')) { function xyz() { return \ECSPrefix202612\xyz(...func_get_args()); } }
 
 return $loader;

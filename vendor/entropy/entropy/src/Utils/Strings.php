@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Utils;
+namespace ECSPrefix202612\Entropy\Utils;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Tests\Utils\StringsTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Tests\Utils\StringsTest;
 /**
  * @api to be used outside
  * @see \Entropy\Tests\Utils\StringsTest

@@ -33,7 +33,7 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\React\\Promise\\": "src\/"
+            "ECSPrefix202612\\React\\Promise\\": "src\/"
         },
         "files": [
             "src\/functions_include.php"
@@ -41,7 +41,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202611\\React\\Promise\\": [
+            "ECSPrefix202612\\React\\Promise\\": [
                 "tests\/fixtures\/",
                 "tests\/"
             ]

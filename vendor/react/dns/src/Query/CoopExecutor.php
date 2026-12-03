@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\Dns\Query;
+namespace ECSPrefix202612\React\Dns\Query;
 
-use ECSPrefix202611\React\Promise\Promise;
+use ECSPrefix202612\React\Promise\Promise;
 /**
  * Cooperatively resolves hosts via the given base executor to ensure same query is not run concurrently
  *

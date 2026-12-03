@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\ValueObject;
+namespace ECSPrefix202612\Entropy\Console\ValueObject;
 
-use ECSPrefix202611\Entropy\Validation\Assert;
+use ECSPrefix202612\Entropy\Validation\Assert;
 final class ArgumentsAndOptions
 {
     /**

@@ -51,28 +51,28 @@ final class GeneralAttributeRemoveFixer extends AbstractFixer implements Configu
         return new FixerDefinition('Removes configured attributes by their respective FQN.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-#[\ECSPrefix202611\A\B\Foo]
+#[\ECSPrefix202612\A\B\Foo]
 function foo()
 {
 }
 
 PHP
-, ['attributes' => ['ECSPrefix202611\A\B\Foo']]), new CodeSample(<<<'PHP'
+, ['attributes' => ['ECSPrefix202612\A\B\Foo']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\A\B\Bar as BarAlias;
-#[\ECSPrefix202611\A\B\Foo]
+use ECSPrefix202612\A\B\Bar as BarAlias;
+#[\ECSPrefix202612\A\B\Foo]
 #[BarAlias]
 function foo()
 {
 }
 
 PHP
-, ['attributes' => ['ECSPrefix202611\A\B\Foo', 'ECSPrefix202611\A\B\Bar']])]);
+, ['attributes' => ['ECSPrefix202612\A\B\Foo', 'ECSPrefix202612\A\B\Bar']])]);
     }
     public function getPriority(): int
     {

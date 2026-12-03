@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\React\EventLoop\Tick;
+namespace ECSPrefix202612\React\EventLoop\Tick;
 
 use SplQueue;
 /**

@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Reflection;
+namespace ECSPrefix202612\Entropy\Reflection;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Tests\Reflection\ValueOptionNameResolver\ValueOptionNameResolverTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Tests\Reflection\ValueOptionNameResolver\ValueOptionNameResolverTest;
 use ReflectionMethod;
 use ReflectionNamedType;
 final class ValueOptionNameResolver

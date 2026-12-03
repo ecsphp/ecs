@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\Socket;
+namespace ECSPrefix202612\React\Socket;
 
-use ECSPrefix202611\Evenement\EventEmitterInterface;
+use ECSPrefix202612\Evenement\EventEmitterInterface;
 /**
  * The `ServerInterface` is responsible for providing an interface for accepting
  * incoming streaming connections, such as a normal TCP/IP connection.

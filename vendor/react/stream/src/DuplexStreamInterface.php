@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\React\Stream;
+namespace ECSPrefix202612\React\Stream;
 
 /**
  * The `DuplexStreamInterface` is responsible for providing an interface for

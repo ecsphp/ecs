@@ -1,9 +1,9 @@
 <?php
 
-namespace ECSPrefix202611\Clue\React\NDJson;
+namespace ECSPrefix202612\Clue\React\NDJson;
 
-use ECSPrefix202611\Evenement\EventEmitter;
-use ECSPrefix202611\React\Stream\WritableStreamInterface;
+use ECSPrefix202612\Evenement\EventEmitter;
+use ECSPrefix202612\React\Stream\WritableStreamInterface;
 /**
  * The Encoder / Serializer can be used to write any value, encode it as a JSON text and forward it to an output stream
  */

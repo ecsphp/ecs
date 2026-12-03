@@ -12,7 +12,7 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer\RuleSet;
 
-use ECSPrefix202611\Composer\Semver\Semver;
+use ECSPrefix202612\Composer\Semver\Semver;
 use PhpCsFixer\ComposerJsonReader;
 use PhpCsFixer\ConfigurationException\UnresolvableAutoRuleSetConfigurationException;
 /**

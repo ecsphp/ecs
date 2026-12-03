@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Utils;
+namespace ECSPrefix202612\Entropy\Utils;
 
-use ECSPrefix202611\Entropy\FileSystem\Exception\FileSystemException;
-use ECSPrefix202611\Entropy\Validation\Assert;
+use ECSPrefix202612\Entropy\FileSystem\Exception\FileSystemException;
+use ECSPrefix202612\Entropy\Validation\Assert;
 /**
  * @api public api to use
  */

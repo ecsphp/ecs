@@ -1,17 +1,17 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Composer\Pcre\PHPStan;
+namespace ECSPrefix202612\Composer\Pcre\PHPStan;
 
-use ECSPrefix202611\Composer\Pcre\Preg;
-use ECSPrefix202611\PhpParser\Node\Expr\StaticCall;
-use ECSPrefix202611\PHPStan\Analyser\Scope;
-use ECSPrefix202611\PHPStan\Reflection\MethodReflection;
-use ECSPrefix202611\PHPStan\Reflection\ParameterReflection;
-use ECSPrefix202611\PHPStan\TrinaryLogic;
-use ECSPrefix202611\PHPStan\Type\Php\RegexArrayShapeMatcher;
-use ECSPrefix202611\PHPStan\Type\StaticMethodParameterOutTypeExtension;
-use ECSPrefix202611\PHPStan\Type\Type;
+use ECSPrefix202612\Composer\Pcre\Preg;
+use ECSPrefix202612\PhpParser\Node\Expr\StaticCall;
+use ECSPrefix202612\PHPStan\Analyser\Scope;
+use ECSPrefix202612\PHPStan\Reflection\MethodReflection;
+use ECSPrefix202612\PHPStan\Reflection\ParameterReflection;
+use ECSPrefix202612\PHPStan\TrinaryLogic;
+use ECSPrefix202612\PHPStan\Type\Php\RegexArrayShapeMatcher;
+use ECSPrefix202612\PHPStan\Type\StaticMethodParameterOutTypeExtension;
+use ECSPrefix202612\PHPStan\Type\Type;
 final class PregMatchParameterOutTypeExtension implements StaticMethodParameterOutTypeExtension
 {
     /**

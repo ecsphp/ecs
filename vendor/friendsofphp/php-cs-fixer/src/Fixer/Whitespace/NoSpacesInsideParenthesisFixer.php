@@ -35,7 +35,7 @@ final class NoSpacesInsideParenthesisFixer extends AbstractProxyFixer implements
         return new FixerDefinition('There MUST NOT be a space after the opening parenthesis. There MUST NOT be a space before the closing parenthesis.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 if ($a) {
     foo();
@@ -45,7 +45,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 function foo($bar, $baz)
 {

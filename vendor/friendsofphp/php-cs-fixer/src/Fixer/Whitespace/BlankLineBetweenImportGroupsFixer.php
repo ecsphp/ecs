@@ -36,53 +36,53 @@ final class BlankLineBetweenImportGroupsFixer extends AbstractFixer implements W
         return new FixerDefinition('Putting blank lines between `use` statement groups.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use function ECSPrefix202611\AAC;
+use function ECSPrefix202612\AAC;
 use const AAB;
-use ECSPrefix202611\AAA;
+use ECSPrefix202612\AAA;
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 use const AAAA;
 use const BBB;
-use ECSPrefix202611\Bar;
-use ECSPrefix202611\AAC;
-use ECSPrefix202611\Acme;
-use function ECSPrefix202611\CCC\AA;
-use function ECSPrefix202611\DDD;
+use ECSPrefix202612\Bar;
+use ECSPrefix202612\AAC;
+use ECSPrefix202612\Acme;
+use function ECSPrefix202612\CCC\AA;
+use function ECSPrefix202612\DDD;
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 use const BBB;
 use const AAAA;
-use ECSPrefix202611\Acme;
-use ECSPrefix202611\AAC;
-use ECSPrefix202611\Bar;
-use function ECSPrefix202611\DDD;
-use function ECSPrefix202611\CCC\AA;
+use ECSPrefix202612\Acme;
+use ECSPrefix202612\AAC;
+use ECSPrefix202612\Bar;
+use function ECSPrefix202612\DDD;
+use function ECSPrefix202612\CCC\AA;
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 use const AAAA;
 use const BBB;
-use ECSPrefix202611\Acme;
-use function ECSPrefix202611\DDD;
-use ECSPrefix202611\AAC;
-use function ECSPrefix202611\CCC\AA;
-use ECSPrefix202611\Bar;
+use ECSPrefix202612\Acme;
+use function ECSPrefix202612\DDD;
+use ECSPrefix202612\AAC;
+use function ECSPrefix202612\CCC\AA;
+use ECSPrefix202612\Bar;
 
 PHP
 )]);

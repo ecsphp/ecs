@@ -115,17 +115,17 @@ final class FullyQualifiedStrictTypesFixer extends AbstractFixer implements Conf
         return new FixerDefinition('Removes the leading part of fully qualified symbol references if a given symbol is imported or belongs to the current namespace.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\Foo\Bar;
-use ECSPrefix202611\Foo\Bar\Baz;
-use ECSPrefix202611\Foo\OtherClass;
-use ECSPrefix202611\Foo\SomeContract;
-use ECSPrefix202611\Foo\SomeException;
+use ECSPrefix202612\Foo\Bar;
+use ECSPrefix202612\Foo\Bar\Baz;
+use ECSPrefix202612\Foo\OtherClass;
+use ECSPrefix202612\Foo\SomeContract;
+use ECSPrefix202612\Foo\SomeException;
 /**
 * @see \Foo\Bar\Baz
 */
-class SomeClass extends \ECSPrefix202611\Foo\OtherClass implements \ECSPrefix202611\Foo\SomeContract
+class SomeClass extends \ECSPrefix202612\Foo\OtherClass implements \ECSPrefix202612\Foo\SomeContract
 {
     /**
     * @var \Foo\Bar\Baz
@@ -145,46 +145,46 @@ class SomeClass extends \ECSPrefix202611\Foo\OtherClass implements \ECSPrefix202
     {
         return $this->baz;
     }
-    public function doX(\ECSPrefix202611\Foo\Bar $foo, \Exception $e): \ECSPrefix202611\Foo\Bar\Baz
+    public function doX(\ECSPrefix202612\Foo\Bar $foo, \Exception $e): \ECSPrefix202612\Foo\Bar\Baz
     {
         try {
-        } catch (\ECSPrefix202611\Foo\SomeException $e) {
+        } catch (\ECSPrefix202612\Foo\SomeException $e) {
         }
     }
 }
 /**
 * @see \Foo\Bar\Baz
 */
-\class_alias('ECSPrefix202611\SomeClass', 'SomeClass', \false);
+\class_alias('ECSPrefix202612\SomeClass', 'SomeClass', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 class SomeClass
 {
-    public function doY(Foo\NotImported $u, \ECSPrefix202611\Foo\NotImported $v)
+    public function doY(Foo\NotImported $u, \ECSPrefix202612\Foo\NotImported $v)
     {
     }
 }
-\class_alias('ECSPrefix202611\SomeClass', 'SomeClass', \false);
+\class_alias('ECSPrefix202612\SomeClass', 'SomeClass', \false);
 
 PHP
 , ['leading_backslash_in_global_namespace' => \true]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\Foo\A;
+use ECSPrefix202612\Foo\A;
 try {
     foo();
-} catch (\Exception|\ECSPrefix202611\Foo\A $e) {
+} catch (\Exception|\ECSPrefix202612\Foo\A $e) {
 }
-namespace ECSPrefix202611\Foo\Bar;
+namespace ECSPrefix202612\Foo\Bar;
 
-class SomeClass implements \ECSPrefix202611\Foo\Bar\Baz
+class SomeClass implements \ECSPrefix202612\Foo\Bar\Baz
 {
 }
 
@@ -192,20 +192,20 @@ PHP
 , ['leading_backslash_in_global_namespace' => \true]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611\Foo\Test;
+namespace ECSPrefix202612\Foo\Test;
 
-class Foo extends \ECSPrefix202611\Other\BaseClass implements \ECSPrefix202611\Other\Interface1, \ECSPrefix202611\Other\Interface2
+class Foo extends \ECSPrefix202612\Other\BaseClass implements \ECSPrefix202612\Other\Interface1, \ECSPrefix202612\Other\Interface2
 {
     /** @var \Other\PropertyPhpDoc */
     private $array;
-    public function __construct(\ECSPrefix202611\Other\FunctionArgument $arg)
+    public function __construct(\ECSPrefix202612\Other\FunctionArgument $arg)
     {
     }
-    public function foo(): \ECSPrefix202611\Other\FunctionReturnType
+    public function foo(): \ECSPrefix202612\Other\FunctionReturnType
     {
         try {
-            \ECSPrefix202611\Other\StaticFunctionCall::bar();
-        } catch (\ECSPrefix202611\Other\CaughtThrowable $e) {
+            \ECSPrefix202612\Other\StaticFunctionCall::bar();
+        } catch (\ECSPrefix202612\Other\CaughtThrowable $e) {
         }
     }
 }
@@ -214,9 +214,9 @@ PHP
 , ['import_symbols' => \true]), new VersionSpecificCodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611\Foo\Test;
+namespace ECSPrefix202612\Foo\Test;
 
-#[\ECSPrefix202611\Some\Attribute]
+#[\ECSPrefix202612\Some\Attribute]
 class Foo
 {
 }

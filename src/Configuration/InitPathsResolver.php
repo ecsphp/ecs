@@ -3,8 +3,8 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Configuration;
 
-use ECSPrefix202611\Symfony\Component\Finder\Finder;
-use ECSPrefix202611\Symfony\Component\Finder\SplFileInfo;
+use ECSPrefix202612\Symfony\Component\Finder\Finder;
+use ECSPrefix202612\Symfony\Component\Finder\SplFileInfo;
 final class InitPathsResolver
 {
     /**

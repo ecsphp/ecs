@@ -3,8 +3,8 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Console\Command;
 
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Nette\Utils\Json;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Nette\Utils\Json;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use PhpCsFixer\Fixer\FixerInterface;
 use Symplify\EasyCodingStandard\Console\ExitCode;

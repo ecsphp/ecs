@@ -31,7 +31,7 @@ final class ModernizeTypesCastingFixer extends AbstractFunctionReferenceFixer
         return new FixerDefinition('Replaces `intval`, `floatval`, `doubleval`, `strval` and `boolval` function calls with according type casting operator.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 $a = \intval($b);
 $a = \floatval($b);

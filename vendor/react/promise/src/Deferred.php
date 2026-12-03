@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\React\Promise;
+namespace ECSPrefix202612\React\Promise;
 
 /**
  * @template T

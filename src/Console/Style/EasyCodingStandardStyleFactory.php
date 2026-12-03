@@ -3,9 +3,9 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Console\Style;
 
-use ECSPrefix202611\Entropy\Console\Output\OutputColorizer;
-use ECSPrefix202611\Entropy\Console\Output\OutputPrinter;
-use ECSPrefix202611\Entropy\Console\Output\ProgressBar;
+use ECSPrefix202612\Entropy\Console\Output\OutputColorizer;
+use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
+use ECSPrefix202612\Entropy\Console\Output\ProgressBar;
 /**
  * @api
  */

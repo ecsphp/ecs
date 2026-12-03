@@ -1,16 +1,16 @@
 <?php
 
-namespace ECSPrefix202611\React\ChildProcess;
+namespace ECSPrefix202612\React\ChildProcess;
 
-use ECSPrefix202611\Evenement\EventEmitter;
-use ECSPrefix202611\React\EventLoop\Loop;
-use ECSPrefix202611\React\EventLoop\LoopInterface;
-use ECSPrefix202611\React\Stream\ReadableResourceStream;
-use ECSPrefix202611\React\Stream\ReadableStreamInterface;
-use ECSPrefix202611\React\Stream\WritableResourceStream;
-use ECSPrefix202611\React\Stream\WritableStreamInterface;
-use ECSPrefix202611\React\Stream\DuplexResourceStream;
-use ECSPrefix202611\React\Stream\DuplexStreamInterface;
+use ECSPrefix202612\Evenement\EventEmitter;
+use ECSPrefix202612\React\EventLoop\Loop;
+use ECSPrefix202612\React\EventLoop\LoopInterface;
+use ECSPrefix202612\React\Stream\ReadableResourceStream;
+use ECSPrefix202612\React\Stream\ReadableStreamInterface;
+use ECSPrefix202612\React\Stream\WritableResourceStream;
+use ECSPrefix202612\React\Stream\WritableStreamInterface;
+use ECSPrefix202612\React\Stream\DuplexResourceStream;
+use ECSPrefix202612\React\Stream\DuplexStreamInterface;
 /**
  * Process component.
  *
@@ -113,7 +113,7 @@ class Process extends EventEmitter
             // manual type check to support legacy PHP < 7.1
             throw new \InvalidArgumentException('Argument #4 ($fds) expected null|array');
         }
-        if (!\function_exists('proc_open') && !\function_exists('ECSPrefix202611\proc_open')) {
+        if (!\function_exists('proc_open') && !\function_exists('ECSPrefix202612\proc_open')) {
             throw new \LogicException('The Process class relies on proc_open(), which is not available on your PHP installation.');
         }
         $this->cmd = $cmd;
@@ -405,7 +405,7 @@ class Process extends EventEmitter
         if (null !== self::$sigchild) {
             return self::$sigchild;
         }
-        if (!\function_exists('phpinfo') && !\function_exists('ECSPrefix202611\phpinfo')) {
+        if (!\function_exists('phpinfo') && !\function_exists('ECSPrefix202612\phpinfo')) {
             return self::$sigchild = \false;
             // @codeCoverageIgnore
         }

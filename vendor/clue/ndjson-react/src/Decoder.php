@@ -1,11 +1,11 @@
 <?php
 
-namespace ECSPrefix202611\Clue\React\NDJson;
+namespace ECSPrefix202612\Clue\React\NDJson;
 
-use ECSPrefix202611\Evenement\EventEmitter;
-use ECSPrefix202611\React\Stream\ReadableStreamInterface;
-use ECSPrefix202611\React\Stream\Util;
-use ECSPrefix202611\React\Stream\WritableStreamInterface;
+use ECSPrefix202612\Evenement\EventEmitter;
+use ECSPrefix202612\React\Stream\ReadableStreamInterface;
+use ECSPrefix202612\React\Stream\Util;
+use ECSPrefix202612\React\Stream\WritableStreamInterface;
 /**
  * The Decoder / Parser reads from a plain stream and emits data objects for each JSON element
  */

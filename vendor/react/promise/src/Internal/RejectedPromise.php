@@ -1,11 +1,11 @@
 <?php
 
-namespace ECSPrefix202611\React\Promise\Internal;
+namespace ECSPrefix202612\React\Promise\Internal;
 
-use ECSPrefix202611\React\Promise\PromiseInterface;
-use function ECSPrefix202611\React\Promise\_checkTypehint;
-use function ECSPrefix202611\React\Promise\resolve;
-use function ECSPrefix202611\React\Promise\set_rejection_handler;
+use ECSPrefix202612\React\Promise\PromiseInterface;
+use function ECSPrefix202612\React\Promise\_checkTypehint;
+use function ECSPrefix202612\React\Promise\resolve;
+use function ECSPrefix202612\React\Promise\set_rejection_handler;
 /**
  * @internal
  *

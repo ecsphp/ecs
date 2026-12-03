@@ -1,13 +1,13 @@
 <?php
 
-namespace ECSPrefix202611\React\Socket;
+namespace ECSPrefix202612\React\Socket;
 
-use ECSPrefix202611\React\Dns\Model\Message;
-use ECSPrefix202611\React\Dns\Resolver\ResolverInterface;
-use ECSPrefix202611\React\EventLoop\LoopInterface;
-use ECSPrefix202611\React\EventLoop\TimerInterface;
-use ECSPrefix202611\React\Promise;
-use ECSPrefix202611\React\Promise\PromiseInterface;
+use ECSPrefix202612\React\Dns\Model\Message;
+use ECSPrefix202612\React\Dns\Resolver\ResolverInterface;
+use ECSPrefix202612\React\EventLoop\LoopInterface;
+use ECSPrefix202612\React\EventLoop\TimerInterface;
+use ECSPrefix202612\React\Promise;
+use ECSPrefix202612\React\Promise\PromiseInterface;
 /**
  * @internal
  */

@@ -40,10 +40,10 @@ final class SingleLineAfterImportsFixer extends AbstractFixer implements Whitesp
         return new FixerDefinition('Each namespace use MUST go on its own line and there MUST be one blank line after the use statements block.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611\Foo;
+namespace ECSPrefix202612\Foo;
 
-use ECSPrefix202611\Bar;
-use ECSPrefix202611\Baz;
+use ECSPrefix202612\Bar;
+use ECSPrefix202612\Baz;
 final class Example
 {
 }
@@ -52,10 +52,10 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611\Foo;
+namespace ECSPrefix202612\Foo;
 
-use ECSPrefix202611\Bar;
-use ECSPrefix202611\Baz;
+use ECSPrefix202612\Bar;
+use ECSPrefix202612\Baz;
 final class Example
 {
 }

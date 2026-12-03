@@ -36,7 +36,7 @@ final class PhpdocAnnotationWithoutDotFixer extends AbstractFixer
         return new FixerDefinition('PHPDoc annotation descriptions should not be a sentence.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 /**
 * @param string $bar Some string.

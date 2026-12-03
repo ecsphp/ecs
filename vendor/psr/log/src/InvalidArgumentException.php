@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\Psr\Log;
+namespace ECSPrefix202612\Psr\Log;
 
 class InvalidArgumentException extends \InvalidArgumentException
 {

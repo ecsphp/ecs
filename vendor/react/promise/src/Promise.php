@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\Promise;
+namespace ECSPrefix202612\React\Promise;
 
-use ECSPrefix202611\React\Promise\Internal\RejectedPromise;
+use ECSPrefix202612\React\Promise\Internal\RejectedPromise;
 /**
  * @template T
  * @template-implements PromiseInterface<T>

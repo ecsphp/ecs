@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\Stream;
+namespace ECSPrefix202612\React\Stream;
 
-use ECSPrefix202611\Evenement\EventEmitter;
+use ECSPrefix202612\Evenement\EventEmitter;
 use InvalidArgumentException;
 /**
  * The `ThroughStream` implements the

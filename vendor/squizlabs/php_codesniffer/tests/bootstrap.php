@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 /**
  * Bootstrap file for PHP_CodeSniffer unit tests.

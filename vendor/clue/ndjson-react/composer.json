@@ -27,12 +27,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\Clue\\React\\NDJson\\": "src\/"
+            "ECSPrefix202612\\Clue\\React\\NDJson\\": "src\/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202611\\Clue\\Tests\\React\\NDJson\\": "tests\/"
+            "ECSPrefix202612\\Clue\\Tests\\React\\NDJson\\": "tests\/"
         }
     }
 }

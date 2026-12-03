@@ -8,9 +8,9 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202611\Symfony\Component\Process\Exception;
+namespace ECSPrefix202612\Symfony\Component\Process\Exception;
 
-use ECSPrefix202611\Symfony\Component\Process\Messenger\RunProcessContext;
+use ECSPrefix202612\Symfony\Component\Process\Messenger\RunProcessContext;
 /**
  * @author Kevin Bond <kevinbond@gmail.com>
  */

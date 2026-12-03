@@ -31,7 +31,7 @@ final class PhpdocVarAnnotationCorrectOrderFixer extends AbstractFixer
         return new FixerDefinition('`@var` and `@type` annotations must have type and name in the correct order.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
 /** @var $foo int */
 $foo = 2 + 2;

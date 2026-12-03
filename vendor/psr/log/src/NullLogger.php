@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202611\Psr\Log;
+namespace ECSPrefix202612\Psr\Log;
 
 /**
  * This Logger can be used to avoid conditional log calls.

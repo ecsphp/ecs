@@ -22,7 +22,7 @@ final class RemoveParamDescriptionDuplicateNameFixer extends \Symplify\CodingSta
      * @see https://regex101.com/r/lYFbmr/1
      * @var string
      */
-    private const PARAM_DESCRIPTION_REGEX = '#(?<keep>@(?:psalm-|phpstan-)?param\s+.+?\s+\$(?<name>\w+))[ \t]+(?<description>\S[^\r\n]*?)(?<trail>[ \t]*(?:\*/)?[ \t]*)$#m';
+    private const PARAM_DESCRIPTION_REGEX = '#(*ANYCRLF)(?<keep>@(?:psalm-|phpstan-)?param\s+.+?\s+\$(?<name>\w+))[ \t]+(?<description>\S[^\r\n]*?)(?<trail>[ \t]*(?:\*/)?[ \t]*)$#m';
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition(self::ERROR_MESSAGE, []);

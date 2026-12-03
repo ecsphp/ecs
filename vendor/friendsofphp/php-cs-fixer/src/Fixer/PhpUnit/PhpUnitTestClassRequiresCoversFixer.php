@@ -31,16 +31,16 @@ final class PhpUnitTestClassRequiresCoversFixer extends AbstractPhpUnitFixer imp
         return new FixerDefinition('Adds a default `@coversNothing` annotation to PHPUnit test classes that have no `@covers*` annotation.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-final class MyTest extends \ECSPrefix202611\PHPUnit_Framework_TestCase
+final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
     public function testSomeTest()
     {
         $this->assertSame(a(), b());
     }
 }
-\class_alias('ECSPrefix202611\MyTest', 'MyTest', \false);
+\class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP
 )]);

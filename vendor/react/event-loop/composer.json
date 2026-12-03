@@ -39,12 +39,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\React\\EventLoop\\": "src\/"
+            "ECSPrefix202612\\React\\EventLoop\\": "src\/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202611\\React\\Tests\\EventLoop\\": "tests\/"
+            "ECSPrefix202612\\React\\Tests\\EventLoop\\": "tests\/"
         }
     }
 }

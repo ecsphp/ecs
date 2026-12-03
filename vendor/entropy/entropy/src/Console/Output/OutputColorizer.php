@@ -1,11 +1,11 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\Output;
+namespace ECSPrefix202612\Entropy\Console\Output;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Console\Enum\Color;
-use ECSPrefix202611\Entropy\Tests\Console\Output\OutputColozierTest;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Console\Enum\Color;
+use ECSPrefix202612\Entropy\Tests\Console\Output\OutputColozierTest;
 final class OutputColorizer
 {
     /**
@@ -26,8 +26,9 @@ final class OutputColorizer
      */
     public function colorize(string $text): string
     {
+        $text = $this->normalizeSymfonyTags($text);
         // foreground colors: <fg=green>text</>
-        if (preg_match_all('#<fg=(green|yellow|red|cyan)>(.*?)</>#su', $text, $matches, \PREG_SET_ORDER)) {
+        if (preg_match_all('#<fg=(green|yellow|red|cyan|grey)>(.*?)</>#su', $text, $matches, \PREG_SET_ORDER)) {
             foreach ($matches as $match) {
                 $text = str_replace($match[0], $this->color($match[2], $match[1]), $text);
             }
@@ -124,6 +125,17 @@ final class OutputColorizer
             return "\x1b[46;30m" . $text . "\x1b[0m";
         }
         throw new \RuntimeException('Unhandled color value');
+    }
+    /**
+     * Translate symfony/console style tags to the tags handled here
+     */
+    private function normalizeSymfonyTags(string $text): string
+    {
+        $text = (string) preg_replace('#<info>(.*?)</info>#su', '<fg=green>$1</>', $text);
+        $text = (string) preg_replace('#<comment>(.*?)</comment>#su', '<fg=yellow>$1</>', $text);
+        $text = (string) preg_replace('#<error>(.*?)</error>#su', '<fg=red>$1</>', $text);
+        // explicit closing tags: </fg=green> => </>
+        return (string) preg_replace('#</fg=[a-z]+>#', '</>', $text);
     }
     private function padding(string $text): string
     {

@@ -9,9 +9,9 @@
  * the LICENSE file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202611\Composer\XdebugHandler;
+namespace ECSPrefix202612\Composer\XdebugHandler;
 
-use ECSPrefix202611\Composer\Pcre\Preg;
+use ECSPrefix202612\Composer\Pcre\Preg;
 /**
  * Process utility functions
  *

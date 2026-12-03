@@ -14,8 +14,8 @@ namespace PhpCsFixer\FixerConfiguration;
 
 use PhpCsFixer\Future;
 use PhpCsFixer\Preg;
-use ECSPrefix202611\Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
-use ECSPrefix202611\Symfony\Component\OptionsResolver\OptionsResolver;
+use ECSPrefix202612\Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
+use ECSPrefix202612\Symfony\Component\OptionsResolver\OptionsResolver;
 /**
  * @readonly
  *

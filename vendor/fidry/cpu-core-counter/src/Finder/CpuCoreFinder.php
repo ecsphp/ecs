@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202611\Fidry\CpuCoreCounter\Finder;
+namespace ECSPrefix202612\Fidry\CpuCoreCounter\Finder;
 
 interface CpuCoreFinder
 {

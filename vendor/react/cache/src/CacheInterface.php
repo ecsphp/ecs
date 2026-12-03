@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202611\React\Cache;
+namespace ECSPrefix202612\React\Cache;
 
-use ECSPrefix202611\React\Promise\PromiseInterface;
+use ECSPrefix202612\React\Promise\PromiseInterface;
 interface CacheInterface
 {
     /**

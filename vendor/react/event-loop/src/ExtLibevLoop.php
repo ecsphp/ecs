@@ -1,14 +1,14 @@
 <?php
 
-namespace ECSPrefix202611\React\EventLoop;
+namespace ECSPrefix202612\React\EventLoop;
 
 use BadMethodCallException;
-use ECSPrefix202611\libev\EventLoop;
-use ECSPrefix202611\libev\IOEvent;
-use ECSPrefix202611\libev\SignalEvent;
-use ECSPrefix202611\libev\TimerEvent;
-use ECSPrefix202611\React\EventLoop\Tick\FutureTickQueue;
-use ECSPrefix202611\React\EventLoop\Timer\Timer;
+use ECSPrefix202612\libev\EventLoop;
+use ECSPrefix202612\libev\IOEvent;
+use ECSPrefix202612\libev\SignalEvent;
+use ECSPrefix202612\libev\TimerEvent;
+use ECSPrefix202612\React\EventLoop\Tick\FutureTickQueue;
+use ECSPrefix202612\React\EventLoop\Timer\Timer;
 use SplObjectStorage;
 /**
  * [Deprecated] An `ext-libev` based event loop.
@@ -37,7 +37,7 @@ final class ExtLibevLoop implements LoopInterface
     private $signalEvents = array();
     public function __construct()
     {
-        if (!\class_exists('ECSPrefix202611\libev\EventLoop', \false)) {
+        if (!\class_exists('ECSPrefix202612\libev\EventLoop', \false)) {
             throw new BadMethodCallException('Cannot create ExtLibevLoop, ext-libev extension missing');
         }
         $this->loop = new EventLoop();

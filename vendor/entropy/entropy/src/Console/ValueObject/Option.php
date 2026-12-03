@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console\ValueObject;
+namespace ECSPrefix202612\Entropy\Console\ValueObject;
 
 final class Option
 {

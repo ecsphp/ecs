@@ -1,14 +1,15 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Console;
+namespace ECSPrefix202612\Entropy\Console;
 
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Entropy\Console\Contract\DefaultCommandInterface;
-use ECSPrefix202611\Entropy\Console\Contract\HiddenCommandInterface;
-use ECSPrefix202611\Entropy\Console\Exception\InvalidCommandException;
-use ECSPrefix202611\Entropy\Utils\FuzzyMatcher;
-use ECSPrefix202611\Entropy\Validation\Assert;
+use ECSPrefix202612\Entropy\Console\Contract\AliasedCommandInterface;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Entropy\Console\Contract\DefaultCommandInterface;
+use ECSPrefix202612\Entropy\Console\Contract\HiddenCommandInterface;
+use ECSPrefix202612\Entropy\Console\Exception\InvalidCommandException;
+use ECSPrefix202612\Entropy\Utils\FuzzyMatcher;
+use ECSPrefix202612\Entropy\Validation\Assert;
 final class CommandRegistry
 {
     /**
@@ -27,11 +28,14 @@ final class CommandRegistry
         Assert::allIsInstanceOf($commands, CommandInterface::class);
         $existingNames = [];
         foreach ($commands as $command) {
-            // make sure the commandName is registered just once
-            if (in_array($command->getName(), $existingNames, \true)) {
-                throw new InvalidCommandException(sprintf('Duplicate command commandName: "%s"', $command->getName()));
+            $names = $command instanceof AliasedCommandInterface ? array_merge([$command->getName()], $command->getAliases()) : [$command->getName()];
+            // make sure the commandName and aliases are registered just once
+            foreach ($names as $name) {
+                if (in_array($name, $existingNames, \true)) {
+                    throw new InvalidCommandException(sprintf('Duplicate command commandName: "%s"', $name));
+                }
+                $existingNames[] = $name;
             }
-            $existingNames[] = $command->getName();
             $this->validateCommand($command);
         }
     }
@@ -74,23 +78,40 @@ final class CommandRegistry
     }
     public function has(string $commandName): bool
     {
-        foreach ($this->commands as $command) {
-            if ($commandName === $command->getName()) {
-                return \true;
-            }
-        }
-        $matchedCommandName = FuzzyMatcher::match($commandName, $this->getCommandsNames());
-        return $matchedCommandName !== null;
+        return $this->matchCommandName($commandName) !== null;
     }
     public function get(string $commandName): CommandInterface
     {
-        $matchedCommandName = FuzzyMatcher::match($commandName, $this->getCommandsNames());
+        $matchedCommandName = $this->matchCommandName($commandName);
         foreach ($this->commands as $command) {
             if ($command->getName() === $matchedCommandName) {
                 return $command;
             }
         }
         throw new InvalidCommandException(sprintf('Command not found: "%s". Try one of "%s"', $commandName, implode('", "', $this->getCommandsNames())));
+    }
+    /**
+     * With a default command, only exact names match, so e.g. a "composer" path is not taken for "composer-based"
+     */
+    private function matchCommandName(string $commandName): ?string
+    {
+        $commandName = $this->resolveAlias($commandName);
+        if (in_array($commandName, $this->getCommandsNames(), \true)) {
+            return $commandName;
+        }
+        if ($this->getDefault() instanceof CommandInterface) {
+            return null;
+        }
+        return FuzzyMatcher::match($commandName, $this->getCommandsNames());
+    }
+    private function resolveAlias(string $commandName): string
+    {
+        foreach ($this->commands as $command) {
+            if ($command instanceof AliasedCommandInterface && in_array($commandName, $command->getAliases(), \true)) {
+                return $command->getName();
+            }
+        }
+        return $commandName;
     }
     private function validateCommand(CommandInterface $command): void
     {

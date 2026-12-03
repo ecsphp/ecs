@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202611;
+namespace ECSPrefix202612;
 
-use ECSPrefix202611\Fidry\CpuCoreCounter\CpuCoreCounter;
-use ECSPrefix202611\Fidry\CpuCoreCounter\Finder\FinderRegistry;
+use ECSPrefix202612\Fidry\CpuCoreCounter\CpuCoreCounter;
+use ECSPrefix202612\Fidry\CpuCoreCounter\Finder\FinderRegistry;
 require_once __DIR__ . '/../vendor/autoload.php';
 $separator = \str_repeat('–', 80);
 echo 'With all finders...' . \PHP_EOL . \PHP_EOL;

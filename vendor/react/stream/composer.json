@@ -45,12 +45,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202611\\React\\Stream\\": "src\/"
+            "ECSPrefix202612\\React\\Stream\\": "src\/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202611\\React\\Tests\\Stream\\": "tests\/"
+            "ECSPrefix202612\\React\\Tests\\Stream\\": "tests\/"
         }
     }
 }

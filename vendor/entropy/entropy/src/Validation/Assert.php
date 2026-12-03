@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Validation;
+namespace ECSPrefix202612\Entropy\Validation;
 
 use InvalidArgumentException;
 use ReflectionClass;

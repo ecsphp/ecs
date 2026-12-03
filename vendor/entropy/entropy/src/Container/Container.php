@@ -1,16 +1,16 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202611\Entropy\Container;
+namespace ECSPrefix202612\Entropy\Container;
 
-use ECSPrefix202611\Entropy\Attribute\RelatedTest;
-use ECSPrefix202611\Entropy\Console\CommandRegistry;
-use ECSPrefix202611\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202611\Entropy\Container\Exception\CreateServiceException;
-use ECSPrefix202611\Entropy\Container\Exception\RegisterServiceException;
-use ECSPrefix202611\Entropy\Reflection\ParameterTypesResolver;
-use ECSPrefix202611\Entropy\Tests\Container\Container\ContainerTest;
-use ECSPrefix202611\Entropy\Validation\Assert;
+use ECSPrefix202612\Entropy\Attribute\RelatedTest;
+use ECSPrefix202612\Entropy\Console\CommandRegistry;
+use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202612\Entropy\Container\Exception\CreateServiceException;
+use ECSPrefix202612\Entropy\Container\Exception\RegisterServiceException;
+use ECSPrefix202612\Entropy\Reflection\ParameterTypesResolver;
+use ECSPrefix202612\Entropy\Tests\Container\Container\ContainerTest;
+use ECSPrefix202612\Entropy\Validation\Assert;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionParameter;
