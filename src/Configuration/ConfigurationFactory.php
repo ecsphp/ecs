@@ -6,6 +6,8 @@ namespace Symplify\EasyCodingStandard\Configuration;
 use Symplify\EasyCodingStandard\Console\Output\OutputFormatterCollector;
 use Symplify\EasyCodingStandard\DependencyInjection\SimpleParameterProvider;
 use Symplify\EasyCodingStandard\Exception\Configuration\SourceNotFoundException;
+use Symplify\EasyCodingStandard\Finder\SourceFinder;
+use Symplify\EasyCodingStandard\Skipper\Skipper\Skipper;
 use Symplify\EasyCodingStandard\ValueObject\Configuration;
 use Symplify\EasyCodingStandard\ValueObject\Option;
 final class ConfigurationFactory
@@ -15,18 +17,30 @@ final class ConfigurationFactory
      * @var \Symplify\EasyCodingStandard\Console\Output\OutputFormatterCollector
      */
     private $outputFormatterCollector;
-    public function __construct(OutputFormatterCollector $outputFormatterCollector)
+    /**
+     * @readonly
+     * @var \Symplify\EasyCodingStandard\Finder\SourceFinder
+     */
+    private $sourceFinder;
+    /**
+     * @readonly
+     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
+     */
+    private $skipper;
+    public function __construct(OutputFormatterCollector $outputFormatterCollector, SourceFinder $sourceFinder, Skipper $skipper)
     {
         $this->outputFormatterCollector = $outputFormatterCollector;
+        $this->sourceFinder = $sourceFinder;
+        $this->skipper = $skipper;
     }
     /**
      * Needs to run in the start of the life cycle, since the rest of workflow uses it.
      *
      * @param string[] $paths
      */
-    public function create(array $paths, bool $isFixer, bool $shouldClearCache, bool $noProgressBar, bool $noErrorTable, bool $noDiffs, string $outputFormat, ?string $config, string $parallelPort, string $parallelIdentifier, ?string $memoryLimit, bool $debug, bool $isDirty): Configuration
+    public function create(array $paths, bool $isFixer, bool $shouldClearCache, bool $noProgressBar, bool $noErrorTable, bool $noDiffs, string $outputFormat, ?string $config, string $parallelPort, string $parallelIdentifier, ?string $memoryLimit, bool $debug, bool $isDirty, bool $intersection = \false): Configuration
     {
-        $paths = $this->resolvePaths($paths);
+        $paths = $this->resolvePaths($paths, $intersection);
         $showProgressBar = $this->canShowProgressBar($debug, $outputFormat, $noProgressBar);
         $showErrorTable = !$noErrorTable;
         $showDiffs = !$noDiffs;
@@ -61,8 +75,25 @@ final class ConfigurationFactory
      * @param string[] $paths
      * @return string[]
      */
-    private function resolvePaths(array $paths): array
+    private function resolvePaths(array $paths, bool $intersection): array
     {
+        if ($intersection && $paths !== []) {
+            $configuredPaths = SimpleParameterProvider::getArrayParameter(Option::PATHS);
+            $this->ensurePathsExists($paths);
+            $this->ensurePathsExists($configuredPaths);
+            $configuredFiles = [];
+            foreach ($this->sourceFinder->find($configuredPaths) as $file) {
+                $configuredFiles[realpath($file)] = $file;
+            }
+            $result = [];
+            foreach ($this->sourceFinder->find($paths) as $file) {
+                $realPath = realpath($file);
+                if (isset($configuredFiles[$realPath]) && !$this->skipper->shouldSkipFilePath($configuredFiles[$realPath])) {
+                    $result[$realPath] = $configuredFiles[$realPath];
+                }
+            }
+            return array_values($result);
+        }
         if ($paths === []) {
             // if not paths are provided from CLI, use the config ones
             $paths = SimpleParameterProvider::getArrayParameter(Option::PATHS);

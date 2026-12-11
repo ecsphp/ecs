@@ -218,6 +218,18 @@ return ECSConfig::configure()
 
 <br>
 
+### Limit CLI paths to configured files
+
+With `withPaths([__DIR__ . '/src'])` and `withSkip([__DIR__ . '/src/Migrations'])`, run:
+
+```bash
+vendor/bin/ecs check --path-intersection src/App.php src/Migrations/V1.php tools/Build.php
+```
+
+Only `src/App.php` is checked. Without `--path-intersection`, CLI paths replace configured paths.
+
+<br>
+
 ### Less Common Options
 
 You probably won't use these, but they can give you more control over the internal process:

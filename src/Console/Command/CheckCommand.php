@@ -103,6 +103,8 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
      * @param string $identifier   [INTERNAL] parallel identifier
      * @param string ...$paths     The path(s) to be checked.
      *
+     * @param bool   $pathIntersection Limit CLI paths to configured files
+     *
      * @option $config
      * @option $outputFormat
      * @option $memoryLimit
@@ -113,7 +115,7 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
      *
      * @return ExitCode::*
      */
-    public function run(bool $fix = \false, bool $clearCache = \false, bool $noProgressBar = \false, bool $noErrorTable = \false, bool $noDiffs = \false, bool $debug = \false, bool $dirty = \false, bool $blink = \false, bool $noBlink = \false, bool $commit = \false, string $config = '', string $outputFormat = ConsoleOutputFormatter::NAME, string $memoryLimit = '', string $port = '', string $identifier = '', string ...$paths): int
+    public function run(bool $fix = \false, bool $clearCache = \false, bool $noProgressBar = \false, bool $noErrorTable = \false, bool $noDiffs = \false, bool $debug = \false, bool $dirty = \false, bool $blink = \false, bool $noBlink = \false, bool $pathIntersection = \false, bool $commit = \false, string $config = '', string $outputFormat = ConsoleOutputFormatter::NAME, string $memoryLimit = '', string $port = '', string $identifier = '', string ...$paths): int
     {
         if ($commit && !$blink) {
             $this->easyCodingStandardStyle->error('The --commit option works only together with --blink. It runs the ecs-go engine rule by rule and creates one git commit per rule. Re-run as: vendor/bin/ecs check --blink --commit');
@@ -128,7 +130,10 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
             $this->configInitializer->createConfig((string) getcwd());
             return ExitCode::SUCCESS;
         }
-        $configuration = $this->configurationFactory->create(array_values($paths), $fix, $clearCache, $noProgressBar, $noErrorTable, $noDiffs, $outputFormat, $config !== '' ? $config : null, $port, $identifier, $memoryLimit !== '' ? $memoryLimit : null, $debug, $dirty);
+        $configuration = $this->configurationFactory->create(array_values($paths), $fix, $clearCache, $noProgressBar, $noErrorTable, $noDiffs, $outputFormat, $config !== '' ? $config : null, $port, $identifier, $memoryLimit !== '' ? $memoryLimit : null, $debug, $dirty, $pathIntersection);
+        if ($pathIntersection && $paths !== [] && $configuration->getSources() === []) {
+            return $this->processedFileReporter->report([Bridge::FILES_COUNT => 0], $configuration);
+        }
         // experimental: hand the resolved config to the ecs-go Go binary and skip the PHP engine
         if ($blink) {
             $configData = $this->blinkConfigDumper->dump($configuration->getSources());
