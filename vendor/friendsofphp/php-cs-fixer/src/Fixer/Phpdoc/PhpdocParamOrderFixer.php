@@ -52,12 +52,12 @@ final class PhpdocParamOrderFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* Annotations in wrong order
-*
-* @param int   $a
-* @param Foo   $c
-* @param array $b
-*/
+ * Annotations in wrong order
+ *
+ * @param int   $a
+ * @param Foo   $c
+ * @param array $b
+ */
 function m($a, array $b, Foo $c)
 {
 }

@@ -38,8 +38,8 @@ namespace ECSPrefix202612;
 class DocBlocks
 {
     /**
-    * Test constants
-    */
+     * Test constants
+     */
     const INDENT = 1;
 }
 \class_alias('ECSPrefix202612\DocBlocks', 'DocBlocks', \false);

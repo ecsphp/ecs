@@ -42,7 +42,7 @@ final class DiffConsoleFormatter
     {
         $isDecorated = $this->isDecoratedOutput;
         $template = $isDecorated ? $this->template : Preg::replace('/<[^<>]+>/', '', $this->template);
-        return \sprintf($template, implode(\PHP_EOL, array_map(static function (string $line) use ($isDecorated, $lineTemplate): string {
+        return \sprintf($template, implode(\PHP_EOL, \array_map(static function (string $line) use ($isDecorated, $lineTemplate): string {
             if ($isDecorated) {
                 $count = 0;
                 $line = Preg::replaceCallback('/^([+\-@].*)/', static function (array $matches): string {

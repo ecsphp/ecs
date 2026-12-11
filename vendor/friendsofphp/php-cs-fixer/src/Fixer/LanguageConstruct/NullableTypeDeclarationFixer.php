@@ -137,7 +137,7 @@ PHP
     private function getElements(Tokens $tokens): array
     {
         $tokensAnalyzer = new TokensAnalyzer($tokens);
-        $elements = array_map(static function (array $element): string {
+        $elements = \array_map(static function (array $element): string {
             return 'method' === $element['type'] ? 'function' : $element['type'];
         }, array_filter($tokensAnalyzer->getClassyElements(), static function (array $element): bool {
             return \in_array($element['type'], ['method', 'property'], \true);

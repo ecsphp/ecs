@@ -283,7 +283,7 @@ PHP
                     throw new InvalidOptionsException(\sprintf('Unexpected "operators" key, expected any of %s, got "%s".', Utils::naturalLanguageJoin(self::SUPPORTED_OPERATORS), \gettype($operator) . '#' . $operator));
                 }
                 if (!\in_array($value, self::ALLOWED_VALUES, \true)) {
-                    throw new InvalidOptionsException(\sprintf('Unexpected value for operator "%s", expected any of %s, got "%s".', $operator, Utils::naturalLanguageJoin(array_map(static function ($value): string {
+                    throw new InvalidOptionsException(\sprintf('Unexpected value for operator "%s", expected any of %s, got "%s".', $operator, Utils::naturalLanguageJoin(\array_map(static function ($value): string {
                         return Utils::toString($value);
                     }, self::ALLOWED_VALUES)), \is_object($value) ? \get_class($value) : (null === $value ? 'null' : \gettype($value) . '#' . $value)));
                 }

@@ -58,7 +58,7 @@ final class FixerOption implements \PhpCsFixer\FixerConfiguration\FixerOptionInt
             throw new \LogicException('Required options cannot have a default value.');
         }
         if (null !== $allowedValues) {
-            $allowedValues = array_map(function ($allowedValue) {
+            $allowedValues = \array_map(function ($allowedValue) {
                 return $allowedValue instanceof \Closure ? $this->unbind($allowedValue) : $allowedValue;
             }, $allowedValues);
         }

@@ -32,8 +32,8 @@ final class PhpdocTypesNoDuplicatesFixer extends AbstractProxyFixer implements D
 namespace ECSPrefix202612;
 
 /**
-* @param string|string|int $bar
-*/
+ * @param string|string|int $bar
+ */
 
 PHP
 )]);

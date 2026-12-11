@@ -82,7 +82,7 @@ final class FixerConfigurationResolver implements \PhpCsFixer\FixerConfiguration
             }
             $allowedTypes = $option->getAllowedTypes();
             if (null !== $allowedTypes) {
-                $allowedTypesNormalised = array_map(static function (string $type): string {
+                $allowedTypesNormalised = \array_map(static function (string $type): string {
                     // Symfony OptionsResolver doesn't support `array<foo, bar>` natively, let's simplify the type
                     $matches = [];
                     if (\true === Preg::match('/array<\w+,\s*(\??[\w\'|]+)>/', $type, $matches)) {

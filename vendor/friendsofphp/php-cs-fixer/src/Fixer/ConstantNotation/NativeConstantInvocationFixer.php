@@ -115,7 +115,7 @@ PHP
                 unset($constantsToEscape[$constantIndex]);
             }
         }
-        $caseInsensitiveConstantsToEscape = array_diff(array_unique($caseInsensitiveConstantsToEscape), array_map(static function (string $function): string {
+        $caseInsensitiveConstantsToEscape = array_diff(array_unique($caseInsensitiveConstantsToEscape), \array_map(static function (string $function): string {
             return strtolower($function);
         }, $uniqueConfiguredExclude));
         // Store the cache

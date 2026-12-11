@@ -70,8 +70,8 @@ final class PhpdocLineSpanFixer extends AbstractFixer implements WhitespacesAwar
 namespace ECSPrefix202612;
 
 /**
-* @var string
-*/
+ * @var string
+ */
 $var = foo();
 
 PHP

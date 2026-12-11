@@ -63,10 +63,10 @@ namespace ECSPrefix202612;
 final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
     /**
-    * @expectedException FooException
-    * @expectedExceptionMessageRegExp /foo.*$/
-    * @expectedExceptionCode 123
-    */
+     * @expectedException FooException
+     * @expectedExceptionMessageRegExp /foo.*$/
+     * @expectedExceptionCode 123
+     */
     function testAaa()
     {
         aaa();
@@ -83,17 +83,17 @@ namespace ECSPrefix202612;
 final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
     /**
-    * @expectedException FooException
-    * @expectedExceptionCode 123
-    */
+     * @expectedException FooException
+     * @expectedExceptionCode 123
+     */
     function testBbb()
     {
         bbb();
     }
     /**
-    * @expectedException FooException
-    * @expectedExceptionMessageRegExp /foo.*$/
-    */
+     * @expectedException FooException
+     * @expectedExceptionMessageRegExp /foo.*$/
+     */
     function testCcc()
     {
         ccc();

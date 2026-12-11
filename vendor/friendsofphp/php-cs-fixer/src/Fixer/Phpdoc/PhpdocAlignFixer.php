@@ -94,18 +94,18 @@ final class PhpdocAlignFixer extends AbstractFixer implements ConfigurableFixerI
 namespace ECSPrefix202612;
 
 /**
-* @param  EngineInterface $templating
-* @param string      $format
-* @param  int  $code       an HTTP response status code
-* @param    bool         $debug
-* @param  mixed    &$reference     a parameter passed by reference
-*
-* @return Foo description foo
-*
-* @throws Foo            description foo
-*             description foo
-*
-*/
+ * @param  EngineInterface $templating
+ * @param string      $format
+ * @param  int  $code       an HTTP response status code
+ * @param    bool         $debug
+ * @param  mixed    &$reference     a parameter passed by reference
+ *
+ * @return Foo description foo
+ *
+ * @throws Foo            description foo
+ *             description foo
+ *
+ */
 
 EOF;
         return new FixerDefinition('All items of the given PHPDoc tags must be either left-aligned or (by default) aligned vertically.', [new CodeSample($code), new CodeSample($code, ['align' => self::ALIGN_VERTICAL]), new CodeSample($code, ['align' => self::ALIGN_LEFT]), new CodeSample($code, ['align' => self::ALIGN_LEFT, 'spacing' => 2]), new CodeSample($code, ['align' => self::ALIGN_LEFT, 'spacing' => ['param' => 2]])]);

@@ -35,8 +35,8 @@ final class PhpdocNoDuplicateTypesFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* @param string|string|int $bar
-*/
+ * @param string|string|int $bar
+ */
 
 PHP
 )]);

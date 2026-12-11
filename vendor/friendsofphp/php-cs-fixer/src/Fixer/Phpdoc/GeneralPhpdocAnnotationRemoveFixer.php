@@ -54,10 +54,10 @@ final class GeneralPhpdocAnnotationRemoveFixer extends AbstractFixer implements 
 namespace ECSPrefix202612;
 
 /**
-* @internal
-* @author John Doe
-* @AuThOr Jane Doe
-*/
+ * @internal
+ * @author John Doe
+ * @AuThOr Jane Doe
+ */
 function foo()
 {
 }
@@ -69,10 +69,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @internal
-* @author John Doe
-* @AuThOr Jane Doe
-*/
+ * @internal
+ * @author John Doe
+ * @AuThOr Jane Doe
+ */
 function foo()
 {
 }
@@ -84,11 +84,11 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @author John Doe
-* @package ACME API
-* @subpackage Authorization
-* @version 1.0
-*/
+ * @author John Doe
+ * @package ACME API
+ * @subpackage Authorization
+ * @version 1.0
+ */
 function foo()
 {
 }
@@ -147,7 +147,7 @@ PHP
         if (\true === $this->configuration['case_sensitive']) {
             return $doc->getAnnotationsOfType($this->configuration['annotations']);
         }
-        $typesToSearchFor = array_map(static function (string $type): string {
+        $typesToSearchFor = \array_map(static function (string $type): string {
             return strtolower($type);
         }, $this->configuration['annotations']);
         $annotations = [];

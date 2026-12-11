@@ -39,9 +39,9 @@ final class PhpdocArrayTypeFixer extends AbstractPhpdocTypesFixer
 namespace ECSPrefix202612;
 
 /**
-* @param int[] $x
-* @param string[][] $y
-*/
+ * @param int[] $x
+ * @param string[][] $y
+ */
 
 PHP
 )], null, 'Risky when using `T[]` in union types.');

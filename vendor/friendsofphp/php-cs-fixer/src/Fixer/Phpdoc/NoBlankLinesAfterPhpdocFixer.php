@@ -37,14 +37,14 @@ final class NoBlankLinesAfterPhpdocFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* This is the bar class.
-*/
+ * This is the bar class.
+ */
 class Bar
 {
 }
 /**
-* This is the bar class.
-*/
+ * This is the bar class.
+ */
 \class_alias('ECSPrefix202612\Bar', 'Bar', \false);
 
 PHP

@@ -70,7 +70,7 @@ final class PhpdocInlineTagNormalizerFixer extends AbstractFixer implements Conf
             // Move `@` inside tag, for example @{tag} -> {@tag}, replace multiple curly brackets,
             // remove spaces between '{' and '@', remove white space between end
             // of text and closing bracket and between the tag and inline comment.
-            $content = Preg::replaceCallback(\sprintf('#(?:@{+|{+\h*@)\h*(%s)\b([^}]*)(?:}+)#i', implode('|', array_map(static function (string $tag): string {
+            $content = Preg::replaceCallback(\sprintf('#(?:@{+|{+\h*@)\h*(%s)\b([^}]*)(?:}+)#i', implode('|', \array_map(static function (string $tag): string {
                 return preg_quote($tag, '/');
             }, $this->configuration['tags']))), static function (array $matches): string {
                 \assert(isset($matches[1], $matches[2]));

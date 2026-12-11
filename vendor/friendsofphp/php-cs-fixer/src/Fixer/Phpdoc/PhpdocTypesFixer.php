@@ -60,10 +60,10 @@ final class PhpdocTypesFixer extends AbstractPhpdocTypesFixer implements Configu
 namespace ECSPrefix202612;
 
 /**
-* @param STRING|String[] $bar
-*
-* @return inT[]
-*/
+ * @param STRING|String[] $bar
+ *
+ * @return inT[]
+ */
 
 PHP
 ), new CodeSample(<<<'PHP'
@@ -72,10 +72,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param BOOL $foo
-*
-* @return MIXED
-*/
+ * @param BOOL $foo
+ *
+ * @return MIXED
+ */
 
 PHP
 , ['groups' => ['simple', 'alias']]), new CodeSample(<<<'PHP'
@@ -84,10 +84,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param Resource $foo
-*
-* @return VOID
-*/
+ * @param Resource $foo
+ *
+ * @return VOID
+ */
 
 PHP
 , ['exclude' => ['resource']])]);
@@ -112,7 +112,7 @@ PHP
     }
     protected function configurePostNormalisation(): void
     {
-        $typesToFix = array_merge(...array_map(static function (string $group): array {
+        $typesToFix = array_merge(...\array_map(static function (string $group): array {
             return self::POSSIBLE_TYPES[$group];
         }, $this->configuration['groups']));
         $this->typesSetToFix = array_combine($typesToFix, array_fill(0, \count($typesToFix), \true));

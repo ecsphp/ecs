@@ -55,8 +55,8 @@ final class PhpdocTypesOrderFixer extends AbstractFixer implements ConfigurableF
 namespace ECSPrefix202612;
 
 /**
-* @param string|null $bar
-*/
+ * @param string|null $bar
+ */
 
 PHP
 ), new CodeSample(<<<'PHP'
@@ -65,8 +65,8 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param null|string $bar
-*/
+ * @param null|string $bar
+ */
 
 PHP
 , ['null_adjustment' => 'always_last']), new CodeSample(<<<'PHP'
@@ -75,8 +75,8 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param null|string|int|\Foo $bar
-*/
+ * @param null|string|int|\Foo $bar
+ */
 
 PHP
 , ['sort_algorithm' => 'alpha']), new CodeSample(<<<'PHP'
@@ -85,8 +85,8 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param null|string|int|\Foo $bar
-*/
+ * @param null|string|int|\Foo $bar
+ */
 
 PHP
 , ['sort_algorithm' => 'alpha', 'null_adjustment' => 'always_last']), new CodeSample(<<<'PHP'
@@ -95,8 +95,8 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param null|string|int|\Foo $bar
-*/
+ * @param null|string|int|\Foo $bar
+ */
 
 PHP
 , ['sort_algorithm' => 'alpha', 'null_adjustment' => 'none']), new CodeSample(<<<'PHP'
@@ -105,8 +105,8 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param Aaa|AA $bar
-*/
+ * @param Aaa|AA $bar
+ */
 
 PHP
 , ['case_sensitive' => \true])]);

@@ -55,8 +55,8 @@ class FooTest extends TestCase
     {
     }
     /**
-    * @dataProvider dataProvider
-    */
+     * @dataProvider dataProvider
+     */
     public function testSomething($expected, $actual)
     {
     }
@@ -72,8 +72,8 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider dataProvider
-    */
+     * @dataProvider dataProvider
+     */
     public function testSomething($expected, $actual)
     {
     }
@@ -242,7 +242,7 @@ PHP
             return 0 !== $cmp ? $cmp : $a[0][2] <=> $b[0][2];
         });
         $origUsageDataProviderOrderPairs = [];
-        foreach (array_map(static function (array $v): array {
+        foreach (\array_map(static function (array $v): array {
             return [$v[0][1], $v[1]];
         }, $origUsagesOrderPairs) as [$usageName, $providerName]) {
             $origUsageDataProviderOrderPairs[] = [$usageName, $providerName];

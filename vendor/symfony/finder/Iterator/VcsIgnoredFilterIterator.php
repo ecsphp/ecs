@@ -91,7 +91,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
                 if (null === $rules = $this->readGitignoreFile($gitignoreFile)) {
                     continue;
                 }
-                $fileRelativePath = (string) substr($path, \strlen($parentDirectory) + 1);
+                $fileRelativePath = (string) substr($path, \strlen(rtrim($parentDirectory, '/')) + 1);
                 foreach ($rules as [$regex, $isNegated, $isDirOnly]) {
                     if ($isDirOnly && !$isDir) {
                         continue;
@@ -113,7 +113,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
         $parentDirectories = [];
         $parentDirectory = $from;
         while (\true) {
-            $newParentDirectory = \dirname($parentDirectory);
+            $newParentDirectory = $this->normalizePath(\dirname($parentDirectory));
             // dirname('/') = '/'
             if ($newParentDirectory === $parentDirectory) {
                 break;

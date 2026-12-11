@@ -39,9 +39,9 @@ final class PhpdocListTypeFixer extends AbstractPhpdocTypesFixer
 namespace ECSPrefix202612;
 
 /**
-* @param array<int> $x
-* @param array<array<string>> $y
-*/
+ * @param array<int> $x
+ * @param array<array<string>> $y
+ */
 
 PHP
 )], null, 'Risky when `array` key should be present, but is missing.');

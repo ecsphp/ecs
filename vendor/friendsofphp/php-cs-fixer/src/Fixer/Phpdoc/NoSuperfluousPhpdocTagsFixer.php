@@ -80,11 +80,11 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @param Bar $bar
-    * @param mixed $baz
-    *
-    * @return Baz
-    */
+     * @param Bar $bar
+     * @param mixed $baz
+     *
+     * @return Baz
+     */
     public function doFoo(Bar $bar, $baz): Baz
     {
     }
@@ -100,9 +100,9 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @param Bar $bar
-    * @param mixed $baz
-    */
+     * @param Bar $bar
+     * @param mixed $baz
+     */
     public function doFoo(Bar $bar, $baz)
     {
     }
@@ -118,8 +118,8 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @inheritDoc
-    */
+     * @inheritDoc
+     */
     public function doFoo(Bar $bar, $baz)
     {
     }
@@ -135,11 +135,11 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @param Bar $bar
-    * @param mixed $baz
-    * @param string|int|null $qux
-    * @param mixed $foo
-    */
+     * @param Bar $bar
+     * @param mixed $baz
+     * @param string|int|null $qux
+     * @param mixed $foo
+     */
     public function doFoo(Bar $bar, $baz)
     {
     }
@@ -155,11 +155,11 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @param Bar $bar
-    * @param mixed $baz
-    * @param string|int|null $qux
-    * @param mixed $foo
-    */
+     * @param Bar $bar
+     * @param mixed $baz
+     * @param string|int|null $qux
+     * @param mixed $foo
+     */
     public function doFoo(Bar $bar, $baz)
     {
     }
@@ -502,7 +502,7 @@ PHP
         if (isset($types[0][0]) && '?' === $types[0][0]) {
             $types = [(string) substr($types[0], 1), 'null'];
         }
-        $normalized = array_map(function (string $type) use ($namespace, $currentSymbol, $symbolShortNames): string {
+        $normalized = \array_map(function (string $type) use ($namespace, $currentSymbol, $symbolShortNames): string {
             if (strpos($type, '&') !== \false) {
                 $intersects = explode('&', $type);
                 $intersects = $this->toComparableNames($intersects, $namespace, $currentSymbol, $symbolShortNames);

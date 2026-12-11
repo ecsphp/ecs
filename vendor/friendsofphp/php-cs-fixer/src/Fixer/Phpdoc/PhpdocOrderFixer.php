@@ -56,14 +56,14 @@ final class PhpdocOrderFixer extends AbstractFixer implements ConfigurableFixerI
 namespace ECSPrefix202612;
 
 /**
-* Hello there!
-*
-* @throws Exception|RuntimeException foo
-* @custom Test!
-* @return int  Return the number of changes.
-* @param string $foo
-* @param bool   $bar Bar
-*/
+ * Hello there!
+ *
+ * @throws Exception|RuntimeException foo
+ * @custom Test!
+ * @return int  Return the number of changes.
+ * @param string $foo
+ * @param bool   $bar Bar
+ */
 
 EOF;
         return new FixerDefinition('Annotations in PHPDoc should be ordered in defined sequence.', [new CodeSample($code), new CodeSample($code, ['order' => ['param', 'return', 'throws']]), new CodeSample($code, ['order' => ['param', 'throws', 'return']]), new CodeSample($code, ['order' => ['param', 'custom', 'throws', 'return']])]);
@@ -93,7 +93,7 @@ EOF;
                 $duplicates = array_keys(array_filter(array_count_values($order), static function (int $count): bool {
                     return $count > 1;
                 }));
-                throw new InvalidOptionsException(\sprintf('The option "order" value is invalid. Tag%s %s %s duplicated.', \count($duplicates) > 1 ? 's' : '', Utils::naturalLanguageJoin(array_map(static function ($tag): string {
+                throw new InvalidOptionsException(\sprintf('The option "order" value is invalid. Tag%s %s %s duplicated.', \count($duplicates) > 1 ? 's' : '', Utils::naturalLanguageJoin(\array_map(static function ($tag): string {
                     return (string) $tag;
                 }, $duplicates)), \count($duplicates) > 1 ? 'are' : 'is'));
             }

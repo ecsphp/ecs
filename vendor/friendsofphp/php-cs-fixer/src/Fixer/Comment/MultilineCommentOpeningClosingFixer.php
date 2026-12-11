@@ -34,14 +34,14 @@ final class MultilineCommentOpeningClosingFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /******
-* Multiline comment with arbitrary asterisks count
-******/
+ * Multiline comment with arbitrary asterisks count
+ ******/
 /**\
-* Multiline comment that seems a DocBlock
-*/
+ * Multiline comment that seems a DocBlock
+ */
 /**
-* DocBlock with arbitrary asterisk count at the end
-**/
+ * DocBlock with arbitrary asterisk count at the end
+ **/
 
 EOT
 )]);

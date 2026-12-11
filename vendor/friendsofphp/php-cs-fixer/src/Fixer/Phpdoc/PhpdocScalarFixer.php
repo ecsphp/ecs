@@ -53,12 +53,12 @@ final class PhpdocScalarFixer extends AbstractPhpdocTypesFixer implements Config
 namespace ECSPrefix202612;
 
 /**
-* @param integer $a
-* @param boolean $b
-* @param real $c
-*
-* @return double
-*/
+ * @param integer $a
+ * @param boolean $b
+ * @param real $c
+ *
+ * @return double
+ */
 function sample($a, $b, $c)
 {
     return sample2($a, $b, $c);
@@ -71,10 +71,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param integer $a
-* @param boolean $b
-* @param real $c
-*/
+ * @param integer $a
+ * @param boolean $b
+ * @param real $c
+ */
 function sample($a, $b, $c)
 {
     return sample2($a, $b, $c);

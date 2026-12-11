@@ -56,10 +56,10 @@ final class PhpdocAddMissingParamAnnotationFixer extends AbstractFixer implement
 namespace ECSPrefix202612;
 
 /**
-* @param int $bar
-*
-* @return void
-*/
+ * @param int $bar
+ *
+ * @return void
+ */
 function f9(string $foo, $bar, $baz)
 {
 }
@@ -71,10 +71,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param int $bar
-*
-* @return void
-*/
+ * @param int $bar
+ *
+ * @return void
+ */
 function f9(string $foo, $bar, $baz)
 {
 }
@@ -86,10 +86,10 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @param int $bar
-*
-* @return void
-*/
+ * @param int $bar
+ *
+ * @return void
+ */
 function f9(string $foo, $bar, $baz)
 {
 }

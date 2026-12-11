@@ -56,7 +56,7 @@ final class AlignMultilineCommentFixer extends AbstractFixer implements Configur
 namespace ECSPrefix202612;
 
 /**
-* This is a DOC Comment
+            * This is a DOC Comment
 with a line not prefixed with asterisk
 */
 
@@ -67,7 +67,7 @@ PHP
 namespace ECSPrefix202612;
 
 /*
-* This is a doc-like multiline comment
+            * This is a doc-like multiline comment
 */
 
 PHP
@@ -77,7 +77,7 @@ PHP
 namespace ECSPrefix202612;
 
 /*
-* This is a doc-like multiline comment
+            * This is a doc-like multiline comment
 with a line not prefixed with asterisk
 */
 

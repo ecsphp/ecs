@@ -128,7 +128,7 @@ PHP
     }
     protected function configurePostNormalisation(): void
     {
-        $this->ignoredTags = array_map(static function (string $tag): string {
+        $this->ignoredTags = \array_map(static function (string $tag): string {
             return strtolower($tag);
         }, $this->configuration['ignored_tags']);
         $this->allowBeforeReturnStatement = \true === $this->configuration['allow_before_return_statement'];

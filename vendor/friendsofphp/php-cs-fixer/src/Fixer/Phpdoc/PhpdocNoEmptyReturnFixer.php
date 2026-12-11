@@ -39,7 +39,7 @@ final class PhpdocNoEmptyReturnFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* @return null
+ * @return null
 */
 function foo()
 {
@@ -52,7 +52,7 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @return void
+ * @return void
 */
 function foo()
 {

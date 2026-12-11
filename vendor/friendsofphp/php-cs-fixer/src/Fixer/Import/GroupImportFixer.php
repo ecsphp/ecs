@@ -117,7 +117,7 @@ PHP
         if (0 === \count($useDeclarations)) {
             return [];
         }
-        $allNamespaceAndType = array_map(function (NamespaceUseAnalysis $useDeclaration): string {
+        $allNamespaceAndType = \array_map(function (NamespaceUseAnalysis $useDeclaration): string {
             return $this->getNamespaceNameWithSlash($useDeclaration) . $useDeclaration->getType();
         }, $useDeclarations);
         $sameNamespaces = array_filter(array_count_values($allNamespaceAndType), static function (int $count): bool {

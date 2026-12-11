@@ -96,6 +96,7 @@ return array(
     'ECSPrefix202612\\Ergebnis\\AgentDetector\\Condition\\EnvironmentVariableIsSetTo' => $vendorDir . '/ergebnis/agent-detector/src/Condition/EnvironmentVariableIsSetTo.php',
     'ECSPrefix202612\\Ergebnis\\AgentDetector\\Condition\\EnvironmentVariableIsSetToNonEmptyString' => $vendorDir . '/ergebnis/agent-detector/src/Condition/EnvironmentVariableIsSetToNonEmptyString.php',
     'ECSPrefix202612\\Ergebnis\\AgentDetector\\Detector' => $vendorDir . '/ergebnis/agent-detector/src/Detector.php',
+    'ECSPrefix202612\\Ergebnis\\AgentDetector\\EnvironmentDetector' => $vendorDir . '/ergebnis/agent-detector/src/EnvironmentDetector.php',
     'ECSPrefix202612\\Evenement\\EventEmitter' => $vendorDir . '/evenement/evenement/src/EventEmitter.php',
     'ECSPrefix202612\\Evenement\\EventEmitterInterface' => $vendorDir . '/evenement/evenement/src/EventEmitterInterface.php',
     'ECSPrefix202612\\Evenement\\EventEmitterTrait' => $vendorDir . '/evenement/evenement/src/EventEmitterTrait.php',

@@ -309,7 +309,7 @@ final class ConfigurationResolver
         if (null === $this->fixers) {
             $this->fixers = $this->createFixerFactory()->useRuleSet($this->getRuleSet())->setWhitespacesConfig(new WhitespacesFixerConfig($this->config->getIndent(), $this->config->getLineEnding()))->getFixers();
             if (\false === $this->getRiskyAllowed()) {
-                $riskyFixers = array_map(static function (FixerInterface $fixer): string {
+                $riskyFixers = \array_map(static function (FixerInterface $fixer): string {
                     return $fixer->getName();
                 }, array_values(array_filter($this->fixers, static function (FixerInterface $fixer): bool {
                     return $fixer->isRisky();
@@ -341,7 +341,7 @@ final class ConfigurationResolver
             if (1 === \count($this->options['path']) && '-' === $this->options['path'][0]) {
                 $this->path = $this->options['path'];
             } else {
-                $this->path = array_map(static function (string $rawPath) use ($cwd, $filesystem): string {
+                $this->path = \array_map(static function (string $rawPath) use ($cwd, $filesystem): string {
                     $path = trim($rawPath);
                     if ('' === $path) {
                         throw new InvalidConfigurationException("Invalid path: \"{$rawPath}\".");
@@ -567,7 +567,12 @@ final class ConfigurationResolver
                     $this->format = 'gitlab';
                     return $this->format;
                 }
-                $agentDetector = new AgentDetector\Detector();
+                // @TODO v4: drop v2 of `ergebnis/agent-detector` in `composer.json`
+                if (class_exists(AgentDetector\EnvironmentDetector::class)) {
+                    $agentDetector = new AgentDetector\EnvironmentDetector();
+                } else {
+                    $agentDetector = new AgentDetector\Detector();
+                }
                 if ($agentDetector->isAgentPresent()) {
                     $this->format = 'json';
                     return $this->format;
@@ -651,7 +656,7 @@ final class ConfigurationResolver
         $ruleSet = new RuleSet($ruleSet);
         $configuredFixers = array_keys($ruleSet->getRules());
         $fixers = $this->createFixerFactory()->getFixers();
-        $availableFixers = array_map(static function (FixerInterface $fixer): string {
+        $availableFixers = \array_map(static function (FixerInterface $fixer): string {
             return $fixer->getName();
         }, $fixers);
         $unknownFixers = array_diff($configuredFixers, $availableFixers);
@@ -705,7 +710,7 @@ final class ConfigurationResolver
             throw new InvalidConfigurationException(\sprintf('The path-mode "%s" is not defined, supported are %s.', $this->options['path-mode'], Utils::naturalLanguageJoin(self::PATH_MODE_VALUES)));
         }
         $isIntersectionPathMode = self::PATH_MODE_INTERSECTION === $this->options['path-mode'];
-        $paths = array_map(
+        $paths = \array_map(
             static function (string $path): string {
                 return realpath($path);
             },

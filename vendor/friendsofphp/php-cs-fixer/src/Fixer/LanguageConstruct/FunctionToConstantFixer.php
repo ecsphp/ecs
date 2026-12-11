@@ -205,7 +205,7 @@ final class FunctionToConstantFixer extends AbstractFixer implements Configurabl
     private function getReplacementTokenClones(string $lowerContent, int $braceOpenIndex, int $braceCloseIndex): array
     {
         \assert(isset($this->functionsFixMap[$lowerContent]));
-        $clones = array_map(static function (Token $token): Token {
+        $clones = \array_map(static function (Token $token): Token {
             return clone $token;
         }, $this->functionsFixMap[$lowerContent]);
         return [$braceOpenIndex, $braceCloseIndex, $clones];

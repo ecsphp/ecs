@@ -512,7 +512,7 @@ class Tokens extends \SplFixedArray
     public function getCollectionHash(): string
     {
         if (null === $this->collectionHash) {
-            $this->collectionHash = self::calculateHash($this->getCodeHash() . '#' . \count($this) . '#' . implode('', array_map(static function (?\PhpCsFixer\Tokenizer\Token $token): ?int {
+            $this->collectionHash = self::calculateHash($this->getCodeHash() . '#' . \count($this) . '#' . implode('', \array_map(static function (?\PhpCsFixer\Tokenizer\Token $token): ?int {
                 return null !== $token ? $token->getId() : null;
             }, $this->toArray())));
         }

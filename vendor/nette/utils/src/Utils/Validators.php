@@ -340,9 +340,9 @@ XX
     {
         return (bool) preg_match(<<<'XX'
 ~((?n)
-\?? (?<type> \\? (?<name> [a-zA-Z_\x7f-\xff][\w\x7f-\xff]*) (\\ (?&name))* ) |
-(?<intersection> (?&type) (& (?&type))+ ) |
-(?<upart> (?&type) | \( (?&intersection) \) )  (\| (?&upart))+
+	\?? (?<type> \\? (?<name> [a-zA-Z_\x7f-\xff][\w\x7f-\xff]*) (\\ (?&name))* ) |
+	(?<intersection> (?&type) (& (?&type))+ ) |
+	(?<upart> (?&type) | \( (?&intersection) \) )  (\| (?&upart))+
 )$~xAD
 XX
 , $type);

@@ -96,10 +96,10 @@ PHP
 
 declare (strict_types=1);
 /*
-* Made with love.
-*
-* Extra content.
-*/
+ * Made with love.
+ *
+ * Extra content.
+ */
 namespace ECSPrefix202612\A\B;
 
 echo 1;
@@ -110,8 +110,8 @@ PHP
 
 declare (strict_types=1);
 /*
-* Comment is not wanted here.
-*/
+ * Comment is not wanted here.
+ */
 namespace ECSPrefix202612\A\B;
 
 echo 1;
@@ -221,7 +221,7 @@ PHP
             throw new \LogicException(\sprintf("Cannot call '%s' method while missing config:validator.", __METHOD__));
         }
         $currentHeaderComment = $token->getContent();
-        $lines = implode("\n", array_map(static function (string $line): string {
+        $lines = implode("\n", \array_map(static function (string $line): string {
             return ' *' === $line ? '' : (strncmp($line, ' * ', strlen(' * ')) === 0 ? (string) substr($line, 3) : $line);
         }, \array_slice(explode("\n", $currentHeaderComment), 1, -1)));
         return Preg::match($this->configuration['validator'], $lines);

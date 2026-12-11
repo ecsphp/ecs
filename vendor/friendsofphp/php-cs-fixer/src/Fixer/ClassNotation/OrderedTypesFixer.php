@@ -155,7 +155,7 @@ PHP
     private function getElements(Tokens $tokens): array
     {
         $tokensAnalyzer = new TokensAnalyzer($tokens);
-        $elements = array_map(static function (array $element): string {
+        $elements = \array_map(static function (array $element): string {
             return $element['type'];
         }, array_filter($tokensAnalyzer->getClassyElements(), static function (array $element): bool {
             return \in_array($element['type'], ['method', 'property'], \true);
@@ -241,7 +241,7 @@ PHP
         // If the $types array is coming from a DNF type, then we have parts
         // which are also array. If so, we sort those sub-types first before
         // running the sorting algorithm to the entire $types array.
-        $sortedTypes = array_map(function ($subType) {
+        $sortedTypes = \array_map(function ($subType) {
             if (\is_array($subType)) {
                 return $this->runTypesThroughSortingAlgorithm($subType);
             }
@@ -262,7 +262,7 @@ PHP
      */
     private function collectDisjunctiveNormalFormTypes(string $type): array
     {
-        $types = array_map(static function (string $subType) {
+        $types = \array_map(static function (string $subType) {
             if (strncmp($subType, '(', strlen('(')) === 0) {
                 return explode('&', trim($subType, '()'));
             }

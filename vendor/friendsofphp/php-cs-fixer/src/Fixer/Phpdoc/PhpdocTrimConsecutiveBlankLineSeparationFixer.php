@@ -37,20 +37,20 @@ final class PhpdocTrimConsecutiveBlankLineSeparationFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* Summary.
-*
-*
-* Description that contain 4 lines,
-*
-*
-* while 2 of them are blank!
-*
-*
-* @param string $foo
-*
-*
-* @dataProvider provideFixCases
-*/
+ * Summary.
+ *
+ *
+ * Description that contain 4 lines,
+ *
+ *
+ * while 2 of them are blank!
+ *
+ *
+ * @param string $foo
+ *
+ *
+ * @dataProvider provideFixCases
+ */
 function fnc($foo)
 {
 }

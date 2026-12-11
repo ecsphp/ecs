@@ -74,7 +74,7 @@ final class PhpdocTagTypeFixer extends AbstractFixer implements ConfigurableFixe
         if (0 === \count($this->configuration['tags'])) {
             return;
         }
-        $regularExpression = \sprintf('/({?@(?:%s).*?(?:(?=\s\*\/)|(?=\n)}?))/i', implode('|', array_map(static function (string $tag): string {
+        $regularExpression = \sprintf('/({?@(?:%s).*?(?:(?=\s\*\/)|(?=\n)}?))/i', implode('|', \array_map(static function (string $tag): string {
             return preg_quote($tag, '/');
         }, array_keys($this->configuration['tags']))));
         foreach ($tokens as $index => $token) {

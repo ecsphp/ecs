@@ -123,24 +123,24 @@ use ECSPrefix202612\Foo\OtherClass;
 use ECSPrefix202612\Foo\SomeContract;
 use ECSPrefix202612\Foo\SomeException;
 /**
-* @see \Foo\Bar\Baz
-*/
+ * @see \Foo\Bar\Baz
+ */
 class SomeClass extends \ECSPrefix202612\Foo\OtherClass implements \ECSPrefix202612\Foo\SomeContract
 {
     /**
-    * @var \Foo\Bar\Baz
-    */
+     * @var \Foo\Bar\Baz
+     */
     public $baz;
     /**
-    * @param \Foo\Bar\Baz $baz
-    */
+     * @param \Foo\Bar\Baz $baz
+     */
     public function __construct($baz)
     {
         $this->baz = $baz;
     }
     /**
-    * @return \Foo\Bar\Baz
-    */
+     * @return \Foo\Bar\Baz
+     */
     public function getBaz()
     {
         return $this->baz;
@@ -153,8 +153,8 @@ class SomeClass extends \ECSPrefix202612\Foo\OtherClass implements \ECSPrefix202
     }
 }
 /**
-* @see \Foo\Bar\Baz
-*/
+ * @see \Foo\Bar\Baz
+ */
 \class_alias('ECSPrefix202612\SomeClass', 'SomeClass', \false);
 
 PHP
@@ -511,6 +511,10 @@ PHP
                     // prevent importing non-namespaced names in global namespace
                     $shortEndName = strpos($fqcn, '\\') !== \false ? (string) substr($fqcn, (int) strrpos($fqcn, '\\') + 1) : $fqcn;
                     \assert('' !== $shortEndName);
+                    if ($this->isReservedIdentifier($shortEndName)) {
+                        continue;
+                        // symbols are never shortened to a reserved name, so the import would be unused or would clash with a class of the same name
+                    }
                     $uses[$kind][$fqcn] = $shortEndName;
                     $this->symbolsForImport[$kind][$shortEndName] = $fqcn;
                 }
@@ -578,7 +582,7 @@ PHP
             if (null === $shortTokens) {
                 return $type;
             }
-            $newTypeValue = implode('', array_map(static function (Token $token) {
+            $newTypeValue = implode('', \array_map(static function (Token $token) {
                 return $token->getContent();
             }, $shortTokens));
             return $currentTypeValue === $newTypeValue ? $type : new TypeExpression($newTypeValue, null, []);

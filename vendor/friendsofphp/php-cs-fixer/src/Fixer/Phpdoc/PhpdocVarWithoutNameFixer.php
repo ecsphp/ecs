@@ -42,12 +42,12 @@ namespace ECSPrefix202612;
 final class Foo
 {
     /**
-    * @var int $bar
-    */
+     * @var int $bar
+     */
     public $bar;
     /**
-    * @type $baz float
-    */
+     * @type $baz float
+     */
     public $baz;
 }
 \class_alias('ECSPrefix202612\Foo', 'Foo', \false);

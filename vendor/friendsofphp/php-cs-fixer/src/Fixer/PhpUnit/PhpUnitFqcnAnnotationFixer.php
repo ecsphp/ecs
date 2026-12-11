@@ -36,11 +36,11 @@ namespace ECSPrefix202612;
 final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
     /**
-    * @expectedException InvalidArgumentException
-    * @covers Project\NameSpace\Something
-    * @coversDefaultClass Project\Default
-    * @uses Project\Test\Util
-    */
+     * @expectedException InvalidArgumentException
+     * @covers Project\NameSpace\Something
+     * @coversDefaultClass Project\Default
+     * @uses Project\Test\Util
+     */
     public function testSomeTest()
     {
     }

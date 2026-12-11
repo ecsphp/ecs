@@ -39,8 +39,8 @@ final class PhpdocAnnotationWithoutDotFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-* @param string $bar Some string.
-*/
+ * @param string $bar Some string.
+ */
 function foo($bar)
 {
 }

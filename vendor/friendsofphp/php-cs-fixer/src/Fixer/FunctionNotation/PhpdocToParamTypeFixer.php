@@ -60,9 +60,9 @@ final class PhpdocToParamTypeFixer extends AbstractPhpdocToTypeDeclarationFixer 
 namespace ECSPrefix202612;
 
 /**
-* @param string $foo
-* @param string|null $bar
-*/
+ * @param string $foo
+ * @param string|null $bar
+ */
 function f($foo, $bar)
 {
 }

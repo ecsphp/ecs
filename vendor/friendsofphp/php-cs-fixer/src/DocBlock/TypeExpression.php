@@ -257,7 +257,7 @@ final class TypeExpression
     public function getTypes(): array
     {
         if ($this->isCompositeType) {
-            return array_map(static function (array $type) {
+            return \array_map(static function (array $type) {
                 return $type['expression']->toString();
             }, $this->innerTypeExpressions);
         }
@@ -328,7 +328,7 @@ final class TypeExpression
                 return $v['expression'];
             }, $compareCallback);
             if ($innerTypeExpressions !== $type->innerTypeExpressions) {
-                $value = implode($type->getTypesGlue(), array_map(static function (array $v): string {
+                $value = implode($type->getTypesGlue(), \array_map(static function (array $v): string {
                     return $v['expression']->toString();
                 }, $innerTypeExpressions));
                 return $this->inner($value);
@@ -353,7 +353,7 @@ final class TypeExpression
                     $uniqueTypeExpressions[] = $innerType['expression'];
                 }
             }
-            $value = implode($type->getTypesGlue(), array_map(static function (self $expr): string {
+            $value = implode($type->getTypesGlue(), \array_map(static function (self $expr): string {
                 return $expr->toString();
             }, $uniqueTypeExpressions));
             return $this->inner($value);

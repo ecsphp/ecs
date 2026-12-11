@@ -74,7 +74,7 @@ final class CommentToPhpdocFixer extends AbstractFixer implements ConfigurableFi
     }
     protected function configurePostNormalisation(): void
     {
-        $this->ignoredTags = array_map(static function (string $tag): string {
+        $this->ignoredTags = \array_map(static function (string $tag): string {
             return strtolower($tag);
         }, $this->configuration['ignored_tags']);
     }

@@ -32,18 +32,18 @@ final class PhpdocNoPackageFixer extends AbstractProxyFixer
 namespace ECSPrefix202612;
 
 /**
-* @internal
-* @package Foo
-* subpackage Bar
-*/
+ * @internal
+ * @package Foo
+ * subpackage Bar
+ */
 class Baz
 {
 }
 /**
-* @internal
-* @package Foo
-* subpackage Bar
-*/
+ * @internal
+ * @package Foo
+ * subpackage Bar
+ */
 \class_alias('ECSPrefix202612\Baz', 'Baz', \false);
 
 PHP

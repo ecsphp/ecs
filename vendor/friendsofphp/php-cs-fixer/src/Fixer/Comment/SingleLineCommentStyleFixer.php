@@ -63,9 +63,9 @@ $a = 1;
 # hash comment
 $b = 2;
 /*
-* multi-line
-* comment
-*/
+ * multi-line
+ * comment
+ */
 $c = 3;
 
 PHP
@@ -77,13 +77,13 @@ namespace ECSPrefix202612;
 /* first comment */
 $a = 1;
 /*
-* second comment
-*/
+ * second comment
+ */
 $b = 2;
 /*
-* third
-* comment
-*/
+ * third
+ * comment
+ */
 $c = 3;
 
 PHP

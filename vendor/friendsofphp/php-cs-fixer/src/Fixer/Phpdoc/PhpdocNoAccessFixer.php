@@ -34,9 +34,9 @@ namespace ECSPrefix202612;
 class Foo
 {
     /**
-    * @internal
-    * @access private
-    */
+     * @internal
+     * @access private
+     */
     private $bar;
 }
 \class_alias('ECSPrefix202612\Foo', 'Foo', \false);

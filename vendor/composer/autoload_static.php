@@ -272,6 +272,7 @@ class ComposerStaticInit739d3c93a22a0301d00831cb9c963967
         'ECSPrefix202612\\Ergebnis\\AgentDetector\\Condition\\EnvironmentVariableIsSetTo' => __DIR__ . '/..' . '/ergebnis/agent-detector/src/Condition/EnvironmentVariableIsSetTo.php',
         'ECSPrefix202612\\Ergebnis\\AgentDetector\\Condition\\EnvironmentVariableIsSetToNonEmptyString' => __DIR__ . '/..' . '/ergebnis/agent-detector/src/Condition/EnvironmentVariableIsSetToNonEmptyString.php',
         'ECSPrefix202612\\Ergebnis\\AgentDetector\\Detector' => __DIR__ . '/..' . '/ergebnis/agent-detector/src/Detector.php',
+        'ECSPrefix202612\\Ergebnis\\AgentDetector\\EnvironmentDetector' => __DIR__ . '/..' . '/ergebnis/agent-detector/src/EnvironmentDetector.php',
         'ECSPrefix202612\\Evenement\\EventEmitter' => __DIR__ . '/..' . '/evenement/evenement/src/EventEmitter.php',
         'ECSPrefix202612\\Evenement\\EventEmitterInterface' => __DIR__ . '/..' . '/evenement/evenement/src/EventEmitterInterface.php',
         'ECSPrefix202612\\Evenement\\EventEmitterTrait' => __DIR__ . '/..' . '/evenement/evenement/src/EventEmitterTrait.php',

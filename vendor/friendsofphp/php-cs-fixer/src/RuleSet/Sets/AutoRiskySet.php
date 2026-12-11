@@ -32,7 +32,7 @@ final class AutoRiskySet extends AbstractRuleSetDefinition implements AutomaticR
         $sets = array_filter($this->getCandidates(), function (RuleSetDefinitionInterface $set): bool {
             return $this->isSetDiscoverable($set);
         });
-        $sets = array_map(static function (RuleSetDefinitionInterface $set): string {
+        $sets = \array_map(static function (RuleSetDefinitionInterface $set): string {
             return $set->getName();
         }, $sets);
         return array_combine($sets, array_fill(0, \count($sets), \true));
@@ -43,7 +43,7 @@ final class AutoRiskySet extends AbstractRuleSetDefinition implements AutomaticR
     }
     public function getRulesCandidates(): array
     {
-        $sets = array_map(static function (RuleSetDefinitionInterface $set): string {
+        $sets = \array_map(static function (RuleSetDefinitionInterface $set): string {
             return $set->getName();
         }, $this->getCandidates());
         return array_combine($sets, array_fill(0, \count($sets), \true));

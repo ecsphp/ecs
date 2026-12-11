@@ -61,8 +61,8 @@ namespace ECSPrefix202612;
 class Test extends \PhpUnit\FrameWork\TestCase
 {
     /**
-    * @test
-    */
+     * @test
+     */
     public function itDoesSomething()
     {
     }

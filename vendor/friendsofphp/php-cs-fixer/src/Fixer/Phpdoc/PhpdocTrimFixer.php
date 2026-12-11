@@ -34,20 +34,20 @@ final class PhpdocTrimFixer extends AbstractFixer
 namespace ECSPrefix202612;
 
 /**
-*
-* Foo must be final class.
-*
-*
-*/
+ *
+ * Foo must be final class.
+ *
+ *
+ */
 final class Foo
 {
 }
 /**
-*
-* Foo must be final class.
-*
-*
-*/
+ *
+ * Foo must be final class.
+ *
+ *
+ */
 \class_alias('ECSPrefix202612\Foo', 'Foo', \false);
 
 PHP

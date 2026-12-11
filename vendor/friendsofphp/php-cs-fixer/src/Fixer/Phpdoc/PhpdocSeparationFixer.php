@@ -67,17 +67,17 @@ final class PhpdocSeparationFixer extends AbstractFixer implements ConfigurableF
 namespace ECSPrefix202612;
 
 /**
-* Hello there!
-*
-* @author John Doe
-* @custom Test!
-*
-* @throws Exception|RuntimeException foo
-* @param string $foo
-*
-* @param bool   $bar Bar
-* @return int  Return the number of changes.
-*/
+ * Hello there!
+ *
+ * @author John Doe
+ * @custom Test!
+ *
+ * @throws Exception|RuntimeException foo
+ * @param string $foo
+ *
+ * @param bool   $bar Bar
+ * @return int  Return the number of changes.
+ */
 
 EOF;
         return new FixerDefinition('Annotations in PHPDoc should be grouped together so that annotations of the same type immediately follow each other. Annotations of a different type are separated by a single blank line.', [new CodeSample($code), new CodeSample($code, ['groups' => [['deprecated', 'link', 'see', 'since'], ['author', 'copyright', 'license'], ['category', 'package', 'subpackage'], ['property', 'property-read', 'property-write'], ['param', 'return']]]), new CodeSample($code, ['groups' => [['author', 'throws', 'custom'], ['return', 'param']]]), new CodeSample(<<<'EOF'
@@ -86,13 +86,13 @@ EOF;
 namespace ECSPrefix202612;
 
 /**
-* @ORM\Id
-*
-* @ORM\GeneratedValue
-* @Assert\NotNull
-*
-* @Assert\Type("string")
-*/
+ * @ORM\Id
+ *
+ * @ORM\GeneratedValue
+ * @Assert\NotNull
+ *
+ * @Assert\Type("string")
+ */
 
 EOF
 , ['groups' => [['ORM\*'], ['Assert\*']]]), new CodeSample($code, ['skip_unlisted_annotations' => \true])]);

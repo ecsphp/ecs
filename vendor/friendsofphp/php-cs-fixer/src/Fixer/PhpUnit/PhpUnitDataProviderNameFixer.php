@@ -56,8 +56,8 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider dataProvider
-    */
+     * @dataProvider dataProvider
+     */
     public function testSomething($expected, $actual)
     {
     }
@@ -76,8 +76,8 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider dt_prvdr_ftr
-    */
+     * @dataProvider dt_prvdr_ftr
+     */
     public function test_feature($expected, $actual)
     {
     }
@@ -96,27 +96,27 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider dataProviderUsedInMultipleTests
-    */
+     * @dataProvider dataProviderUsedInMultipleTests
+     */
     public function testA($expected, $actual)
     {
     }
     /**
-    * @dataProvider dataProviderUsedInMultipleTests
-    */
+     * @dataProvider dataProviderUsedInMultipleTests
+     */
     public function testB($expected, $actual)
     {
     }
     /**
-    * @dataProvider dataProviderUsedInSingleTest
-    */
+     * @dataProvider dataProviderUsedInSingleTest
+     */
     public function testC($expected, $actual)
     {
     }
     /**
-    * @dataProvider dataProviderUsedAsFirstInTest
-    * @dataProvider dataProviderUsedAsSecondInTest
-    */
+     * @dataProvider dataProviderUsedAsFirstInTest
+     * @dataProvider dataProviderUsedAsSecondInTest
+     */
     public function testD($expected, $actual)
     {
     }

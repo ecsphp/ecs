@@ -58,15 +58,15 @@ namespace ECSPrefix202612;
 class Sample
 {
     /**
-    * @return this
-    */
+     * @return this
+     */
     public function test1()
     {
         return $this;
     }
     /**
-    * @return $self
-    */
+     * @return $self
+     */
     public function test2()
     {
         return $this;
@@ -83,15 +83,15 @@ namespace ECSPrefix202612;
 class Sample
 {
     /**
-    * @return this
-    */
+     * @return this
+     */
     public function test1()
     {
         return $this;
     }
     /**
-    * @return $self
-    */
+     * @return $self
+     */
     public function test2()
     {
         return $this;

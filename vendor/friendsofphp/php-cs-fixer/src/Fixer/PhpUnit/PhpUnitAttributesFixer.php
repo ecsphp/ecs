@@ -63,25 +63,25 @@ final class PhpUnitAttributesFixer extends AbstractPhpUnitFixer implements Confi
 namespace ECSPrefix202612;
 
 /**
-* @covers \VendorName\Foo
-* @internal
-*/
+ * @covers \VendorName\Foo
+ * @internal
+ */
 final class FooTest extends TestCase
 {
     /**
-    * @param int $expected
-    * @param int $actual
-    * @dataProvider giveMeSomeData
-    * @requires PHP 8.0
-    */
+     * @param int $expected
+     * @param int $actual
+     * @dataProvider giveMeSomeData
+     * @requires PHP 8.0
+     */
     public function testSomething($expected, $actual)
     {
     }
 }
 /**
-* @covers \VendorName\Foo
-* @internal
-*/
+ * @covers \VendorName\Foo
+ * @internal
+ */
 \class_alias('ECSPrefix202612\FooTest', 'FooTest', \false);
 
 PHP;

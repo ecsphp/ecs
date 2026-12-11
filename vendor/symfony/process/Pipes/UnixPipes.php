@@ -37,6 +37,10 @@ class UnixPipes extends AbstractPipes
      */
     private $stdioInherited = \false;
     /**
+     * Stops reading a pipe once this many bytes were read, so that one piece of output stays bounded.
+     */
+    private const MAX_READ_SIZE = 1048576;
+    /**
      * @param mixed $input
      */
     public function __construct(?bool $ttyMode, bool $ptyMode, $input, bool $haveReadSupport, bool $stdioInherited = \false)
@@ -65,8 +69,7 @@ class UnixPipes extends AbstractPipes
             return $this->getInheritedStdioDescriptors();
         }
         if (!$this->haveReadSupport) {
-            $nullstream = fopen('/dev/null', 'c');
-            return [['pipe', 'r'], $nullstream, $nullstream];
+            return [['pipe', 'r'], ['null'], ['null']];
         }
         if ($this->ttyMode) {
             return [['file', '/dev/tty', 'r'], ['file', '/dev/tty', 'w'], ['file', '/dev/tty', 'w']];
@@ -111,7 +114,7 @@ class UnixPipes extends AbstractPipes
             do {
                 $data = @fread($pipe, self::CHUNK_SIZE);
                 $read[$type] .= $data;
-            } while (isset($data[0]) && ($close || isset($data[self::CHUNK_SIZE - 1])));
+            } while (isset($data[0]) && ($close || isset($data[self::CHUNK_SIZE - 1])) && !isset($read[$type][self::MAX_READ_SIZE - 1]));
             if (!isset($read[$type][0])) {
                 unset($read[$type]);
             }

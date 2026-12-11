@@ -81,7 +81,7 @@ final class Utils
             }
             return $a[1] <=> $b[1];
         });
-        return array_map(static function (array $item) {
+        return \array_map(static function (array $item) {
             return $item[0];
         }, $sortItems);
     }
@@ -117,7 +117,7 @@ final class Utils
         if (\strlen($wrapper) > 1) {
             throw new \InvalidArgumentException('Wrapper should be a single-char string or empty.');
         }
-        $names = array_map(static function (string $name) use ($wrapper): string {
+        $names = \array_map(static function (string $name) use ($wrapper): string {
             return \sprintf('%2$s%1$s%2$s', $name, $wrapper);
         }, $names);
         $last = array_pop($names);

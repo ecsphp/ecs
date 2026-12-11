@@ -54,20 +54,20 @@ final class PhpdocNoAliasTagFixer extends AbstractProxyFixer implements Configur
 namespace ECSPrefix202612;
 
 /**
-* @property string $foo
-* @property-read string $bar
-*
-* @link baz
-*/
+ * @property string $foo
+ * @property-read string $bar
+ *
+ * @link baz
+ */
 final class Example
 {
 }
 /**
-* @property string $foo
-* @property-read string $bar
-*
-* @link baz
-*/
+ * @property string $foo
+ * @property-read string $bar
+ *
+ * @link baz
+ */
 \class_alias('ECSPrefix202612\Example', 'Example', \false);
 
 PHP
@@ -77,20 +77,20 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @property string $foo
-* @property-read string $bar
-*
-* @link baz
-*/
+ * @property string $foo
+ * @property-read string $bar
+ *
+ * @link baz
+ */
 final class Example
 {
 }
 /**
-* @property string $foo
-* @property-read string $bar
-*
-* @link baz
-*/
+ * @property string $foo
+ * @property-read string $bar
+ *
+ * @link baz
+ */
 \class_alias('ECSPrefix202612\Example', 'Example', \false);
 
 PHP

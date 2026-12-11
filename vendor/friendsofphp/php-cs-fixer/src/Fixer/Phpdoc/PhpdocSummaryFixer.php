@@ -36,8 +36,8 @@ final class PhpdocSummaryFixer extends AbstractFixer implements WhitespacesAware
 namespace ECSPrefix202612;
 
 /**
-* Foo function is great
-*/
+ * Foo function is great
+ */
 function foo()
 {
 }

@@ -113,8 +113,8 @@ namespace ECSPrefix202612;
 final class Foo
 {
     /**
-    * @return static
-    */
+     * @return static
+     */
     public function create($prototype)
     {
         return new static($prototype);

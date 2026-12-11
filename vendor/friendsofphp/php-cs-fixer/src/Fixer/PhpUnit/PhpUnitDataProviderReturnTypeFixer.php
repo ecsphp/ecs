@@ -38,8 +38,8 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider provideSomethingCases
-    */
+     * @dataProvider provideSomethingCases
+     */
     public function testSomething($expected, $actual)
     {
     }
@@ -58,8 +58,8 @@ namespace ECSPrefix202612;
 class FooTest extends TestCase
 {
     /**
-    * @dataProvider provideSomethingCases
-    */
+     * @dataProvider provideSomethingCases
+     */
     public function testSomething($expected, $actual)
     {
     }

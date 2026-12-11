@@ -54,16 +54,16 @@ final class PhpdocOrderByValueFixer extends AbstractFixer implements Configurabl
 namespace ECSPrefix202612;
 
 /**
-* @covers Foo
-* @covers Bar
-*/
+ * @covers Foo
+ * @covers Bar
+ */
 final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
 }
 /**
-* @covers Foo
-* @covers Bar
-*/
+ * @covers Foo
+ * @covers Bar
+ */
 \class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP
@@ -73,16 +73,16 @@ PHP
 namespace ECSPrefix202612;
 
 /**
-* @author Bob
-* @author Alice
-*/
+ * @author Bob
+ * @author Alice
+ */
 final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
 {
 }
 /**
-* @author Bob
-* @author Alice
-*/
+ * @author Bob
+ * @author Alice
+ */
 \class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
 
 PHP

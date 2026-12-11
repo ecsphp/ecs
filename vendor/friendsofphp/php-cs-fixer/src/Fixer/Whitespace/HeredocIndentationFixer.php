@@ -53,11 +53,11 @@ namespace ECSPrefix202612;
 
 $heredoc = <<<EOD
 abc
-def
+    def
 EOD;
 $nowdoc = <<<'EOD'
 abc
-def
+    def
 EOD
 ;
 
@@ -69,7 +69,7 @@ namespace ECSPrefix202612;
 
 $nowdoc = <<<'EOD'
 abc
-def
+    def
 EOD
 ;
 
