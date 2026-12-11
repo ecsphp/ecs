@@ -83,11 +83,17 @@ final class ConfigurationFactory
             $this->ensurePathsExists($configuredPaths);
             $configuredFiles = [];
             foreach ($this->sourceFinder->find($configuredPaths) as $file) {
-                $configuredFiles[realpath($file)] = $file;
+                $realPath = realpath($file);
+                if ($realPath !== \false) {
+                    $configuredFiles[$realPath] = $file;
+                }
             }
             $result = [];
             foreach ($this->sourceFinder->find($paths) as $file) {
                 $realPath = realpath($file);
+                if ($realPath === \false) {
+                    continue;
+                }
                 if (isset($configuredFiles[$realPath]) && !$this->skipper->shouldSkipFilePath($configuredFiles[$realPath])) {
                     $result[$realPath] = $configuredFiles[$realPath];
                 }

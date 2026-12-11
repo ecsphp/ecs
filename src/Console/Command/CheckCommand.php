@@ -95,6 +95,7 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
      * @param bool   $dirty        Check only files with uncommitted git changes
      * @param bool   $blink        [EXPERIMENTAL] run the ecs-go Go binary instead of the PHP engine
      * @param bool   $noBlink      Force the PHP engine, even if every rule is available in blink
+     * @param bool   $pathIntersection Limit CLI paths to configured files
      * @param bool   $commit       [EXPERIMENTAL] with --blink, apply rules one by one and commit each separately
      * @param string $config       Path to config file
      * @param string $outputFormat Select output format
@@ -102,8 +103,6 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
      * @param string $port         [INTERNAL] parallel TCP port
      * @param string $identifier   [INTERNAL] parallel identifier
      * @param string ...$paths     The path(s) to be checked.
-     *
-     * @param bool   $pathIntersection Limit CLI paths to configured files
      *
      * @option $config
      * @option $outputFormat
@@ -131,7 +130,7 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
             return ExitCode::SUCCESS;
         }
         $configuration = $this->configurationFactory->create(array_values($paths), $fix, $clearCache, $noProgressBar, $noErrorTable, $noDiffs, $outputFormat, $config !== '' ? $config : null, $port, $identifier, $memoryLimit !== '' ? $memoryLimit : null, $debug, $dirty, $pathIntersection);
-        if ($pathIntersection && $paths !== [] && $configuration->getSources() === []) {
+        if ($pathIntersection && $configuration->getSources() === []) {
             return $this->processedFileReporter->report([Bridge::FILES_COUNT => 0], $configuration);
         }
         // experimental: hand the resolved config to the ecs-go Go binary and skip the PHP engine
