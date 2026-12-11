@@ -30,7 +30,7 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
     }
 }
 humbug_phpscoper_expose_class('ECSAutoloadIncluder', 'ECSPrefix202612\ECSAutoloadIncluder');
-humbug_phpscoper_expose_class('ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967', 'ECSPrefix202612\ComposerAutoloaderInit739d3c93a22a0301d00831cb9c963967');
+humbug_phpscoper_expose_class('ComposerAutoloaderInit1038f541753d9cb5d98b3dd4473154c3', 'ECSPrefix202612\ComposerAutoloaderInit1038f541753d9cb5d98b3dd4473154c3');
 humbug_phpscoper_expose_class('Sample1', 'ECSPrefix202612\Sample1');
 humbug_phpscoper_expose_class('Sample2', 'ECSPrefix202612\Sample2');
 humbug_phpscoper_expose_class('Foo', 'ECSPrefix202612\Foo');
