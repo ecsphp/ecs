@@ -30,7 +30,7 @@ final class FixParamNameTypoFixer extends \Symplify\CodingStandard\Fixer\Comment
      * @see https://regex101.com/r/5szHlw/1
      * @var string
      */
-    private const PARAM_NAME_REGEX = '#@param(\s+)(?<callable>callable)?(.*?)(?<paramName>\$\w+)#';
+    private const PARAM_NAME_REGEX = '#@param(\s+)(?<callable>callable)?(.*?)(?<paramName>\$(?!this\b)\w+)#';
     public function __construct(TokenReverser $tokenReverser, DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver)
     {
         $this->docblockRelatedParamNamesResolver = $docblockRelatedParamNamesResolver;

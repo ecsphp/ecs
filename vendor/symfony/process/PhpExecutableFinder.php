@@ -68,7 +68,7 @@ class PhpExecutableFinder
         if ($herdPath = getenv('HERD_HOME')) {
             $dirs[] = $herdPath . \DIRECTORY_SEPARATOR . 'bin';
         }
-        return $this->executableFinder->find('php', \false, $dirs);
+        return $this->executableFinder->find('php', null, $dirs) ?? \false;
     }
     /**
      * Finds the PHP executable arguments.

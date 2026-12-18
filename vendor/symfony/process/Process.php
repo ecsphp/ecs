@@ -215,8 +215,10 @@ class Process implements \IteratorAggregate
      */
     public function __construct(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
     {
-        if (!\function_exists('proc_open') && !\function_exists('ECSPrefix202612\proc_open')) {
-            throw new LogicException('The Process class relies on proc_open, which is not available on your PHP installation.');
+        foreach (['proc_open', 'proc_get_status', 'proc_close'] as $function) {
+            if (!\function_exists($function)) {
+                throw new LogicException(\sprintf('The Process class relies on %s, which is not available on your PHP installation.', $function));
+            }
         }
         $this->commandline = $command;
         $this->cwd = $cwd;
