@@ -8,6 +8,7 @@ use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
 use ECSPrefix202612\Entropy\Container\Container;
 use Override;
 use PHP_CodeSniffer\Sniffs\Sniff;
+use PhpCsFixer\Fixer\ClassNotation\ClassAttributesSeparationFixer;
 use PhpCsFixer\Fixer\ConfigurableFixerInterface;
 use PhpCsFixer\Fixer\FixerInterface;
 use PhpCsFixer\Fixer\WhitespacesAwareFixerInterface;
@@ -26,6 +27,13 @@ use ECSPrefix202612\Webmozart\Assert\InvalidArgumentException;
  */
 final class ECSConfig extends Container
 {
+    /**
+     * Used when a rule is registered without configuration, instead of the PHP-CS-Fixer defaults.
+     * Enum cases are separated by one blank line, as other class elements.
+     *
+     * @var array<class-string<FixerInterface>, mixed[]>
+     */
+    private const DEFAULT_RULE_CONFIGURATIONS = [ClassAttributesSeparationFixer::class => ['elements' => ['const' => 'one', 'method' => 'one', 'property' => 'one', 'case' => 'one', 'trait_import' => 'none']]];
     /**
      * Registered checkers, mapped to their configuration (empty array = no configuration).
      *
@@ -88,7 +96,7 @@ final class ECSConfig extends Container
     public function rule(string $checkerClass): void
     {
         $this->assertCheckerClass($checkerClass);
-        $this->registerChecker($checkerClass, []);
+        $this->registerChecker($checkerClass, self::DEFAULT_RULE_CONFIGURATIONS[$checkerClass] ?? []);
     }
     /**
      * @param array<class-string<Sniff|FixerInterface>> $checkerClasses
