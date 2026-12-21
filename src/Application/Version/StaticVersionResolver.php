@@ -15,12 +15,12 @@ final class StaticVersionResolver
      * @api
      * @var string
      */
-    public const PACKAGE_VERSION = '3ce85ca02d0a4aa74a762e86229c6a1aba4b1f70';
+    public const PACKAGE_VERSION = 'ab5b63fab846ddcd0e1e588f90d327e6f0ef2edd';
     /**
      * @api
      * @var string
      */
-    public const RELEASE_DATE = '2026-12-22 00:00:54';
+    public const RELEASE_DATE = '2026-12-22 00:01:16';
     /**
      * @var int
      */
