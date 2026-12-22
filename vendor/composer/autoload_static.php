@@ -1219,7 +1219,6 @@ class ComposerStaticInitd0dcedfd0d22dbfdeee36cdb2032d7b0
         'Symplify\\EasyCodingStandard\\Application\\FileProcessorCollector' => __DIR__ . '/../..' . '/src/Application/FileProcessorCollector.php',
         'Symplify\\EasyCodingStandard\\Application\\SingleFileProcessor' => __DIR__ . '/../..' . '/src/Application/SingleFileProcessor.php',
         'Symplify\\EasyCodingStandard\\Application\\Version\\StaticVersionResolver' => __DIR__ . '/../..' . '/src/Application/Version/StaticVersionResolver.php',
-        'Symplify\\EasyCodingStandard\\Blink\\BlinkBinaryDownloader' => __DIR__ . '/../..' . '/src/Blink/BlinkBinaryDownloader.php',
         'Symplify\\EasyCodingStandard\\Blink\\BlinkCommitRunner' => __DIR__ . '/../..' . '/src/Blink/BlinkCommitRunner.php',
         'Symplify\\EasyCodingStandard\\Blink\\BlinkConfigDumper' => __DIR__ . '/../..' . '/src/Blink/BlinkConfigDumper.php',
         'Symplify\\EasyCodingStandard\\Blink\\BlinkRunner' => __DIR__ . '/../..' . '/src/Blink/BlinkRunner.php',
