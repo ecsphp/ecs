@@ -16,6 +16,7 @@ use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
 use Symplify\EasyCodingStandard\MemoryLimitter;
 use Symplify\EasyCodingStandard\Parallel\Enum\Action;
 use Symplify\EasyCodingStandard\Parallel\Enum\ReactCommand;
+use Symplify\EasyCodingStandard\Parallel\Enum\ReactEvent;
 use Symplify\EasyCodingStandard\Parallel\WorkerRunner;
 /**
  * Inspired at: https://github.com/phpstan/phpstan-src/commit/9124c66dcc55a222e21b1717ba5f60771f7dda92
@@ -81,7 +82,8 @@ final class WorkerCommand implements CommandInterface, HiddenCommandInterface
         $parallelIdentifier = $configuration->getParallelIdentifier();
         $tcpConnector = new TcpConnector($streamSelectLoop);
         $promise = $tcpConnector->connect('127.0.0.1:' . $configuration->getParallelPort());
-        $promise->then(function (ConnectionInterface $connection) use ($parallelIdentifier, $configuration): void {
+        $promise->then(function (ConnectionInterface $connection) use ($parallelIdentifier, $configuration, $streamSelectLoop): void {
+            $this->stopWithMainProcess($connection, $streamSelectLoop);
             $inDecoder = new Decoder($connection, \true, 512, \JSON_INVALID_UTF8_IGNORE);
             $outEncoder = new Encoder($connection, \JSON_INVALID_UTF8_IGNORE);
             // handshake?
@@ -90,5 +92,24 @@ final class WorkerCommand implements CommandInterface, HiddenCommandInterface
         });
         $streamSelectLoop->run();
         return ExitCode::SUCCESS;
+    }
+    /**
+     * The worker inherits the listening socket of the main process. When the main process is gone before it accepts
+     * the connection, the connection stays open, so only the closed STDIN pipe tells that nobody will answer.
+     */
+    private function stopWithMainProcess(ConnectionInterface $connection, StreamSelectLoop $streamSelectLoop): void
+    {
+        $connection->on(ReactEvent::CLOSE, static function () use ($streamSelectLoop): void {
+            $streamSelectLoop->stop();
+        });
+        if (\DIRECTORY_SEPARATOR === '\\') {
+            return;
+        }
+        $streamSelectLoop->addReadStream(\STDIN, static function ($stdin) use ($streamSelectLoop): void {
+            fread($stdin, 1);
+            if (feof($stdin)) {
+                $streamSelectLoop->stop();
+            }
+        });
     }
 }
