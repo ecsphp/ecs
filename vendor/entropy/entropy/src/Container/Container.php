@@ -4,8 +4,6 @@ declare (strict_types=1);
 namespace ECSPrefix202612\Entropy\Container;
 
 use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\CommandRegistry;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
 use ECSPrefix202612\Entropy\Container\Exception\CreateServiceException;
 use ECSPrefix202612\Entropy\Container\Exception\RegisterServiceException;
 use ECSPrefix202612\Entropy\Reflection\ParameterTypesResolver;
@@ -65,14 +63,6 @@ class Container
      * @var bool
      */
     private $isDraining = \false;
-    public function __construct()
-    {
-        // setup default console service
-        $this->service(CommandRegistry::class, function (Container $container): CommandRegistry {
-            $commands = $container->findByContract(CommandInterface::class);
-            return new CommandRegistry($commands);
-        });
-    }
     /**
      * Register service from provided directory
      */
@@ -208,12 +198,15 @@ class Container
     public function findByContract(string $contractClass): array
     {
         $this->warmUpInstanceServices($contractClass);
-        $matches = array_filter($this->instances, function (object $instance) use ($contractClass): bool {
-            return $instance instanceof $contractClass;
-        });
         // return a plain 0-indexed list; class-string keys would turn a variadic spread
         // (e.g. new Traverser(...$services)) into named arguments
-        return array_values($matches);
+        $matches = [];
+        foreach ($this->instances as $instance) {
+            if ($instance instanceof $contractClass) {
+                $matches[] = $instance;
+            }
+        }
+        return $matches;
     }
     /**
      * Forget every factory, discovery registration and cached instance whose class is-a $contract,
@@ -255,13 +248,14 @@ class Container
     }
     private function warmUpInstanceServices(string $contractClass): void
     {
-        // warm up both factory-backed services and bare-registered classes of the contract
-        $knownClasses = array_merge(array_keys($this->serviceFactories), array_keys($this->registeredClasses));
-        foreach ($knownClasses as $knownClass) {
-            if (!is_a($knownClass, $contractClass, \true)) {
+        // warm up both factory-backed services and bare-registered classes of the contract, not built yet
+        $missingClasses = array_diff_key($this->serviceFactories + $this->registeredClasses, $this->instances);
+        foreach (array_keys($missingClasses) as $knownClass) {
+            // built meanwhile, as a dependency of a previous one
+            if (isset($this->instances[$knownClass])) {
                 continue;
             }
-            if (isset($this->instances[$knownClass])) {
+            if (!is_a($knownClass, $contractClass, \true)) {
                 continue;
             }
             // warm up cache if not yet

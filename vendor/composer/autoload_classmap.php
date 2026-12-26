@@ -81,6 +81,7 @@ return array(
     'ECSPrefix202612\\Entropy\\FileSystem\\FileFinder' => $vendorDir . '/entropy/entropy/src/FileSystem/FileFinder.php',
     'ECSPrefix202612\\Entropy\\FileSystem\\FileInfo' => $vendorDir . '/entropy/entropy/src/FileSystem/FileInfo.php',
     'ECSPrefix202612\\Entropy\\Reflection\\ClassNameResolver' => $vendorDir . '/entropy/entropy/src/Reflection/ClassNameResolver.php',
+    'ECSPrefix202612\\Entropy\\Reflection\\OptionNameResolver' => $vendorDir . '/entropy/entropy/src/Reflection/OptionNameResolver.php',
     'ECSPrefix202612\\Entropy\\Reflection\\ParameterDescriptionResolver' => $vendorDir . '/entropy/entropy/src/Reflection/ParameterDescriptionResolver.php',
     'ECSPrefix202612\\Entropy\\Reflection\\ParameterOptionMarkerResolver' => $vendorDir . '/entropy/entropy/src/Reflection/ParameterOptionMarkerResolver.php',
     'ECSPrefix202612\\Entropy\\Reflection\\ParameterTypesResolver' => $vendorDir . '/entropy/entropy/src/Reflection/ParameterTypesResolver.php',

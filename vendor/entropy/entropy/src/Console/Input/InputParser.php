@@ -7,6 +7,7 @@ use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Console\CommandRegistry;
 use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
 use ECSPrefix202612\Entropy\Console\ValueObject\CLIRequest;
+use ECSPrefix202612\Entropy\Reflection\OptionNameResolver;
 use ECSPrefix202612\Entropy\Reflection\ParameterOptionMarkerResolver;
 use ECSPrefix202612\Entropy\Reflection\ValueOptionNameResolver;
 use ECSPrefix202612\Entropy\Tests\Console\Input\InputParserTest;
@@ -40,15 +41,19 @@ final class InputParser
         if (strncmp((string) $argv[0], '-', strlen('-')) !== 0) {
             $command = array_shift($argv);
         }
+        $runReflectionMethod = $this->resolveRunReflectionMethod($command);
         // which "--name" options take a value, so a flag never swallows the next token
-        $valueOptionNames = $this->resolveValueOptionNames($command);
+        $valueOptionNames = $runReflectionMethod instanceof ReflectionMethod ? ValueOptionNameResolver::resolve($runReflectionMethod) : [];
         // "-c" short aliases declared via "@option $config -c"
-        $shortAliases = $this->resolveShortAliases($command);
+        $shortAliases = $runReflectionMethod instanceof ReflectionMethod ? $this->resolveShortAliases($runReflectionMethod) : [];
         $args = [];
         $options = [];
         $optionsEnded = \false;
-        while ($argv !== []) {
-            $item = array_shift($argv);
+        // walk by position, as array_shift() re-indexes the whole array on every call
+        $argv = array_values($argv);
+        $count = count($argv);
+        for ($i = 0; $i < $count; ++$i) {
+            $item = $argv[$i];
             // "--" ends option parsing; everything after it is a positional argument
             if (!$optionsEnded && $item === '--') {
                 $optionsEnded = \true;
@@ -59,9 +64,9 @@ final class InputParser
                 $name = ltrim((string) $item, '-');
                 if (strpos($name, '=') !== \false) {
                     [$name, $value] = explode('=', $name, 2);
-                } elseif (isset($valueOptionNames[$name]) && $argv !== [] && $argv[0] !== '--' && strncmp((string) $argv[0], '-', strlen('-')) !== 0) {
+                } elseif (isset($valueOptionNames[$name]) && isset($argv[$i + 1]) && strncmp((string) $argv[$i + 1], '-', strlen('-')) !== 0) {
                     // only value options consume the next token; a flag never does
-                    $value = array_shift($argv);
+                    $value = $argv[++$i];
                 } else {
                     $value = \true;
                 }
@@ -70,7 +75,8 @@ final class InputParser
                     $options[$name] = \true;
                     continue;
                 }
-                if (is_numeric($value)) {
+                // a repeatable array option collects numeric values too
+                if (is_numeric($value) && !($valueOptionNames[$name] ?? \false)) {
                     $options[$name] = $value;
                     continue;
                 }
@@ -84,10 +90,11 @@ final class InputParser
             // -v
             if (!$optionsEnded && strncmp((string) $item, '-', strlen('-')) === 0) {
                 $name = ltrim((string) $item, '-');
-                // "-c value" or "-c=value" short alias: re-queue as its "--config" long form
+                // "-c value" or "-c=value" short alias: re-read as its "--config" long form
                 $shortName = explode('=', $name, 2)[0];
                 if (isset($shortAliases[$shortName])) {
-                    array_unshift($argv, '--' . $shortAliases[$shortName] . substr($name, 1));
+                    $argv[$i] = '--' . $shortAliases[$shortName] . substr($name, 1);
+                    --$i;
                     continue;
                 }
                 // a single dash with a multi-char name is not a valid short flag (likely a missing dash: "-clear-cache"),
@@ -104,34 +111,25 @@ final class InputParser
         }
         return new CLIRequest($command, $args, $options);
     }
-    /**
-     * @return array<string, true>
-     */
-    private function resolveValueOptionNames(?string $commandName): array
+    private function resolveRunReflectionMethod(?string $commandName): ?ReflectionMethod
     {
         $command = $this->resolveCommand($commandName);
-        if (!$command instanceof CommandInterface) {
-            return [];
-        }
-        return ValueOptionNameResolver::resolve(new ReflectionMethod($command, 'run'));
+        return $command instanceof CommandInterface ? new ReflectionMethod($command, 'run') : null;
     }
     /**
      * @return array<string, string> map: short alias => long option name
      */
-    private function resolveShortAliases(?string $commandName): array
+    private function resolveShortAliases(ReflectionMethod $reflectionMethod): array
     {
-        $command = $this->resolveCommand($commandName);
-        if (!$command instanceof CommandInterface) {
-            return [];
-        }
-        $reflectionMethod = new ReflectionMethod($command, 'run');
-        if (\PHP_VERSION_ID < 80100) {
-            $reflectionMethod->setAccessible(\true);
+        $optionNames = [];
+        foreach ($reflectionMethod->getParameters() as $reflectionParameter) {
+            $optionNames[$reflectionParameter->getName()] = OptionNameResolver::resolve($reflectionParameter);
         }
         $shortAliases = [];
         foreach (ParameterOptionMarkerResolver::resolveShortAliases($reflectionMethod) as $shortName => $paramName) {
-            // dryRun → dry-run
-            $shortAliases[$shortName] = strtolower((string) preg_replace('/[A-Z]/', '-$0', $paramName));
+            if (isset($optionNames[$paramName])) {
+                $shortAliases[$shortName] = $optionNames[$paramName];
+            }
         }
         return $shortAliases;
     }

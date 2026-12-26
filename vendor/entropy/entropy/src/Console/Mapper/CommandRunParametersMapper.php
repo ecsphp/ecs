@@ -9,6 +9,7 @@ use ECSPrefix202612\Entropy\Console\Exception\InvalidCommandException;
 use ECSPrefix202612\Entropy\Console\ValueObject\Argument;
 use ECSPrefix202612\Entropy\Console\ValueObject\ArgumentsAndOptions;
 use ECSPrefix202612\Entropy\Console\ValueObject\Option;
+use ECSPrefix202612\Entropy\Reflection\OptionNameResolver;
 use ECSPrefix202612\Entropy\Reflection\ParameterDescriptionResolver;
 use ECSPrefix202612\Entropy\Reflection\ParameterOptionMarkerResolver;
 use ECSPrefix202612\Entropy\Tests\Console\Mapper\CommandRunParametersMapperTest;
@@ -55,11 +56,7 @@ final class CommandRunParametersMapper
             if ($key === 0 && !$isExplicitOption && in_array($parameterType, ['string', 'array'], \true)) {
                 $arguments[] = new Argument($parameterName, $description, $acceptsMultipleValue);
             } else {
-                // correct plural argumen to singular --option name
-                if ($acceptsMultipleValue && substr_compare($parameterName, 's', -strlen('s')) === 0) {
-                    $parameterName = (string) substr($parameterName, 0, -1);
-                }
-                $options[] = new Option($parameterName, $parameterType, $description, $acceptsMultipleValue, $defaultValue, $shortName);
+                $options[] = new Option(OptionNameResolver::resolve($reflectionParameter), $parameterType, $description, $acceptsMultipleValue, $defaultValue, $shortName);
             }
         }
         return new ArgumentsAndOptions($arguments, $options);
