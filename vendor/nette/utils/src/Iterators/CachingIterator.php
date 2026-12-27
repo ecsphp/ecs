@@ -10,7 +10,6 @@ namespace ECSPrefix202612\Nette\Iterators;
 use ECSPrefix202612\Nette;
 /**
  * Enhanced caching iterator with first/last/counter tracking.
- *
  * @template TKey
  * @template TValue
  * @extends \CachingIterator<TKey, TValue, \Iterator<TKey, TValue>>
@@ -19,16 +18,14 @@ use ECSPrefix202612\Nette;
  * @property-read bool $empty
  * @property-read bool $odd
  * @property-read bool $even
- * @property-read int $counter
+ * @property-read int<0,max> $counter
  * @property-read TKey $nextKey
  * @property-read TValue $nextValue
  */
 class CachingIterator extends \CachingIterator implements \Countable
 {
     use Nette\SmartObject;
-    /**
-     * @var int
-     */
+    /** @var int<0, max> */
     private $counter = 0;
     /** @param  iterable<TKey, TValue>|\stdClass  $iterable */
     public function __construct($iterable)
@@ -62,6 +59,7 @@ class CachingIterator extends \CachingIterator implements \Countable
     {
         return $this->counter % 2 === 0;
     }
+    /** @return int<0, max> */
     public function getCounter(): int
     {
         return $this->counter;

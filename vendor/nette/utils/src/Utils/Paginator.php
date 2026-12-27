@@ -10,7 +10,6 @@ namespace ECSPrefix202612\Nette\Utils;
 use ECSPrefix202612\Nette;
 /**
  * Paginating math.
- *
  * @property   int $page
  * @property-read int $firstPage
  * @property-read ?int $lastPage

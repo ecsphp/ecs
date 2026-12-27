@@ -297,17 +297,17 @@
         },
         {
             "name": "entropy\/entropy",
-            "version": "0.4.43",
-            "version_normalized": "0.4.43.0",
+            "version": "0.4.44",
+            "version_normalized": "0.4.44.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/TomasVotruba\/entropy.git",
-                "reference": "265dd3a06b6ad0ca9bd808a13363bb4112d6327f"
+                "reference": "ccf34749fbba49a6796326e1531f0e8aa0ba52d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/TomasVotruba\/entropy\/zipball\/265dd3a06b6ad0ca9bd808a13363bb4112d6327f",
-                "reference": "265dd3a06b6ad0ca9bd808a13363bb4112d6327f",
+                "url": "https:\/\/api.github.com\/repos\/TomasVotruba\/entropy\/zipball\/ccf34749fbba49a6796326e1531f0e8aa0ba52d0",
+                "reference": "ccf34749fbba49a6796326e1531f0e8aa0ba52d0",
                 "shasum": ""
             },
             "require": {
@@ -330,8 +330,8 @@
                 "tomasvotruba\/type-coverage": "^2.2",
                 "tracy\/tracy": "^2.12"
             },
-            "time": "2026-12-26T12:21:43+00:00",
-            "published-time": "2026-12-26T12:32:47+00:00",
+            "time": "2026-12-27T00:18:18+00:00",
+            "published-time": "2026-12-27T00:18:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -346,7 +346,7 @@
             "description": "Entropy framework",
             "support": {
                 "issues": "https:\/\/github.com\/TomasVotruba\/entropy\/issues",
-                "source": "https:\/\/github.com\/TomasVotruba\/entropy\/tree\/0.4.43"
+                "source": "https:\/\/github.com\/TomasVotruba\/entropy\/tree\/0.4.44"
             },
             "install-path": "..\/entropy\/entropy"
         },
@@ -650,17 +650,17 @@
         },
         {
             "name": "nette\/utils",
-            "version": "v4.1.6",
-            "version_normalized": "4.1.6.0",
+            "version": "v4.1.7",
+            "version_normalized": "4.1.7.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/nette\/utils.git",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
+                "reference": "08d394957db169a7295fcd455f63af200721610d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/nette\/utils\/zipball\/6bf24518accf32cf845bca305e0b92078700fd01",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
+                "url": "https:\/\/api.github.com\/repos\/nette\/utils\/zipball\/08d394957db169a7295fcd455f63af200721610d",
+                "reference": "08d394957db169a7295fcd455f63af200721610d",
                 "shasum": ""
             },
             "require": {
@@ -686,8 +686,8 @@
                 "ext-mbstring": "to use Strings::lower() etc...",
                 "ext-tokenizer": "to use Nette\\Utils\\Reflection::getUseStatements()"
             },
-            "time": "2026-10-20T17:07:56+00:00",
-            "published-time": "2026-10-20T17:48:30+00:00",
+            "time": "2026-12-26T19:58:23+00:00",
+            "published-time": "2026-12-26T20:01:47+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -713,33 +713,26 @@
                 {
                     "name": "David Grudl",
                     "homepage": "https:\/\/davidgrudl.com"
-                },
-                {
-                    "name": "Nette Community",
-                    "homepage": "https:\/\/nette.org\/contributors"
                 }
             ],
-            "description": "\ud83d\udee0  Nette Utils: lightweight utilities for string & array manipulation, image handling, safe JSON encoding\/decoding, validation, slug or strong password generating etc.",
-            "homepage": "https:\/\/nette.org",
+            "description": "\ud83d\udee0 Nette Utils: small, well-tested helpers you would otherwise write yourself. Strings and arrays with UTF-8 in mind, safe JSON, images, validators, the file system and more.",
+            "homepage": "https:\/\/doc.nette.org\/utils",
             "keywords": [
-                "array",
-                "core",
-                "datetime",
+                "arrays",
+                "filesystem",
+                "helpers",
                 "images",
                 "json",
                 "nette",
-                "paginator",
-                "password",
-                "slugify",
-                "string",
-                "unicode",
+                "slug",
+                "strings",
                 "utf-8",
-                "utility",
+                "utilities",
                 "validation"
             ],
             "support": {
                 "issues": "https:\/\/github.com\/nette\/utils\/issues",
-                "source": "https:\/\/github.com\/nette\/utils\/tree\/v4.1.6"
+                "source": "https:\/\/github.com\/nette\/utils\/tree\/v4.1.7"
             },
             "install-path": "..\/nette\/utils"
         },
