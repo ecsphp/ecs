@@ -3,7 +3,7 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Blink;
 
-use Symplify\EasyCodingStandard\Blink\Exception\EcsGoBinaryNotFoundException;
+use Symplify\EasyCodingStandard\Blink\Exception\EcsRustBinaryNotFoundException;
 use Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory;
 /**
  * Decides whether blink can fully handle a resolved ECS config: every configured
@@ -17,17 +17,17 @@ final class BlinkSupportResolver
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\EcsGoBinaryLocator
+     * @var \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator
      */
-    private $ecsGoBinaryLocator;
+    private $ecsRustBinaryLocator;
     /**
      * @readonly
      * @var \Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory
      */
     private $whitespacesFixerConfigFactory;
-    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsGoBinaryLocator $ecsGoBinaryLocator, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
+    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
     {
-        $this->ecsGoBinaryLocator = $ecsGoBinaryLocator;
+        $this->ecsRustBinaryLocator = $ecsRustBinaryLocator;
         $this->whitespacesFixerConfigFactory = $whitespacesFixerConfigFactory;
     }
     /**
@@ -58,8 +58,8 @@ final class BlinkSupportResolver
     private function resolveSupportedCheckerClasses(): array
     {
         try {
-            $binary = $this->ecsGoBinaryLocator->locate();
-        } catch (EcsGoBinaryNotFoundException $exception) {
+            $binary = $this->ecsRustBinaryLocator->locate();
+        } catch (EcsRustBinaryNotFoundException $exception) {
             return [];
         }
         $command = escapeshellarg($binary) . ' list-checkers';

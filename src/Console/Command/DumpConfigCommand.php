@@ -11,7 +11,7 @@ use Symplify\EasyCodingStandard\Console\ExitCode;
 use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
 /**
  * Dumps the resolved ecs.php configuration - paths, rules and skips - as JSON,
- * for the ecs-go blink runner to consume. See docs/blink.md.
+ * for the ecs-rust blink runner to consume. See docs/blink.md.
  */
 final class DumpConfigCommand implements CommandInterface
 {
@@ -36,7 +36,7 @@ final class DumpConfigCommand implements CommandInterface
     }
     public function getDescription(): string
     {
-        return 'Dump the resolved configuration (paths, rules, skips) as JSON for the ecs-go blink runner';
+        return 'Dump the resolved configuration (paths, rules, skips) as JSON for the ecs-rust blink runner';
     }
     /**
      * @param string $config   Path to config file

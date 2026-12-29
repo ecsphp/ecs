@@ -9,9 +9,9 @@ use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
 use Symplify\EasyCodingStandard\Console\Output\JsonOutputFormatter;
 use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;
 /**
- * Experimental --blink mode: hands the run over to the "ecs-go" Go binary instead
+ * Experimental --blink mode: hands the run over to the "ecs-rust" binary instead
  * of the PHP engine. The resolved ecs.php config (paths, rules, skips) is written
- * to a temp JSON file and passed to ecs-go via --ecs-config, so ecs-go maps the
+ * to a temp JSON file and passed to ecs-rust via --ecs-config, so ecs-rust maps the
  * ECS rules onto its own fixers. See docs/blink.md for the current limitations.
  *
  * @see \Symplify\EasyCodingStandard\Tests\Blink\BlinkRunnerTest
@@ -20,19 +20,19 @@ final class BlinkRunner
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\EcsGoBinaryLocator
+     * @var \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator
      */
-    private $ecsGoBinaryLocator;
-    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsGoBinaryLocator $ecsGoBinaryLocator)
+    private $ecsRustBinaryLocator;
+    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator)
     {
-        $this->ecsGoBinaryLocator = $ecsGoBinaryLocator;
+        $this->ecsRustBinaryLocator = $ecsRustBinaryLocator;
     }
     /**
      * @param array{paths: string[], rules: array<mixed>, skips: array<mixed>} $configData
      */
     public function run(array $configData, bool $isFixMode, bool $showDiffs = \true, string $outputFormat = ConsoleOutputFormatter::NAME): int
     {
-        $binary = $this->ecsGoBinaryLocator->locate();
+        $binary = $this->ecsRustBinaryLocator->locate();
         $configPath = $this->writeConfig($configData);
         try {
             $arguments = $this->createArguments($binary, $configPath, $isFixMode, $showDiffs, $outputFormat);
@@ -40,7 +40,7 @@ final class BlinkRunner
             $command = implode(' ', array_map(\Closure::fromCallable('escapeshellarg'), $arguments));
             // blink lints each fixed file with this PHP before writing it
             putenv('BLINK_PHP=' . \PHP_BINARY);
-            // inherit the terminal, so ecs-go detects a TTY and colors its output
+            // inherit the terminal, so ecs-rust detects a TTY and colors its output
             $process = proc_open($command, [\STDIN, \STDOUT, \STDERR], $pipes);
             if (!is_resource($process)) {
                 throw new ShouldNotHappenException(sprintf('Unable to start "%s"', $binary));
@@ -56,7 +56,7 @@ final class BlinkRunner
     public function createArguments(string $binary, string $configPath, bool $isFixMode, bool $showDiffs = \true, string $outputFormat = ConsoleOutputFormatter::NAME): array
     {
         $arguments = [$binary, '--ecs-config', $configPath];
-        // ecs-go reports by default; --fix rewrites in place, matching the
+        // ecs-rust reports by default; --fix rewrites in place, matching the
         // check-vs-fix split of ECS itself
         if ($isFixMode) {
             $arguments[] = '--fix';
@@ -71,7 +71,7 @@ final class BlinkRunner
         return $arguments;
     }
     /**
-     * ecs-go writes the console and JSON reports; other formatters need the PHP engine
+     * ecs-rust writes the console and JSON reports; other formatters need the PHP engine
      */
     public function supportsOutputFormat(string $outputFormat): bool
     {

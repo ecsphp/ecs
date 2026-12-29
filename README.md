@@ -57,14 +57,14 @@ That's it!
 
 ## Blazing fast with `--blink`
 
-ECS bundles a Go engine ("blink") that applies the same rules as the PHP run, across all CPU cores. Pass `--blink` to use it:
+ECS bundles a Rust engine ("blink") that applies the same rules as the PHP run, across all CPU cores. Pass `--blink` to use it:
 
 ```bash
 vendor/bin/ecs check --blink          # report
 vendor/bin/ecs check --blink --fix    # rewrite in place
 ```
 
-When every rule in your `ecs.php` is covered by the Go engine, a plain `vendor/bin/ecs check` uses it automatically and falls back to the PHP engine otherwise.
+When every rule in your `ecs.php` is covered by the Rust engine, a plain `vendor/bin/ecs check` uses it automatically and falls back to the PHP engine otherwise.
 
 Wall-clock `--fix` over a fresh clone, each tool with a representative rule set (ECS and `phpcbf` run across all cores; php-cs-fixer runs sequentially, as shipped):
 

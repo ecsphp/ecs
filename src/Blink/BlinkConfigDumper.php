@@ -14,7 +14,7 @@ use Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory;
 use Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaResolver;
 use Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor;
 /**
- * Turns the resolved ecs.php configuration into the JSON shape the ecs-go blink
+ * Turns the resolved ecs.php configuration into the JSON shape the ecs-rust blink
  * runner consumes: paths, indent, rules (each a class and its config) and skips. See
  * docs/blink.md for the schema.
  */
@@ -128,7 +128,7 @@ final class BlinkConfigDumper
      * (AbstractFixer resolves them on construction), so options left at their
      * default are dropped; only options that differ from a freshly built fixer
      * are kept. An unconfigured or non-configurable fixer yields an empty object,
-     * which ecs-go reads as the config-less form.
+     * which ecs-rust reads as the config-less form.
      *
      * @return object|array<string, mixed>
      */

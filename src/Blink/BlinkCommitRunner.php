@@ -7,7 +7,7 @@ use Symplify\EasyCodingStandard\Console\ExitCode;
 use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 /**
  * Drives --blink --commit: applies the resolved rules one at a time, each in its
- * own ecs-go fix run, and turns every rule that changed files into a single git
+ * own ecs-rust fix run, and turns every rule that changed files into a single git
  * commit. One rule = one commit.
  *
  * @see \Symplify\EasyCodingStandard\Tests\Blink\BlinkCommitRunnerTest

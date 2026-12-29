@@ -3,13 +3,13 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Blink;
 
-use Symplify\EasyCodingStandard\Blink\Exception\EcsGoBinaryNotFoundException;
+use Symplify\EasyCodingStandard\Blink\Exception\EcsRustBinaryNotFoundException;
 /**
- * Resolves the "ecs-go" Go binary that powers the experimental --blink mode.
+ * Resolves the "ecs-rust" binary that powers the experimental --blink mode.
  *
- * @see \Symplify\EasyCodingStandard\Tests\Blink\EcsGoBinaryLocatorTest
+ * @see \Symplify\EasyCodingStandard\Tests\Blink\EcsRustBinaryLocatorTest
  */
-final class EcsGoBinaryLocator
+final class EcsRustBinaryLocator
 {
     /**
      * @readonly
@@ -43,7 +43,7 @@ final class EcsGoBinaryLocator
         if ($pathBinary !== null) {
             return $pathBinary;
         }
-        throw new EcsGoBinaryNotFoundException(sprintf('The blink binary for --blink was not found in "%s" env or on PATH. Build it with "cargo build --release" in the rust/ directory and point "%s" to rust/target/release/ecs-rust.', self::ENV_OVERRIDE, self::ENV_OVERRIDE));
+        throw new EcsRustBinaryNotFoundException(sprintf('The blink binary for --blink was not found in "%s" env or on PATH. Build it with "cargo build --release" in the rust/ directory and point "%s" to rust/target/release/ecs-rust.', self::ENV_OVERRIDE, self::ENV_OVERRIDE));
     }
     private function resolvePlatform(): string
     {
