@@ -175,10 +175,10 @@ class Strings
             $s = strtr($s, ["®" => '(R)', "©" => '(c)', "…" => '...', "«" => '<<', "»" => '>>', "£" => 'lb', "¥" => 'yen', "²" => '^2', "³" => '^3', "µ" => 'u', "¹" => '^1', "º" => 'o', "¿" => '?', "ˊ" => "'", "ˍ" => '_', "˝" => '"', "`" => '', "€" => 'EUR', "™" => 'TM', "℮" => 'e', "←" => '<-', "↑" => '^', "→" => '->', "↓" => 'V', "↔" => '<->']);
             // ® © … « » £ ¥ ² ³ µ ¹ º ¿ ˊ ˍ ˝ ` € ™ ℮ ← ↑ → ↓ ↔
         }
-        if (\Transliterator::create('Any-Latin; Latin-ASCII') === null) {
+        $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
+        if ($transliterator === null) {
             throw new Nette\InvalidStateException('Transliterator::create() failed.');
         }
-        $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
         // long string by pieces, the transliterator needs quadratic time for a long run of some scripts (Greek)
         $s = self::pcre('preg_replace_callback', ['#^.{1,500}$|[^\x00-\x20]{1,500}\pM*+#Dsu', function (array $m) use ($transliterator) {
             return $transliterator->transliterate($m[0]);
