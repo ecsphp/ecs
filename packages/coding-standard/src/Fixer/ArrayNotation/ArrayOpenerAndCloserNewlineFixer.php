@@ -14,6 +14,7 @@ use Symplify\CodingStandard\Enum\BlockBorderType;
 use Symplify\CodingStandard\Fixer\AbstractSymplifyFixer;
 use Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\ArrayAnalyzer;
 use Symplify\CodingStandard\TokenRunner\Traverser\ArrayBlockInfoFinder;
+use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 use Symplify\CodingStandard\TokenRunner\ValueObject\TokenKinds;
 use Symplify\CodingStandard\ValueObject\BlockInfoMetadata;
 /**
@@ -83,33 +84,60 @@ final class ArrayOpenerAndCloserNewlineFixer extends AbstractSymplifyFixer
         }
         // sort from the highest position to the lowest, so we respect the changed tokens from bottom to the top convention
         krsort($blockInfoMetadatas);
+        // inserted at once in the end, as every single insert moves all the tokens behind it
+        $newlinePositions = [];
         foreach ($blockInfoMetadatas as $blockInfoMetadata) {
-            $this->fixPositionAndType($blockInfoMetadata, $tokens);
+            $newlinePosition = $this->fixPositionAndType($blockInfoMetadata, $tokens, $newlinePositions);
+            if ($newlinePosition !== null) {
+                $newlinePositions[] = $newlinePosition;
+            }
         }
+        $newlineToken = new Token([\T_WHITESPACE, $this->whitespacesFixerConfig->getLineEnding()]);
+        $tokens->insertSlices(array_fill_keys($newlinePositions, $newlineToken));
     }
     /**
      * @param Tokens<Token> $tokens
+     * @param int[] $newlinePositions from the highest to the lowest
+     * @return int|null position to insert a newline at
      */
-    private function fixPositionAndType(BlockInfoMetadata $blockInfoMetadata, Tokens $tokens): void
+    private function fixPositionAndType(BlockInfoMetadata $blockInfoMetadata, Tokens $tokens, array $newlinePositions): ?int
     {
         $blockInfo = $blockInfoMetadata->getBlockInfo();
         if ($this->isNextTokenAlsoArrayOpener($tokens, $blockInfo->getStart())) {
-            return;
+            return null;
         }
         // no items
         $itemCount = $this->arrayAnalyzer->getItemCount($tokens, $blockInfo);
         if ($itemCount === 0) {
-            return;
+            return null;
         }
-        if (!$this->arrayAnalyzer->isIndexedList($tokens, $blockInfo)) {
-            return;
-        }
-        // closer must run before the opener, as tokens as added by traversing up
         if ($blockInfoMetadata->getBlockType() === BlockBorderType::CLOSER) {
-            $this->handleArrayCloser($tokens, $blockInfo->getEnd());
-        } elseif ($blockInfoMetadata->getBlockType() === BlockBorderType::OPENER) {
-            $this->handleArrayOpener($tokens, $blockInfo->getStart());
+            if (!$this->arrayAnalyzer->isIndexedList($tokens, $blockInfo)) {
+                return null;
+            }
+            return $this->ensureNewline($tokens, $blockInfo->getEnd() - 1, $blockInfo->getEnd());
         }
+        if (!$this->arrayAnalyzer->isIndexedList($tokens, $this->shortenByNewlines($blockInfo, $newlinePositions))) {
+            return null;
+        }
+        return $this->ensureNewline($tokens, $blockInfo->getStart() + 1, $blockInfo->getStart() + 1);
+    }
+    /**
+     * The newlines inside the array push its last tokens behind the original end, where they are not checked.
+     * The Go and Rust ports do the same.
+     *
+     * @param int[] $newlinePositions from the highest to the lowest
+     */
+    private function shortenByNewlines(BlockInfo $blockInfo, array $newlinePositions): BlockInfo
+    {
+        $newlineCount = 0;
+        for ($i = count($newlinePositions) - 1; $i >= 0; --$i) {
+            if ($blockInfo->getEnd() <= $newlinePositions[$i] + $newlineCount) {
+                break;
+            }
+            ++$newlineCount;
+        }
+        return new BlockInfo($blockInfo->getStart(), $blockInfo->getEnd() - $newlineCount);
     }
     /**
      * @param Tokens<Token> $tokens
@@ -124,35 +152,23 @@ final class ArrayOpenerAndCloserNewlineFixer extends AbstractSymplifyFixer
     }
     /**
      * @param Tokens<Token> $tokens
+     * @return int|null the insert position, if there is no whitespace to change
      */
-    private function handleArrayCloser(Tokens $tokens, int $arrayCloserPosition): void
+    private function ensureNewline(Tokens $tokens, int $borderPosition, int $insertPosition): ?int
     {
-        $preArrayCloserPosition = $arrayCloserPosition - 1;
-        $previousCloserToken = $tokens[$preArrayCloserPosition] ?? null;
-        if (!$previousCloserToken instanceof Token) {
-            return;
+        $borderToken = $tokens[$borderPosition] ?? null;
+        if (!$borderToken instanceof Token) {
+            return null;
         }
-        // already whitespace
-        if (strpos($previousCloserToken->getContent(), "\n") !== \false) {
-            return;
+        // already has newline
+        if (strpos($borderToken->getContent(), "\n") !== \false) {
+            return null;
         }
-        $tokens->ensureWhitespaceAtIndex($preArrayCloserPosition, 1, $this->whitespacesFixerConfig->getLineEnding());
-    }
-    /**
-     * @param Tokens<Token> $tokens
-     */
-    private function handleArrayOpener(Tokens $tokens, int $arrayOpenerPosition): void
-    {
-        $postArrayOpenerPosition = $arrayOpenerPosition + 1;
-        $nextToken = $tokens[$postArrayOpenerPosition] ?? null;
-        if (!$nextToken instanceof Token) {
-            return;
+        if (!$borderToken->isWhitespace()) {
+            return $insertPosition;
         }
-        // already is whitespace
-        if (strpos($nextToken->getContent(), "\n") !== \false) {
-            return;
-        }
-        $tokens->ensureWhitespaceAtIndex($postArrayOpenerPosition, 0, $this->whitespacesFixerConfig->getLineEnding());
+        $tokens[$borderPosition] = new Token([\T_WHITESPACE, $this->whitespacesFixerConfig->getLineEnding()]);
+        return null;
     }
     /**
      * @param Tokens<Token> $tokens
