@@ -124,12 +124,19 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
             return $blinkExitCode === ExitCode::SUCCESS ? ExitCode::SUCCESS : ExitCode::CHANGED_CODE_OR_FOUND_ERRORS;
         }
         // auto-blink: hand the run to ecs-rust when it covers every configured rule,
-        // else fall back to the PHP engine silently
+        // else fall back to the PHP engine; silently, unless the binary is set in ecs.php
         if (!$noBlink && $this->blinkRunner->supportsOutputFormat($configuration->getOutputFormat())) {
             $configData = $this->blinkConfigDumper->dump($configuration->getSources());
             if ($this->blinkSupportResolver->isFullySupported($configData)) {
                 $blinkExitCode = $this->blinkRunner->run($configData, $fix, $configuration->shouldShowDiffs(), $configuration->getOutputFormat());
                 return $blinkExitCode === ExitCode::SUCCESS ? ExitCode::SUCCESS : ExitCode::CHANGED_CODE_OR_FOUND_ERRORS;
+            }
+            // the JSON report must stay valid
+            if ($configuration->getOutputFormat() === ConsoleOutputFormatter::NAME) {
+                $missingRules = $this->blinkSupportResolver->resolveRulesMissingInConfiguredBinary($configData);
+                if ($missingRules !== []) {
+                    $this->easyCodingStandardStyle->warning(sprintf('The blink binary does not know these rules, so the slower PHP engine is used: %s. Rebuild the binary with them, or run with "--no-blink" to hide this warning.', implode(', ', $missingRules)));
+                }
             }
         }
         $this->memoryLimitter->adjust($configuration);

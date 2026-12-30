@@ -49,6 +49,7 @@ final class ECSConfigBuilder
     private array $fileExtensions = [];
     private ?string $cacheDirectory = null;
     private ?string $cacheNamespace = null;
+    private ?string $blinkBinary = null;
     /**
      * @var Option::INDENTATION_*
      */
@@ -95,6 +96,9 @@ final class ECSConfigBuilder
         }
         if ($this->cacheNamespace !== null) {
             $ecsConfig->cacheNamespace($this->cacheNamespace);
+        }
+        if ($this->blinkBinary !== null) {
+            $ecsConfig->blinkBinary($this->blinkBinary);
         }
         if ($this->indentation !== null) {
             $ecsConfig->indentation($this->indentation);
@@ -258,6 +262,14 @@ final class ECSConfigBuilder
     {
         $this->cacheDirectory = $directory;
         $this->cacheNamespace = $namespace;
+        return $this;
+    }
+    /**
+     * Run blink with this binary, e.g. your build with custom rules in Rust; use an absolute path. Null keeps the default lookup
+     */
+    public function withBlinkBinary(?string $path): self
+    {
+        $this->blinkBinary = $path;
         return $this;
     }
     /**

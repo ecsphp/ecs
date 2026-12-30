@@ -56,6 +56,10 @@ final class SimpleParameterProvider
         }
         return $parameter;
     }
+    public static function hasParameter(string $key): bool
+    {
+        return array_key_exists($key, self::$parameters);
+    }
     public static function getStringParameter(string $key): string
     {
         return self::$parameters[$key];

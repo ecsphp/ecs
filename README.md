@@ -130,6 +130,8 @@ cargo build --release --manifest-path tools/ecs/Cargo.toml
 ECS_BLINK_BIN=tools/ecs/target/release/ecs vendor/bin/ecs check
 ```
 
+Or set it in `ecs.php` with `->withBlinkBinary(__DIR__ . '/tools/ecs/target/release/ecs')`.
+
 See [the setup](https://github.com/ecsphp/ecs-src/blob/main/docs/blink.md#custom-rules-in-rust) and [a full rule](https://github.com/ecsphp/ecs-src/blob/main/rust/examples/custom_rule.rs). Do you have custom rules in Go? See [UPGRADE.md](UPGRADE.md).
 
 <br>

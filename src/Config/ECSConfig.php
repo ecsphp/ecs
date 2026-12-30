@@ -150,6 +150,13 @@ final class ECSConfig extends Container
         SimpleParameterProvider::setParameter(Option::CACHE_NAMESPACE, $cacheNamespace);
     }
     /**
+     * Blink binary to run instead of the bundled one, e.g. a build with custom rules in Rust
+     */
+    public function blinkBinary(string $blinkBinary): void
+    {
+        SimpleParameterProvider::setParameter(Option::BLINK_BINARY, $blinkBinary);
+    }
+    /**
      * @param string[] $fileExtensions
      */
     public function fileExtensions(array $fileExtensions): void
