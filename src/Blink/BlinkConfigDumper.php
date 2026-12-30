@@ -117,8 +117,8 @@ final class BlinkConfigDumper
      * Reads a configured fixer's options off the ConfigurableFixerTrait's
      * `configuration` property. The property always holds the resolved defaults
      * (AbstractFixer resolves them on construction), so options left at their
-     * default are dropped; only options that differ from a freshly built fixer
-     * are kept. An unconfigured or non-configurable fixer yields an empty object,
+     * default are dropped; only options set in the config or that differ from a
+     * freshly built fixer are kept. An unconfigured or non-configurable fixer yields an empty object,
      * which ecs-rust reads as the config-less form.
      *
      * @return object|array<string, mixed>
@@ -142,9 +142,11 @@ final class BlinkConfigDumper
         }
         $fixerClass = $fixer::class;
         $defaults = $reflectionProperty->getValue(new $fixerClass());
+        // an option set to its default can still matter, as other options can change it
+        $setOptions = $this->ecsConfig->getCheckerConfiguration()[$fixerClass] ?? [];
         $changed = [];
         foreach ($configuration as $option => $value) {
-            if (!is_array($defaults) || !array_key_exists($option, $defaults) || $defaults[$option] !== $value) {
+            if (array_key_exists($option, $setOptions) || !is_array($defaults) || !array_key_exists($option, $defaults) || $defaults[$option] !== $value) {
                 $changed[$option] = $value;
             }
         }
