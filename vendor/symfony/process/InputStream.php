@@ -33,6 +33,10 @@ class InputStream implements \IteratorAggregate
      */
     private $open = \true;
     /**
+     * @var bool
+     */
+    private $read = \false;
+    /**
      * Sets a callback that is called when the write buffer becomes empty.
      */
     public function onEmpty(?callable $onEmpty = null): void
@@ -71,7 +75,9 @@ class InputStream implements \IteratorAggregate
     }
     public function getIterator(): \Traversable
     {
-        $this->open = \true;
+        // a stream that was already read is reopened, so that it can feed another process
+        $this->open = $this->open || $this->read;
+        $this->read = \true;
         while ($this->open || $this->input) {
             if (!$this->input) {
                 yield '';

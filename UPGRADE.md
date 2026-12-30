@@ -15,8 +15,9 @@ Port each custom rule from Go to Rust, so that it gives the same output.
 3. Create a Rust binary crate next to the Go code, with the current commit of `ecs-src` as `rev`:
 
     ```toml
+    # tools/ecs/Cargo.toml
     [package]
-    name = "my-ecs"
+    name = "ecs"
     version = "0.1.0"
     edition = "2024"
 
@@ -26,7 +27,7 @@ Port each custom rule from Go to Rust, so that it gives the same output.
 
 4. Port each rule with the table below. Start from [`custom_rule.rs`](https://github.com/ecsphp/ecs-src/blob/main/rust/examples/custom_rule.rs), a full rule with options.
 5. Port its tests too. If it has none, write some: code that it changes, code that it must keep, and code that is already fixed.
-6. Run `cargo test` and `cargo build --release`, point `ECS_BLINK_BIN` to `target/release/my-ecs`, and repeat step 2 on a fresh copy. Both results must be the same. If they differ, fix the port; the PHP rule, run with `--no-blink`, decides which one is right.
+6. Run `cargo test` and `cargo build --release` in `tools/ecs/`, point `ECS_BLINK_BIN` to `tools/ecs/target/release/ecs`, and repeat step 2 on a fresh copy. Both results must be the same. If they differ, fix the port; the PHP rule, run with `--no-blink`, decides which one is right.
 7. Only then remove the Go code, its `go.mod` and the Go setup in CI.
 
 Keep the rule in `ecs.php` and its PHP class: ECS reads the name and the options from there. Do not change what the rule does while you port it.

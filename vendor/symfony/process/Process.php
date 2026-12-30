@@ -142,14 +142,16 @@ class Process implements \IteratorAggregate
      * @var mixed[]
      */
     private $ignoredSignals = [];
+    /** @var list<array{'out'|'err', string, bool}> */
+    private $startOutput = [];
     /**
      * @var \Symfony\Component\Process\Pipes\UnixPipes|\Symfony\Component\Process\Pipes\WindowsPipes
      */
     private $processPipes;
     /**
-     * @var int|null
+     * @var mixed[]
      */
-    private $latestSignal;
+    private $sentSignals = [];
     /**
      * @var bool|null
      */
@@ -275,7 +277,9 @@ class Process implements \IteratorAggregate
     public function __destruct()
     {
         if ($this->options['create_new_console'] ?? \false) {
-            $this->processPipes->close();
+            if (isset($this->processPipes)) {
+                $this->processPipes->close();
+            }
         } else {
             $this->stop(0);
         }
@@ -379,7 +383,7 @@ class Process implements \IteratorAggregate
         }
         $env += $defaultEnv;
         if (\is_array($commandline = $this->commandline)) {
-            $commandline = array_values(array_map(\Closure::fromCallable('strval'), $commandline));
+            $commandline = array_values(\array_map(\Closure::fromCallable('strval'), $commandline));
         } else {
             $commandline = $this->replacePlaceholders($commandline, $env);
         }
@@ -446,7 +450,20 @@ class Process implements \IteratorAggregate
         if ($this->tty) {
             return;
         }
-        $this->updateStatus(\false);
+        // updateStatus() can already read some output: keep it for the callback of wait() or waitUntil(), which is not known yet
+        $previousCallback = $this->callback;
+        $this->callback = $startCallback = function (string $type, string $data) use ($previousCallback, $callback): bool {
+            $this->startOutput[] = [$type, $data, null !== $callback];
+            return $previousCallback($type, $data);
+        };
+        try {
+            $this->updateStatus(\false);
+        } finally {
+            // close() unsets the callback once the process is terminated
+            if ($startCallback === $this->callback) {
+                $this->callback = $previousCallback;
+            }
+        }
         $this->checkTimeout();
     }
     /**
@@ -494,14 +511,23 @@ class Process implements \IteratorAggregate
     public function wait(?callable $callback = null): int
     {
         $this->requireProcessIsStarted(__FUNCTION__);
-        $this->updateStatus(\false);
+        $startOutput = $this->startOutput;
+        $this->startOutput = [];
         if (null !== $callback) {
             if (!$this->processPipes->haveReadSupport()) {
                 $this->stop(0);
                 throw new LogicException('Pass the callback to the "Process::start" method or call enableOutput to use a callback with "Process::wait".');
             }
-            $this->callback = $this->buildCallback($callback);
+            if (self::STATUS_STARTED === $this->status) {
+                $this->callback = $this->buildCallback($callback);
+            }
+            foreach ($startOutput as [$type, $data, $passedToStartCallback]) {
+                if (!$passedToStartCallback) {
+                    $callback($type, $data);
+                }
+            }
         }
+        $this->updateStatus(\false);
         do {
             $this->checkTimeout();
             $running = $this->isRunning() && ('\\' === \DIRECTORY_SEPARATOR || $this->processPipes->areOpen());
@@ -515,7 +541,7 @@ class Process implements \IteratorAggregate
             usleep($sleep);
             $sleep = min(2 * $sleep, 1000);
         }
-        if ($this->processInformation['signaled'] && $this->processInformation['termsig'] !== $this->latestSignal) {
+        if ($this->processInformation['signaled'] && !isset($this->sentSignals[$this->processInformation['termsig']])) {
             throw new ProcessSignaledException($this);
         }
         return $this->exitcode;
@@ -550,19 +576,23 @@ class Process implements \IteratorAggregate
             return $ready = $callback($type, $data) || $ready;
         };
         try {
+            $startOutput = $this->startOutput;
+            $this->startOutput = [];
+            foreach ($startOutput as [$type, $data]) {
+                $ready = $callback($type, $data) || $ready;
+            }
             $this->updateStatus(\false);
             if (!$this->processPipes->haveReadSupport()) {
                 $this->stop(0);
                 throw new LogicException('Pass the callback to the "Process::start" method or call enableOutput to use a callback with "Process::waitUntil".');
             }
-            $callback = $this->buildCallback($callback);
             while (\true) {
                 $this->checkTimeout();
                 $running = '\\' === \DIRECTORY_SEPARATOR ? $this->isRunning() : $this->processPipes->areOpen();
                 $output = $this->processPipes->readAndWrite($running && !$ready, '\\' !== \DIRECTORY_SEPARATOR || !$running);
                 foreach ($output as $type => $data) {
                     if (3 !== $type) {
-                        $ready = $callback(self::STDOUT === $type ? self::OUT : self::ERR, $data) || $ready;
+                        $waitUntilCallback(self::STDOUT === $type ? self::OUT : self::ERR, $data);
                     } elseif (!isset($this->fallbackStatus['signaled'])) {
                         $this->fallbackStatus['exitcode'] = (int) $data;
                     }
@@ -702,7 +732,7 @@ class Process implements \IteratorAggregate
         $blocking = !(self::ITER_NON_BLOCKING & $flags);
         $yieldOut = !(self::ITER_SKIP_OUT & $flags);
         $yieldErr = !(self::ITER_SKIP_ERR & $flags);
-        while (null !== $this->callback || $yieldOut && !feof($this->stdout) || $yieldErr && !feof($this->stderr)) {
+        while (null !== $this->callback || $yieldOut && (!feof($this->stdout) || ftell($this->stdout) > $this->incrementalOutputOffset) || $yieldErr && (!feof($this->stderr) || ftell($this->stderr) > $this->incrementalErrorOutputOffset)) {
             if ($yieldOut) {
                 $out = stream_get_contents($this->stdout, -1, $this->incrementalOutputOffset);
                 if (isset($out[0])) {
@@ -954,7 +984,12 @@ class Process implements \IteratorAggregate
     {
         $this->lastOutputTime = microtime(\true);
         fseek($this->stdout, 0, \SEEK_END);
-        fwrite($this->stdout, $line);
+        if (\strlen($line) !== @fwrite($this->stdout, $line)) {
+            $this->callback = static function () {
+                return \false;
+            };
+            throw new RuntimeException('Unable to write process output to the temporary stream.');
+        }
         fseek($this->stdout, $this->incrementalOutputOffset);
     }
     /**
@@ -966,7 +1001,12 @@ class Process implements \IteratorAggregate
     {
         $this->lastOutputTime = microtime(\true);
         fseek($this->stderr, 0, \SEEK_END);
-        fwrite($this->stderr, $line);
+        if (\strlen($line) !== @fwrite($this->stderr, $line)) {
+            $this->callback = static function () {
+                return \false;
+            };
+            throw new RuntimeException('Unable to write process output to the temporary stream.');
+        }
         fseek($this->stderr, $this->incrementalErrorOutputOffset);
     }
     /**
@@ -1451,7 +1491,8 @@ class Process implements \IteratorAggregate
         $this->stdout = fopen('php://temp/maxmemory:' . 1024 * 1024, 'w+');
         $this->stderr = fopen('php://temp/maxmemory:' . 1024 * 1024, 'w+');
         $this->process = null;
-        $this->latestSignal = null;
+        $this->sentSignals = [];
+        $this->startOutput = [];
         $this->status = self::STATUS_READY;
         $this->incrementalOutputOffset = 0;
         $this->incrementalErrorOutputOffset = 0;
@@ -1501,10 +1542,10 @@ class Process implements \IteratorAggregate
                 return \false;
             }
         }
-        $this->latestSignal = $signal;
+        $this->sentSignals[$signal] = \true;
         $this->fallbackStatus['signaled'] = \true;
         $this->fallbackStatus['exitcode'] = -1;
-        $this->fallbackStatus['termsig'] = $this->latestSignal;
+        $this->fallbackStatus['termsig'] = $signal;
         return \true;
     }
     /**
@@ -1520,7 +1561,7 @@ class Process implements \IteratorAggregate
             // in the current directory which could be untrusted. Instead we use the ExecutableFinder.
             $commandline[0] = (self::$executables[$commandline[0]] = self::$executables[$commandline[0]] ?? (new ExecutableFinder())->find($commandline[0])) ?? $commandline[0];
         }
-        return implode(' ', array_map(\Closure::fromCallable([$this, 'escapeArgument']), $commandline));
+        return implode(' ', \array_map(\Closure::fromCallable([$this, 'escapeArgument']), $commandline));
     }
     /**
      * @param string|list<string> $cmd
