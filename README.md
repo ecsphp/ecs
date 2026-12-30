@@ -76,6 +76,29 @@ Wall-clock `--fix` over a fresh clone, each tool with a representative rule set 
 
 Different tools apply different rules, so this compares each at a representative job, not rule for rule. Numbers vary with hardware.
 
+### Custom rules in Rust
+
+A custom PHP rule in `ecs.php` makes ECS fall back to the PHP engine. To keep the speed, port the rule to Rust and build your own binary with it. The registration reads like `ecs.php`:
+
+```rust
+use std::process::ExitCode;
+
+use ecs_rust::extend::{ECSConfig, Fixer};
+
+fn main() -> ExitCode {
+    ECSConfig::configure()
+        .with_rules([MyFixer::class, AnotherFixer::class])
+        .run()
+}
+```
+
+```bash
+cargo build --release
+ECS_BLINK_BIN=target/release/my-ecs vendor/bin/ecs check
+```
+
+See [the setup](https://github.com/ecsphp/ecs-src/blob/main/docs/blink.md#custom-rules-in-rust) and [a full rule](https://github.com/ecsphp/ecs-src/blob/main/rust/examples/custom_rule.rs). Do you have custom rules in Go? See [UPGRADE.md](UPGRADE.md).
+
 <br>
 
 ## Configure
