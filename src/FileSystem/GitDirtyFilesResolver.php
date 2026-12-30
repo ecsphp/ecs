@@ -17,9 +17,7 @@ final class GitDirtyFilesResolver
         if ($dirtyFilePaths === []) {
             return [];
         }
-        return array_values(array_filter($filePaths, static function (string $filePath) use ($dirtyFilePaths): bool {
-            return in_array(realpath($filePath) ?: $filePath, $dirtyFilePaths, \true);
-        }));
+        return array_values(array_filter($filePaths, static fn(string $filePath): bool => in_array(realpath($filePath) ?: $filePath, $dirtyFilePaths, \true)));
     }
     /**
      * Parse "git status --porcelain" lines into relative file paths.

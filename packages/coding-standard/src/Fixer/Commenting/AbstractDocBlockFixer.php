@@ -18,9 +18,8 @@ abstract class AbstractDocBlockFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    protected $tokenReverser;
+    protected TokenReverser $tokenReverser;
     /**
      * @see https://regex101.com/r/Nlxkd9/1
      * @var string

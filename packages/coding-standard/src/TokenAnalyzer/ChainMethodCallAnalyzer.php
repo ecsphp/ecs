@@ -10,13 +10,9 @@ final class ChainMethodCallAnalyzer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer
      */
-    private $newlineAnalyzer;
-    /**
-     * @var int
-     */
-    private $bracketNesting = 0;
+    private \Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer $newlineAnalyzer;
+    private int $bracketNesting = 0;
     public function __construct(\Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer $newlineAnalyzer)
     {
         $this->newlineAnalyzer = $newlineAnalyzer;

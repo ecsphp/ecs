@@ -43,7 +43,7 @@ abstract class AbstractDoctrineAnnotationFixer extends \PhpCsFixer\AbstractFixer
     /**
      * @var array<int, array{classIndex: int, token: Token, type: string}>
      */
-    private $classyElements;
+    private array $classyElements;
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isTokenKindFound(\T_DOC_COMMENT);

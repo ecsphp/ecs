@@ -14,22 +14,10 @@ use function strlen;
  */
 class ImageColor
 {
-    /**
-     * @var int
-     */
-    public $red;
-    /**
-     * @var int
-     */
-    public $green;
-    /**
-     * @var int
-     */
-    public $blue;
-    /**
-     * @var float
-     */
-    public $opacity = 1;
+    public int $red;
+    public int $green;
+    public int $blue;
+    public float $opacity = 1;
     /**
      * Creates a color from RGB components (0..255) and opacity (0..1).
      */

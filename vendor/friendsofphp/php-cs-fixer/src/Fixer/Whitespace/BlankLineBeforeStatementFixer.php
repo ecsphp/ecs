@@ -52,7 +52,7 @@ final class BlankLineBeforeStatementFixer extends AbstractFixer implements Confi
     /**
      * @var list<int>
      */
-    private $fixTokenMap = [];
+    private array $fixTokenMap = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('An empty line feed must precede any configured statement.', [new CodeSample(<<<'PHP'

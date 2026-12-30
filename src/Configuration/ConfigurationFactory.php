@@ -14,19 +14,16 @@ final class ConfigurationFactory
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Output\OutputFormatterCollector
      */
-    private $outputFormatterCollector;
+    private OutputFormatterCollector $outputFormatterCollector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Finder\SourceFinder
      */
-    private $sourceFinder;
+    private SourceFinder $sourceFinder;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
      */
-    private $skipper;
+    private Skipper $skipper;
     public function __construct(OutputFormatterCollector $outputFormatterCollector, SourceFinder $sourceFinder, Skipper $skipper)
     {
         $this->outputFormatterCollector = $outputFormatterCollector;

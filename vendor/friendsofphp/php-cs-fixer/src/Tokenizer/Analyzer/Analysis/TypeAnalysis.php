@@ -32,22 +32,10 @@ final class TypeAnalysis
      * @see https://php.net/manual/en/reserved.other-reserved-words.php
      */
     private const RESERVED_TYPES = ['array', 'bool', 'callable', 'false', 'float', 'int', 'iterable', 'list', 'mixed', 'never', 'null', 'object', 'parent', 'resource', 'self', 'static', 'string', 'true', 'void'];
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var int|null
-     */
-    private $startIndex;
-    /**
-     * @var int|null
-     */
-    private $endIndex;
-    /**
-     * @var bool
-     */
-    private $nullable;
+    private string $name;
+    private ?int $startIndex;
+    private ?int $endIndex;
+    private bool $nullable;
     /**
      * @param ($startIndex is null ? null : int) $endIndex
      */

@@ -28,7 +28,7 @@ final class FinalPublicMethodForAbstractClassFixer extends AbstractFixer
     /**
      * @var array<string, true>
      */
-    private $magicMethods = ['__construct' => \true, '__destruct' => \true, '__call' => \true, '__callstatic' => \true, '__get' => \true, '__set' => \true, '__isset' => \true, '__unset' => \true, '__sleep' => \true, '__wakeup' => \true, '__tostring' => \true, '__invoke' => \true, '__set_state' => \true, '__clone' => \true, '__debuginfo' => \true];
+    private array $magicMethods = ['__construct' => \true, '__destruct' => \true, '__call' => \true, '__callstatic' => \true, '__get' => \true, '__set' => \true, '__isset' => \true, '__unset' => \true, '__sleep' => \true, '__wakeup' => \true, '__tostring' => \true, '__invoke' => \true, '__set_state' => \true, '__clone' => \true, '__debuginfo' => \true];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('All `public` methods of `abstract` classes should be `final`.', [new CodeSample(<<<'PHP'

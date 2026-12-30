@@ -16,14 +16,8 @@ namespace ECSPrefix202612\Ergebnis\AgentDetector\Condition;
  */
 final class EnvironmentVariableIsSetToNonEmptyString implements Condition
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string
-     */
-    private $source;
+    private string $name;
+    private string $source;
     private function __construct(string $name, string $source)
     {
         $this->name = $name;

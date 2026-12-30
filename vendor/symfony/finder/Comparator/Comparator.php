@@ -15,14 +15,8 @@ namespace ECSPrefix202612\Symfony\Component\Finder\Comparator;
  */
 class Comparator
 {
-    /**
-     * @var string
-     */
-    private $target;
-    /**
-     * @var string
-     */
-    private $operator;
+    private string $target;
+    private string $operator;
     public function __construct(string $target, string $operator = '==')
     {
         $this->target = $target;

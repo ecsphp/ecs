@@ -26,20 +26,18 @@ final class RuleSets
     /**
      * @var null|array<string, RuleSetDefinitionInterface>
      */
-    private static $builtInSetDefinitions;
+    private static ?array $builtInSetDefinitions = null;
     /**
      * @var array<string, RuleSetDefinitionInterface>
      */
-    private static $customRuleSetDefinitions = [];
+    private static array $customRuleSetDefinitions = [];
     /**
      * @return array<string, RuleSetDefinitionInterface>
      */
     public static function getSetDefinitions(): array
     {
         $allRuleSets = array_merge(self::getBuiltInSetDefinitions(), self::$customRuleSetDefinitions);
-        uksort($allRuleSets, static function (string $x, string $y): int {
-            return strnatcasecmp($x, $y);
-        });
+        uksort($allRuleSets, static fn(string $x, string $y): int => strnatcasecmp($x, $y));
         return $allRuleSets;
     }
     /**
@@ -60,9 +58,7 @@ final class RuleSets
                 }
                 self::$builtInSetDefinitions[$set->getName()] = $set;
             }
-            uksort(self::$builtInSetDefinitions, static function (string $x, string $y): int {
-                return strnatcasecmp($x, $y);
-            });
+            uksort(self::$builtInSetDefinitions, static fn(string $x, string $y): int => strnatcasecmp($x, $y));
         }
         return self::$builtInSetDefinitions;
     }

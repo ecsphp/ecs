@@ -18,9 +18,8 @@ final class RemovePropertyVariableNameDescriptionFixer extends AbstractSymplifyF
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * @var string
      */
@@ -32,9 +31,8 @@ final class RemovePropertyVariableNameDescriptionFixer extends AbstractSymplifyF
     private const VAR_REGEX = '#@(?:psalm-|phpstan-)?var#';
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\Fixer\Naming\PropertyNameResolver
      */
-    private $propertyNameResolver;
+    private PropertyNameResolver $propertyNameResolver;
     public function __construct(TokenReverser $tokenReverser)
     {
         $this->tokenReverser = $tokenReverser;

@@ -51,21 +51,12 @@ final class DocLexer
     private const CATCHABLE_PATTERNS = ['[a-z_\\\\][a-z0-9_\:\\\\]*[a-z_][a-z0-9_]*', '(?:[+-]?[0-9]+(?:[\.][0-9]+)*)(?:[eE][+-]?[0-9]+)?', '"(?:""|[^"])*+"'];
     private const NON_CATCHABLE_PATTERNS = ['\s+', '\*+', '(.)'];
     /** @var array<string, self::T_*> */
-    private $noCase = ['@' => self::T_AT, ',' => self::T_COMMA, '(' => self::T_OPEN_PARENTHESIS, ')' => self::T_CLOSE_PARENTHESIS, '{' => self::T_OPEN_CURLY_BRACES, '}' => self::T_CLOSE_CURLY_BRACES, '=' => self::T_EQUALS, ':' => self::T_COLON, '-' => self::T_MINUS, '\\' => self::T_NAMESPACE_SEPARATOR];
+    private array $noCase = ['@' => self::T_AT, ',' => self::T_COMMA, '(' => self::T_OPEN_PARENTHESIS, ')' => self::T_CLOSE_PARENTHESIS, '{' => self::T_OPEN_CURLY_BRACES, '}' => self::T_CLOSE_CURLY_BRACES, '=' => self::T_EQUALS, ':' => self::T_COLON, '-' => self::T_MINUS, '\\' => self::T_NAMESPACE_SEPARATOR];
     /** @var list<Token> */
-    private $tokens = [];
-    /**
-     * @var int
-     */
-    private $position = 0;
-    /**
-     * @var int
-     */
-    private $peek = 0;
-    /**
-     * @var string|null
-     */
-    private $regex;
+    private array $tokens = [];
+    private int $position = 0;
+    private int $peek = 0;
+    private ?string $regex = null;
     public function setInput(string $input): void
     {
         $this->tokens = [];
@@ -104,7 +95,7 @@ final class DocLexer
     }
     private function scan(string $input): void
     {
-        $this->regex = $this->regex ?? \sprintf('/(%s)|%s/%s', implode(')|(', self::CATCHABLE_PATTERNS), implode('|', self::NON_CATCHABLE_PATTERNS), 'iu');
+        $this->regex ??= \sprintf('/(%s)|%s/%s', implode(')|(', self::CATCHABLE_PATTERNS), implode('|', self::NON_CATCHABLE_PATTERNS), 'iu');
         $flags = \PREG_SPLIT_NO_EMPTY | \PREG_SPLIT_DELIM_CAPTURE | \PREG_SPLIT_OFFSET_CAPTURE;
         $matches = Preg::split($this->regex, $input, -1, $flags);
         foreach ($matches as $match) {

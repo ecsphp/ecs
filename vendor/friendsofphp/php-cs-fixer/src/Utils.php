@@ -81,9 +81,7 @@ final class Utils
             }
             return $a[1] <=> $b[1];
         });
-        return \array_map(static function (array $item) {
-            return $item[0];
-        }, $sortItems);
+        return \array_map(static fn(array $item) => $item[0], $sortItems);
     }
     /**
      * Sort fixers by their priorities, and by their names if priorities are equal. That is ensuring always deterministic order of fixers.
@@ -117,9 +115,7 @@ final class Utils
         if (\strlen($wrapper) > 1) {
             throw new \InvalidArgumentException('Wrapper should be a single-char string or empty.');
         }
-        $names = \array_map(static function (string $name) use ($wrapper): string {
-            return \sprintf('%2$s%1$s%2$s', $name, $wrapper);
-        }, $names);
+        $names = \array_map(static fn(string $name): string => \sprintf('%2$s%1$s%2$s', $name, $wrapper), $names);
         $last = array_pop($names);
         if (\count($names) > 0) {
             return implode(', ', $names) . ' ' . $lastJoin . ' ' . $last;

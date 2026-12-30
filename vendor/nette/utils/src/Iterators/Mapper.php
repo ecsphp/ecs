@@ -14,9 +14,8 @@ class Mapper extends \IteratorIterator
 {
     /**
      * @readonly
-     * @var \Closure
      */
-    private $callback;
+    private \Closure $callback;
     public function __construct(\Traversable $iterator, callable $callback)
     {
         parent::__construct($iterator);

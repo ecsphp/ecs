@@ -14,29 +14,24 @@ final class TokensNewliner
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer
      */
-    private $lineLengthCloserTransformer;
+    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer $lineLengthCloserTransformer;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\TokenSkipper
      */
-    private $tokenSkipper;
+    private TokenSkipper $tokenSkipper;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer
      */
-    private $lineLengthOpenerTransformer;
+    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer $lineLengthOpenerTransformer;
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Whitespace\IndentResolver
      */
-    private $indentResolver;
+    private IndentResolver $indentResolver;
     public function __construct(\Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer $lineLengthCloserTransformer, TokenSkipper $tokenSkipper, \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer $lineLengthOpenerTransformer, WhitespacesFixerConfig $whitespacesFixerConfig, IndentResolver $indentResolver)
     {
         $this->lineLengthCloserTransformer = $lineLengthCloserTransformer;

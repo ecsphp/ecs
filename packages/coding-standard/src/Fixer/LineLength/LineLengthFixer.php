@@ -41,34 +41,28 @@ final class LineLengthFixer extends AbstractSymplifyFixer implements Configurabl
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthTransformer
      */
-    private $lineLengthTransformer;
+    private LineLengthTransformer $lineLengthTransformer;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder
      */
-    private $blockFinder;
+    private BlockFinder $blockFinder;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\FunctionCallNameMatcher
      */
-    private $functionCallNameMatcher;
+    private FunctionCallNameMatcher $functionCallNameMatcher;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\Naming\MethodNameResolver
      */
-    private $methodNameResolver;
+    private MethodNameResolver $methodNameResolver;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\HeredocAnalyzer
      */
-    private $heredocAnalyzer;
+    private HeredocAnalyzer $heredocAnalyzer;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\Fixer\Spacing\StandaloneLineConstructorParamFixer|null
      */
-    private $standaloneLineConstructorParamFixer;
+    private ?StandaloneLineConstructorParamFixer $standaloneLineConstructorParamFixer = null;
     /**
      * @api
      * @var string
@@ -92,18 +86,9 @@ final class LineLengthFixer extends AbstractSymplifyFixer implements Configurabl
      * @var int
      */
     private const DEFAULT_LINE_LENGHT = 120;
-    /**
-     * @var int
-     */
-    private $lineLength = self::DEFAULT_LINE_LENGHT;
-    /**
-     * @var bool
-     */
-    private $breakLongLines = \true;
-    /**
-     * @var bool
-     */
-    private $inlineShortLines = \true;
+    private int $lineLength = self::DEFAULT_LINE_LENGHT;
+    private bool $breakLongLines = \true;
+    private bool $inlineShortLines = \true;
     public function __construct(LineLengthTransformer $lineLengthTransformer, BlockFinder $blockFinder, FunctionCallNameMatcher $functionCallNameMatcher, MethodNameResolver $methodNameResolver, HeredocAnalyzer $heredocAnalyzer, ?StandaloneLineConstructorParamFixer $standaloneLineConstructorParamFixer = null)
     {
         $this->lineLengthTransformer = $lineLengthTransformer;

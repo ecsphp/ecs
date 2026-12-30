@@ -8,9 +8,8 @@ final class FileFilter
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\ChangedFilesDetector
      */
-    private $changedFilesDetector;
+    private ChangedFilesDetector $changedFilesDetector;
     public function __construct(ChangedFilesDetector $changedFilesDetector)
     {
         $this->changedFilesDetector = $changedFilesDetector;

@@ -12,10 +12,7 @@ use ECSPrefix202612\Entropy\Console\ValueObject\Option;
 use ECSPrefix202612\Entropy\Tests\Console\Output\CommandHelpFactory\CommandHelpFactoryTest;
 final class CommandHelpFactory
 {
-    /**
-     * @var \Entropy\Console\Mapper\CommandRunParametersMapper
-     */
-    private $commandRunParametersMapper;
+    private CommandRunParametersMapper $commandRunParametersMapper;
     public function __construct(CommandRunParametersMapper $commandRunParametersMapper)
     {
         $this->commandRunParametersMapper = $commandRunParametersMapper;

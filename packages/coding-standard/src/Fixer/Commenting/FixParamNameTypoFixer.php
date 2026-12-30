@@ -19,9 +19,8 @@ final class FixParamNameTypoFixer extends \Symplify\CodingStandard\Fixer\Comment
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\DocblockRelatedParamNamesResolver
      */
-    private $docblockRelatedParamNamesResolver;
+    private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver;
     /**
      * @var string
      */

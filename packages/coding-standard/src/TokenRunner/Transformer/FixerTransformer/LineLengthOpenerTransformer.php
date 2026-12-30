@@ -12,9 +12,8 @@ final class LineLengthOpenerTransformer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\CallAnalyzer
      */
-    private $callAnalyzer;
+    private CallAnalyzer $callAnalyzer;
     public function __construct(CallAnalyzer $callAnalyzer)
     {
         $this->callAnalyzer = $callAnalyzer;

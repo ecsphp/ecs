@@ -55,7 +55,7 @@ final class ModifierKeywordsFixer extends AbstractFixer implements ConfigurableF
     /**
      * @var list<'const'|'method'|'promoted_property'|'property'>
      */
-    private $elements = ['const', 'method', 'property'];
+    private array $elements = ['const', 'method', 'property'];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Classes, constants, properties, and methods MUST have visibility declared, and keyword modifiers MUST be in the following order:' . ' inheritance modifier (`abstract` or `final`),' . ' visibility modifier (`public`, `protected`, or `private`),' . ' set-visibility modifier (`public(set)`, `protected(set)`, or `private(set)`),' . ' scope modifier (`static`),' . ' mutation modifier (`readonly`),' . ' type declaration, name.', [new CodeSample(<<<'PHP'

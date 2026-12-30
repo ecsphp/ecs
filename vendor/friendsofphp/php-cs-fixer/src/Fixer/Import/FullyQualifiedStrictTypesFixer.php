@@ -77,7 +77,7 @@ final class FullyQualifiedStrictTypesFixer extends AbstractFixer implements Conf
      *     function?: list<non-empty-string>
      * }
      */
-    private $discoveredSymbols;
+    private ?array $discoveredSymbols;
     /**
      * @var array{
      *     constant?: array<string, non-empty-string>,
@@ -85,11 +85,11 @@ final class FullyQualifiedStrictTypesFixer extends AbstractFixer implements Conf
      *     function?: array<string, non-empty-string>
      * }
      */
-    private $symbolsForImport = [];
+    private array $symbolsForImport = [];
     /**
      * @var array<int<0, max>, array<string, true>>
      */
-    private $reservedIdentifiersByLevel;
+    private array $reservedIdentifiersByLevel;
     /**
      * @var array{
      *     constant?: array<string, string>,
@@ -97,7 +97,7 @@ final class FullyQualifiedStrictTypesFixer extends AbstractFixer implements Conf
      *     function?: array<string, string>
      * }
      */
-    private $cacheUsesLast = [];
+    private array $cacheUsesLast = [];
     /**
      * @var array{
      *     constant?: array<non-empty-lowercase-string, non-empty-string>,
@@ -105,11 +105,11 @@ final class FullyQualifiedStrictTypesFixer extends AbstractFixer implements Conf
      *     function?: array<non-empty-lowercase-string, non-empty-string>
      * }
      */
-    private $cacheUseNameByShortNameLower;
+    private array $cacheUseNameByShortNameLower;
     /** @var _Uses */
-    private $cacheUseShortNameByName;
+    private array $cacheUseShortNameByName;
     /** @var _Uses */
-    private $cacheUseShortNameByNormalizedName;
+    private array $cacheUseShortNameByNormalizedName;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Removes the leading part of fully qualified symbol references if a given symbol is imported or belongs to the current namespace.', [new CodeSample(<<<'PHP'
@@ -559,9 +559,7 @@ PHP
             return $matches[1] . $matches[2] . $matches[3] . $this->fixPhpDocType($matches[4], $uses, $namespaceName);
         }, $phpDocContent);
         if (\in_array('see', $allowedTags, \true)) {
-            $phpDocContentNew = Preg::replaceCallback('/([*{]\h*)@see(\h+)(' . self::REGEX_CLASS . ')(::(?:\$\w+|\w+\(\)))(?!(?!\})\S)/', function ($matches) use ($uses, $namespaceName) {
-                return $matches[1] . '@see' . $matches[2] . $this->fixPhpDocType($matches[3], $uses, $namespaceName) . $matches[5];
-            }, $phpDocContentNew);
+            $phpDocContentNew = Preg::replaceCallback('/([*{]\h*)@see(\h+)(' . self::REGEX_CLASS . ')(::(?:\$\w+|\w+\(\)))(?!(?!\})\S)/', fn($matches) => $matches[1] . '@see' . $matches[2] . $this->fixPhpDocType($matches[3], $uses, $namespaceName) . $matches[5], $phpDocContentNew);
         }
         if ($phpDocContentNew !== $phpDocContent) {
             $tokens[$index] = new Token([\T_DOC_COMMENT, $phpDocContentNew]);
@@ -582,9 +580,7 @@ PHP
             if (null === $shortTokens) {
                 return $type;
             }
-            $newTypeValue = implode('', \array_map(static function (Token $token) {
-                return $token->getContent();
-            }, $shortTokens));
+            $newTypeValue = implode('', \array_map(static fn(Token $token) => $token->getContent(), $shortTokens));
             return $currentTypeValue === $newTypeValue ? $type : new TypeExpression($newTypeValue, null, []);
         });
         return $typeExpression->toString();

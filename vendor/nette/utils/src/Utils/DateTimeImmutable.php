@@ -121,7 +121,7 @@ class DateTimeImmutable extends \DateTimeImmutable implements \JsonSerializable
             }
         }
         if ($relPart !== '') {
-            $timezone = $timezone ?? $result->getTimezone();
+            $timezone ??= $result->getTimezone();
             $result = $result->setTimezone(new \DateTimeZone('UTC'))->modify($relPart)->setTimezone($timezone);
             self::handleErrors($input);
         }

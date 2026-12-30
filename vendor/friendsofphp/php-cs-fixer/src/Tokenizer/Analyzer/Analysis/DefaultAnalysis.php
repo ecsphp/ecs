@@ -21,14 +21,8 @@ namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
  */
 final class DefaultAnalysis
 {
-    /**
-     * @var int
-     */
-    private $index;
-    /**
-     * @var int
-     */
-    private $colonIndex;
+    private int $index;
+    private int $colonIndex;
     public function __construct(int $index, int $colonIndex)
     {
         $this->index = $index;

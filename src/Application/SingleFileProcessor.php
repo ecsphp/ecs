@@ -12,19 +12,16 @@ final class SingleFileProcessor
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
      */
-    private $skipper;
+    private Skipper $skipper;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\ChangedFilesDetector
      */
-    private $changedFilesDetector;
+    private ChangedFilesDetector $changedFilesDetector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Application\FileProcessorCollector
      */
-    private $fileProcessorCollector;
+    private \Symplify\EasyCodingStandard\Application\FileProcessorCollector $fileProcessorCollector;
     public function __construct(Skipper $skipper, ChangedFilesDetector $changedFilesDetector, \Symplify\EasyCodingStandard\Application\FileProcessorCollector $fileProcessorCollector)
     {
         $this->skipper = $skipper;

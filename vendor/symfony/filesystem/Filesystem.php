@@ -20,10 +20,7 @@ use ECSPrefix202612\Symfony\Component\Filesystem\Exception\IOException;
  */
 class Filesystem
 {
-    /**
-     * @var string|null
-     */
-    private static $lastError;
+    private static ?string $lastError = null;
     /**
      * Copies a file.
      *
@@ -426,9 +423,7 @@ class Filesystem
             $endPath = str_replace('\\', '/', $endPath);
             $startPath = str_replace('\\', '/', $startPath);
         }
-        $splitDriveLetter = static function ($path) {
-            return \strlen($path) > 2 && ':' === $path[1] && '/' === $path[2] && ctype_alpha($path[0]) ? [(string) substr($path, 2), strtoupper($path[0])] : [$path, null];
-        };
+        $splitDriveLetter = static fn($path) => \strlen($path) > 2 && ':' === $path[1] && '/' === $path[2] && ctype_alpha($path[0]) ? [(string) substr($path, 2), strtoupper($path[0])] : [$path, null];
         $splitPath = static function ($path) {
             $result = [];
             foreach (explode('/', trim($path, '/')) as $segment) {
@@ -521,9 +516,7 @@ class Filesystem
             $flags = $followSymlinks ? \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS : \FilesystemIterator::SKIP_DOTS;
             $directory = new \RecursiveDirectoryIterator($originDir, $flags);
             if (\false !== ($targetPath = realpath($targetDir)) && \false !== ($originPath = realpath($originDir)) && Path::isBasePath($originPath, $targetPath)) {
-                $directory = new \RecursiveCallbackFilterIterator($directory, static function (\SplFileInfo $file) use ($targetPath) {
-                    return $file->getRealPath() !== $targetPath;
-                });
+                $directory = new \RecursiveCallbackFilterIterator($directory, static fn(\SplFileInfo $file) => $file->getRealPath() !== $targetPath);
             }
             $iterator = new \RecursiveIteratorIterator($directory, \RecursiveIteratorIterator::SELF_FIRST);
         }

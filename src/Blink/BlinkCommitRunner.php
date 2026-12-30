@@ -16,14 +16,12 @@ final class BlinkCommitRunner
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkRunner
      */
-    private $blinkRunner;
+    private \Symplify\EasyCodingStandard\Blink\BlinkRunner $blinkRunner;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     public function __construct(\Symplify\EasyCodingStandard\Blink\BlinkRunner $blinkRunner, EasyCodingStandardStyle $easyCodingStandardStyle)
     {
         $this->blinkRunner = $blinkRunner;
@@ -72,9 +70,7 @@ final class BlinkCommitRunner
     private function hasChanges(): bool
     {
         exec('git status --porcelain --untracked-files=all 2>/dev/null', $statusLines, $exitCode);
-        return $exitCode === 0 && array_filter($statusLines, static function (string $line): bool {
-            return $line !== '';
-        }) !== [];
+        return $exitCode === 0 && array_filter($statusLines, static fn(string $line): bool => $line !== '') !== [];
     }
     private function commit(string $message): void
     {

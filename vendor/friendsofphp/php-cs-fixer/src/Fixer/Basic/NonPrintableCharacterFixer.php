@@ -51,7 +51,7 @@ final class NonPrintableCharacterFixer extends AbstractFixer implements Configur
     /**
      * @var array<string, array{string, string}>
      */
-    private $symbolsReplace;
+    private array $symbolsReplace;
     public function __construct()
     {
         parent::__construct();

@@ -13,9 +13,8 @@ final class FirstLineLengthResolver
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\ValueObjectFactory\LineLengthAndPositionFactory
      */
-    private $lineLengthAndPositionFactory;
+    private LineLengthAndPositionFactory $lineLengthAndPositionFactory;
     public function __construct(LineLengthAndPositionFactory $lineLengthAndPositionFactory)
     {
         $this->lineLengthAndPositionFactory = $lineLengthAndPositionFactory;

@@ -32,14 +32,12 @@ final class TokensAnalyzer
 {
     /**
      * Tokens collection instance.
-     * @var \PhpCsFixer\Tokenizer\Tokens
      */
-    private $tokens;
+    private \PhpCsFixer\Tokenizer\Tokens $tokens;
     /**
      * @readonly
-     * @var \PhpCsFixer\Tokenizer\Analyzer\GotoLabelAnalyzer
      */
-    private $gotoLabelAnalyzer;
+    private GotoLabelAnalyzer $gotoLabelAnalyzer;
     public function __construct(\PhpCsFixer\Tokenizer\Tokens $tokens)
     {
         $this->tokens = $tokens;

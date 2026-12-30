@@ -20,22 +20,10 @@ use ECSPrefix202612\Symfony\Component\Process\Exception\RuntimeException;
  */
 class InputStream implements \IteratorAggregate
 {
-    /**
-     * @var \Closure|null
-     */
-    private $onEmpty;
-    /**
-     * @var mixed[]
-     */
-    private $input = [];
-    /**
-     * @var bool
-     */
-    private $open = \true;
-    /**
-     * @var bool
-     */
-    private $read = \false;
+    private ?\Closure $onEmpty = null;
+    private array $input = [];
+    private bool $open = \true;
+    private bool $read = \false;
     /**
      * Sets a callback that is called when the write buffer becomes empty.
      */
@@ -86,9 +74,7 @@ class InputStream implements \IteratorAggregate
             $current = array_shift($this->input);
             if ($current instanceof \Iterator) {
                 // Check for emptiness in a wrapping generator, because foreach would rewind generators and yield from doesn't
-                $current = (static function () use ($current) {
-                    return yield from $current;
-                })();
+                $current = (static fn() => yield from $current)();
                 if ($current->valid()) {
                     yield from $current;
                 } elseif ($this->open && !$this->input) {

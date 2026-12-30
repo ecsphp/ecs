@@ -21,19 +21,16 @@ final class ArrayListItemNewlineFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Arrays\ArrayItemNewliner
      */
-    private $arrayItemNewliner;
+    private ArrayItemNewliner $arrayItemNewliner;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\ArrayAnalyzer
      */
-    private $arrayAnalyzer;
+    private ArrayAnalyzer $arrayAnalyzer;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\ArrayBlockInfoFinder
      */
-    private $arrayBlockInfoFinder;
+    private ArrayBlockInfoFinder $arrayBlockInfoFinder;
     /**
      * @var string
      */

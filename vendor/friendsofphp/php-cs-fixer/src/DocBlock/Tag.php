@@ -29,14 +29,12 @@ final class Tag
     public const PSR_STANDARD_TAGS = ['api', 'author', 'category', 'copyright', 'deprecated', 'example', 'global', 'internal', 'license', 'link', 'method', 'package', 'param', 'property', 'property-read', 'property-write', 'return', 'see', 'since', 'subpackage', 'throws', 'todo', 'uses', 'var', 'version'];
     /**
      * The line containing the tag.
-     * @var \PhpCsFixer\DocBlock\Line
      */
-    private $line;
+    private \PhpCsFixer\DocBlock\Line $line;
     /**
      * The cached tag name.
-     * @var string|null
      */
-    private $name;
+    private ?string $name = null;
     /**
      * Create a new tag instance.
      */

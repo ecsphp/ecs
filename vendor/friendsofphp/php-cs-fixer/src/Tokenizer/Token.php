@@ -34,19 +34,16 @@ final class Token
 {
     /**
      * Content of token prototype.
-     * @var string
      */
-    private $content;
+    private string $content;
     /**
      * ID of token prototype, if available.
-     * @var int|null
      */
-    private $id;
+    private ?int $id;
     /**
      * If token prototype is an array.
-     * @var bool
      */
-    private $isArray;
+    private bool $isArray;
     /**
      * @param _PhpTokenPrototype $token token prototype
      */
@@ -397,9 +394,9 @@ final class Token
     public function toJson(): string
     {
         try {
-            return json_encode($this->toArray(), \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
+            return json_encode($this->toArray(), \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
         } catch (\JsonException $e) {
-            return json_encode(['errorDescription' => 'Cannot encode Tokens to JSON.', 'rawErrorMessage' => $e->getMessage()], \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
+            return json_encode(['errorDescription' => 'Cannot encode Tokens to JSON.', 'rawErrorMessage' => $e->getMessage()], \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
         }
     }
     /**

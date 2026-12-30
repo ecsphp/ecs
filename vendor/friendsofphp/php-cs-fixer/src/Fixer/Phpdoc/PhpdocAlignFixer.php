@@ -68,18 +68,9 @@ final class PhpdocAlignFixer extends AbstractFixer implements ConfigurableFixerI
     private const TAGS_WITH_METHOD_SIGNATURE = ['method', 'phpstan-method', 'psalm-method'];
     private const DEFAULT_SPACING = 1;
     private const DEFAULT_SPACING_KEY = '_default';
-    /**
-     * @var string
-     */
-    private $regex;
-    /**
-     * @var string
-     */
-    private $regexCommentLine;
-    /**
-     * @var string
-     */
-    private $align;
+    private string $regex;
+    private string $regexCommentLine;
+    private string $align;
     /**
      * same spacing for all or specific for different tags.
      *
@@ -301,7 +292,7 @@ EOF;
             if (isset($matches['hint'])) {
                 $matches['hint'] = trim($matches['hint']);
             }
-            $matches['static'] = $matches['static'] ?? '';
+            $matches['static'] ??= '';
             return $matches;
         }
         if ($matchCommentOnly && Preg::match($this->regexCommentLine, $line, $matches)) {

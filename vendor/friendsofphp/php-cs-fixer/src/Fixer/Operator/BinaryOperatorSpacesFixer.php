@@ -102,28 +102,23 @@ final class BinaryOperatorSpacesFixer extends AbstractFixer implements Configura
      * Keep track of the deepest level ever achieved while
      * parsing the code. Used later to replace alignment
      * placeholders with spaces.
-     * @var int
      */
-    private $deepestLevel;
+    private int $deepestLevel;
     /**
      * Level counter of the current nest level.
      * So one level alignments are not mixed with
      * other level ones.
-     * @var int
      */
-    private $currentLevel;
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private int $currentLevel;
+    private TokensAnalyzer $tokensAnalyzer;
     /**
      * @var array<string, string>
      */
-    private $alignOperatorTokens = [];
+    private array $alignOperatorTokens = [];
     /**
      * @var array<string, string>
      */
-    private $operators = [];
+    private array $operators = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Binary operators should be surrounded by space as configured.', [new CodeSample(<<<'PHP'
@@ -283,9 +278,7 @@ PHP
                     throw new InvalidOptionsException(\sprintf('Unexpected "operators" key, expected any of %s, got "%s".', Utils::naturalLanguageJoin(self::SUPPORTED_OPERATORS), \gettype($operator) . '#' . $operator));
                 }
                 if (!\in_array($value, self::ALLOWED_VALUES, \true)) {
-                    throw new InvalidOptionsException(\sprintf('Unexpected value for operator "%s", expected any of %s, got "%s".', $operator, Utils::naturalLanguageJoin(\array_map(static function ($value): string {
-                        return Utils::toString($value);
-                    }, self::ALLOWED_VALUES)), \is_object($value) ? \get_class($value) : (null === $value ? 'null' : \gettype($value) . '#' . $value)));
+                    throw new InvalidOptionsException(\sprintf('Unexpected value for operator "%s", expected any of %s, got "%s".', $operator, Utils::naturalLanguageJoin(\array_map(static fn($value): string => Utils::toString($value), self::ALLOWED_VALUES)), \is_object($value) ? \get_class($value) : (null === $value ? 'null' : \gettype($value) . '#' . $value)));
                 }
             }
             return \true;

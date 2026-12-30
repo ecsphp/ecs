@@ -21,14 +21,8 @@ namespace PhpCsFixer\FixerDefinition;
  */
 final class VersionSpecificCodeSample implements \PhpCsFixer\FixerDefinition\VersionSpecificCodeSampleInterface
 {
-    /**
-     * @var \PhpCsFixer\FixerDefinition\CodeSampleInterface
-     */
-    private $codeSample;
-    /**
-     * @var \PhpCsFixer\FixerDefinition\VersionSpecificationInterface
-     */
-    private $versionSpecification;
+    private \PhpCsFixer\FixerDefinition\CodeSampleInterface $codeSample;
+    private \PhpCsFixer\FixerDefinition\VersionSpecificationInterface $versionSpecification;
     /**
      * @param null|array<string, mixed> $configuration
      */

@@ -16,14 +16,12 @@ final class FileCacheStorage
 {
     /**
      * @readonly
-     * @var string
      */
-    private $directory;
+    private string $directory;
     /**
      * @readonly
-     * @var \Symfony\Component\Filesystem\Filesystem
      */
-    private $fileSystem;
+    private Filesystem $fileSystem;
     public function __construct(string $directory, Filesystem $fileSystem)
     {
         $this->directory = $directory;

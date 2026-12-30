@@ -72,7 +72,7 @@ final class ClassAttributesSeparationFixer extends AbstractFixer implements Conf
     /**
      * @var array<string, string>
      */
-    private $classElementTypes = [];
+    private array $classElementTypes = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Class, trait and interface elements must be separated with one or none blank line.', [new CodeSample(<<<'PHP'

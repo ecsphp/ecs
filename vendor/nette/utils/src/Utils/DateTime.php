@@ -121,7 +121,7 @@ class DateTime extends \DateTime implements \JsonSerializable
             parent::modify($absPart) && $this->handleErrors($datetime);
         }
         if ($relPart) {
-            $timezone = $timezone ?? $this->getTimezone();
+            $timezone ??= $this->getTimezone();
             $this->setTimezone(new \DateTimeZone('UTC'));
             parent::modify($relPart) && $this->handleErrors($datetime);
             $this->setTimezone($timezone);

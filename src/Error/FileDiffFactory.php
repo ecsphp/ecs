@@ -12,9 +12,8 @@ final class FileDiffFactory
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Formatter\ColorConsoleDiffFormatter
      */
-    private $colorConsoleDiffFormatter;
+    private ColorConsoleDiffFormatter $colorConsoleDiffFormatter;
     public function __construct(ColorConsoleDiffFormatter $colorConsoleDiffFormatter)
     {
         $this->colorConsoleDiffFormatter = $colorConsoleDiffFormatter;

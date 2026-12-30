@@ -23,34 +23,28 @@ final class NamespaceAnalysis
 {
     /**
      * The fully qualified namespace name.
-     * @var string
      */
-    private $fullName;
+    private string $fullName;
     /**
      * The short version of the namespace.
-     * @var string
      */
-    private $shortName;
+    private string $shortName;
     /**
      * The start index of the namespace declaration in the analysed Tokens.
-     * @var int
      */
-    private $startIndex;
+    private int $startIndex;
     /**
      * The end index of the namespace declaration in the analysed Tokens.
-     * @var int
      */
-    private $endIndex;
+    private int $endIndex;
     /**
      * The start index of the scope of the namespace in the analysed Tokens.
-     * @var int
      */
-    private $scopeStartIndex;
+    private int $scopeStartIndex;
     /**
      * The end index of the scope of the namespace in the analysed Tokens.
-     * @var int
      */
-    private $scopeEndIndex;
+    private int $scopeEndIndex;
     /**
      * @internal
      */

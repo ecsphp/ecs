@@ -24,34 +24,13 @@ final class ProgressBar
     private const ASCII_REMAINING_CHAR = '-';
     // in non-interactive output (CI) print a line only every N percent, to avoid spamming the log
     private const CI_PERCENT_STEP = 20;
-    /**
-     * @var int
-     */
-    private $current = 0;
-    /**
-     * @var int
-     */
-    private $maxSteps = 0;
-    /**
-     * @var bool
-     */
-    private $isSilent;
-    /**
-     * @var bool
-     */
-    private $isDecorated;
-    /**
-     * @var int
-     */
-    private $lastPrintedPercent = -self::CI_PERCENT_STEP;
-    /**
-     * @var string
-     */
-    private $completeChar;
-    /**
-     * @var string
-     */
-    private $remainingChar;
+    private int $current = 0;
+    private int $maxSteps = 0;
+    private bool $isSilent;
+    private bool $isDecorated;
+    private int $lastPrintedPercent = -self::CI_PERCENT_STEP;
+    private string $completeChar;
+    private string $remainingChar;
     public function __construct()
     {
         $isUnicodeSupported = \DIRECTORY_SEPARATOR !== '\\' || getenv('TERM_PROGRAM') === 'Hyper';

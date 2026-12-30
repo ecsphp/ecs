@@ -12,24 +12,20 @@ final class EasyCodingStandardStyle
 {
     /**
      * @readonly
-     * @var \Entropy\Console\Output\OutputPrinter
      */
-    private $outputPrinter;
+    private OutputPrinter $outputPrinter;
     /**
      * @readonly
-     * @var \Entropy\Console\Output\ProgressBar
      */
-    private $progressBar;
+    private ProgressBar $progressBar;
     /**
      * @readonly
-     * @var \Entropy\Console\Output\OutputColorizer
      */
-    private $outputColorizer;
+    private OutputColorizer $outputColorizer;
     /**
      * @readonly
-     * @var bool
      */
-    private $isDebug = \false;
+    private bool $isDebug = \false;
     /**
      * To fit in Linux/Windows terminal windows to prevent overflow.
      * @var int
@@ -118,9 +114,7 @@ final class EasyCodingStandardStyle
         $text = (string) preg_replace('#<comment>(.*?)</comment>#su', '<fg=yellow>$1</>', $text);
         $text = (string) preg_replace('#<info>(.*?)</info>#su', '<fg=green>$1</>', $text);
         // grey is not handled by OutputColorizer::colorize(), apply it directly
-        $text = (string) preg_replace_callback('#<fg=grey>(.*?)</>#su', function (array $matches): string {
-            return $this->outputColorizer->color($matches[1], Color::GREY);
-        }, $text);
+        $text = (string) preg_replace_callback('#<fg=grey>(.*?)</>#su', fn(array $matches): string => $this->outputColorizer->color($matches[1], Color::GREY), $text);
         // normalize explicit closing tags (e.g. </fg=green>) to the generic closing tag
         return (string) preg_replace('#</fg=[a-z]+>#', '</>', $text);
     }

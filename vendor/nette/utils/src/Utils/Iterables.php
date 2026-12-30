@@ -183,9 +183,8 @@ final class Iterables
         {
             /**
              * @readonly
-             * @var \Closure
              */
-            private $factory;
+            private \Closure $factory;
             public function __construct(\Closure $factory)
             {
                 /** @var \Closure(): iterable<mixed, mixed> */
@@ -211,13 +210,9 @@ final class Iterables
         {
             /**
              * @readonly
-             * @var \Iterator
              */
-            private $iterator;
-            /**
-             * @var mixed[]
-             */
-            private $cache = [];
+            private \Iterator $iterator;
+            private array $cache = [];
             public function __construct(\Iterator $iterator, array $cache = [])
             {
                 $this->iterator = $iterator;

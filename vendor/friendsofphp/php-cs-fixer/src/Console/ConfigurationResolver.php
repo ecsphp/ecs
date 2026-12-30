@@ -93,117 +93,50 @@ final class ConfigurationResolver
     public const BOOL_VALUES = [self::BOOL_YES, self::BOOL_NO];
     /**
      * @TODO v4: this is no longer needed due to `MARKER-multi-paths-vs-only-cwd-config`
-     * @var string|null
      */
-    private $deprecatedNestedConfigDir;
-    /**
-     * @var bool|null
-     */
-    private $allowRisky;
-    /**
-     * @var \PhpCsFixer\ConfigInterface|null
-     */
-    private $config;
-    /**
-     * @var string|null
-     */
-    private $configFile;
-    /**
-     * @var string
-     */
-    private $cwd;
-    /**
-     * @var \PhpCsFixer\ConfigInterface
-     */
-    private $defaultConfig;
-    /**
-     * @var \PhpCsFixer\Console\Report\FixReport\ReporterInterface|null
-     */
-    private $reporter;
-    /**
-     * @var bool|null
-     */
-    private $isStdIn;
-    /**
-     * @var bool|null
-     */
-    private $isDryRun;
+    private ?string $deprecatedNestedConfigDir = null;
+    private ?bool $allowRisky = null;
+    private ?ConfigInterface $config = null;
+    private ?string $configFile = null;
+    private string $cwd;
+    private ConfigInterface $defaultConfig;
+    private ?ReporterInterface $reporter = null;
+    private ?bool $isStdIn = null;
+    private ?bool $isDryRun = null;
     /**
      * @var null|list<FixerInterface>
      */
-    private $fixers;
-    /**
-     * @var bool|null
-     */
-    private $configFinderIsOverridden;
-    /**
-     * @var bool|null
-     */
-    private $configRulesAreOverridden;
-    /**
-     * @var \PhpCsFixer\ToolInfoInterface
-     */
-    private $toolInfo;
+    private ?array $fixers = null;
+    private ?bool $configFinderIsOverridden = null;
+    private ?bool $configRulesAreOverridden = null;
+    private ToolInfoInterface $toolInfo;
     /**
      * @var _Options
      */
-    private $options = ['allow-risky' => null, 'cache-file' => null, 'config' => null, 'diff' => null, 'dry-run' => null, 'format' => null, 'path' => [], 'path-mode' => self::PATH_MODE_OVERRIDE, 'rules' => null, 'sequential' => null, 'show-progress' => null, 'stop-on-violation' => null, 'using-cache' => null, 'allow-unsupported-php-version' => null, 'verbosity' => null];
-    /**
-     * @var string|null
-     */
-    private $cacheFile;
-    /**
-     * @var \PhpCsFixer\Cache\CacheManagerInterface|null
-     */
-    private $cacheManager;
-    /**
-     * @var \PhpCsFixer\Differ\DifferInterface|null
-     */
-    private $differ;
-    /**
-     * @var \PhpCsFixer\Cache\Directory|null
-     */
-    private $directory;
+    private array $options = ['allow-risky' => null, 'cache-file' => null, 'config' => null, 'diff' => null, 'dry-run' => null, 'format' => null, 'path' => [], 'path-mode' => self::PATH_MODE_OVERRIDE, 'rules' => null, 'sequential' => null, 'show-progress' => null, 'stop-on-violation' => null, 'using-cache' => null, 'allow-unsupported-php-version' => null, 'verbosity' => null];
+    private ?string $cacheFile = null;
+    private ?CacheManagerInterface $cacheManager = null;
+    private ?DifferInterface $differ = null;
+    private ?Directory $directory = null;
     /**
      * @var null|iterable<\SplFileInfo>
      */
-    private $finder;
-    /**
-     * @var string|null
-     */
-    private $format;
-    /**
-     * @var \PhpCsFixer\Linter\Linter|null
-     */
-    private $linter;
+    private ?iterable $finder = null;
+    private ?string $format = null;
+    private ?Linter $linter = null;
     /**
      * @var null|list<string>
      */
-    private $path;
+    private ?array $path = null;
     /**
      * @var null|ProgressOutputType::*
      */
     private $progress;
-    /**
-     * @var \PhpCsFixer\RuleSet\RuleSet|null
-     */
-    private $ruleSet;
-    /**
-     * @var bool|null
-     */
-    private $usingCache;
-    /**
-     * @var bool|null
-     */
-    private $isUnsupportedPhpVersionAllowed;
-    /**
-     * @var \PhpCsFixer\Config\RuleCustomisationPolicyInterface|null
-     */
-    private $ruleCustomisationPolicy;
-    /**
-     * @var \PhpCsFixer\FixerFactory|null
-     */
-    private $fixerFactory;
+    private ?RuleSet $ruleSet = null;
+    private ?bool $usingCache = null;
+    private ?bool $isUnsupportedPhpVersionAllowed = null;
+    private ?RuleCustomisationPolicyInterface $ruleCustomisationPolicy = null;
+    private ?FixerFactory $fixerFactory = null;
     /**
      * @param array<string, mixed> $options
      */
@@ -309,11 +242,7 @@ final class ConfigurationResolver
         if (null === $this->fixers) {
             $this->fixers = $this->createFixerFactory()->useRuleSet($this->getRuleSet())->setWhitespacesConfig(new WhitespacesFixerConfig($this->config->getIndent(), $this->config->getLineEnding()))->getFixers();
             if (\false === $this->getRiskyAllowed()) {
-                $riskyFixers = \array_map(static function (FixerInterface $fixer): string {
-                    return $fixer->getName();
-                }, array_values(array_filter($this->fixers, static function (FixerInterface $fixer): bool {
-                    return $fixer->isRisky();
-                })));
+                $riskyFixers = \array_map(static fn(FixerInterface $fixer): string => $fixer->getName(), array_values(array_filter($this->fixers, static fn(FixerInterface $fixer): bool => $fixer->isRisky())));
                 if (\count($riskyFixers) > 0) {
                     throw new InvalidConfigurationException(\sprintf('The rules contain risky fixers (%s), but they are not allowed to run. Perhaps you forget to use --allow-risky=yes option?', Utils::naturalLanguageJoin($riskyFixers)));
                 }
@@ -445,7 +374,7 @@ final class ConfigurationResolver
             if ($config instanceof RuleCustomisationPolicyAwareConfigInterface) {
                 $this->ruleCustomisationPolicy = $config->getRuleCustomisationPolicy();
             }
-            $this->ruleCustomisationPolicy = $this->ruleCustomisationPolicy ?? new NullRuleCustomisationPolicy();
+            $this->ruleCustomisationPolicy ??= new NullRuleCustomisationPolicy();
         }
         return $this->ruleCustomisationPolicy;
     }
@@ -614,7 +543,7 @@ final class ConfigurationResolver
         }
         if (strncmp($rules, '{', strlen('{')) === 0) {
             try {
-                return json_decode($rules, \true, 512, 0);
+                return json_decode($rules, \true, 512, \JSON_THROW_ON_ERROR);
             } catch (\JsonException $e) {
                 throw new InvalidConfigurationException(\sprintf('Invalid JSON rules input: "%s".', $e->getMessage()));
             }
@@ -656,9 +585,7 @@ final class ConfigurationResolver
         $ruleSet = new RuleSet($ruleSet);
         $configuredFixers = array_keys($ruleSet->getRules());
         $fixers = $this->createFixerFactory()->getFixers();
-        $availableFixers = \array_map(static function (FixerInterface $fixer): string {
-            return $fixer->getName();
-        }, $fixers);
+        $availableFixers = \array_map(static fn(FixerInterface $fixer): string => $fixer->getName(), $fixers);
         $unknownFixers = array_diff($configuredFixers, $availableFixers);
         if (\count($unknownFixers) > 0) {
             /**
@@ -711,9 +638,7 @@ final class ConfigurationResolver
         }
         $isIntersectionPathMode = self::PATH_MODE_INTERSECTION === $this->options['path-mode'];
         $paths = \array_map(
-            static function (string $path): string {
-                return realpath($path);
-            },
+            static fn(string $path): string => realpath($path),
             // @phpstan-ignore return.type
             $this->getPath()
         );

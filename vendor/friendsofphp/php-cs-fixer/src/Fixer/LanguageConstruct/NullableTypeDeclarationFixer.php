@@ -51,10 +51,7 @@ final class NullableTypeDeclarationFixer extends AbstractFixer implements Config
     private const OPTION_SYNTAX_UNION = 'union';
     private const OPTION_SYNTAX_QUESTION_MARK = 'question_mark';
     private const PROPERTY_MODIFIERS = [\T_PRIVATE, \T_PROTECTED, \T_PUBLIC, \T_STATIC, \T_ABSTRACT, \T_FINAL, \T_VAR, FCT::T_READONLY, FCT::T_PRIVATE_SET, FCT::T_PROTECTED_SET, FCT::T_PUBLIC_SET];
-    /**
-     * @var int
-     */
-    private $candidateTokenKind;
+    private int $candidateTokenKind;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Nullable single type declaration should be standardised using configured syntax.', [new VersionSpecificCodeSample(<<<'PHP'
@@ -137,11 +134,7 @@ PHP
     private function getElements(Tokens $tokens): array
     {
         $tokensAnalyzer = new TokensAnalyzer($tokens);
-        $elements = \array_map(static function (array $element): string {
-            return 'method' === $element['type'] ? 'function' : $element['type'];
-        }, array_filter($tokensAnalyzer->getClassyElements(), static function (array $element): bool {
-            return \in_array($element['type'], ['method', 'property'], \true);
-        }));
+        $elements = \array_map(static fn(array $element): string => 'method' === $element['type'] ? 'function' : $element['type'], array_filter($tokensAnalyzer->getClassyElements(), static fn(array $element): bool => \in_array($element['type'], ['method', 'property'], \true)));
         foreach ($tokens as $index => $token) {
             if ($token->isGivenKind(\T_FN) || $token->isGivenKind(\T_FUNCTION) && !isset($elements[$index])) {
                 $elements[$index] = 'function';

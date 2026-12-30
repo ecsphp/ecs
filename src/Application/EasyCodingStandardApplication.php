@@ -26,54 +26,44 @@ final class EasyCodingStandardApplication
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Finder\SourceFinder
      */
-    private $sourceFinder;
+    private SourceFinder $sourceFinder;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\ChangedFilesDetector
      */
-    private $changedFilesDetector;
+    private ChangedFilesDetector $changedFilesDetector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FileSystem\FileFilter
      */
-    private $fileFilter;
+    private FileFilter $fileFilter;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FileSystem\GitDirtyFilesResolver
      */
-    private $gitDirtyFilesResolver;
+    private GitDirtyFilesResolver $gitDirtyFilesResolver;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Application\SingleFileProcessor
      */
-    private $singleFileProcessor;
+    private \Symplify\EasyCodingStandard\Application\SingleFileProcessor $singleFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Parallel\ScheduleFactory
      */
-    private $scheduleFactory;
+    private ScheduleFactory $scheduleFactory;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Parallel\Application\ParallelFileProcessor
      */
-    private $parallelFileProcessor;
+    private ParallelFileProcessor $parallelFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Parallel\CpuCoreCountProvider
      */
-    private $cpuCoreCountProvider;
+    private CpuCoreCountProvider $cpuCoreCountProvider;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Utils\ParametersMerger
      */
-    private $parametersMerger;
+    private ParametersMerger $parametersMerger;
     /**
      * @var string
      */

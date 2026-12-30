@@ -26,9 +26,8 @@ final class StandaloneLineRequiredParamFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\ParamNewliner
      */
-    private $paramNewliner;
+    private ParamNewliner $paramNewliner;
     /**
      * @var string
      */

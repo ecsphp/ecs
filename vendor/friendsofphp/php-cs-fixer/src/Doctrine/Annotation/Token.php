@@ -21,18 +21,9 @@ namespace PhpCsFixer\Doctrine\Annotation;
  */
 final class Token
 {
-    /**
-     * @var int
-     */
-    private $type;
-    /**
-     * @var string
-     */
-    private $content;
-    /**
-     * @var int
-     */
-    private $position;
+    private int $type;
+    private string $content;
+    private int $position;
     /**
      * @param int    $type    The type
      * @param string $content The content

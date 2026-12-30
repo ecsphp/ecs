@@ -94,38 +94,37 @@ class Tokens extends \SplFixedArray
      *
      * @var array<non-empty-string, self>
      */
-    private static $cache = [];
+    private static array $cache = [];
     /**
      * Cache of block starts. Any change in collection will invalidate it.
      *
      * @var array<int, int>
      */
-    private $blockStartCache = [];
+    private array $blockStartCache = [];
     /**
      * Cache of block ends. Any change in collection will invalidate it.
      *
      * @var array<int, int>
      */
-    private $blockEndCache = [];
+    private array $blockEndCache = [];
     /**
      * An hash of the code string.
      *
      * @var ?non-empty-string
      */
-    private $codeHash;
+    private ?string $codeHash = null;
     /**
      * An hash of the collection items.
      *
      * @var ?non-empty-string
      */
-    private $collectionHash;
+    private ?string $collectionHash = null;
     /**
      * Flag is collection was changed.
      *
      * It doesn't know about change of collection's items. To check it run `isChanged` method.
-     * @var bool
      */
-    private $changed = \false;
+    private bool $changed = \false;
     /**
      * Set of found token kinds.
      *
@@ -135,11 +134,11 @@ class Tokens extends \SplFixedArray
      *
      * @var array<_PhpTokenKind, int<0, max>>
      */
-    private $foundTokenKinds = [];
+    private array $foundTokenKinds = [];
     /**
      * @var null|list<NamespaceAnalysis>
      */
-    private $namespaceDeclarations;
+    private ?array $namespaceDeclarations = null;
     /**
      * Clone tokens collection.
      */
@@ -456,9 +455,7 @@ class Tokens extends \SplFixedArray
         foreach ($possibleKinds as $kind) {
             $elements[$kind] = [];
         }
-        $possibleKinds = array_values(array_filter($possibleKinds, function ($kind): bool {
-            return $this->isTokenKindFound($kind);
-        }));
+        $possibleKinds = array_values(array_filter($possibleKinds, fn($kind): bool => $this->isTokenKindFound($kind)));
         if (\count($possibleKinds) > 0) {
             for ($i = $start; $i < $end; ++$i) {
                 $token = $this[$i];
@@ -512,9 +509,7 @@ class Tokens extends \SplFixedArray
     public function getCollectionHash(): string
     {
         if (null === $this->collectionHash) {
-            $this->collectionHash = self::calculateHash($this->getCodeHash() . '#' . \count($this) . '#' . implode('', \array_map(static function (?\PhpCsFixer\Tokenizer\Token $token): ?int {
-                return null !== $token ? $token->getId() : null;
-            }, $this->toArray())));
+            $this->collectionHash = self::calculateHash($this->getCodeHash() . '#' . \count($this) . '#' . implode('', \array_map(static fn(?\PhpCsFixer\Tokenizer\Token $token): ?int => null !== $token ? $token->getId() : null, $this->toArray())));
         }
         return $this->collectionHash;
     }
@@ -596,9 +591,7 @@ class Tokens extends \SplFixedArray
      */
     public function getTokenOfKindSibling(int $index, int $direction, array $tokens = [], bool $caseSensitive = \true): ?int
     {
-        $tokens = array_values(array_filter($tokens, function ($token): bool {
-            return $this->isTokenKindFound($this->extractTokenKind($token));
-        }));
+        $tokens = array_values(array_filter($tokens, fn($token): bool => $this->isTokenKindFound($this->extractTokenKind($token))));
         if (0 === \count($tokens)) {
             return null;
         }
@@ -621,9 +614,7 @@ class Tokens extends \SplFixedArray
      */
     public function getTokenNotOfKindSibling(int $index, int $direction, array $tokens = []): ?int
     {
-        return $this->getTokenNotOfKind($index, $direction, function (int $a) use ($tokens): bool {
-            return $this[$a]->equalsAny($tokens);
-        });
+        return $this->getTokenNotOfKind($index, $direction, fn(int $a): bool => $this[$a]->equalsAny($tokens));
     }
     /**
      * Get index for closest sibling token not of given kind.
@@ -634,9 +625,7 @@ class Tokens extends \SplFixedArray
      */
     public function getTokenNotOfKindsSibling(int $index, int $direction, array $kinds = []): ?int
     {
-        return $this->getTokenNotOfKind($index, $direction, function (int $index) use ($kinds): bool {
-            return $this[$index]->isGivenKind($kinds);
-        });
+        return $this->getTokenNotOfKind($index, $direction, fn(int $index): bool => $this[$index]->isGivenKind($kinds));
     }
     /**
      * Get index for closest sibling token that is not a whitespace, comment or attribute.
@@ -731,10 +720,9 @@ class Tokens extends \SplFixedArray
                 return null;
             }
         }
-        reset($sequence);
         // remove the first token from the sequence, so we can freely iterate through the sequence after a match to
         // the first one is found
-        $firstKey = key($sequence);
+        $firstKey = array_key_first($sequence);
         $firstCs = self::isKeyCaseSensitive($caseSensitive, $firstKey);
         $firstToken = $sequence[$firstKey];
         unset($sequence[$firstKey]);
@@ -819,8 +807,7 @@ class Tokens extends \SplFixedArray
         $oldSize = \count($this);
         $this->updateSizeByIncreasingToNewSize($oldSize + $itemsCount);
         krsort($slices);
-        reset($slices);
-        $farthestSliceIndex = key($slices);
+        $farthestSliceIndex = array_key_first($slices);
         // We check only the farthest index, if it's within the size of collection, other indices will be valid too.
         if (!\is_int($farthestSliceIndex) || $farthestSliceIndex > $oldSize) {
             throw new \OutOfBoundsException(\sprintf('Cannot insert index "%s" outside of collection.', $farthestSliceIndex));
@@ -966,7 +953,7 @@ class Tokens extends \SplFixedArray
             $this->rewind();
             // @phpstan-ignore method.notFound
         }
-        return json_encode($output, \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
+        return json_encode($output, \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT | \JSON_NUMERIC_CHECK);
     }
     /**
      * Check if all token kinds given as argument are found.
@@ -1272,7 +1259,7 @@ class Tokens extends \SplFixedArray
     {
         // inlined extractTokenKind() call on the hot path
         $tokenKind = $token->isArray() ? $token->getId() : $token->getContent();
-        $this->foundTokenKinds[$tokenKind] = $this->foundTokenKinds[$tokenKind] ?? 0;
+        $this->foundTokenKinds[$tokenKind] ??= 0;
         ++$this->foundTokenKinds[$tokenKind];
     }
     /**

@@ -96,9 +96,7 @@ PHP
      */
     private static function getNameFromUse(int $index, array $useDeclarations): ?string
     {
-        $uses = array_filter($useDeclarations, static function (NamespaceUseAnalysis $namespaceUseAnalysis) use ($index): bool {
-            return $namespaceUseAnalysis->getStartIndex() === $index;
-        });
+        $uses = array_filter($useDeclarations, static fn(NamespaceUseAnalysis $namespaceUseAnalysis): bool => $namespaceUseAnalysis->getStartIndex() === $index);
         if (0 === \count($uses)) {
             return null;
         }

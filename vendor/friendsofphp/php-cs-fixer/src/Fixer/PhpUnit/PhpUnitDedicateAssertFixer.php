@@ -68,7 +68,7 @@ final class PhpUnitDedicateAssertFixer extends AbstractPhpUnitFixer implements C
     /**
      * @var list<string>
      */
-    private $functions = [];
+    private array $functions = [];
     public function isRisky(): bool
     {
         return \true;

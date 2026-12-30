@@ -24,30 +24,12 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class WindowsPipes extends AbstractPipes
 {
-    /**
-     * @var bool
-     */
-    private $haveReadSupport;
-    /**
-     * @var bool
-     */
-    private $stdioInherited = \false;
-    /**
-     * @var mixed[]
-     */
-    private $files = [];
-    /**
-     * @var mixed[]
-     */
-    private $fileHandles = [];
-    /**
-     * @var mixed[]
-     */
-    private $lockHandles = [];
-    /**
-     * @var mixed[]
-     */
-    private $readBytes = [Process::STDOUT => 0, Process::STDERR => 0];
+    private bool $haveReadSupport;
+    private bool $stdioInherited = \false;
+    private array $files = [];
+    private array $fileHandles = [];
+    private array $lockHandles = [];
+    private array $readBytes = [Process::STDOUT => 0, Process::STDERR => 0];
     /**
      * @param mixed $input
      */

@@ -16,30 +16,18 @@ use ECSPrefix202612\Symfony\Component\Finder\Gitignore;
  */
 final class VcsIgnoredFilterIterator extends \FilterIterator
 {
-    /**
-     * @var string
-     */
-    private $searchDir;
-    /**
-     * @var string
-     */
-    private $realSearchDir;
-    /**
-     * @var string
-     */
-    private $baseDir;
-    /**
-     * @var string|null
-     */
-    private $gitInfoExcludeFile;
+    private string $searchDir;
+    private string $realSearchDir;
+    private string $baseDir;
+    private ?string $gitInfoExcludeFile = null;
     /**
      * @var array<string, list<array{0: string, 1: bool, 2: bool}>|null>
      */
-    private $gitignoreFilesCache = [];
+    private array $gitignoreFilesCache = [];
     /**
      * @var array<string, bool>
      */
-    private $ignoredPathsCache = [];
+    private array $ignoredPathsCache = [];
     /**
      * @param \Iterator<string, \SplFileInfo> $iterator
      */
@@ -125,9 +113,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
     }
     private function parentDirectoriesUpTo(string $from, string $upTo): array
     {
-        return array_filter($this->parentDirectoriesUpwards($from), static function (string $directory) use ($upTo): bool {
-            return strncmp($directory, $upTo, strlen($upTo)) === 0;
-        });
+        return array_filter($this->parentDirectoriesUpwards($from), static fn(string $directory): bool => strncmp($directory, $upTo, strlen($upTo)) === 0);
     }
     /**
      * @return list<string>

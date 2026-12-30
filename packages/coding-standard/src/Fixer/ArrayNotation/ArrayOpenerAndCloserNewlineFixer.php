@@ -24,19 +24,16 @@ final class ArrayOpenerAndCloserNewlineFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\ArrayBlockInfoFinder
      */
-    private $arrayBlockInfoFinder;
+    private ArrayBlockInfoFinder $arrayBlockInfoFinder;
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\ArrayAnalyzer
      */
-    private $arrayAnalyzer;
+    private ArrayAnalyzer $arrayAnalyzer;
     /**
      * @var string
      */

@@ -9,9 +9,8 @@ final class FileInfoMatcher
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\FileSystem\FnMatchPathNormalizer
      */
-    private $fnMatchPathNormalizer;
+    private FnMatchPathNormalizer $fnMatchPathNormalizer;
     public function __construct(FnMatchPathNormalizer $fnMatchPathNormalizer)
     {
         $this->fnMatchPathNormalizer = $fnMatchPathNormalizer;

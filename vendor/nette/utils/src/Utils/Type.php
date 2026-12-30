@@ -18,17 +18,15 @@ final class Type
      * @var list<string|self>
      * @readonly
      */
-    private $types;
+    private array $types;
     /**
      * @readonly
-     * @var string|null
      */
-    private $singleName;
+    private ?string $singleName;
     /**
      * @readonly
-     * @var string
      */
-    private $kind;
+    private string $kind;
     // | &
     /**
      * Creates a Type object based on reflection. Resolves self, static and parent to the actual class name.
@@ -50,9 +48,7 @@ final class Type
             $name = self::resolve($type->getName(), $of);
             return $asObject ? new self($type->allowsNull() && strcasecmp($name, 'mixed') !== 0 ? [$name, 'null'] : [$name]) : $name;
         } elseif ($type instanceof \ReflectionUnionType || $type instanceof \ReflectionIntersectionType) {
-            return new self(array_map(function ($t) use ($of) {
-                return self::fromReflectionType($t, $of, \false);
-            }, $type->getTypes()), $type instanceof \ReflectionUnionType ? '|' : '&');
+            return new self(array_map(fn($t) => self::fromReflectionType($t, $of, \false), $type->getTypes()), $type instanceof \ReflectionUnionType ? '|' : '&');
         } else {
             throw new Nette\InvalidStateException('Unexpected type of ' . Reflection::toString($of));
         }
@@ -117,9 +113,7 @@ final class Type
     /** @param  array<int, string|self>  $types */
     private function __construct(array $types, string $kind = '|')
     {
-        $others = array_filter($types, function ($t) {
-            return !is_string($t) || strcasecmp($t, 'null') !== 0;
-        });
+        $others = array_filter($types, fn($t) => !is_string($t) || strcasecmp($t, 'null') !== 0);
         $null = array_slice(array_diff_key($types, $others), 0, 1);
         $this->types = array_merge($others, $null);
         // null only once and as last
@@ -160,9 +154,7 @@ final class Type
      */
     public function getNames(): array
     {
-        return array_map(function ($t) {
-            return $t instanceof self ? $t->getNames() : $t;
-        }, $this->types);
+        return array_map(fn($t) => $t instanceof self ? $t->getNames() : $t, $this->types);
     }
     /**
      * Returns the array of subtypes that make up the compound type as Type objects.
@@ -170,9 +162,7 @@ final class Type
      */
     public function getTypes(): array
     {
-        return array_map(function ($t) {
-            return $t instanceof self ? $t : new self([$t]);
-        }, $this->types);
+        return array_map(fn($t) => $t instanceof self ? $t : new self([$t]), $this->types);
     }
     /**
      * Returns the type name for simple types, otherwise null.
@@ -240,16 +230,12 @@ final class Type
             return \true;
         }
         $type = is_string($type) ? self::fromString($type) : $type;
-        return $type->isUnion() ? Arrays::every($type->types, function ($t) {
-            return $this->allowsAny($t instanceof self ? $t->types : [$t]);
-        }) : $this->allowsAny($type->types);
+        return $type->isUnion() ? Arrays::every($type->types, fn($t) => $this->allowsAny($t instanceof self ? $t->types : [$t])) : $this->allowsAny($type->types);
     }
     /** @param array<string>  $givenTypes */
     private function allowsAny(array $givenTypes): bool
     {
-        return $this->isUnion() ? Arrays::some($this->types, function ($t) use ($givenTypes) {
-            return $this->allowsAll($t instanceof self ? $t->types : [$t], $givenTypes);
-        }) : $this->allowsAll($this->types, $givenTypes);
+        return $this->isUnion() ? Arrays::some($this->types, fn($t) => $this->allowsAll($t instanceof self ? $t->types : [$t], $givenTypes)) : $this->allowsAll($this->types, $givenTypes);
     }
     /**
      * @param array<string>  $ourTypes
@@ -257,10 +243,6 @@ final class Type
      */
     private function allowsAll(array $ourTypes, array $givenTypes): bool
     {
-        return Arrays::every($ourTypes, function (string $ourType) use ($givenTypes) {
-            return Arrays::some($givenTypes, function (string $givenType) use ($ourType) {
-                return Validators::isBuiltinType($ourType) ? strcasecmp($ourType, $givenType) === 0 : is_a($givenType, $ourType, \true);
-            });
-        });
+        return Arrays::every($ourTypes, fn(string $ourType) => Arrays::some($givenTypes, fn(string $givenType) => Validators::isBuiltinType($ourType) ? strcasecmp($ourType, $givenType) === 0 : is_a($givenType, $ourType, \true)));
     }
 }

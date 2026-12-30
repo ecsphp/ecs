@@ -111,8 +111,7 @@ final class DateTimeCreateFromFormatCallFixer extends AbstractFixer
         if (2 !== \count($arguments)) {
             return null;
         }
-        reset($arguments);
-        $argumentStartIndex = key($arguments);
+        $argumentStartIndex = array_key_first($arguments);
         $argumentEndIndex = $arguments[$argumentStartIndex];
         $argumentStartIndex = $tokens->getNextMeaningfulToken($argumentStartIndex - 1);
         if ($argumentStartIndex !== $argumentEndIndex && $tokens->getNextMeaningfulToken($argumentStartIndex) <= $argumentEndIndex) {

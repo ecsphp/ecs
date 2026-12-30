@@ -11,12 +11,11 @@ final class DocblockRelatedParamNamesResolver
     /**
      * @var list<Token>
      */
-    private $functionTokens;
+    private array $functionTokens;
     /**
      * @readonly
-     * @var \PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer
      */
-    private $functionsAnalyzer;
+    private FunctionsAnalyzer $functionsAnalyzer;
     public function __construct()
     {
         $this->functionsAnalyzer = new FunctionsAnalyzer();

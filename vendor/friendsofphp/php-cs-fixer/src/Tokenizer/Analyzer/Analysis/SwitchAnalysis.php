@@ -24,11 +24,8 @@ final class SwitchAnalysis extends \PhpCsFixer\Tokenizer\Analyzer\Analysis\Abstr
     /**
      * @var list<CaseAnalysis>
      */
-    private $cases;
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\DefaultAnalysis|null
-     */
-    private $defaultAnalysis;
+    private array $cases;
+    private ?\PhpCsFixer\Tokenizer\Analyzer\Analysis\DefaultAnalysis $defaultAnalysis;
     /**
      * @param list<CaseAnalysis> $cases
      */

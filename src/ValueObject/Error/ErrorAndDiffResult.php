@@ -10,17 +10,17 @@ final class ErrorAndDiffResult
      * @var array<SystemError|string>
      * @readonly
      */
-    private $systemErrors;
+    private array $systemErrors;
     /**
      * @var CodingStandardError[]
      * @readonly
      */
-    private $codingStandardErrors;
+    private array $codingStandardErrors;
     /**
      * @var FileDiff[]
      * @readonly
      */
-    private $fileDiffs;
+    private array $fileDiffs;
     /**
      * @param CodingStandardError[] $codingStandardErrors
      * @param FileDiff[] $fileDiffs
@@ -71,9 +71,7 @@ final class ErrorAndDiffResult
      */
     private function sortByFileAndLine(array $errorMessages): array
     {
-        usort($errorMessages, static function (CodingStandardError $firstCodingStandardError, CodingStandardError $secondCodingStandardError): int {
-            return [$firstCodingStandardError->getRelativeFilePath(), $firstCodingStandardError->getLine()] <=> [$secondCodingStandardError->getRelativeFilePath(), $secondCodingStandardError->getLine()];
-        });
+        usort($errorMessages, static fn(CodingStandardError $firstCodingStandardError, CodingStandardError $secondCodingStandardError): int => [$firstCodingStandardError->getRelativeFilePath(), $firstCodingStandardError->getLine()] <=> [$secondCodingStandardError->getRelativeFilePath(), $secondCodingStandardError->getLine()]);
         return $errorMessages;
     }
     /**
@@ -82,9 +80,7 @@ final class ErrorAndDiffResult
      */
     private function sortByFilePath(array $fileDiffs): array
     {
-        uasort($fileDiffs, static function (\Symplify\EasyCodingStandard\ValueObject\Error\FileDiff $firstFileDiff, \Symplify\EasyCodingStandard\ValueObject\Error\FileDiff $secondFileDiff): int {
-            return $firstFileDiff->getRelativeFilePath() <=> $secondFileDiff->getRelativeFilePath();
-        });
+        uasort($fileDiffs, static fn(\Symplify\EasyCodingStandard\ValueObject\Error\FileDiff $firstFileDiff, \Symplify\EasyCodingStandard\ValueObject\Error\FileDiff $secondFileDiff): int => $firstFileDiff->getRelativeFilePath() <=> $secondFileDiff->getRelativeFilePath());
         return $fileDiffs;
     }
 }

@@ -28,73 +28,62 @@ class OptionsResolver implements Options
     private const VALIDATION_FUNCTIONS = ['bool' => 'is_bool', 'boolean' => 'is_bool', 'int' => 'is_int', 'integer' => 'is_int', 'long' => 'is_int', 'float' => 'is_float', 'double' => 'is_float', 'real' => 'is_float', 'numeric' => 'is_numeric', 'string' => 'is_string', 'scalar' => 'is_scalar', 'array' => 'is_array', 'iterable' => 'is_iterable', 'countable' => 'is_countable', 'callable' => 'is_callable', 'object' => 'is_object', 'resource' => 'is_resource'];
     /**
      * The names of all defined options.
-     * @var mixed[]
      */
-    private $defined = [];
+    private array $defined = [];
     /**
      * The default option values.
-     * @var mixed[]
      */
-    private $defaults = [];
+    private array $defaults = [];
     /**
      * A list of closure for nested options.
      *
      * @var \Closure[][]
      */
-    private $nested = [];
+    private array $nested = [];
     /**
      * The names of required options.
-     * @var mixed[]
      */
-    private $required = [];
+    private array $required = [];
     /**
      * The resolved option values.
-     * @var mixed[]
      */
-    private $resolved = [];
+    private array $resolved = [];
     /**
      * A list of normalizer closures.
      *
      * @var \Closure[][]
      */
-    private $normalizers = [];
+    private array $normalizers = [];
     /**
      * A list of accepted values for each option.
-     * @var mixed[]
      */
-    private $allowedValues = [];
+    private array $allowedValues = [];
     /**
      * A list of accepted types for each option.
-     * @var mixed[]
      */
-    private $allowedTypes = [];
+    private array $allowedTypes = [];
     /**
      * A list of info messages for each option.
-     * @var mixed[]
      */
-    private $info = [];
+    private array $info = [];
     /**
      * A list of closures for evaluating lazy options.
-     * @var mixed[]
      */
-    private $lazy = [];
+    private array $lazy = [];
     /**
      * A list of lazy options whose closure is currently being called.
      *
      * This list helps detecting circular dependencies between lazy options.
-     * @var mixed[]
      */
-    private $calling = [];
+    private array $calling = [];
     /**
      * A list of deprecated options.
-     * @var mixed[]
      */
-    private $deprecated = [];
+    private array $deprecated = [];
     /**
      * The list of options provided by the user.
-     * @var mixed[]
      */
-    private $given = [];
+    private array $given = [];
     /**
      * Whether the instance is locked for reading.
      *
@@ -102,18 +91,13 @@ class OptionsResolver implements Options
      * necessary in order to avoid inconsistencies during the resolving
      * process. If any option is changed after being read, all evaluated
      * lazy options that depend on this option would become invalid.
-     * @var bool
      */
-    private $locked = \false;
-    /**
-     * @var mixed[]
-     */
-    private $parentsOptions = [];
+    private bool $locked = \false;
+    private array $parentsOptions = [];
     /**
      * Whether the whole options definition is marked as array prototype.
-     * @var bool|null
      */
-    private $prototype;
+    private ?bool $prototype = null;
     /**
      * The prototype array's index that is being read.
      * @var int|string|null
@@ -121,9 +105,8 @@ class OptionsResolver implements Options
     private $prototypeIndex = null;
     /**
      * Whether to ignore undefined options.
-     * @var bool
      */
-    private $ignoreUndefined = \false;
+    private bool $ignoreUndefined = \false;
     /**
      * Sets the default value of a given option.
      *
@@ -470,7 +453,7 @@ class OptionsResolver implements Options
             throw new UndefinedOptionsException(\sprintf('The option "%s" does not exist. Defined options are: "%s".', $this->formatOptions([$option]), implode('", "', array_keys($this->defined))));
         }
         if ($forcePrepend) {
-            $this->normalizers[$option] = $this->normalizers[$option] ?? [];
+            $this->normalizers[$option] ??= [];
             array_unshift($this->normalizers[$option], $normalizer);
         } else {
             $this->normalizers[$option][] = $normalizer;
@@ -848,9 +831,7 @@ class OptionsResolver implements Options
                 $resolver = new self();
                 $resolver->prototype = \false;
                 $resolver->parentsOptions = $this->parentsOptions;
-                end($resolver->parentsOptions);
-                if ($this->prototype && null !== $this->prototypeIndex && null !== $parentOptionKey = key($resolver->parentsOptions)) {
-                    reset($resolver->parentsOptions);
+                if ($this->prototype && null !== $this->prototypeIndex && null !== $parentOptionKey = array_key_last($resolver->parentsOptions)) {
                     $resolver->parentsOptions[$parentOptionKey] .= \sprintf('[%s]', $this->prototypeIndex);
                 }
                 $resolver->parentsOptions[] = $option;
@@ -888,9 +869,7 @@ class OptionsResolver implements Options
                 $fmtActualValue = $this->formatValue($value);
                 $fmtAllowedTypes = implode('" or "', $this->allowedTypes[$option]);
                 $fmtProvidedTypes = implode('|', array_keys($invalidTypes));
-                $allowedContainsArrayType = array_filter($this->allowedTypes[$option], static function ($item) {
-                    return substr_compare($item, '[]', -strlen('[]')) === 0;
-                });
+                $allowedContainsArrayType = array_filter($this->allowedTypes[$option], static fn($item) => substr_compare($item, '[]', -strlen('[]')) === 0);
                 if (\is_array($value) && $allowedContainsArrayType) {
                     throw new InvalidOptionsException(\sprintf('The option "%s" with value ', $this->formatOptions([$option])) . $fmtActualValue . \sprintf(' is expected to be of type "%s", but one of the elements is of type "%s".', $fmtAllowedTypes, $fmtProvidedTypes));
                 }
@@ -1179,9 +1158,7 @@ EOF
             if ($this->prototype && null !== $this->prototypeIndex) {
                 $prefix .= \sprintf('[%s]', $this->prototypeIndex);
             }
-            $options = array_map(static function (string $option) use ($prefix): string {
-                return \sprintf('%s[%s]', $prefix, $option);
-            }, $options);
+            $options = array_map(static fn(string $option): string => \sprintf('%s[%s]', $prefix, $option), $options);
         }
         return implode('", "', $options);
     }

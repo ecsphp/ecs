@@ -22,29 +22,24 @@ final class BlinkConfigDumper
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor
      */
-    private $sniffFileProcessor;
+    private SniffFileProcessor $sniffFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FixerRunner\Application\FixerFileProcessor
      */
-    private $fixerFileProcessor;
+    private FixerFileProcessor $fixerFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaResolver
      */
-    private $skippedCriteriaResolver;
+    private SkippedCriteriaResolver $skippedCriteriaResolver;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Config\ECSConfig
      */
-    private $ecsConfig;
+    private ECSConfig $ecsConfig;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory
      */
-    private $whitespacesFixerConfigFactory;
+    private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory;
     public function __construct(SniffFileProcessor $sniffFileProcessor, FixerFileProcessor $fixerFileProcessor, SkippedCriteriaResolver $skippedCriteriaResolver, ECSConfig $ecsConfig, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
     {
         $this->sniffFileProcessor = $sniffFileProcessor;

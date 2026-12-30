@@ -7,14 +7,8 @@ use ECSPrefix202612\Entropy\Utils\FileSystem;
 use SplFileInfo;
 final class FileInfo extends SplFileInfo
 {
-    /**
-     * @var string
-     */
-    private $relativePath;
-    /**
-     * @var string
-     */
-    private $relativePathname;
+    private string $relativePath;
+    private string $relativePathname;
     public function __construct(string $filePath, string $relativePath = '', string $relativePathname = '')
     {
         parent::__construct($filePath);

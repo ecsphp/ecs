@@ -23,24 +23,20 @@ final class ArgumentAnalysis
 {
     /**
      * The name of the argument.
-     * @var string|null
      */
-    private $name;
+    private ?string $name;
     /**
      * The index where the name is located in the supplied Tokens object.
-     * @var int|null
      */
-    private $nameIndex;
+    private ?int $nameIndex;
     /**
      * The default value of the argument.
-     * @var string|null
      */
-    private $default;
+    private ?string $default;
     /**
      * The type analysis of the argument.
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\TypeAnalysis|null
      */
-    private $typeAnalysis;
+    private ?\PhpCsFixer\Tokenizer\Analyzer\Analysis\TypeAnalysis $typeAnalysis;
     public function __construct(?string $name, ?int $nameIndex, ?string $default, ?\PhpCsFixer\Tokenizer\Analyzer\Analysis\TypeAnalysis $typeAnalysis = null)
     {
         $this->name = $name;

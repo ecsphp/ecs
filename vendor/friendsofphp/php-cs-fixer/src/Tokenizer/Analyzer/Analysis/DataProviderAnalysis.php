@@ -21,16 +21,10 @@ namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
  */
 final class DataProviderAnalysis
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var int
-     */
-    private $nameIndex;
+    private string $name;
+    private int $nameIndex;
     /** @var non-empty-list<array{int, int}> */
-    private $usageIndices;
+    private array $usageIndices;
     /**
      * @param non-empty-list<array{int, int}> $usageIndices
      */

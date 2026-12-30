@@ -23,10 +23,7 @@ final class NoBlankLineBetweenImportsFixer extends AbstractSymplifyFixer impleme
      * @var string
      */
     private const ERROR_MESSAGE = 'There must be no blank line between import "use" statements.';
-    /**
-     * @var \PhpCsFixer\WhitespacesFixerConfig
-     */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition(self::ERROR_MESSAGE, [new CodeSample("<?php\nuse Foo\\Bar;\n\nuse Foo\\Baz;\n")]);

@@ -250,13 +250,9 @@ PHP
         $exclude = $this->normalizeFunctionNames($this->configuration['exclude']);
         if (\in_array(self::SET_ALL, $this->configuration['include'], \true)) {
             if (\count($exclude) > 0) {
-                return static function (string $functionName) use ($exclude): bool {
-                    return !isset($exclude[strtolower($functionName)]);
-                };
+                return static fn(string $functionName): bool => !isset($exclude[strtolower($functionName)]);
             }
-            return static function (): bool {
-                return \true;
-            };
+            return static fn(): bool => \true;
         }
         $include = [];
         if (\in_array(self::SET_INTERNAL, $this->configuration['include'], \true)) {
@@ -271,13 +267,9 @@ PHP
             }
         }
         if (\count($exclude) > 0) {
-            return static function (string $functionName) use ($include, $exclude): bool {
-                return isset($include[strtolower($functionName)]) && !isset($exclude[strtolower($functionName)]);
-            };
+            return static fn(string $functionName): bool => isset($include[strtolower($functionName)]) && !isset($exclude[strtolower($functionName)]);
         }
-        return static function (string $functionName) use ($include): bool {
-            return isset($include[strtolower($functionName)]);
-        };
+        return static fn(string $functionName): bool => isset($include[strtolower($functionName)]);
     }
     /**
      * @return array<string, true> normalized function names of which the PHP compiler optimizes

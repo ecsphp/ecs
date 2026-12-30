@@ -55,15 +55,15 @@ final class YodaStyleFixer extends AbstractFixer implements ConfigurableFixerInt
     /**
      * @var array<_PhpTokenKind, Token>
      */
-    private $candidatesMap;
+    private array $candidatesMap;
     /**
      * @var array<_PhpTokenKind, null|bool>
      */
-    private $candidateTypesConfiguration;
+    private array $candidateTypesConfiguration;
     /**
      * @var list<_PhpTokenKind>
      */
-    private $candidateTypes;
+    private array $candidateTypes;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Write conditions in Yoda style (`true`), non-Yoda style (`[\'equal\' => false, \'identical\' => false, \'less_and_greater\' => false]`) or ignore those conditions (`null`) based on configuration.', [new CodeSample(<<<'PHP'

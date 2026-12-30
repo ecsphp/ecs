@@ -19,9 +19,8 @@ final class AddMissingParamNameFixer extends \Symplify\CodingStandard\Fixer\Comm
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\DocblockRelatedParamNamesResolver
      */
-    private $docblockRelatedParamNamesResolver;
+    private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver;
     /**
      * @var string
      */

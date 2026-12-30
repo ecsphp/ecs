@@ -38,9 +38,7 @@ final class AddMissingVarNameFixer extends \Symplify\CodingStandard\Fixer\Commen
         if (!$nextVariableToken instanceof Token) {
             return $docContent;
         }
-        return Regex::replace($docContent, self::VAR_WITHOUT_NAME_REGEX, static function (array $match) use ($nextVariableToken): string {
-            return $match['open'] . $match['type'] . ' ' . $nextVariableToken->getContent() . $match['close'];
-        });
+        return Regex::replace($docContent, self::VAR_WITHOUT_NAME_REGEX, static fn(array $match): string => $match['open'] . $match['type'] . ' ' . $nextVariableToken->getContent() . $match['close']);
     }
     /**
      * @param Tokens<Token> $tokens

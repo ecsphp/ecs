@@ -25,10 +25,7 @@ use ECSPrefix202612\SebastianBergmann\Diff\Output\StrictUnifiedDiffOutputBuilder
  */
 final class FullDiffer implements \PhpCsFixer\Differ\DifferInterface
 {
-    /**
-     * @var \SebastianBergmann\Diff\Differ
-     */
-    private $differ;
+    private Differ $differ;
     public function __construct()
     {
         $this->differ = new Differ(new StrictUnifiedDiffOutputBuilder(['collapseRanges' => \false, 'commonLineThreshold' => 100, 'contextLines' => 100, 'fromFile' => 'Original', 'toFile' => 'New']));

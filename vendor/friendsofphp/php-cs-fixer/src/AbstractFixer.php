@@ -26,16 +26,13 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 abstract class AbstractFixer implements FixerInterface
 {
-    /**
-     * @var \PhpCsFixer\WhitespacesFixerConfig
-     */
-    protected $whitespacesConfig;
+    protected \PhpCsFixer\WhitespacesFixerConfig $whitespacesConfig;
     /**
      * @readonly
      *
      * @var non-empty-string
      */
-    private $name;
+    private string $name;
     public function __construct()
     {
         $nameParts = explode('\\', static::class);

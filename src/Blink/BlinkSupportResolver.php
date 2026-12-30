@@ -17,14 +17,12 @@ final class BlinkSupportResolver
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator
      */
-    private $ecsRustBinaryLocator;
+    private \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory
      */
-    private $whitespacesFixerConfigFactory;
+    private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory;
     public function __construct(\Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
     {
         $this->ecsRustBinaryLocator = $ecsRustBinaryLocator;

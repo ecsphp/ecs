@@ -24,14 +24,11 @@ use PhpCsFixer\ToolInfoInterface;
  */
 final class WarningsDetector
 {
-    /**
-     * @var \PhpCsFixer\ToolInfoInterface
-     */
-    private $toolInfo;
+    private ToolInfoInterface $toolInfo;
     /**
      * @var list<string>
      */
-    private $warnings = [];
+    private array $warnings = [];
     public function __construct(ToolInfoInterface $toolInfo)
     {
         $this->toolInfo = $toolInfo;

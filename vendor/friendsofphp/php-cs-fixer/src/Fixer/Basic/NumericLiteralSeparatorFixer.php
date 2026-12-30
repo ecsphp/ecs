@@ -141,9 +141,7 @@ PHP
         }
         // All other types
         /** If its a signed value we need an offset */
-        $signOffset = static function (string $v): int {
-            return strpos($v, '-') !== \false || strpos($v, '+') !== \false ? 1 : 0;
-        };
+        $signOffset = static fn(string $v): int => strpos($v, '-') !== \false || strpos($v, '+') !== \false ? 1 : 0;
         Preg::matchAll('/([0-9-_]+)?((\.)([0-9_]*))?((e)([+-]?[0-9_]+))?/i', $value, $result);
         \assert(isset($result[1][0], $result[3][0], $result[4][0], $result[6][0], $result[7][0]));
         $integer = $result[1][0];

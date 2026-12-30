@@ -19,26 +19,14 @@ use Traversable;
  */
 final class Chunk implements IteratorAggregate
 {
-    /**
-     * @var int
-     */
-    private $start;
-    /**
-     * @var int
-     */
-    private $startRange;
-    /**
-     * @var int
-     */
-    private $end;
-    /**
-     * @var int
-     */
-    private $endRange;
+    private int $start;
+    private int $startRange;
+    private int $end;
+    private int $endRange;
     /**
      * @var list<Line>
      */
-    private $lines;
+    private array $lines;
     /**
      * @param list<Line> $lines
      */

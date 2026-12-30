@@ -49,7 +49,7 @@ final class NoAliasFunctionsFixer extends AbstractFixer implements ConfigurableF
     /**
      * @var array<string, array{string, int}|string> stores alias (key) - master (value) functions mapping
      */
-    private $aliases = [];
+    private array $aliases = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Master functions shall be used instead of aliases.', [new CodeSample(<<<'PHP'

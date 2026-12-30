@@ -17,10 +17,7 @@ final class ConsoleTable
      */
     public const SEPARATOR = '__separator__';
     private const COLUMN_PADDING = 2;
-    /**
-     * @var \Entropy\Console\Output\OutputPrinter
-     */
-    private $outputPrinter;
+    private OutputPrinter $outputPrinter;
     public function __construct(OutputPrinter $outputPrinter)
     {
         $this->outputPrinter = $outputPrinter;
@@ -46,9 +43,7 @@ final class ConsoleTable
     {
         $columnWidths = $this->resolveColumnWidths($headers, $rows);
         $columnWidths = $this->expandToMinWidth($columnWidths, $minWidth);
-        $coloredHeaders = array_map(static function (string $header): string {
-            return '<fg=green>' . $header . '</>';
-        }, $headers);
+        $coloredHeaders = array_map(static fn(string $header): string => '<fg=green>' . $header . '</>', $headers);
         $borderLine = $this->createBorderLine($columnWidths);
         $lines = [];
         $lines[] = $borderLine;

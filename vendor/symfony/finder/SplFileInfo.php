@@ -20,11 +20,11 @@ class SplFileInfo extends \SplFileInfo
     /**
      * @var string
      */
-    private $relativePath;
+    private string $relativePath;
     /**
      * @var string
      */
-    private $relativePathname;
+    private string $relativePathname;
     /**
      * @param string $file             The file name
      * @param string $relativePath     The relative path

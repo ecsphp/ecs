@@ -16,9 +16,8 @@ final class FileInfo extends \SplFileInfo
 {
     /**
      * @readonly
-     * @var string
      */
-    private $relativePath = '';
+    private string $relativePath = '';
     public function __construct(string $file, string $relativePath = '')
     {
         $this->relativePath = $relativePath;

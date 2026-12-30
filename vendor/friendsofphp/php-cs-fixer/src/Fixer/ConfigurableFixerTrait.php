@@ -39,11 +39,8 @@ trait ConfigurableFixerTrait
     /**
      * @var null|TFixerComputedConfig
      */
-    protected $configuration;
-    /**
-     * @var \PhpCsFixer\FixerConfiguration\FixerConfigurationResolverInterface|null
-     */
-    private $configurationDefinition;
+    protected ?array $configuration = null;
+    private ?FixerConfigurationResolverInterface $configurationDefinition = null;
     /**
      * @param TFixerInputConfig $configuration
      */

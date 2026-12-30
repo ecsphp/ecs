@@ -17,14 +17,8 @@ final class ViewRenderer
      * @var int Tables span at least this many characters wide
      */
     private const MIN_WIDTH = 60;
-    /**
-     * @var \Entropy\Console\Output\OutputPrinter
-     */
-    private $outputPrinter;
-    /**
-     * @var \Entropy\Console\ConsoleTable\ConsoleTable
-     */
-    private $consoleTable;
+    private OutputPrinter $outputPrinter;
+    private ConsoleTable $consoleTable;
     public function __construct(OutputPrinter $outputPrinter, ConsoleTable $consoleTable)
     {
         $this->outputPrinter = $outputPrinter;

@@ -10,11 +10,11 @@ final class SniffMetadataCollector
     /**
      * @var array<class-string|string>
      */
-    private $appliedSniffs = [];
+    private array $appliedSniffs = [];
     /**
      * @var CodingStandardError[]
      */
-    private $codingStandardErrors = [];
+    private array $codingStandardErrors = [];
     /**
      * @param class-string<Sniff>|string $checkerClass
      */

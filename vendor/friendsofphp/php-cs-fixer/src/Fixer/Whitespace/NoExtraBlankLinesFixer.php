@@ -56,19 +56,13 @@ final class NoExtraBlankLinesFixer extends AbstractFixer implements Configurable
     /**
      * @var array<int, callable(int): void> key is token id
      */
-    private $tokenKindCallbackMap;
+    private array $tokenKindCallbackMap;
     /**
      * @var array<string, callable(int): void> key is token's content
      */
-    private $tokenEqualsMap;
-    /**
-     * @var \PhpCsFixer\Tokenizer\Tokens
-     */
-    private $tokens;
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private array $tokenEqualsMap;
+    private Tokens $tokens;
+    private TokensAnalyzer $tokensAnalyzer;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Removes extra blank lines and/or blank lines following configuration.', [new CodeSample(<<<'PHP'

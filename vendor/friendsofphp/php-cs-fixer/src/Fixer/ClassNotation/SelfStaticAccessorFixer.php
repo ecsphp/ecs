@@ -29,10 +29,7 @@ final class SelfStaticAccessorFixer extends AbstractFixer
 {
     private const CLASSY_TYPES = [\T_CLASS, FCT::T_ENUM];
     private const CLASSY_TOKENS_OF_INTEREST = [[\T_CLASS], [FCT::T_ENUM]];
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private TokensAnalyzer $tokensAnalyzer;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Inside an enum or `final`/anonymous class, `self` should be preferred over `static`.', [new CodeSample(<<<'PHP'

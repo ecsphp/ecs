@@ -7,14 +7,12 @@ final class LineLengthAndPosition
 {
     /**
      * @readonly
-     * @var int
      */
-    private $lineLength;
+    private int $lineLength;
     /**
      * @readonly
-     * @var int
      */
-    private $currentPosition;
+    private int $currentPosition;
     public function __construct(int $lineLength, int $currentPosition)
     {
         $this->lineLength = $lineLength;

@@ -103,9 +103,7 @@ PHP
                 throw new InvalidOptionsException('The comment text must not contain new lines.');
             }
             return \true;
-        }])->setNormalizer(static function (Options $options, string $value): string {
-            return rtrim($value);
-        })->setDefault('no break')->getOption()]);
+        }])->setNormalizer(static fn(Options $options, string $value): string => rtrim($value))->setDefault('no break')->getOption()]);
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {

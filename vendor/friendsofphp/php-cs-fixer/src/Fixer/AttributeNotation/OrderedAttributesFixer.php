@@ -123,9 +123,7 @@ EOL
             if ($value !== array_unique($value)) {
                 throw new InvalidFixerConfigurationException($fixerName, 'The list includes attributes that are not unique.');
             }
-            return array_flip(array_values(\array_map(static function (string $attribute): string {
-                return ltrim($attribute, '\\');
-            }, $value)));
+            return array_flip(array_values(\array_map(static fn(string $attribute): string => ltrim($attribute, '\\'), $value)));
         })->getOption()]);
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
@@ -134,9 +132,7 @@ EOL
         $index = 0;
         while (null !== $index = $tokens->getNextTokenOfKind($index, [[\T_ATTRIBUTE]])) {
             /** @var _AttributeItems $elements */
-            $elements = \array_map(function (AttributeAnalysis $attributeAnalysis) use ($fullyQualifiedNameAnalyzer, $tokens): array {
-                return ['name' => $this->sortAttributes($fullyQualifiedNameAnalyzer, $tokens, $attributeAnalysis->getStartIndex(), $attributeAnalysis->getAttributes()), 'start' => $attributeAnalysis->getStartIndex(), 'end' => $attributeAnalysis->getEndIndex()];
-            }, AttributeAnalyzer::collect($tokens, $index));
+            $elements = \array_map(fn(AttributeAnalysis $attributeAnalysis): array => ['name' => $this->sortAttributes($fullyQualifiedNameAnalyzer, $tokens, $attributeAnalysis->getStartIndex(), $attributeAnalysis->getAttributes()), 'start' => $attributeAnalysis->getStartIndex(), 'end' => $attributeAnalysis->getEndIndex()], AttributeAnalyzer::collect($tokens, $index));
             $endIndex = end($elements)['end'];
             try {
                 if (1 === \count($elements)) {

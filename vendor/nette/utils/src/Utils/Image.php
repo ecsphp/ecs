@@ -114,10 +114,7 @@ class Image
     public const EmptyGIF = "GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;";
     private const Formats = [ImageType::JPEG => 'jpeg', ImageType::PNG => 'png', ImageType::GIF => 'gif', ImageType::WEBP => 'webp', ImageType::AVIF => 'avif', ImageType::BMP => 'bmp'];
     private const Sentinel = "\x00";
-    /**
-     * @var \GdImage
-     */
-    private $image;
+    private \GdImage $image;
     /**
      * Returns RGB color (0..255) and transparency (0..127).
      * @deprecated use ImageColor::rgb()
@@ -561,7 +558,7 @@ class Image
      */
     public function save(string $file, ?int $quality = null, ?int $type = null): void
     {
-        $type = $type ?? self::extensionToType(pathinfo($file, \PATHINFO_EXTENSION));
+        $type ??= self::extensionToType(pathinfo($file, \PATHINFO_EXTENSION));
         $this->output($type, $quality, $file);
     }
     /**
@@ -657,9 +654,7 @@ class Image
     }
     public function __clone()
     {
-        ob_start(function () {
-            return '';
-        });
+        ob_start(fn() => '');
         imagepng($this->image, null, 0);
         $arg = imagecreatefromstring(ob_get_clean());
         if (!$arg) {

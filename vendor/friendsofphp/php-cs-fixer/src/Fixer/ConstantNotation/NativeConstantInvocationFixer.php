@@ -55,11 +55,11 @@ final class NativeConstantInvocationFixer extends AbstractFixer implements Confi
     /**
      * @var array<string, true>
      */
-    private $constantsToEscape = [];
+    private array $constantsToEscape = [];
     /**
      * @var array<string, true>
      */
-    private $caseInsensitiveConstantsToEscape = [];
+    private array $caseInsensitiveConstantsToEscape = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Add leading `\` before constant invocation of internal constant to speed up resolving. Constant name match is case-sensitive, except for `null`, `false` and `true`.', [new CodeSample("<?php var_dump(PHP_VERSION, M_PI, MY_CUSTOM_PI);\n"), new CodeSample(<<<'PHP'
@@ -115,9 +115,7 @@ PHP
                 unset($constantsToEscape[$constantIndex]);
             }
         }
-        $caseInsensitiveConstantsToEscape = array_diff(array_unique($caseInsensitiveConstantsToEscape), \array_map(static function (string $function): string {
-            return strtolower($function);
-        }, $uniqueConfiguredExclude));
+        $caseInsensitiveConstantsToEscape = array_diff(array_unique($caseInsensitiveConstantsToEscape), \array_map(static fn(string $function): string => strtolower($function), $uniqueConfiguredExclude));
         // Store the cache
         $this->constantsToEscape = array_fill_keys($constantsToEscape, \true);
         ksort($this->constantsToEscape);

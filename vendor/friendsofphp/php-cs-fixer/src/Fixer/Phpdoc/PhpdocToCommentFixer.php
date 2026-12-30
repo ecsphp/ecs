@@ -50,11 +50,8 @@ final class PhpdocToCommentFixer extends AbstractFixer implements ConfigurableFi
     /**
      * @var list<string>
      */
-    private $ignoredTags = [];
-    /**
-     * @var bool
-     */
-    private $allowBeforeReturnStatement = \false;
+    private array $ignoredTags = [];
+    private bool $allowBeforeReturnStatement = \false;
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isTokenKindFound(\T_DOC_COMMENT);
@@ -128,9 +125,7 @@ PHP
     }
     protected function configurePostNormalisation(): void
     {
-        $this->ignoredTags = \array_map(static function (string $tag): string {
-            return strtolower($tag);
-        }, $this->configuration['ignored_tags']);
+        $this->ignoredTags = \array_map(static fn(string $tag): string => strtolower($tag), $this->configuration['ignored_tags']);
         $this->allowBeforeReturnStatement = \true === $this->configuration['allow_before_return_statement'];
     }
     protected function createConfigurationDefinition(): FixerConfigurationResolverInterface

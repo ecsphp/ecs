@@ -9,7 +9,7 @@ final class SimpleParameterProvider
     /**
      * @var array<string, mixed>
      */
-    private static $parameters = [];
+    private static array $parameters = [];
     public static function reset(): void
     {
         self::$parameters = [];

@@ -81,11 +81,8 @@ EOT
     {
         // Track indices for final override
         ksort($backtickTokens);
-        reset($backtickTokens);
-        $openingBacktickIndex = key($backtickTokens);
-        end($backtickTokens);
-        $closingBacktickIndex = key($backtickTokens);
-        reset($backtickTokens);
+        $openingBacktickIndex = array_key_first($backtickTokens);
+        $closingBacktickIndex = array_key_last($backtickTokens);
         // Strip enclosing backticks
         array_shift($backtickTokens);
         array_pop($backtickTokens);

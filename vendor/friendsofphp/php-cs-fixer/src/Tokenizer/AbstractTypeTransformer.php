@@ -49,9 +49,8 @@ abstract class AbstractTypeTransformer extends \PhpCsFixer\Tokenizer\AbstractTra
     private $originalToken;
     /**
      * @readonly
-     * @var \PhpCsFixer\Tokenizer\Token
      */
-    private $replacementToken;
+    private \PhpCsFixer\Tokenizer\Token $replacementToken;
     /**
      * @param _PhpTokenPrototype $originalToken
      * @param _PhpTokenPrototype $replacementToken

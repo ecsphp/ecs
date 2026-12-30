@@ -28,9 +28,8 @@ final class StandaloneLineSymfonyAttributeParamFixer extends AbstractSymplifyFix
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner
      */
-    private $tokensNewliner;
+    private TokensNewliner $tokensNewliner;
     /**
      * @var string
      */

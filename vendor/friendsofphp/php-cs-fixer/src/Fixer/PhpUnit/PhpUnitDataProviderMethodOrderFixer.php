@@ -106,9 +106,7 @@ PHP
         if (0 === \count($elements)) {
             return;
         }
-        end($elements);
-        $endIndex = $elements[key($elements)]['end'];
-        reset($elements);
+        $endIndex = $elements[array_key_last($elements)]['end'];
         $dataProvidersWithUsagePairs = $this->getDataProvidersWithUsagePairs($tokens, $startIndex, $endIndex);
         $origUsageDataProviderOrderPairs = $this->getOrigUsageDataProviderOrderPairs($dataProvidersWithUsagePairs);
         $sorted = $elements;
@@ -148,9 +146,7 @@ PHP
     private function getElements(Tokens $tokens, int $startIndex): array
     {
         $methodOrderFixer = new OrderedClassElementsFixer();
-        return \Closure::bind(static function () use ($methodOrderFixer, $tokens, $startIndex) {
-            return $methodOrderFixer->getElements($tokens, $startIndex);
-        }, null, OrderedClassElementsFixer::class)();
+        return \Closure::bind(static fn() => $methodOrderFixer->getElements($tokens, $startIndex), null, OrderedClassElementsFixer::class)();
     }
     /**
      * @param list<_ClassElement> $elements
@@ -158,9 +154,7 @@ PHP
     private function sortTokens(Tokens $tokens, int $startIndex, int $endIndex, array $elements): void
     {
         $methodOrderFixer = new OrderedClassElementsFixer();
-        \Closure::bind(static function () use ($methodOrderFixer, $tokens, $startIndex, $endIndex, $elements) {
-            return $methodOrderFixer->sortTokens($tokens, $startIndex, $endIndex, $elements);
-        }, null, OrderedClassElementsFixer::class)();
+        \Closure::bind(static fn() => $methodOrderFixer->sortTokens($tokens, $startIndex, $endIndex, $elements), null, OrderedClassElementsFixer::class)();
     }
     /**
      * @param list<_ClassElement> $elements
@@ -210,11 +204,7 @@ PHP
                 if (null === $methodNameTokens) {
                     continue;
                 }
-                end($methodNameTokens);
-                end($methodNameTokens);
-                $usages[key($methodNameTokens)] = [key($methodNameTokens), end($methodNameTokens)->getContent(), $usageIndex[1]];
-                reset($methodNameTokens);
-                reset($methodNameTokens);
+                $usages[array_key_last($methodNameTokens)] = [array_key_last($methodNameTokens), end($methodNameTokens)->getContent(), $usageIndex[1]];
             }
             \assert([] !== $usages);
             $dataProvidersWithUsagePairs[] = [[$dataProviderAnalysis->getNameIndex(), $dataProviderAnalysis->getName()], $usages];
@@ -242,9 +232,7 @@ PHP
             return 0 !== $cmp ? $cmp : $a[0][2] <=> $b[0][2];
         });
         $origUsageDataProviderOrderPairs = [];
-        foreach (\array_map(static function (array $v): array {
-            return [$v[0][1], $v[1]];
-        }, $origUsagesOrderPairs) as [$usageName, $providerName]) {
+        foreach (\array_map(static fn(array $v): array => [$v[0][1], $v[1]], $origUsagesOrderPairs) as [$usageName, $providerName]) {
             $origUsageDataProviderOrderPairs[] = [$usageName, $providerName];
         }
         return $origUsageDataProviderOrderPairs;

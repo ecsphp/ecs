@@ -20,22 +20,10 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class UnixPipes extends AbstractPipes
 {
-    /**
-     * @var bool|null
-     */
-    private $ttyMode;
-    /**
-     * @var bool
-     */
-    private $ptyMode;
-    /**
-     * @var bool
-     */
-    private $haveReadSupport;
-    /**
-     * @var bool
-     */
-    private $stdioInherited = \false;
+    private ?bool $ttyMode;
+    private bool $ptyMode;
+    private bool $haveReadSupport;
+    private bool $stdioInherited = \false;
     /**
      * Stops reading a pipe once this many bytes were read, so that one piece of output stays bounded.
      */

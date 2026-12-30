@@ -21,24 +21,19 @@ namespace PhpCsFixer\FixerDefinition;
  */
 final class FixerDefinition implements \PhpCsFixer\FixerDefinition\FixerDefinitionInterface
 {
-    /**
-     * @var string
-     */
-    private $summary;
+    private string $summary;
     /**
      * @var list<CodeSampleInterface>
      */
-    private $codeSamples;
+    private array $codeSamples;
     /**
      * Description of Fixer and benefit of using it.
-     * @var string|null
      */
-    private $description;
+    private ?string $description;
     /**
      * Description why Fixer is risky.
-     * @var string|null
      */
-    private $riskyDescription;
+    private ?string $riskyDescription;
     /**
      * @param list<CodeSampleInterface> $codeSamples      array of samples, where single sample is [code, configuration]
      * @param null|string               $riskyDescription null for non-risky fixer

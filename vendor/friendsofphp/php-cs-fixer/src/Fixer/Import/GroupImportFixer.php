@@ -117,12 +117,8 @@ PHP
         if (0 === \count($useDeclarations)) {
             return [];
         }
-        $allNamespaceAndType = \array_map(function (NamespaceUseAnalysis $useDeclaration): string {
-            return $this->getNamespaceNameWithSlash($useDeclaration) . $useDeclaration->getType();
-        }, $useDeclarations);
-        $sameNamespaces = array_filter(array_count_values($allNamespaceAndType), static function (int $count): bool {
-            return $count > 1;
-        });
+        $allNamespaceAndType = \array_map(fn(NamespaceUseAnalysis $useDeclaration): string => $this->getNamespaceNameWithSlash($useDeclaration) . $useDeclaration->getType(), $useDeclarations);
+        $sameNamespaces = array_filter(array_count_values($allNamespaceAndType), static fn(int $count): bool => $count > 1);
         $sameNamespaces = array_keys($sameNamespaces);
         $sameNamespaceAnalysis = array_filter($useDeclarations, function (NamespaceUseAnalysis $useDeclaration) use ($sameNamespaces): bool {
             $namespaceNameAndType = $this->getNamespaceNameWithSlash($useDeclaration) . $useDeclaration->getType();

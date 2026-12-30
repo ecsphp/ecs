@@ -22,9 +22,9 @@ namespace PhpCsFixer;
 final class WhitespacesFixerConfig
 {
     /** @var non-empty-string */
-    private $indent;
+    private string $indent;
     /** @var non-empty-string */
-    private $lineEnding;
+    private string $lineEnding;
     /**
      * @param non-empty-string $indent
      * @param non-empty-string $lineEnding

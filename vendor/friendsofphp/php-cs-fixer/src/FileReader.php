@@ -25,10 +25,7 @@ namespace PhpCsFixer;
  */
 final class FileReader
 {
-    /**
-     * @var string|null
-     */
-    private $stdinContent;
+    private ?string $stdinContent = null;
     public static function createSingleton(): self
     {
         static $instance = null;

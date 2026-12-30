@@ -147,9 +147,7 @@ PHP
         if (\true === $this->configuration['case_sensitive']) {
             return $doc->getAnnotationsOfType($this->configuration['annotations']);
         }
-        $typesToSearchFor = \array_map(static function (string $type): string {
-            return strtolower($type);
-        }, $this->configuration['annotations']);
+        $typesToSearchFor = \array_map(static fn(string $type): string => strtolower($type), $this->configuration['annotations']);
         $annotations = [];
         foreach ($doc->getAnnotations() as $annotation) {
             $tagName = strtolower($annotation->getTag()->getName());

@@ -53,9 +53,7 @@ trait AutomaticMigrationSetTrait
     {
         static $sets = null;
         if (null === $sets) {
-            $sets = array_values(array_filter(\PhpCsFixer\RuleSet\RuleSets::getSetDefinitions(), static function (\PhpCsFixer\RuleSet\RuleSetDefinitionInterface $set): bool {
-                return !$set instanceof \PhpCsFixer\RuleSet\DeprecatedRuleSetDefinitionInterface && is_subclass_of($set, \PhpCsFixer\RuleSet\AbstractMigrationSetDefinition::class);
-            }));
+            $sets = array_values(array_filter(\PhpCsFixer\RuleSet\RuleSets::getSetDefinitions(), static fn(\PhpCsFixer\RuleSet\RuleSetDefinitionInterface $set): bool => !$set instanceof \PhpCsFixer\RuleSet\DeprecatedRuleSetDefinitionInterface && is_subclass_of($set, \PhpCsFixer\RuleSet\AbstractMigrationSetDefinition::class)));
         }
         return $sets;
     }

@@ -30,7 +30,7 @@ use PhpCsFixer\Tokenizer\Tokens;
 final class AttributeBlockNoSpacesFixer extends AbstractFixer
 {
     use IndentationTrait;
-    public function getDefinition(): \PhpCsFixer\FixerDefinition\FixerDefinitionInterface
+    public function getDefinition(): FixerDefinition
     {
         return new FixerDefinition('Remove spaces before and after the attributes block.', [new CodeSample('<?php
 class User

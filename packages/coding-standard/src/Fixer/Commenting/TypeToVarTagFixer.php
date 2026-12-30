@@ -20,9 +20,8 @@ final class TypeToVarTagFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * Matches only "@type" at the start of a doc line, not inside a description
      * @var string

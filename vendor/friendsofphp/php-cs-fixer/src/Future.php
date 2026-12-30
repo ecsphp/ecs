@@ -21,14 +21,11 @@ namespace PhpCsFixer;
  */
 final class Future
 {
-    /**
-     * @var bool
-     */
-    private static $isFutureModeEnforced = \false;
+    private static bool $isFutureModeEnforced = \false;
     /**
      * @var array<string, true>
      */
-    private static $deprecations = [];
+    private static array $deprecations = [];
     private function __construct()
     {
         // cannot create instance

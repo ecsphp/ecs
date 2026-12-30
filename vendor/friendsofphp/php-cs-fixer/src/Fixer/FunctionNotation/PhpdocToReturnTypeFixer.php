@@ -49,11 +49,11 @@ final class PhpdocToReturnTypeFixer extends AbstractPhpdocToTypeDeclarationFixer
     /**
      * @var non-empty-list<_PhpTokenArray>
      */
-    private $excludeFuncNames = [[\T_STRING, '__construct'], [\T_STRING, '__destruct'], [\T_STRING, '__clone']];
+    private array $excludeFuncNames = [[\T_STRING, '__construct'], [\T_STRING, '__destruct'], [\T_STRING, '__clone']];
     /**
      * @var array<string, true>
      */
-    private $skippedTypes = ['resource' => \true, 'null' => \true];
+    private array $skippedTypes = ['resource' => \true, 'null' => \true];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Takes `@return` annotation of non-mixed types and adjusts accordingly the function signature.', [new CodeSample(<<<'PHP'

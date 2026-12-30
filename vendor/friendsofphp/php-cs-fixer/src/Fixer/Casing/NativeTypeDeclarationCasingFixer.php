@@ -50,7 +50,7 @@ final class NativeTypeDeclarationCasingFixer extends AbstractFixer
      *
      * @var array<string, true>
      */
-    private $types;
+    private array $types;
     public function __construct()
     {
         parent::__construct();

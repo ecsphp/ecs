@@ -23,14 +23,8 @@ namespace PhpCsFixer\FixerConfiguration;
  */
 final class AliasedFixerOption implements \PhpCsFixer\FixerConfiguration\FixerOptionInterface
 {
-    /**
-     * @var \PhpCsFixer\FixerConfiguration\FixerOptionInterface
-     */
-    private $fixerOption;
-    /**
-     * @var string
-     */
-    private $alias;
+    private \PhpCsFixer\FixerConfiguration\FixerOptionInterface $fixerOption;
+    private string $alias;
     public function __construct(\PhpCsFixer\FixerConfiguration\FixerOptionInterface $fixerOption, string $alias)
     {
         $this->fixerOption = $fixerOption;

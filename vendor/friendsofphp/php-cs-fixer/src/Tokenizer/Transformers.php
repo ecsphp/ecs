@@ -29,16 +29,14 @@ final class Transformers
      *
      * @var list<TransformerInterface>
      */
-    private $items = [];
+    private array $items = [];
     /**
      * Register built in Transformers.
      */
     private function __construct()
     {
         $this->registerBuiltInTransformers();
-        usort($this->items, static function (\PhpCsFixer\Tokenizer\TransformerInterface $a, \PhpCsFixer\Tokenizer\TransformerInterface $b): int {
-            return $b->getPriority() <=> $a->getPriority();
-        });
+        usort($this->items, static fn(\PhpCsFixer\Tokenizer\TransformerInterface $a, \PhpCsFixer\Tokenizer\TransformerInterface $b): int => $b->getPriority() <=> $a->getPriority());
     }
     public static function createSingleton(): self
     {

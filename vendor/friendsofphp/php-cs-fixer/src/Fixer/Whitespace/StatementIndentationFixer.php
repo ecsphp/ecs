@@ -50,14 +50,8 @@ final class StatementIndentationFixer extends AbstractFixer implements Configura
     private const CONTROL_STRUCTURE_POSSIBIBLY_WITHOUT_BRACES_TOKENS = [\T_IF, \T_ELSE, \T_ELSEIF, \T_FOR, \T_FOREACH, \T_WHILE, \T_DO];
     private const BLOCK_FIRST_TOKENS = ['{', [CT::T_DESTRUCTURING_BRACKET_OPEN], [CT::T_USE_TRAIT], [CT::T_GROUP_IMPORT_BRACE_OPEN], [CT::T_PROPERTY_HOOK_BRACE_OPEN], [FCT::T_ATTRIBUTE]];
     private const PROPERTY_KEYWORDS = [\T_VAR, \T_PUBLIC, \T_PROTECTED, \T_PRIVATE, \T_STATIC, FCT::T_READONLY];
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\AlternativeSyntaxAnalyzer
-     */
-    private $alternativeSyntaxAnalyzer;
-    /**
-     * @var bool
-     */
-    private $bracesFixerCompatibility;
+    private AlternativeSyntaxAnalyzer $alternativeSyntaxAnalyzer;
+    private bool $bracesFixerCompatibility;
     public function __construct(bool $bracesFixerCompatibility = \false)
     {
         parent::__construct();

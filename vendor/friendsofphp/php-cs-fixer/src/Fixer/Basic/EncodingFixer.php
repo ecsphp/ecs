@@ -27,10 +27,7 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 final class EncodingFixer extends AbstractFixer
 {
-    /**
-     * @var string
-     */
-    private $bom;
+    private string $bom;
     public function __construct()
     {
         parent::__construct();

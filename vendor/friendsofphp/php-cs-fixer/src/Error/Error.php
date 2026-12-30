@@ -38,23 +38,14 @@ final class Error implements \JsonSerializable
      */
     public const TYPE_LINT = 3;
     /** @var self::TYPE_* */
-    private $type;
-    /**
-     * @var string
-     */
-    private $filePath;
-    /**
-     * @var \Throwable|null
-     */
-    private $source;
+    private int $type;
+    private string $filePath;
+    private ?\Throwable $source;
     /**
      * @var list<string>
      */
-    private $appliedFixers;
-    /**
-     * @var string
-     */
-    private $diff;
+    private array $appliedFixers;
+    private string $diff;
     /**
      * @param self::TYPE_* $type
      * @param list<string> $appliedFixers

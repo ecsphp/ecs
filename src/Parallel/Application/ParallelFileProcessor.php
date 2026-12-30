@@ -36,9 +36,8 @@ final class ParallelFileProcessor
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Parallel\CommandLine\WorkerCommandLineFactory
      */
-    private $workerCommandLineFactory;
+    private WorkerCommandLineFactory $workerCommandLineFactory;
     /**
      * @var int
      */

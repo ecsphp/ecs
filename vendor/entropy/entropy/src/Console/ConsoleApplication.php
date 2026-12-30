@@ -16,34 +16,13 @@ use ECSPrefix202612\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationT
 use Throwable;
 final class ConsoleApplication
 {
-    /**
-     * @var \Entropy\Console\Output\HelpPrinter
-     */
-    private $helpPrinter;
-    /**
-     * @var \Entropy\Console\Output\OutputPrinter
-     */
-    private $outputPrinter;
-    /**
-     * @var \Entropy\Console\Output\CommandHelpFactory
-     */
-    private $commandHelpFactory;
-    /**
-     * @var \Entropy\Console\Input\InputParser
-     */
-    private $inputParser;
-    /**
-     * @var \Entropy\Console\CommandRegistry
-     */
-    private $commandRegistry;
-    /**
-     * @var \Entropy\Console\Mapper\CLIRequestMapper
-     */
-    private $cliRequestMapper;
-    /**
-     * @var string|null
-     */
-    private $version;
+    private HelpPrinter $helpPrinter;
+    private OutputPrinter $outputPrinter;
+    private CommandHelpFactory $commandHelpFactory;
+    private InputParser $inputParser;
+    private CommandRegistry $commandRegistry;
+    private CLIRequestMapper $cliRequestMapper;
+    private ?string $version = null;
     public function __construct(HelpPrinter $helpPrinter, OutputPrinter $outputPrinter, CommandHelpFactory $commandHelpFactory, InputParser $inputParser, CommandRegistry $commandRegistry, CLIRequestMapper $cliRequestMapper)
     {
         $this->helpPrinter = $helpPrinter;

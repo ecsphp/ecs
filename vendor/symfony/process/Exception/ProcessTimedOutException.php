@@ -18,14 +18,8 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class ProcessTimedOutException extends RuntimeException
 {
-    /**
-     * @var \Symfony\Component\Process\Process
-     */
-    private $process;
-    /**
-     * @var int
-     */
-    private $timeoutType;
+    private Process $process;
+    private int $timeoutType;
     public const TYPE_GENERAL = 1;
     public const TYPE_IDLE = 2;
     public function __construct(Process $process, int $timeoutType)

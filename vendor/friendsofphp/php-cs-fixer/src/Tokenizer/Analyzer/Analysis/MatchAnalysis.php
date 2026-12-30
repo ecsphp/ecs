@@ -21,10 +21,7 @@ namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
  */
 final class MatchAnalysis extends \PhpCsFixer\Tokenizer\Analyzer\Analysis\AbstractControlCaseStructuresAnalysis
 {
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\DefaultAnalysis|null
-     */
-    private $defaultAnalysis;
+    private ?\PhpCsFixer\Tokenizer\Analyzer\Analysis\DefaultAnalysis $defaultAnalysis;
     public function __construct(int $index, int $open, int $close, ?\PhpCsFixer\Tokenizer\Analyzer\Analysis\DefaultAnalysis $defaultAnalysis)
     {
         parent::__construct($index, $open, $close);

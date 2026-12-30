@@ -171,9 +171,7 @@ final class Preg
         $result = null;
         $errorMessage = null;
         try {
-            $result = \PhpCsFixer\ExecutorWithoutErrorHandler::execute(static function () use ($pattern) {
-                return preg_match($pattern, '');
-            });
+            $result = \PhpCsFixer\ExecutorWithoutErrorHandler::execute(static fn() => preg_match($pattern, ''));
         } catch (\PhpCsFixer\ExecutorWithoutErrorHandlerException $e) {
             $result = \false;
             $errorMessage = $e->getMessage();

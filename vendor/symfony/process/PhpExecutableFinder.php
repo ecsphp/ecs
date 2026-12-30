@@ -18,10 +18,7 @@ namespace ECSPrefix202612\Symfony\Component\Process;
  */
 class PhpExecutableFinder
 {
-    /**
-     * @var \Symfony\Component\Process\ExecutableFinder
-     */
-    private $executableFinder;
+    private ExecutableFinder $executableFinder;
     public function __construct()
     {
         $this->executableFinder = new ExecutableFinder();

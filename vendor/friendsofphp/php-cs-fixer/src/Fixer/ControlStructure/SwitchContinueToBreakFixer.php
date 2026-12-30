@@ -27,7 +27,7 @@ final class SwitchContinueToBreakFixer extends AbstractFixer
     /**
      * @var list<int>
      */
-    private $switchLevels = [];
+    private array $switchLevels = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Switch case must not be ended with `continue` but with `break`.', [new CodeSample(<<<'PHP'

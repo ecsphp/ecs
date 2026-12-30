@@ -38,18 +38,15 @@ use ECSPrefix202612\Symfony\Component\Finder\SplFileInfo;
  */
 final class FixerFactory
 {
-    /**
-     * @var \PhpCsFixer\FixerNameValidator
-     */
-    private $nameValidator;
+    private \PhpCsFixer\FixerNameValidator $nameValidator;
     /**
      * @var list<FixerInterface>
      */
-    private $fixers = [];
+    private array $fixers = [];
     /**
      * @var array<string, FixerInterface>
      */
-    private $fixersByName = [];
+    private array $fixersByName = [];
     public function __construct()
     {
         $this->nameValidator = new \PhpCsFixer\FixerNameValidator();
@@ -187,9 +184,7 @@ final class FixerFactory
         $report = [];
         foreach ($fixerConflicts as $fixer => $fixers) {
             // filter mutual conflicts
-            $report[$fixer] = array_values(array_filter($fixers, static function (string $candidate) use ($report, $fixer): bool {
-                return !\array_key_exists($candidate, $report) || !\in_array($fixer, $report[$candidate], \true);
-            }));
+            $report[$fixer] = array_values(array_filter($fixers, static fn(string $candidate): bool => !\array_key_exists($candidate, $report) || !\in_array($fixer, $report[$candidate], \true)));
             if (\count($report[$fixer]) > 0) {
                 $message .= \sprintf("\n- \"%s\" with %s", $fixer, \PhpCsFixer\Utils::naturalLanguageJoin($report[$fixer]));
             }

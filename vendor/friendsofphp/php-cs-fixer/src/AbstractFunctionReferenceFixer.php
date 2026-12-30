@@ -23,10 +23,7 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 abstract class AbstractFunctionReferenceFixer extends \PhpCsFixer\AbstractFixer
 {
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer|null
-     */
-    private $functionsAnalyzer;
+    private ?FunctionsAnalyzer $functionsAnalyzer = null;
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isTokenKindFound(\T_STRING);
@@ -47,7 +44,7 @@ abstract class AbstractFunctionReferenceFixer extends \PhpCsFixer\AbstractFixer
             $this->functionsAnalyzer = new FunctionsAnalyzer();
         }
         // make interface consistent with findSequence
-        $end = $end ?? $tokens->count();
+        $end ??= $tokens->count();
         // find raw sequence which we can analyse for context
         $candidateSequence = [[\T_STRING, $functionNameToSearch], '('];
         $matches = $tokens->findSequence($candidateSequence, $start, $end, \false);

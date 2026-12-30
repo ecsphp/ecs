@@ -31,29 +31,24 @@ final class SniffFileProcessor implements FileProcessorInterface
 {
     /**
      * @readonly
-     * @var \PHP_CodeSniffer\Fixer
      */
-    private $fixer;
+    private Fixer $fixer;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\SniffRunner\File\FileFactory
      */
-    private $fileFactory;
+    private FileFactory $fileFactory;
     /**
      * @readonly
-     * @var \PhpCsFixer\Differ\DifferInterface
      */
-    private $differ;
+    private DifferInterface $differ;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\SniffRunner\DataCollector\SniffMetadataCollector
      */
-    private $sniffMetadataCollector;
+    private SniffMetadataCollector $sniffMetadataCollector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Error\FileDiffFactory
      */
-    private $fileDiffFactory;
+    private FileDiffFactory $fileDiffFactory;
     /**
      * @var int
      */
@@ -65,11 +60,11 @@ final class SniffFileProcessor implements FileProcessorInterface
     /**
      * @var Sniff[]
      */
-    private $sniffs = [];
+    private array $sniffs = [];
     /**
      * @var array<int|string, Sniff[]>
      */
-    private $tokenListeners = [];
+    private array $tokenListeners = [];
     /**
      * @param Sniff[] $sniffs
      */

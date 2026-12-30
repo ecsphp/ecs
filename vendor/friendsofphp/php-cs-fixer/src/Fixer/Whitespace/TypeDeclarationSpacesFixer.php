@@ -148,11 +148,7 @@ PHP
     private function getElements(Tokens $tokens): array
     {
         $tokensAnalyzer = new TokensAnalyzer($tokens);
-        $elements = \array_map(static function (array $element): string {
-            return $element['type'];
-        }, array_filter($tokensAnalyzer->getClassyElements(), static function (array $element): bool {
-            return \in_array($element['type'], ['method', 'property', 'const'], \true);
-        }));
+        $elements = \array_map(static fn(array $element): string => $element['type'], array_filter($tokensAnalyzer->getClassyElements(), static fn(array $element): bool => \in_array($element['type'], ['method', 'property', 'const'], \true)));
         foreach ($tokens as $index => $token) {
             if ($token->isGivenKind(\T_FN) || $token->isGivenKind(\T_FUNCTION) && !isset($elements[$index])) {
                 $elements[$index] = 'method';

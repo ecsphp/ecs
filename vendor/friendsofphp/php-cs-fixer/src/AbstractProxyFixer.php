@@ -27,7 +27,7 @@ abstract class AbstractProxyFixer extends \PhpCsFixer\AbstractFixer
     /**
      * @var non-empty-array<string, FixerInterface>
      */
-    protected $proxyFixers;
+    protected array $proxyFixers;
     public function __construct()
     {
         $proxyFixers = [];

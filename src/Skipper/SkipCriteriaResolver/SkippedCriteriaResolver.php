@@ -14,29 +14,25 @@ final class SkippedCriteriaResolver
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FileSystem\PathNormalizer
      */
-    private $pathNormalizer;
+    private PathNormalizer $pathNormalizer;
     /**
      * @var string[]
      */
-    private $skippedPaths = [];
+    private array $skippedPaths = [];
     /**
      * @var array<string, string[]|null>
      */
-    private $skippedClasses = [];
+    private array $skippedClasses = [];
     /**
      * @var array<string, string[]|null>
      */
-    private $skippedClassAndCodes = [];
+    private array $skippedClassAndCodes = [];
     /**
      * @var array<string, string[]|null>
      */
-    private $skippedMessages = [];
-    /**
-     * @var bool
-     */
-    private $isResolved = \false;
+    private array $skippedMessages = [];
+    private bool $isResolved = \false;
     public function __construct(PathNormalizer $pathNormalizer)
     {
         $this->pathNormalizer = $pathNormalizer;

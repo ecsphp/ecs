@@ -45,7 +45,7 @@ final class PhpdocToPropertyTypeFixer extends AbstractPhpdocToTypeDeclarationFix
     /**
      * @var array<string, true>
      */
-    private $skippedTypes = ['resource' => \true, 'null' => \true];
+    private array $skippedTypes = ['resource' => \true, 'null' => \true];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Takes `@var` annotation of non-mixed types and adjusts accordingly the property signature..', [new CodeSample(<<<'PHP'
@@ -218,8 +218,7 @@ PHP
                 if (1 !== \count($propertyIndices)) {
                     continue;
                 }
-                reset($propertyIndices);
-                $propertyName = key($propertyIndices);
+                $propertyName = array_key_first($propertyIndices);
             }
             if (!isset($propertyIndices[$propertyName])) {
                 continue;

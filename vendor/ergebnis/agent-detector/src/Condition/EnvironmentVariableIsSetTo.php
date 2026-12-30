@@ -16,18 +16,9 @@ namespace ECSPrefix202612\Ergebnis\AgentDetector\Condition;
  */
 final class EnvironmentVariableIsSetTo implements Condition
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string
-     */
-    private $value;
-    /**
-     * @var string
-     */
-    private $source;
+    private string $name;
+    private string $value;
+    private string $source;
     private function __construct(string $name, string $value, string $source)
     {
         $this->name = $name;

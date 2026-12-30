@@ -32,69 +32,42 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     /**
      * @var non-empty-string
      */
-    private $cacheFile = '.php-cs-fixer.cache';
+    private string $cacheFile = '.php-cs-fixer.cache';
     /**
      * @var list<FixerInterface>
      */
-    private $customFixers = [];
+    private array $customFixers = [];
     /**
      * @var array<string, RuleSetDefinitionInterface>
      */
-    private $customRuleSets = [];
+    private array $customRuleSets = [];
     /**
      * @var null|iterable<\SplFileInfo>
      */
-    private $finder;
-    /**
-     * @var string
-     */
-    private $format;
-    /**
-     * @var bool
-     */
-    private $hideProgress = \false;
+    private ?iterable $finder = null;
+    private string $format;
+    private bool $hideProgress = \false;
     /**
      * @var non-empty-string
      */
-    private $indent = '    ';
-    /**
-     * @var bool
-     */
-    private $isRiskyAllowed = \false;
+    private string $indent = '    ';
+    private bool $isRiskyAllowed = \false;
     /**
      * @var non-empty-string
      */
-    private $lineEnding = "\n";
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var \PhpCsFixer\Runner\Parallel\ParallelConfig
-     */
-    private $parallelConfig;
-    /**
-     * @var string|null
-     */
-    private $phpExecutable;
+    private string $lineEnding = "\n";
+    private string $name;
+    private ParallelConfig $parallelConfig;
+    private ?string $phpExecutable = null;
     /**
      * @TODO: 4.0 - update to @PER
      *
      * @var array<string, array<string, mixed>|bool>
      */
-    private $rules;
-    /**
-     * @var bool
-     */
-    private $usingCache = \true;
-    /**
-     * @var bool
-     */
-    private $isUnsupportedPhpVersionAllowed = \false;
-    /**
-     * @var \PhpCsFixer\Config\RuleCustomisationPolicyInterface|null
-     */
-    private $ruleCustomisationPolicy;
+    private array $rules;
+    private bool $usingCache = \true;
+    private bool $isUnsupportedPhpVersionAllowed = \false;
+    private ?RuleCustomisationPolicyInterface $ruleCustomisationPolicy = null;
     public function __construct(string $name = 'default')
     {
         $this->name = $name . (\PhpCsFixer\Future::isFutureModeEnabled() ? ' (future mode)' : '');
@@ -127,7 +100,7 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
      */
     public function getFinder(): iterable
     {
-        $this->finder = $this->finder ?? new \PhpCsFixer\Finder();
+        $this->finder ??= new \PhpCsFixer\Finder();
         return $this->finder;
     }
     public function getFormat(): string

@@ -16,10 +16,7 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class ProcessStartFailedException extends ProcessFailedException
 {
-    /**
-     * @var \Symfony\Component\Process\Process
-     */
-    private $process;
+    private Process $process;
     public function __construct(Process $process, ?string $message)
     {
         $this->process = $process;

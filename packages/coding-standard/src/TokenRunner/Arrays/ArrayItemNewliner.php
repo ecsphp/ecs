@@ -11,9 +11,8 @@ final class ArrayItemNewliner
 {
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig)
     {
         $this->whitespacesFixerConfig = $whitespacesFixerConfig;

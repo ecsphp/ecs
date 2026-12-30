@@ -17,38 +17,23 @@ namespace PhpCsFixer\FixerConfiguration;
  */
 final class FixerOptionBuilder
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string
-     */
-    private $description;
+    private string $name;
+    private string $description;
     /**
      * @var null|mixed
      */
     private $default;
-    /**
-     * @var bool
-     */
-    private $isRequired = \true;
+    private bool $isRequired = \true;
     /**
      * @var null|list<string>
      */
-    private $allowedTypes;
+    private ?array $allowedTypes = null;
     /**
      * @var null|non-empty-list<null|(callable(mixed): bool)|scalar>
      */
-    private $allowedValues;
-    /**
-     * @var \Closure|null
-     */
-    private $normalizer;
-    /**
-     * @var string|null
-     */
-    private $deprecationMessage;
+    private ?array $allowedValues = null;
+    private ?\Closure $normalizer = null;
+    private ?string $deprecationMessage = null;
     public function __construct(string $name, string $description)
     {
         $this->name = $name;

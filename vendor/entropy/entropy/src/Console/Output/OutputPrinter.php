@@ -11,22 +11,10 @@ use ECSPrefix202612\Entropy\Validation\Assert;
  */
 final class OutputPrinter
 {
-    /**
-     * @var bool
-     */
-    private $isSilent;
-    /**
-     * @var \Entropy\Console\Output\OutputColorizer
-     */
-    private $outputColorizer;
-    /**
-     * @var bool
-     */
-    private $isRecording = \false;
-    /**
-     * @var string
-     */
-    private $recordedOutput = '';
+    private bool $isSilent;
+    private OutputColorizer $outputColorizer;
+    private bool $isRecording = \false;
+    private string $recordedOutput = '';
     public function __construct(OutputColorizer $outputColorizer)
     {
         $this->outputColorizer = $outputColorizer;

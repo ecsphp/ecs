@@ -14,17 +14,15 @@ final class ArrayWrapper
      * @var Tokens<Token>
      * @readonly
      */
-    private $tokens;
+    private Tokens $tokens;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo
      */
-    private $blockInfo;
+    private BlockInfo $blockInfo;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\TokenSkipper
      */
-    private $tokenSkipper;
+    private TokenSkipper $tokenSkipper;
     /**
      * @var int[]
      */

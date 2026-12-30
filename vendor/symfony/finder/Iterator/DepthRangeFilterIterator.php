@@ -22,14 +22,8 @@ namespace ECSPrefix202612\Symfony\Component\Finder\Iterator;
  */
 class DepthRangeFilterIterator extends \FilterIterator
 {
-    /**
-     * @var int
-     */
-    private $minDepth = 0;
-    /**
-     * @var int
-     */
-    private $maxDepth = \PHP_INT_MAX;
+    private int $minDepth = 0;
+    private int $maxDepth = \PHP_INT_MAX;
     /**
      * @param \RecursiveIteratorIterator<\RecursiveIterator<TKey, TValue>> $iterator The Iterator to filter
      * @param int                                                          $minDepth The min depth

@@ -13,19 +13,16 @@ final class Skipper
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaResolver
      */
-    private $skippedCriteriaResolver;
+    private SkippedCriteriaResolver $skippedCriteriaResolver;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\SkipSkipper
      */
-    private $skipSkipper;
+    private \Symplify\EasyCodingStandard\Skipper\Skipper\SkipSkipper $skipSkipper;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Matcher\FileInfoMatcher
      */
-    private $fileInfoMatcher;
+    private FileInfoMatcher $fileInfoMatcher;
     /**
      * @var string
      */

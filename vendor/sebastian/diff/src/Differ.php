@@ -49,10 +49,7 @@ final class Differ
      * @var int
      */
     public const NO_LINE_END_EOF_WARNING = 4;
-    /**
-     * @var \SebastianBergmann\Diff\Output\DiffOutputBuilderInterface
-     */
-    private $outputBuilder;
+    private DiffOutputBuilderInterface $outputBuilder;
     public function __construct(DiffOutputBuilderInterface $outputBuilder)
     {
         $this->outputBuilder = $outputBuilder;
@@ -133,9 +130,7 @@ final class Differ
             return \false;
         }
         // two-way compare
-        if (array_any($newLineBreaks, static function (bool $set, string $break) use ($oldLineBreaks) {
-            return !isset($oldLineBreaks[$break]);
-        })) {
+        if (array_any($newLineBreaks, static fn(bool $set, string $break) => !isset($oldLineBreaks[$break]))) {
             return \true;
         }
         $found = \false;

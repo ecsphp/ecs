@@ -20,19 +20,16 @@ final class RemoveUselessDefaultCommentFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\DocBlock\UselessDocBlockCleaner
      */
-    private $uselessDocBlockCleaner;
+    private UselessDocBlockCleaner $uselessDocBlockCleaner;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\Fixer\Naming\ClassNameResolver
      */
-    private $classNameResolver;
+    private ClassNameResolver $classNameResolver;
     /**
      * @var string
      */

@@ -47,7 +47,7 @@ final class ECSAutoloadIncluder
     /**
      * @var string[]
      */
-    private $alreadyLoadedAutoloadFiles = [];
+    private array $alreadyLoadedAutoloadFiles = [];
     public function includeCwdVendorAutoloadIfExists(): void
     {
         $cwdVendorAutoload = \getcwd() . '/vendor/autoload.php';

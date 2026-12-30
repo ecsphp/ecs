@@ -29,10 +29,7 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 final class IndentationTypeFixer extends AbstractFixer implements WhitespacesAwareFixerInterface
 {
-    /**
-     * @var string
-     */
-    private $indent;
+    private string $indent;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Code MUST use configured indentation type.', [new CodeSample("<?php\n\nif (true) {\n\techo 'Hello!';\n}\n")]);
@@ -74,9 +71,7 @@ final class IndentationTypeFixer extends AbstractFixer implements WhitespacesAwa
         }
         $indent = $this->indent;
         // change indent to expected one
-        $content = Preg::replaceCallback('/^(?:    )+/m', function (array $matches) use ($indent): string {
-            return $this->getExpectedIndent($matches[0], $indent);
-        }, $content);
+        $content = Preg::replaceCallback('/^(?:    )+/m', fn(array $matches): string => $this->getExpectedIndent($matches[0], $indent), $content);
         return new Token([$tokens[$index]->getId(), $content]);
     }
     private function fixIndentToken(Tokens $tokens, int $index): Token

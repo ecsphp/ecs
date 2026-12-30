@@ -23,46 +23,40 @@ class Container
     /**
      * @var array<class-string, callable(Container): object>
      */
-    private $serviceFactories = [];
+    private array $serviceFactories = [];
     /**
      * @var array<class-string, object>
      */
-    private $instances = [];
+    private array $instances = [];
     /**
      * Detects circular dependencies
      * @var array<class-string, true>
      */
-    private $making = [];
+    private array $making = [];
     /**
      * Detects circular dependencies
      * @var list<class-string>
      */
-    private $makingStack = [];
+    private array $makingStack = [];
     /**
      * Classes registered for autowiring and contract discovery, without a factory.
      * @var array<class-string, true>
      */
-    private $registeredClasses = [];
+    private array $registeredClasses = [];
     /**
      * Callbacks run once, right after a matching instance is built, keyed by the type they apply to.
      * @var array<class-string, list<callable(object, self): void>>
      */
-    private $afterResolvingCallbacks = [];
+    private array $afterResolvingCallbacks = [];
     /**
      * Instances built during the current top-level make() that still wait for their afterResolving
      * callbacks. Draining is deferred to the outermost make() so a service and the collection it
      * belongs to can resolve without tripping the circular-dependency guard.
      * @var list<object>
      */
-    private $pendingAfterResolving = [];
-    /**
-     * @var int
-     */
-    private $resolutionDepth = 0;
-    /**
-     * @var bool
-     */
-    private $isDraining = \false;
+    private array $pendingAfterResolving = [];
+    private int $resolutionDepth = 0;
+    private bool $isDraining = \false;
     /**
      * Register service from provided directory
      */

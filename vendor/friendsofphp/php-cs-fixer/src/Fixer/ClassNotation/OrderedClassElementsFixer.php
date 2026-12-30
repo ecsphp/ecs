@@ -74,7 +74,7 @@ final class OrderedClassElementsFixer extends AbstractFixer implements Configura
     /**
      * @var array<string, int> Resolved configuration array (type => position)
      */
-    private $typePosition;
+    private array $typePosition;
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isAnyTokenKindsFound(Token::getClassyTokenKinds());
@@ -270,9 +270,7 @@ Custom values:
             if (0 === \count($elements)) {
                 continue;
             }
-            end($elements);
-            $endIndex = $elements[key($elements)]['end'];
-            reset($elements);
+            $endIndex = $elements[array_key_last($elements)]['end'];
             $sorted = $this->sortElements($elements);
             if ($sorted !== $elements) {
                 $this->sortTokens($tokens, $i, $endIndex, $sorted);
@@ -414,18 +412,14 @@ Custom values:
             /**
              * @return array{element: _ClassElement, position: int}
              */
-            function (array $element): array {
-                return ['element' => $element, 'position' => $this->getTypePosition($element)];
-            },
+            fn(array $element): array => ['element' => $element, 'position' => $this->getTypePosition($element)],
             /**
              * @param array{element: _ClassElement, position: int} $a
              * @param array{element: _ClassElement, position: int} $b
              *
              * @return -1|0|1
              */
-            function (array $a, array $b): int {
-                return $a['position'] === $b['position'] ? $this->sortGroupElements($a['element'], $b['element']) : $a['position'] <=> $b['position'];
-            }
+            fn(array $a, array $b): int => $a['position'] === $b['position'] ? $this->sortGroupElements($a['element'], $b['element']) : $a['position'] <=> $b['position']
         );
     }
     /**

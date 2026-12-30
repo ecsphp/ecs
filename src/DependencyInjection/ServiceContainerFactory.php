@@ -27,9 +27,7 @@ final class ServiceContainerFactory
         $this->loadPHPCodeSnifferConstants();
         $ecsConfig = new ECSConfig();
         // config
-        $ecsConfig->service(ECSConfig::class, static function () use ($ecsConfig): ECSConfig {
-            return $ecsConfig;
-        });
+        $ecsConfig->service(ECSConfig::class, static fn(): ECSConfig => $ecsConfig);
         // console
         $ecsConfig->service(EasyCodingStandardStyle::class, static function (Container $container): EasyCodingStandardStyle {
             /** @var EasyCodingStandardStyleFactory $easyCodingStandardStyleFactory */
@@ -50,9 +48,7 @@ final class ServiceContainerFactory
             return $cacheFactory->create();
         });
         // diffing
-        $ecsConfig->service(DifferInterface::class, static function (): DifferInterface {
-            return new UnifiedDiffer();
-        });
+        $ecsConfig->service(DifferInterface::class, static fn(): DifferInterface => new UnifiedDiffer());
         // output formatters - autodiscovered, then collected by contract for OutputFormatterCollector
         $ecsConfig->autodiscover(__DIR__ . '/../Console/Output');
         // load default config first

@@ -51,7 +51,7 @@ final class PhpdocTypesFixer extends AbstractPhpdocTypesFixer implements Configu
      */
     private const POSSIBLE_TYPES = ['alias' => ['boolean', 'double', 'integer'], 'meta' => ['$this', 'false', 'mixed', 'parent', 'resource', 'scalar', 'self', 'static', 'true', 'void'], 'simple' => ['array', 'bool', 'callable', 'float', 'int', 'iterable', 'null', 'object', 'string']];
     /** @var array<string, true> */
-    private $typesSetToFix;
+    private array $typesSetToFix;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('The correct case must be used for standard PHP types in PHPDoc.', [new CodeSample(<<<'PHP'
@@ -112,9 +112,7 @@ PHP
     }
     protected function configurePostNormalisation(): void
     {
-        $typesToFix = array_merge(...\array_map(static function (string $group): array {
-            return self::POSSIBLE_TYPES[$group];
-        }, $this->configuration['groups']));
+        $typesToFix = array_merge(...\array_map(static fn(string $group): array => self::POSSIBLE_TYPES[$group], $this->configuration['groups']));
         $this->typesSetToFix = array_combine($typesToFix, array_fill(0, \count($typesToFix), \true));
         foreach ($this->configuration['exclude'] as $type) {
             unset($this->typesSetToFix[$type]);

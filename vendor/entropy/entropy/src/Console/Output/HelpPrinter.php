@@ -8,14 +8,8 @@ use ECSPrefix202612\Entropy\Console\Contract\AliasedCommandInterface;
 final class HelpPrinter
 {
     private const MIN_WIDTH = 10;
-    /**
-     * @var \Entropy\Console\CommandRegistry
-     */
-    private $commandRegistry;
-    /**
-     * @var \Entropy\Console\Output\OutputPrinter
-     */
-    private $outputPrinter;
+    private CommandRegistry $commandRegistry;
+    private OutputPrinter $outputPrinter;
     public function __construct(CommandRegistry $commandRegistry, OutputPrinter $outputPrinter)
     {
         $this->commandRegistry = $commandRegistry;

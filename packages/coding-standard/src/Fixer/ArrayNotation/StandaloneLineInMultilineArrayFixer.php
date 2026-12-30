@@ -23,19 +23,16 @@ final class StandaloneLineInMultilineArrayFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Wrapper\FixerWrapper\ArrayWrapperFactory
      */
-    private $arrayWrapperFactory;
+    private ArrayWrapperFactory $arrayWrapperFactory;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner
      */
-    private $tokensNewliner;
+    private TokensNewliner $tokensNewliner;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder
      */
-    private $blockFinder;
+    private BlockFinder $blockFinder;
     /**
      * @var string
      */

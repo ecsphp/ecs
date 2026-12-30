@@ -19,14 +19,8 @@ namespace PhpCsFixer\FixerConfiguration;
  */
 final class DeprecatedFixerOption implements \PhpCsFixer\FixerConfiguration\DeprecatedFixerOptionInterface
 {
-    /**
-     * @var \PhpCsFixer\FixerConfiguration\FixerOptionInterface
-     */
-    private $option;
-    /**
-     * @var string
-     */
-    private $deprecationMessage;
+    private \PhpCsFixer\FixerConfiguration\FixerOptionInterface $option;
+    private string $deprecationMessage;
     public function __construct(\PhpCsFixer\FixerConfiguration\FixerOptionInterface $option, string $deprecationMessage)
     {
         $this->option = $option;

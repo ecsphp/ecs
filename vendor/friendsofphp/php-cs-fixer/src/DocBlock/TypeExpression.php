@@ -219,24 +219,15 @@ final class TypeExpression
             |)
         )';
     private const ALIASES = ['boolean' => 'bool', 'callback' => 'callable', 'double' => 'float', 'false' => 'bool', 'integer' => 'int', 'list' => 'array', 'real' => 'float', 'true' => 'bool'];
-    /**
-     * @var string
-     */
-    private $value;
-    /**
-     * @var bool
-     */
-    private $isCompositeType;
+    private string $value;
+    private bool $isCompositeType;
     /** @var null|'&'|'|' */
-    private $typesGlue;
+    private ?string $typesGlue = null;
     /** @var list<array{start_index: int, expression: self}> */
-    private $innerTypeExpressions = [];
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceAnalysis|null
-     */
-    private $namespace;
+    private array $innerTypeExpressions = [];
+    private ?NamespaceAnalysis $namespace;
     /** @var list<NamespaceUseAnalysis> */
-    private $namespaceUses;
+    private array $namespaceUses;
     /**
      * @param list<NamespaceUseAnalysis> $namespaceUses
      */
@@ -257,9 +248,7 @@ final class TypeExpression
     public function getTypes(): array
     {
         if ($this->isCompositeType) {
-            return \array_map(static function (array $type) {
-                return $type['expression']->toString();
-            }, $this->innerTypeExpressions);
+            return \array_map(static fn(array $type) => $type['expression']->toString(), $this->innerTypeExpressions);
         }
         return [$this->value];
     }
@@ -324,13 +313,9 @@ final class TypeExpression
             if (!$type->isCompositeType) {
                 return $type;
             }
-            $innerTypeExpressions = Utils::stableSort($type->innerTypeExpressions, static function (array $v): self {
-                return $v['expression'];
-            }, $compareCallback);
+            $innerTypeExpressions = Utils::stableSort($type->innerTypeExpressions, static fn(array $v): self => $v['expression'], $compareCallback);
             if ($innerTypeExpressions !== $type->innerTypeExpressions) {
-                $value = implode($type->getTypesGlue(), \array_map(static function (array $v): string {
-                    return $v['expression']->toString();
-                }, $innerTypeExpressions));
+                $value = implode($type->getTypesGlue(), \array_map(static fn(array $v): string => $v['expression']->toString(), $innerTypeExpressions));
                 return $this->inner($value);
             }
             return $type;
@@ -345,17 +330,13 @@ final class TypeExpression
             $seenNormalized = [];
             $uniqueTypeExpressions = [];
             foreach ($type->innerTypeExpressions as $innerType) {
-                $normalized = $innerType['expression']->sortTypes(static function (self $a, self $b): int {
-                    return $a->toString() <=> $b->toString();
-                })->toString();
+                $normalized = $innerType['expression']->sortTypes(static fn(self $a, self $b): int => $a->toString() <=> $b->toString())->toString();
                 if (!\in_array($normalized, $seenNormalized, \true)) {
                     $seenNormalized[] = $normalized;
                     $uniqueTypeExpressions[] = $innerType['expression'];
                 }
             }
-            $value = implode($type->getTypesGlue(), \array_map(static function (self $expr): string {
-                return $expr->toString();
-            }, $uniqueTypeExpressions));
+            $value = implode($type->getTypesGlue(), \array_map(static fn(self $expr): string => $expr->toString(), $uniqueTypeExpressions));
             return $this->inner($value);
         });
     }
@@ -426,8 +407,7 @@ final class TypeExpression
                 $seenGlues = array_filter($seenGlues);
                 \assert([] !== $seenGlues);
                 $this->isCompositeType = \true;
-                reset($seenGlues);
-                $this->typesGlue = key($seenGlues);
+                $this->typesGlue = array_key_first($seenGlues);
                 if (1 === \count($seenGlues)) {
                     foreach ($innerValues as $innerValue) {
                         $this->innerTypeExpressions[] = ['start_index' => $innerValue['start_index'], 'expression' => $this->inner($innerValue['value'])];

@@ -9,11 +9,11 @@ final class ArgumentsAndOptions
     /**
      * @var Argument[]
      */
-    private $arguments;
+    private array $arguments;
     /**
      * @var Option[]
      */
-    private $options;
+    private array $options;
     /**
      * @param Argument[] $arguments
      * @param Option[] $options

@@ -11,23 +11,20 @@ final class FileDiff implements SerializableInterface
 {
     /**
      * @readonly
-     * @var string
      */
-    private $relativeFilePath;
+    private string $relativeFilePath;
     /**
      * @readonly
-     * @var string
      */
-    private $diff;
+    private string $diff;
     /**
      * @readonly
-     * @var string
      */
-    private $consoleFormattedDiff;
+    private string $consoleFormattedDiff;
     /**
      * @var array<class-string<Sniff|FixerInterface>|string>
      */
-    private $appliedCheckers;
+    private array $appliedCheckers;
     /**
      * @param array<class-string<Sniff|FixerInterface>|string> $appliedCheckers
      */
@@ -72,9 +69,8 @@ final class FileDiff implements SerializableInterface
     }
     /**
      * @param array{relative_file_path: string, diff: string, diff_console_formatted: string, applied_checkers: string[]} $json
-     * @return $this
      */
-    public static function decode(array $json): \Symplify\EasyCodingStandard\Parallel\Contract\SerializableInterface
+    public static function decode(array $json): self
     {
         return new self($json[Name::RELATIVE_FILE_PATH], $json[Name::DIFF], $json[Name::DIFF_CONSOLE_FORMATTED], $json[Name::APPLIED_CHECKERS]);
     }

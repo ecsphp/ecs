@@ -102,12 +102,8 @@ final class InitCommand extends Command
         $setsBehindAutoSet = array_merge($setsBehindAutoSetOnlySafe, $setsBehindAutoSetOnlyRisky);
         natcasesort($setsBehindAutoSet);
         $io->outlineNote("We recommend usage of {$setAutoWithOptionalRiskySetNamesTextual} rulesets. They take insights from your existing `composer.json` to configure your project the best. For your current setup, that would mean:");
-        $io->listing(\array_map(static function (RuleSetDefinitionInterface $item): string {
-            return \sprintf('<fg=blue>`%s`</> - %s', $item->getName(), self::formatReference($item->getDescription()));
-        }, \array_map(
-            static function (string $name) use ($setsByName): RuleSetDefinitionInterface {
-                return $setsByName[$name];
-            },
+        $io->listing(\array_map(static fn(RuleSetDefinitionInterface $item): string => \sprintf('<fg=blue>`%s`</> - %s', $item->getName(), self::formatReference($item->getDescription())), \array_map(
+            static fn(string $name): RuleSetDefinitionInterface => $setsByName[$name],
             // @phpstan-ignore-line offsetAccess.notFound
             $setsBehindAutoSet
         )));
@@ -140,9 +136,7 @@ final class InitCommand extends Command
         $extraSets = array_merge(\false === $useAutoSet ? $setsBehindAutoSet : [], $generateExtraSets());
         natcasesort($extraSets);
         $sets = $io->choice('Do you want to use any of the other recommended rulesets? (multi-choice)', array_combine($extraSets, \array_map(
-            static function (string $item) use ($setsByName): string {
-                return self::formatReference($setsByName[$item]->getDescription());
-            },
+            static fn(string $item): string => self::formatReference($setsByName[$item]->getDescription()),
             // @phpstan-ignore-line offsetAccess.notFound
             $extraSets
         )) + ['none' => 'none'], 'none', \true);
@@ -151,9 +145,7 @@ final class InitCommand extends Command
             $sets = [$sets];
         }
         /** @var list<string> $sets */
-        $sets = array_filter($sets, static function ($item) {
-            return 'none' !== $item;
-        });
+        $sets = array_filter($sets, static fn($item) => 'none' !== $item);
         foreach ($sets as $set) {
             $rules[$set] = \true;
         }
@@ -169,9 +161,7 @@ final class InitCommand extends Command
         if (\false === $readResult) {
             throw new IOException('Failed to read template file.');
         }
-        return str_replace(['/*{{ IS_RISKY_ALLOWED }}*/', '/*{{ RULES }}*/', '/*{{ CUSTOMIZABLE_FINDER }}*/'], [$isRiskyAllowed ? 'true' : 'false', "[\n" . implode(",\n", \array_map(static function (string $name, $configuration): string {
-            return \sprintf("        '%s' => %s", $name, Utils::toString($configuration));
-        }, array_keys($rules), $rules)) . "\n    ]", $useDefaultFinder ? '' : "// 💡 additional files, e.g. bin entry file\n            // ->append([__DIR__.'/bin-entry-file'])\n            // 💡 folders to exclude, if any\n            // ->exclude([/* ... */])\n            // 💡 path patterns to exclude, if any\n            // ->notPath([/* ... */])\n            // 💡 extra configs\n            // ->ignoreDotFiles(false) // true by default in v3, false in v4 or future mode\n            // ->ignoreVCS(true) // true by default"], $readResult);
+        return str_replace(['/*{{ IS_RISKY_ALLOWED }}*/', '/*{{ RULES }}*/', '/*{{ CUSTOMIZABLE_FINDER }}*/'], [$isRiskyAllowed ? 'true' : 'false', "[\n" . implode(",\n", \array_map(static fn(string $name, $configuration): string => \sprintf("        '%s' => %s", $name, Utils::toString($configuration)), array_keys($rules), $rules)) . "\n    ]", $useDefaultFinder ? '' : "// 💡 additional files, e.g. bin entry file\n            // ->append([__DIR__.'/bin-entry-file'])\n            // 💡 folders to exclude, if any\n            // ->exclude([/* ... */])\n            // 💡 path patterns to exclude, if any\n            // ->notPath([/* ... */])\n            // 💡 extra configs\n            // ->ignoreDotFiles(false) // true by default in v3, false in v4 or future mode\n            // ->ignoreVCS(true) // true by default"], $readResult);
     }
     private function prepareGitIgnoreContent(SymfonyStyle $io, string $currentContent): ?string
     {
@@ -185,9 +175,7 @@ final class InitCommand extends Command
                 $entriesToAdd[] = '/' . $entry['name'];
             }
         }
-        $io->listing(\array_map(static function (array $entry): string {
-            return \sprintf('<fg=blue>`%s`</> - %s %s', $entry['name'], self::formatReference($entry['description']), \true === $entry['exists'] ? '(already present)' : '(will be added)');
-        }, $entries));
+        $io->listing(\array_map(static fn(array $entry): string => \sprintf('<fg=blue>`%s`</> - %s %s', $entry['name'], self::formatReference($entry['description']), \true === $entry['exists'] ? '(already present)' : '(will be added)'), $entries));
         if ([] === $entriesToAdd) {
             return null;
         }

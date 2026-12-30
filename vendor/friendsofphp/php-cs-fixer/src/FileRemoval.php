@@ -29,7 +29,7 @@ final class FileRemoval
      *
      * @var array<string, true>
      */
-    private $files = [];
+    private array $files = [];
     public function __construct()
     {
         register_shutdown_function([$this, 'clean']);

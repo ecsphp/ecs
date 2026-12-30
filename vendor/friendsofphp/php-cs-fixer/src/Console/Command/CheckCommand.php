@@ -39,9 +39,7 @@ final class CheckCommand extends \PhpCsFixer\Console\Command\FixCommand
     protected function configure(): void
     {
         parent::configure();
-        $this->setDefinition(array_merge(array_values($this->getDefinition()->getArguments()), array_values(array_filter($this->getDefinition()->getOptions(), static function (InputOption $option): bool {
-            return 'dry-run' !== $option->getName();
-        }))));
+        $this->setDefinition(array_merge(array_values($this->getDefinition()->getArguments()), array_values(array_filter($this->getDefinition()->getOptions(), static fn(InputOption $option): bool => 'dry-run' !== $option->getName()))));
     }
     protected function isDryRun(InputInterface $input): bool
     {

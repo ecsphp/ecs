@@ -25,9 +25,8 @@ final class ShortDescription
 {
     /**
      * The docblock containing the short description.
-     * @var \PhpCsFixer\DocBlock\DocBlock
      */
-    private $doc;
+    private \PhpCsFixer\DocBlock\DocBlock $doc;
     public function __construct(\PhpCsFixer\DocBlock\DocBlock $doc)
     {
         $this->doc = $doc;

@@ -19,18 +19,16 @@ final class RemoveMethodNameDuplicateDescriptionFixer extends AbstractSymplifyFi
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove docblock descriptions which duplicate their method name';
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\Fixer\Naming\MethodNameResolver
      */
-    private $methodNameResolver;
+    private MethodNameResolver $methodNameResolver;
     public function __construct(TokenReverser $tokenReverser)
     {
         $this->tokenReverser = $tokenReverser;

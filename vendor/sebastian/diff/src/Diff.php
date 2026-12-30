@@ -22,15 +22,15 @@ final class Diff implements IteratorAggregate
     /**
      * @var non-empty-string
      */
-    private $from;
+    private string $from;
     /**
      * @var non-empty-string
      */
-    private $to;
+    private string $to;
     /**
      * @var list<Chunk>
      */
-    private $chunks;
+    private array $chunks;
     /**
      * @param non-empty-string $from
      * @param non-empty-string $to

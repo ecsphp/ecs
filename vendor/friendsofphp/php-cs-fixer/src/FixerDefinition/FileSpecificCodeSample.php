@@ -23,14 +23,8 @@ namespace PhpCsFixer\FixerDefinition;
  */
 final class FileSpecificCodeSample implements \PhpCsFixer\FixerDefinition\FileSpecificCodeSampleInterface
 {
-    /**
-     * @var \PhpCsFixer\FixerDefinition\CodeSampleInterface
-     */
-    private $codeSample;
-    /**
-     * @var \SplFileInfo
-     */
-    private $splFileInfo;
+    private \PhpCsFixer\FixerDefinition\CodeSampleInterface $codeSample;
+    private \SplFileInfo $splFileInfo;
     /**
      * @param null|array<string, mixed> $configuration
      */

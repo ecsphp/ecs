@@ -25,10 +25,7 @@ use PhpCsFixer\WhitespacesFixerConfig;
  */
 final class ImportProcessor
 {
-    /**
-     * @var \PhpCsFixer\WhitespacesFixerConfig
-     */
-    private $whitespacesConfig;
+    private WhitespacesFixerConfig $whitespacesConfig;
     public function __construct(WhitespacesFixerConfig $whitespacesConfig)
     {
         $this->whitespacesConfig = $whitespacesConfig;

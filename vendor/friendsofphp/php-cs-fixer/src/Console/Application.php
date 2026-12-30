@@ -52,13 +52,9 @@ final class Application extends BaseApplication
     public const VERSION_CODENAME = 'Adalbertus';
     /**
      * @readonly
-     * @var \PhpCsFixer\ToolInfo
      */
-    private $toolInfo;
-    /**
-     * @var \Symfony\Component\Console\Command\Command|null
-     */
-    private $executedCommand;
+    private ToolInfo $toolInfo;
+    private ?Command $executedCommand = null;
     public function __construct()
     {
         parent::__construct(self::NAME, self::VERSION);
@@ -187,7 +183,7 @@ final class Application extends BaseApplication
         // Default render format is not machine-friendly, so we need to override it for `worker` command,
         // in order to be able to easily parse exception data for further displaying on main process' side.
         if ($this->executedCommand instanceof WorkerCommand) {
-            $output->writeln(WorkerCommand::ERROR_PREFIX . json_encode(['class' => \get_class($e), 'message' => $e->getMessage(), 'file' => $e->getFile(), 'line' => $e->getLine(), 'code' => $e->getCode(), 'trace' => $e->getTraceAsString()], 0));
+            $output->writeln(WorkerCommand::ERROR_PREFIX . json_encode(['class' => \get_class($e), 'message' => $e->getMessage(), 'file' => $e->getFile(), 'line' => $e->getLine(), 'code' => $e->getCode(), 'trace' => $e->getTraceAsString()], \JSON_THROW_ON_ERROR));
             return;
         }
         parent::doRenderThrowable($e, $output);

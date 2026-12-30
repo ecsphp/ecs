@@ -30,7 +30,7 @@ final class PhpdocAnnotationWithoutDotFixer extends AbstractFixer
     /**
      * @var non-empty-list<string>
      */
-    private $tags = ['throws', 'return', 'param', 'internal', 'deprecated', 'var', 'type'];
+    private array $tags = ['throws', 'return', 'param', 'internal', 'deprecated', 'var', 'type'];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('PHPDoc annotation descriptions should not be a sentence.', [new CodeSample(<<<'PHP'
@@ -93,9 +93,7 @@ PHP
                 $endLine->setContent(Preg::replace('/(?<![.。])[.。]\h*(\H+)$/u', '\1', $endLine->getContent()));
                 $startLine = $doc->getLine($annotation->getStart());
                 $optionalTypeRegEx = $annotation->supportTypes() ? \sprintf('(?:%s\s+(?:\$\w+\s+)?)', preg_quote(implode('|', $annotation->getTypes()), '/')) : '';
-                $content = Preg::replaceCallback('/^(\s*\*\s*@\w+\s+' . $optionalTypeRegEx . ')(\p{Lu}?(?=\p{Ll}|\p{Zs}))(.*)$/', static function (array $matches): string {
-                    return $matches[1] . mb_strtolower($matches[2]) . $matches[3];
-                }, $startLine->getContent(), 1);
+                $content = Preg::replaceCallback('/^(\s*\*\s*@\w+\s+' . $optionalTypeRegEx . ')(\p{Lu}?(?=\p{Ll}|\p{Zs}))(.*)$/', static fn(array $matches): string => $matches[1] . mb_strtolower($matches[2]) . $matches[3], $startLine->getContent(), 1);
                 $startLine->setContent($content);
             }
             $tokens[$index] = new Token([\T_DOC_COMMENT, $doc->getContent()]);

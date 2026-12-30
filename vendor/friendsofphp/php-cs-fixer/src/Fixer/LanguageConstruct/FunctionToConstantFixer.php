@@ -45,11 +45,11 @@ final class FunctionToConstantFixer extends AbstractFixer implements Configurabl
     /**
      * @var null|array<string, non-empty-list<Token>>
      */
-    private static $availableFunctions;
+    private static ?array $availableFunctions = null;
     /**
      * @var array<string, non-empty-list<Token>>
      */
-    private $functionsFixMap;
+    private array $functionsFixMap;
     public function __construct()
     {
         if (null === self::$availableFunctions) {
@@ -205,9 +205,7 @@ final class FunctionToConstantFixer extends AbstractFixer implements Configurabl
     private function getReplacementTokenClones(string $lowerContent, int $braceOpenIndex, int $braceCloseIndex): array
     {
         \assert(isset($this->functionsFixMap[$lowerContent]));
-        $clones = \array_map(static function (Token $token): Token {
-            return clone $token;
-        }, $this->functionsFixMap[$lowerContent]);
+        $clones = \array_map(static fn(Token $token): Token => clone $token, $this->functionsFixMap[$lowerContent]);
         return [$braceOpenIndex, $braceCloseIndex, $clones];
     }
 }

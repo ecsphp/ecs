@@ -9,19 +9,16 @@ final class SystemError implements SerializableInterface
 {
     /**
      * @readonly
-     * @var int
      */
-    private $line;
+    private int $line;
     /**
      * @readonly
-     * @var string
      */
-    private $message;
+    private string $message;
     /**
      * @readonly
-     * @var string
      */
-    private $relativeFilePath;
+    private string $relativeFilePath;
     public function __construct(int $line, string $message, string $relativeFilePath)
     {
         $this->line = $line;
@@ -45,9 +42,8 @@ final class SystemError implements SerializableInterface
     }
     /**
      * @param array{line: int, message: string, relative_file_path: string} $json
-     * @return $this
      */
-    public static function decode(array $json): \Symplify\EasyCodingStandard\Parallel\Contract\SerializableInterface
+    public static function decode(array $json): self
     {
         return new self($json[Name::LINE], $json[Name::MESSAGE], $json[Name::RELATIVE_FILE_PATH]);
     }

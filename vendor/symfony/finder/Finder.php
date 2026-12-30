@@ -42,86 +42,32 @@ class Finder implements \IteratorAggregate, \Countable
     public const IGNORE_VCS_FILES = 1;
     public const IGNORE_DOT_FILES = 2;
     public const IGNORE_VCS_IGNORED_FILES = 4;
-    /**
-     * @var int
-     */
-    private $mode = 0;
-    /**
-     * @var mixed[]
-     */
-    private $names = [];
-    /**
-     * @var mixed[]
-     */
-    private $notNames = [];
-    /**
-     * @var mixed[]
-     */
-    private $exclude = [];
-    /**
-     * @var mixed[]
-     */
-    private $filters = [];
-    /**
-     * @var mixed[]
-     */
-    private $pruneFilters = [];
-    /**
-     * @var mixed[]
-     */
-    private $depths = [];
-    /**
-     * @var mixed[]
-     */
-    private $sizes = [];
-    /**
-     * @var bool
-     */
-    private $followLinks = \false;
-    /**
-     * @var bool
-     */
-    private $reverseSorting = \false;
+    private int $mode = 0;
+    private array $names = [];
+    private array $notNames = [];
+    private array $exclude = [];
+    private array $filters = [];
+    private array $pruneFilters = [];
+    private array $depths = [];
+    private array $sizes = [];
+    private bool $followLinks = \false;
+    private bool $reverseSorting = \false;
     /**
      * @var \Closure|int|false
      */
     private $sort = \false;
-    /**
-     * @var int
-     */
-    private $ignore = 0;
+    private int $ignore = 0;
     /** @var list<string> */
-    private $dirs = [];
-    /**
-     * @var mixed[]
-     */
-    private $dates = [];
+    private array $dirs = [];
+    private array $dates = [];
     /** @var list<iterable<SplFileInfo|\SplFileInfo|string>> */
-    private $iterators = [];
-    /**
-     * @var mixed[]
-     */
-    private $contains = [];
-    /**
-     * @var mixed[]
-     */
-    private $notContains = [];
-    /**
-     * @var mixed[]
-     */
-    private $paths = [];
-    /**
-     * @var mixed[]
-     */
-    private $notPaths = [];
-    /**
-     * @var bool
-     */
-    private $ignoreUnreadableDirs = \false;
-    /**
-     * @var mixed[]
-     */
-    private static $vcsPatterns = ['.svn', '_svn', 'CVS', '_darcs', '.arch-params', '.monotone', '.bzr', '.git', '.hg'];
+    private array $iterators = [];
+    private array $contains = [];
+    private array $notContains = [];
+    private array $paths = [];
+    private array $notPaths = [];
+    private bool $ignoreUnreadableDirs = \false;
+    private static array $vcsPatterns = ['.svn', '_svn', 'CVS', '_darcs', '.arch-params', '.monotone', '.bzr', '.git', '.hg'];
     public function __construct()
     {
         $this->ignore = static::IGNORE_VCS_FILES | static::IGNORE_DOT_FILES;
@@ -665,9 +611,7 @@ class Finder implements \IteratorAggregate, \Countable
         } else {
             $iterator = new \AppendIterator();
             foreach ($this->dirs as $dir) {
-                $iterator->append(new \IteratorIterator(new LazyIterator(function () use ($dir) {
-                    return $this->searchInDirectory($dir);
-                })));
+                $iterator->append(new \IteratorIterator(new LazyIterator(fn() => $this->searchInDirectory($dir))));
             }
             foreach ($this->iterators as $it) {
                 $iterator->append(new \IteratorIterator(new LazyIterator(static function () use ($it) {
@@ -772,9 +716,7 @@ class Finder implements \IteratorAggregate, \Countable
             $iterator = new DepthRangeFilterIterator($depthIterator, $minDepth, $maxDepth);
         }
         foreach ($excludedDepths as $comparator) {
-            $iterator = new \CallbackFilterIterator($iterator, static function () use ($comparator, $depthIterator) {
-                return $comparator->test($depthIterator->getDepth());
-            });
+            $iterator = new \CallbackFilterIterator($iterator, static fn() => $comparator->test($depthIterator->getDepth()));
         }
         if ($this->mode) {
             $iterator = new Iterator\FileTypeFilterIterator($iterator, $this->mode);

@@ -17,14 +17,12 @@ final class DumpConfigCommand implements CommandInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Configuration\ConfigurationFactory
      */
-    private $configurationFactory;
+    private ConfigurationFactory $configurationFactory;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkConfigDumper
      */
-    private $blinkConfigDumper;
+    private BlinkConfigDumper $blinkConfigDumper;
     public function __construct(ConfigurationFactory $configurationFactory, BlinkConfigDumper $blinkConfigDumper)
     {
         $this->configurationFactory = $configurationFactory;

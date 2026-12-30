@@ -13,9 +13,8 @@ final class EcsRustBinaryLocator
 {
     /**
      * @readonly
-     * @var string
      */
-    private $binDirectory = __DIR__ . '/../../bin';
+    private string $binDirectory = __DIR__ . '/../../bin';
     /**
      * @var string
      */

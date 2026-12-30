@@ -5,18 +5,9 @@ namespace ECSPrefix202612\Entropy\Console\ValueObject;
 
 final class Argument
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string|null
-     */
-    private $description;
-    /**
-     * @var bool
-     */
-    private $acceptsMultipleValues;
+    private string $name;
+    private ?string $description;
+    private bool $acceptsMultipleValues;
     public function __construct(string $name, ?string $description = null, bool $acceptsMultipleValues = \false)
     {
         $this->name = $name;

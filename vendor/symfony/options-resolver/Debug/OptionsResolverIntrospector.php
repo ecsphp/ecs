@@ -20,10 +20,7 @@ use ECSPrefix202612\Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class OptionsResolverIntrospector
 {
-    /**
-     * @var \Closure
-     */
-    private $get;
+    private \Closure $get;
     public function __construct(OptionsResolver $optionsResolver)
     {
         $this->get = \Closure::bind(function ($property, $option, $message) {

@@ -113,11 +113,8 @@ final class NoUnneededControlParenthesesFixer extends AbstractFixer implements C
     /**
      * @var list<_PhpTokenPrototypePartial>
      */
-    private $noopTypes;
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private array $noopTypes;
+    private TokensAnalyzer $tokensAnalyzer;
     public function __construct()
     {
         parent::__construct();
@@ -254,9 +251,7 @@ PHP
     }
     protected function createConfigurationDefinition(): FixerConfigurationResolverInterface
     {
-        $defaults = array_filter(self::CONFIG_OPTIONS, static function (string $option): bool {
-            return 'negative_instanceof' !== $option && 'others' !== $option && 'yield_from' !== $option;
-        });
+        $defaults = array_filter(self::CONFIG_OPTIONS, static fn(string $option): bool => 'negative_instanceof' !== $option && 'others' !== $option && 'yield_from' !== $option);
         return new FixerConfigurationResolver([(new FixerOptionBuilder('statements', 'List of control statements to fix.'))->setAllowedTypes(['string[]'])->setAllowedValues([new AllowedValueSubset(self::CONFIG_OPTIONS)])->setDefault(array_values($defaults))->getOption()]);
     }
     private function isUselessWrapped(Tokens $tokens, int $beforeOpenIndex, int $afterCloseIndex): bool
@@ -279,8 +274,7 @@ PHP
     private function getIndexOfInstanceOfStatement(Tokens $tokens, int $openIndex, int $closeIndex): ?int
     {
         $instanceOfIndex = $tokens->findGivenKind(\T_INSTANCEOF, $openIndex, $closeIndex);
-        reset($instanceOfIndex);
-        return 1 === \count($instanceOfIndex) ? key($instanceOfIndex) : null;
+        return 1 === \count($instanceOfIndex) ? array_key_first($instanceOfIndex) : null;
     }
     private function isWrappedInstanceOf(Tokens $tokens, int $instanceOfIndex, int $beforeOpenIndex, int $openIndex, int $closeIndex, int $afterCloseIndex): bool
     {

@@ -18,18 +18,16 @@ final class RemoveEventSubscriberDescriptionFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove event subscriber docblock description that only repeats the method name words plus "event"';
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\Fixer\Naming\MethodNameResolver
      */
-    private $methodNameResolver;
+    private MethodNameResolver $methodNameResolver;
     public function __construct(TokenReverser $tokenReverser)
     {
         $this->tokenReverser = $tokenReverser;
@@ -124,18 +122,14 @@ final class RemoveEventSubscriberDescriptionFixer extends AbstractSymplifyFixer
         if (!in_array('event', $descriptionWords, \true)) {
             return \false;
         }
-        $descriptionWords = array_filter($descriptionWords, static function (string $word): bool {
-            return $word !== 'event';
-        });
+        $descriptionWords = array_filter($descriptionWords, static fn(string $word): bool => $word !== 'event');
         if ($descriptionWords === []) {
             return \false;
         }
         $methodWords = array_filter(
             $this->resolveWords($methodName),
             // event subscriber handlers are commonly prefixed with "on"
-            static function (string $word): bool {
-                return $word !== 'on';
-            }
+            static fn(string $word): bool => $word !== 'on'
         );
         sort($descriptionWords);
         sort($methodWords);

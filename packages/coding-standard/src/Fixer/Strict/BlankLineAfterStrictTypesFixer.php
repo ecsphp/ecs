@@ -21,9 +21,8 @@ final class BlankLineAfterStrictTypesFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     /**
      * @var string
      */
@@ -34,7 +33,7 @@ final class BlankLineAfterStrictTypesFixer extends AbstractSymplifyFixer
      * @var non-empty-list<Token>
      * @readonly
      */
-    private $declareStrictTypeTokens;
+    private array $declareStrictTypeTokens;
     public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig)
     {
         $this->whitespacesFixerConfig = $whitespacesFixerConfig;
@@ -60,9 +59,7 @@ final class BlankLineAfterStrictTypesFixer extends AbstractSymplifyFixer
         if ($sequenceLocation === null) {
             return;
         }
-        end($sequenceLocation);
-        $semicolonPosition = key($sequenceLocation);
-        reset($sequenceLocation);
+        $semicolonPosition = array_key_last($sequenceLocation);
         // empty file
         if (!isset($tokens[$semicolonPosition + 2])) {
             return;

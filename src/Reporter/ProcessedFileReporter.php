@@ -15,9 +15,8 @@ final class ProcessedFileReporter
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Output\OutputFormatterCollector
      */
-    private $outputFormatterCollector;
+    private OutputFormatterCollector $outputFormatterCollector;
     public function __construct(OutputFormatterCollector $outputFormatterCollector)
     {
         $this->outputFormatterCollector = $outputFormatterCollector;

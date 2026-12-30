@@ -11,24 +11,20 @@ final class ConfigInitializer
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Application\FileProcessorCollector
      */
-    private $fileProcessorCollector;
+    private FileProcessorCollector $fileProcessorCollector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Configuration\InitPathsResolver
      */
-    private $initPathsResolver;
+    private \Symplify\EasyCodingStandard\Configuration\InitPathsResolver $initPathsResolver;
     /**
      * @readonly
-     * @var \Symfony\Component\Filesystem\Filesystem
      */
-    private $filesystem;
+    private \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem;
     public function __construct(FileProcessorCollector $fileProcessorCollector, EasyCodingStandardStyle $easyCodingStandardStyle, \Symplify\EasyCodingStandard\Configuration\InitPathsResolver $initPathsResolver, \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem)
     {
         $this->fileProcessorCollector = $fileProcessorCollector;

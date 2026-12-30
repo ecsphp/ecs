@@ -24,26 +24,14 @@ namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
  */
 final class AttributeAnalysis
 {
-    /**
-     * @var int
-     */
-    private $startIndex;
-    /**
-     * @var int
-     */
-    private $endIndex;
-    /**
-     * @var int
-     */
-    private $openingBracketIndex;
-    /**
-     * @var int
-     */
-    private $closingBracketIndex;
+    private int $startIndex;
+    private int $endIndex;
+    private int $openingBracketIndex;
+    private int $closingBracketIndex;
     /**
      * @var _AttributeItems
      */
-    private $attributes;
+    private array $attributes;
     /**
      * @param _AttributeItems $attributes
      */

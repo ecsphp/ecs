@@ -25,14 +25,8 @@ use ECSPrefix202612\Symfony\Component\Console\Formatter\OutputFormatter;
  */
 final class DiffConsoleFormatter
 {
-    /**
-     * @var bool
-     */
-    private $isDecoratedOutput;
-    /**
-     * @var string
-     */
-    private $template;
+    private bool $isDecoratedOutput;
+    private string $template;
     public function __construct(bool $isDecoratedOutput, string $template = '%s')
     {
         $this->isDecoratedOutput = $isDecoratedOutput;

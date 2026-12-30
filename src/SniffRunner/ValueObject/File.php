@@ -20,22 +20,10 @@ use Symplify\EasyCodingStandard\SniffRunner\ValueObject\Error\CodingStandardErro
  */
 final class File extends BaseFile
 {
-    /**
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
-     */
-    private $skipper;
-    /**
-     * @var \Symplify\EasyCodingStandard\SniffRunner\DataCollector\SniffMetadataCollector
-     */
-    private $sniffMetadataCollector;
-    /**
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
-     */
-    private $easyCodingStandardStyle;
-    /**
-     * @var string
-     */
-    private $relativePath;
+    private Skipper $skipper;
+    private SniffMetadataCollector $sniffMetadataCollector;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
+    private string $relativePath;
     /**
      * @var string|null
      */
@@ -47,21 +35,18 @@ final class File extends BaseFile
     /**
      * @var array<int|string, Sniff[]>
      */
-    private $tokenListeners = [];
-    /**
-     * @var string|null
-     */
-    private $filePath;
+    private array $tokenListeners = [];
+    private ?string $filePath = null;
     /**
      * @var array<class-string<Sniff>, int> A map of which sniffers have
      *     requested themselves to be disabled, pointing to the index in
      *     the files token stack that they are to be re-enabled.
      */
-    private $disabledSniffers = [];
+    private array $disabledSniffers = [];
     /**
      * @var array<class-string<Sniff>>
      */
-    private $reportSniffClassesWarnings = [];
+    private array $reportSniffClassesWarnings = [];
     public function __construct(string $path, string $content, Fixer $fixer, Skipper $skipper, SniffMetadataCollector $sniffMetadataCollector, EasyCodingStandardStyle $easyCodingStandardStyle)
     {
         $this->skipper = $skipper;

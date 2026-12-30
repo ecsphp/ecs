@@ -18,7 +18,7 @@ final class ReflectionMethod extends \ReflectionMethod
      * @var \ReflectionClass<object>
      * @readonly
      */
-    private $originalClass;
+    private \ReflectionClass $originalClass;
     /** @param  class-string|object  $objectOrMethod */
     public function __construct($objectOrMethod, ?string $method = null)
     {

@@ -19,10 +19,7 @@ namespace ECSPrefix202612\Symfony\Component\Filesystem\Exception;
  */
 class IOException extends \RuntimeException implements IOExceptionInterface
 {
-    /**
-     * @var string|null
-     */
-    private $path;
+    private ?string $path = null;
     public function __construct(string $message, int $code = 0, ?\Throwable $previous = null, ?string $path = null)
     {
         $this->path = $path;

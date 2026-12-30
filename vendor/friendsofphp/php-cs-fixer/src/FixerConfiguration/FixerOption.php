@@ -19,18 +19,9 @@ namespace PhpCsFixer\FixerConfiguration;
  */
 final class FixerOption implements \PhpCsFixer\FixerConfiguration\FixerOptionInterface
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string
-     */
-    private $description;
-    /**
-     * @var bool
-     */
-    private $isRequired;
+    private string $name;
+    private string $description;
+    private bool $isRequired;
     /**
      * @var mixed
      */
@@ -38,15 +29,12 @@ final class FixerOption implements \PhpCsFixer\FixerConfiguration\FixerOptionInt
     /**
      * @var null|list<string>
      */
-    private $allowedTypes;
+    private ?array $allowedTypes;
     /**
      * @var null|non-empty-list<null|(callable(mixed): bool)|scalar>
      */
-    private $allowedValues;
-    /**
-     * @var \Closure|null
-     */
-    private $normalizer;
+    private ?array $allowedValues;
+    private ?\Closure $normalizer;
     /**
      * @param mixed                                                    $default
      * @param null|list<string>                                        $allowedTypes
@@ -58,9 +46,7 @@ final class FixerOption implements \PhpCsFixer\FixerConfiguration\FixerOptionInt
             throw new \LogicException('Required options cannot have a default value.');
         }
         if (null !== $allowedValues) {
-            $allowedValues = \array_map(function ($allowedValue) {
-                return $allowedValue instanceof \Closure ? $this->unbind($allowedValue) : $allowedValue;
-            }, $allowedValues);
+            $allowedValues = \array_map(fn($allowedValue) => $allowedValue instanceof \Closure ? $this->unbind($allowedValue) : $allowedValue, $allowedValues);
         }
         $this->name = $name;
         $this->description = $description;

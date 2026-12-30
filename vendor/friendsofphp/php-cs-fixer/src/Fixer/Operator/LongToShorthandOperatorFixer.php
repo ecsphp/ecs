@@ -34,11 +34,8 @@ final class LongToShorthandOperatorFixer extends AbstractShortOperatorFixer
     /**
      * @var non-empty-list<string>
      */
-    private $operatorTypes;
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private array $operatorTypes;
+    private TokensAnalyzer $tokensAnalyzer;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Shorthand notation for operators should be used if possible.', [new CodeSample("<?php\n\$i = \$i + 10;\n")], null, 'Risky when applying for string offsets (e.g. `<?php $text = "foo"; $text[0] = $text[0] & "\x7F";`).');

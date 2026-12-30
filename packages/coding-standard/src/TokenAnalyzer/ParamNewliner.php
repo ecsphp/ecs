@@ -13,14 +13,12 @@ final class ParamNewliner
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder
      */
-    private $blockFinder;
+    private BlockFinder $blockFinder;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner
      */
-    private $tokensNewliner;
+    private TokensNewliner $tokensNewliner;
     public function __construct(BlockFinder $blockFinder, TokensNewliner $tokensNewliner)
     {
         $this->blockFinder = $blockFinder;

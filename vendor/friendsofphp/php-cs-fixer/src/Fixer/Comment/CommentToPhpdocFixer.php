@@ -48,7 +48,7 @@ final class CommentToPhpdocFixer extends AbstractFixer implements ConfigurableFi
     /**
      * @var list<string>
      */
-    private $ignoredTags = [];
+    private array $ignoredTags = [];
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isTokenKindFound(\T_COMMENT);
@@ -74,9 +74,7 @@ final class CommentToPhpdocFixer extends AbstractFixer implements ConfigurableFi
     }
     protected function configurePostNormalisation(): void
     {
-        $this->ignoredTags = \array_map(static function (string $tag): string {
-            return strtolower($tag);
-        }, $this->configuration['ignored_tags']);
+        $this->ignoredTags = \array_map(static fn(string $tag): string => strtolower($tag), $this->configuration['ignored_tags']);
     }
     protected function createConfigurationDefinition(): FixerConfigurationResolverInterface
     {

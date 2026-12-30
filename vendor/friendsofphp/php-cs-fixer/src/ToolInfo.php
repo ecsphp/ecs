@@ -29,21 +29,15 @@ final class ToolInfo implements \PhpCsFixer\ToolInfoInterface
     /**
      * @var null|array{name: string, version: string, dist: array{reference?: string}}
      */
-    private $composerInstallationDetails;
-    /**
-     * @var bool|null
-     */
-    private $isInstalledByComposer;
+    private ?array $composerInstallationDetails = null;
+    private ?bool $isInstalledByComposer = null;
     public function getComposerInstallationDetails(): array
     {
         if (!$this->isInstalledByComposer()) {
             throw new \LogicException('Cannot get composer version for tool not installed by composer.');
         }
         if (null === $this->composerInstallationDetails) {
-            $composerInstalled = json_decode(file_get_contents($this->getComposerInstalledFile()), \true, 512, 0);
-            if (json_last_error() !== \JSON_ERROR_NONE) {
-                throw new \Exception(json_last_error_msg());
-            }
+            $composerInstalled = json_decode(file_get_contents($this->getComposerInstalledFile()), \true, 512, \JSON_THROW_ON_ERROR);
             /** @var list<array{name: string, version: string, dist: array{reference?: string}}> $packages */
             $packages = $composerInstalled['packages'] ?? $composerInstalled;
             foreach ($packages as $package) {

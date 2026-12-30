@@ -161,9 +161,7 @@ PHP
      */
     private function sortTypes(TypeExpression $typeExpression): array
     {
-        $normalizeType = static function (string $type): string {
-            return Preg::replace('/^\(*\??\\\\?/', '', $type);
-        };
+        $normalizeType = static fn(string $type): string => Preg::replace('/^\(*\??\\\\?/', '', $type);
         $sortedTypeExpression = $typeExpression->sortTypes(function (TypeExpression $a, TypeExpression $b) use ($normalizeType): int {
             $a = $normalizeType($a->toString());
             $b = $normalizeType($b->toString());

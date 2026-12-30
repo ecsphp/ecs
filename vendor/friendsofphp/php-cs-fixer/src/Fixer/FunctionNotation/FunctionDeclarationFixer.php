@@ -58,10 +58,7 @@ final class FunctionDeclarationFixer extends AbstractFixer implements Configurab
      */
     public const SPACING_ONE = 'one';
     private const SUPPORTED_SPACINGS = [self::SPACING_NONE, self::SPACING_ONE];
-    /**
-     * @var string
-     */
-    private $singleLineWhitespaceOptions = " \t";
+    private string $singleLineWhitespaceOptions = " \t";
     public function isCandidate(Tokens $tokens): bool
     {
         return $tokens->isAnyTokenKindsFound([\T_FUNCTION, \T_FN]);

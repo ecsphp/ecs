@@ -16,24 +16,20 @@ final class FileFactory
 {
     /**
      * @readonly
-     * @var \PHP_CodeSniffer\Fixer
      */
-    private $fixer;
+    private Fixer $fixer;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
      */
-    private $skipper;
+    private Skipper $skipper;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\SniffRunner\DataCollector\SniffMetadataCollector
      */
-    private $sniffMetadataCollector;
+    private SniffMetadataCollector $sniffMetadataCollector;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     public function __construct(Fixer $fixer, Skipper $skipper, SniffMetadataCollector $sniffMetadataCollector, EasyCodingStandardStyle $easyCodingStandardStyle)
     {
         $this->fixer = $fixer;

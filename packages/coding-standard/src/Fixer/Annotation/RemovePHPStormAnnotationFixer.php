@@ -18,9 +18,8 @@ final class RemovePHPStormAnnotationFixer extends AbstractSymplifyFixer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser
      */
-    private $tokenReverser;
+    private TokenReverser $tokenReverser;
     /**
      * @see https://regex101.com/r/nGZBzj/2
      * @var string

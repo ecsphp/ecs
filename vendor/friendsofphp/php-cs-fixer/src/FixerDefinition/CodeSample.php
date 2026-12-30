@@ -21,14 +21,11 @@ namespace PhpCsFixer\FixerDefinition;
  */
 final class CodeSample implements \PhpCsFixer\FixerDefinition\CodeSampleInterface
 {
-    /**
-     * @var string
-     */
-    private $code;
+    private string $code;
     /**
      * @var null|array<string, mixed>
      */
-    private $configuration;
+    private ?array $configuration;
     /**
      * @param null|array<string, mixed> $configuration
      */

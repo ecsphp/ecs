@@ -12,9 +12,8 @@ final class ArrayWrapperFactory
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\TokenSkipper
      */
-    private $tokenSkipper;
+    private TokenSkipper $tokenSkipper;
     public function __construct(TokenSkipper $tokenSkipper)
     {
         $this->tokenSkipper = $tokenSkipper;

@@ -17,24 +17,20 @@ final class ListCheckersCommand implements CommandInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor
      */
-    private $sniffFileProcessor;
+    private SniffFileProcessor $sniffFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FixerRunner\Application\FixerFileProcessor
      */
-    private $fixerFileProcessor;
+    private FixerFileProcessor $fixerFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Reporter\CheckerListReporter
      */
-    private $checkerListReporter;
+    private CheckerListReporter $checkerListReporter;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaResolver
      */
-    private $skippedCriteriaResolver;
+    private SkippedCriteriaResolver $skippedCriteriaResolver;
     public function __construct(SniffFileProcessor $sniffFileProcessor, FixerFileProcessor $fixerFileProcessor, CheckerListReporter $checkerListReporter, SkippedCriteriaResolver $skippedCriteriaResolver)
     {
         $this->sniffFileProcessor = $sniffFileProcessor;
@@ -98,9 +94,7 @@ final class ListCheckersCommand implements CommandInterface
      */
     private function getObjectClasses(array $checkers): array
     {
-        $objectClasses = array_map(static function (object $fixer): string {
-            return get_class($fixer);
-        }, $checkers);
+        $objectClasses = array_map(static fn(object $fixer): string => get_class($fixer), $checkers);
         sort($objectClasses);
         return $objectClasses;
     }

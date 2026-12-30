@@ -10,9 +10,8 @@ final class OutputFormatterCollector
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     /**
      * Formats dropped as ECS is a fixer, not a static analyzer; each maps to a still-supported fallback.
      *
@@ -22,7 +21,7 @@ final class OutputFormatterCollector
     /**
      * @var array<string, OutputFormatterInterface>
      */
-    private $outputFormatters = [];
+    private array $outputFormatters = [];
     /**
      * @param OutputFormatterInterface[] $outputFormatters
      */

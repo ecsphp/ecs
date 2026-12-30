@@ -22,29 +22,20 @@ use const DIRECTORY_SEPARATOR, GLOB_NOESCAPE, GLOB_NOSORT, GLOB_ONLYDIR;
 class Finder implements \IteratorAggregate
 {
     /** @var array<array{string, string}> */
-    private $find = [];
+    private array $find = [];
     /** @var string[] */
-    private $in = [];
+    private array $in = [];
     /** @var array<\Closure(FileInfo): bool> */
-    private $filters = [];
+    private array $filters = [];
     /** @var array<\Closure(FileInfo): bool> */
-    private $descentFilters = [];
+    private array $descentFilters = [];
     /** @var array<string|self> */
-    private $appends = [];
-    /**
-     * @var bool
-     */
-    private $childFirst = \false;
+    private array $appends = [];
+    private bool $childFirst = \false;
     /** @var ?(\Closure(FileInfo, FileInfo): int) */
-    private $sort;
-    /**
-     * @var int
-     */
-    private $maxDepth = -1;
-    /**
-     * @var bool
-     */
-    private $ignoreUnreadableDirs = \true;
+    private ?\Closure $sort = null;
+    private int $maxDepth = -1;
+    private bool $ignoreUnreadableDirs = \true;
     /**
      * Begins search for files and directories matching mask. The ** wildcard searches recursively;
      * a trailing slash limits the mask to directories.
@@ -55,9 +46,7 @@ class Finder implements \IteratorAggregate
     {
         $masks = is_array($masks) ? $masks : func_get_args();
         // compatibility with variadic
-        $files = array_filter($masks, function (string $mask): bool {
-            return !self::hasTrailingSeparator($mask);
-        });
+        $files = array_filter($masks, fn(string $mask): bool => !self::hasTrailingSeparator($mask));
         // trailing slash means directories only
         return (new static())->addMask($masks, 'dir')->addMask(array_values($files), 'file');
     }
@@ -197,9 +186,7 @@ class Finder implements \IteratorAggregate
      */
     public function sortByName()
     {
-        $this->sort = function (FileInfo $a, FileInfo $b): int {
-            return strnatcmp($a->getBasename(), $b->getBasename());
-        };
+        $this->sort = fn(FileInfo $a, FileInfo $b): int => strnatcmp($a->getBasename(), $b->getBasename());
         return $this;
     }
     /**
@@ -237,9 +224,7 @@ class Finder implements \IteratorAggregate
             }
             $end = $m[3];
             $re = $this->buildPattern(self::expandGlobStar($m[2]));
-            $filter = function (FileInfo $file) use ($end, $re): bool {
-                return $end && !$file->isDir() || !preg_match($re, FileSystem::unixSlashes($file->getRelativePathname()));
-            };
+            $filter = fn(FileInfo $file): bool => $end && !$file->isDir() || !preg_match($re, FileSystem::unixSlashes($file->getRelativePathname()));
             $this->descentFilter($filter);
             if ($end === '' || $end === '/') {
                 $this->filter($filter);
@@ -293,9 +278,7 @@ class Finder implements \IteratorAggregate
             $size = (float) $size * $units[strtolower($unit)];
             $operator = $operator ?: '=';
         }
-        return $this->filter(function (FileInfo $file) use ($operator, $size): bool {
-            return !$file->isFile() || Helpers::compare($file->getSize(), $operator, $size);
-        });
+        return $this->filter(fn(FileInfo $file): bool => !$file->isFile() || Helpers::compare($file->getSize(), $operator, $size));
     }
     /**
      * Restricts the search by modified time. $operator accepts "[operator] [date]" example: >1978-01-23
@@ -314,9 +297,7 @@ class Finder implements \IteratorAggregate
             $operator = $operator ?: '=';
         }
         $date = DateTime::from($date)->getTimestamp();
-        return $this->filter(function (FileInfo $file) use ($operator, $date): bool {
-            return !$file->isFile() || Helpers::compare($file->getMTime(), $operator, $date);
-        });
+        return $this->filter(fn(FileInfo $file): bool => !$file->isFile() || Helpers::compare($file->getMTime(), $operator, $date));
     }
     /********************* iterator generator ****************d*g**/
     /**
@@ -411,7 +392,7 @@ class Finder implements \IteratorAggregate
     {
         foreach ($filters as $filter) {
             $res =& $cache[spl_object_id($filter)];
-            $res = $res ?? $filter($file);
+            $res ??= $filter($file);
             if (!$res) {
                 return \false;
             }
@@ -438,7 +419,7 @@ class Finder implements \IteratorAggregate
             }
             foreach ($splits as [$base, $rest, $recursive]) {
                 $base = $base === '' ? '.' : $base;
-                $dirs = $dirCache[$base] = $dirCache[$base] ?? (strpbrk($base, '*?[') ? glob($base, GLOB_NOSORT | GLOB_ONLYDIR | GLOB_NOESCAPE) : [strtr($base, ['[[]' => '[', '[]]' => ']'])]);
+                $dirs = $dirCache[$base] ??= strpbrk($base, '*?[') ? glob($base, GLOB_NOSORT | GLOB_ONLYDIR | GLOB_NOESCAPE) : [strtr($base, ['[[]' => '[', '[]]' => ']'])];
                 // unescape [ and ]
                 if (!$dirs) {
                     throw new Nette\InvalidStateException(sprintf("Directory '%s' does not exist.", rtrim($base, '/\\')));

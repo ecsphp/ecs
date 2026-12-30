@@ -24,15 +24,11 @@ final class FuzzyMatcher
         }
         // 1. handle single-letter input STRICTLY
         if (strlen($input) === 1) {
-            $prefixMatches = array_values(array_filter($candidates, static function (string $candidate) use ($input): bool {
-                return strncmp($candidate, $input, strlen($input)) === 0;
-            }));
+            $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => strncmp($candidate, $input, strlen($input)) === 0));
             return count($prefixMatches) === 1 ? $prefixMatches[0] : null;
         }
         // 2. prefix match (multi-letter)
-        $prefixMatches = array_values(array_filter($candidates, static function (string $candidate) use ($input): bool {
-            return strncmp($candidate, $input, strlen($input)) === 0;
-        }));
+        $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => strncmp($candidate, $input, strlen($input)) === 0));
         if (count($prefixMatches) === 1) {
             return $prefixMatches[0];
         }
@@ -47,8 +43,7 @@ final class FuzzyMatcher
             $distances[$candidate] = $distance;
         }
         asort($distances);
-        reset($distances);
-        $best = key($distances);
+        $best = array_key_first($distances);
         $bestDistance = $distances[$best];
         // conservative threshold
         $maxAllowed = max(1, (int) floor(strlen($best) / 3));

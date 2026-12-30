@@ -52,15 +52,15 @@ abstract class AbstractPhpdocToTypeDeclarationFixer extends \PhpCsFixer\Abstract
     /**
      * @var array<string, int>
      */
-    private $versionSpecificTypes = ['void' => 70100, 'iterable' => 70100, 'object' => 70200, 'mixed' => 80000, 'never' => 80100];
+    private array $versionSpecificTypes = ['void' => 70100, 'iterable' => 70100, 'object' => 70200, 'mixed' => 80000, 'never' => 80100];
     /**
      * @var array<string, bool>
      */
-    private $scalarTypes = ['bool' => \true, 'float' => \true, 'int' => \true, 'string' => \true];
+    private array $scalarTypes = ['bool' => \true, 'float' => \true, 'int' => \true, 'string' => \true];
     /**
      * @var array<string, bool>
      */
-    private static $syntaxValidationCache = [];
+    private static array $syntaxValidationCache = [];
     public function isRisky(): bool
     {
         return \true;

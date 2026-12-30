@@ -39,27 +39,27 @@ final class ECSConfig extends Container
      *
      * @var array<class-string<Sniff|FixerInterface>, mixed[]>
      */
-    private $checkerConfiguration = [];
+    private array $checkerConfiguration = [];
     /**
      * Checkers removed by compiler passes (skip, mutual exclusion, …).
      *
      * @var array<class-string<Sniff|FixerInterface>, true>
      */
-    private $removedCheckers = [];
+    private array $removedCheckers = [];
     /**
      * Configured checker instances, built exactly once and shared, even when a
      * class is declared in both a set and explicitly.
      *
      * @var array<class-string<Sniff|FixerInterface>, Sniff|FixerInterface>
      */
-    private $builtCheckers = [];
+    private array $builtCheckers = [];
     /**
      * Registration order, with duplicates preserved: a checker declared both in a
      * set and explicitly is listed twice (both share the last-wins configuration).
      *
      * @var list<class-string<Sniff|FixerInterface>>
      */
-    private $checkerRegistrationOrder = [];
+    private array $checkerRegistrationOrder = [];
     public static function configure(): ECSConfigBuilder
     {
         return new ECSConfigBuilder();
@@ -261,9 +261,7 @@ final class ECSConfig extends Container
             }
             $checkerInstances[] = $this->buildConfiguredChecker($checkerClass);
         }
-        $matchingCheckers = array_filter($checkerInstances, static function (object $instance) use ($contractClass): bool {
-            return $instance instanceof $contractClass;
-        });
+        $matchingCheckers = array_filter($checkerInstances, static fn(object $instance): bool => $instance instanceof $contractClass);
         return array_merge($instances, array_values($matchingCheckers));
     }
     /**
@@ -273,9 +271,7 @@ final class ECSConfig extends Container
      */
     public function getCheckerClasses(): array
     {
-        return array_values(array_filter(array_keys($this->checkerConfiguration), function (string $checkerClass): bool {
-            return !isset($this->removedCheckers[$checkerClass]);
-        }));
+        return array_values(array_filter(array_keys($this->checkerConfiguration), fn(string $checkerClass): bool => !isset($this->removedCheckers[$checkerClass])));
     }
     /**
      * Registered checkers and their configuration, used for cache invalidation.
@@ -351,9 +347,7 @@ final class ECSConfig extends Container
     {
         // ensure all rules are registered exactly once
         $checkerClassToCount = array_count_values($checkerClasses);
-        $duplicatedCheckerClassToCount = array_filter($checkerClassToCount, static function (int $count): bool {
-            return $count > 1;
-        });
+        $duplicatedCheckerClassToCount = array_filter($checkerClassToCount, static fn(int $count): bool => $count > 1);
         if ($duplicatedCheckerClassToCount === []) {
             return;
         }

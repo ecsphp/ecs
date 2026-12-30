@@ -47,7 +47,7 @@ final class AlignMultilineCommentFixer extends AbstractFixer implements Configur
     /**
      * @var null|non-empty-list<int>
      */
-    private $tokenKinds;
+    private ?array $tokenKinds = null;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Each line of multi-line DocComments must have an asterisk [PSR-5] and must be aligned with the first one.', [new CodeSample(<<<'PHP'

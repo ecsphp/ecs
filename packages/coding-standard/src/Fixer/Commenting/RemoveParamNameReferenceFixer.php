@@ -31,8 +31,6 @@ final class RemoveParamNameReferenceFixer extends \Symplify\CodingStandard\Fixer
      */
     protected function processDocContent(string $docContent, Tokens $tokens, int $position): string
     {
-        return Regex::replace($docContent, self::PARAM_NAME_REGEX, static function ($match): string {
-            return $match['param'] . $match['paramName'];
-        });
+        return Regex::replace($docContent, self::PARAM_NAME_REGEX, static fn($match): string => $match['param'] . $match['paramName']);
     }
 }

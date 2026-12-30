@@ -26,7 +26,7 @@ final class ErrorsManager
     /**
      * @var list<Error>
      */
-    private $errors = [];
+    private array $errors = [];
     /**
      * Returns errors reported during linting before fixing.
      *
@@ -34,9 +34,7 @@ final class ErrorsManager
      */
     public function getInvalidErrors(): array
     {
-        return array_values(array_filter($this->errors, static function (\PhpCsFixer\Error\Error $error): bool {
-            return \PhpCsFixer\Error\Error::TYPE_INVALID === $error->getType();
-        }));
+        return array_values(array_filter($this->errors, static fn(\PhpCsFixer\Error\Error $error): bool => \PhpCsFixer\Error\Error::TYPE_INVALID === $error->getType()));
     }
     /**
      * Returns errors reported during fixing.
@@ -45,9 +43,7 @@ final class ErrorsManager
      */
     public function getExceptionErrors(): array
     {
-        return array_values(array_filter($this->errors, static function (\PhpCsFixer\Error\Error $error): bool {
-            return \PhpCsFixer\Error\Error::TYPE_EXCEPTION === $error->getType();
-        }));
+        return array_values(array_filter($this->errors, static fn(\PhpCsFixer\Error\Error $error): bool => \PhpCsFixer\Error\Error::TYPE_EXCEPTION === $error->getType()));
     }
     /**
      * Returns errors reported during linting after fixing.
@@ -56,9 +52,7 @@ final class ErrorsManager
      */
     public function getLintErrors(): array
     {
-        return array_values(array_filter($this->errors, static function (\PhpCsFixer\Error\Error $error): bool {
-            return \PhpCsFixer\Error\Error::TYPE_LINT === $error->getType();
-        }));
+        return array_values(array_filter($this->errors, static fn(\PhpCsFixer\Error\Error $error): bool => \PhpCsFixer\Error\Error::TYPE_LINT === $error->getType()));
     }
     /**
      * @return list<Error>
@@ -74,9 +68,7 @@ final class ErrorsManager
      */
     public function forPath(string $path): array
     {
-        return array_values(array_filter($this->errors, static function (\PhpCsFixer\Error\Error $error) use ($path): bool {
-            return $path === $error->getFilePath();
-        }));
+        return array_values(array_filter($this->errors, static fn(\PhpCsFixer\Error\Error $error): bool => $path === $error->getFilePath()));
     }
     /**
      * Returns true if no errors were reported.

@@ -44,7 +44,7 @@ final class Terminal
     {
         // remove console meta tags like <fg=green> ... </> and <bg=red> ... </>
         $stripped = preg_replace('#</?>|<(?:fg|bg)=(?:green|yellow|red|cyan|orange)>#', '', $text);
-        $stripped = $stripped ?? $text;
+        $stripped ??= $text;
         return strlen($stripped);
     }
 }

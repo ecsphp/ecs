@@ -19,7 +19,7 @@ class ProcessBundle extends AbstractBundle
 {
     public function getPath(): string
     {
-        return $this->path = $this->path ?? __DIR__;
+        return $this->path ??= __DIR__;
     }
     public function loadExtension(array $config, ContainerConfigurator $configurator, ContainerBuilder $container): void
     {

@@ -26,39 +26,33 @@ final class FixerFileProcessor implements FileProcessorInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\FixerRunner\Parser\FileToTokensParser
      */
-    private $fileToTokensParser;
+    private FileToTokensParser $fileToTokensParser;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Skipper\Skipper\Skipper
      */
-    private $skipper;
+    private Skipper $skipper;
     /**
      * @readonly
-     * @var \PhpCsFixer\Differ\DifferInterface
      */
-    private $differ;
+    private DifferInterface $differ;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Error\FileDiffFactory
      */
-    private $fileDiffFactory;
+    private FileDiffFactory $fileDiffFactory;
     /**
      * @var FixerInterface[]
      * @readonly
      */
-    private $fixers;
+    private array $fixers;
     /**
      * @readonly
-     * @var bool
      */
-    private $isDebug;
+    private bool $isDebug;
     /**
      * @param FixerInterface[] $fixers
      */
@@ -116,9 +110,7 @@ final class FixerFileProcessor implements FileProcessorInterface
      */
     private function sortFixers(array $fixers): array
     {
-        usort($fixers, static function (FixerInterface $firstFixer, FixerInterface $secondFixer): int {
-            return $secondFixer->getPriority() <=> $firstFixer->getPriority();
-        });
+        usort($fixers, static fn(FixerInterface $firstFixer, FixerInterface $secondFixer): int => $secondFixer->getPriority() <=> $firstFixer->getPriority());
         return $fixers;
     }
     /**

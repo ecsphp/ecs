@@ -25,14 +25,8 @@ final class Line
      * @var int
      */
     public const UNCHANGED = 3;
-    /**
-     * @var int
-     */
-    private $type;
-    /**
-     * @var string
-     */
-    private $content;
+    private int $type;
+    private string $content;
     public function __construct(int $type = self::UNCHANGED, string $content = '')
     {
         $this->type = $type;

@@ -61,112 +61,51 @@ class Process implements \IteratorAggregate
      */
     private const WINDOWS_ENV_BLOCK_MAX_LENGTH = 32767;
     /** @var \Closure('out'|'err', string):bool|null */
-    private $callback;
+    private ?\Closure $callback = null;
     /** @var string[]|string */
     private $commandline;
-    /**
-     * @var string|null
-     */
-    private $cwd;
+    private ?string $cwd;
     /** @var EnvArray */
-    private $env = [];
+    private array $env = [];
     /** @var resource|string|\Iterator|null */
     private $input;
-    /**
-     * @var float|null
-     */
-    private $starttime;
-    /**
-     * @var float|null
-     */
-    private $lastOutputTime;
-    /**
-     * @var float|null
-     */
-    private $timeout;
-    /**
-     * @var float|null
-     */
-    private $idleTimeout;
-    /**
-     * @var int|null
-     */
-    private $exitcode;
-    /**
-     * @var mixed[]
-     */
-    private $fallbackStatus = [];
-    /**
-     * @var mixed[]
-     */
-    private $processInformation;
-    /**
-     * @var bool
-     */
-    private $outputDisabled = \false;
+    private ?float $starttime = null;
+    private ?float $lastOutputTime = null;
+    private ?float $timeout = null;
+    private ?float $idleTimeout = null;
+    private ?int $exitcode = null;
+    private array $fallbackStatus = [];
+    private array $processInformation;
+    private bool $outputDisabled = \false;
     /** @var resource */
     private $stdout;
     /** @var resource */
     private $stderr;
     /** @var resource|null */
     private $process;
-    /**
-     * @var string
-     */
-    private $status = self::STATUS_READY;
-    /**
-     * @var int
-     */
-    private $incrementalOutputOffset = 0;
-    /**
-     * @var int
-     */
-    private $incrementalErrorOutputOffset = 0;
-    /**
-     * @var bool
-     */
-    private $tty = \false;
-    /**
-     * @var bool
-     */
-    private $pty;
-    /**
-     * @var bool
-     */
-    private $stdioInherited = \false;
-    /**
-     * @var mixed[]
-     */
-    private $options = ['suppress_errors' => \true, 'bypass_shell' => \true];
-    /**
-     * @var mixed[]
-     */
-    private $ignoredSignals = [];
+    private string $status = self::STATUS_READY;
+    private int $incrementalOutputOffset = 0;
+    private int $incrementalErrorOutputOffset = 0;
+    private bool $tty = \false;
+    private bool $pty;
+    private bool $stdioInherited = \false;
+    private array $options = ['suppress_errors' => \true, 'bypass_shell' => \true];
+    private array $ignoredSignals = [];
     /** @var list<array{'out'|'err', string, bool}> */
-    private $startOutput = [];
+    private array $startOutput = [];
     /**
      * @var \Symfony\Component\Process\Pipes\UnixPipes|\Symfony\Component\Process\Pipes\WindowsPipes
      */
     private $processPipes;
-    /**
-     * @var mixed[]
-     */
-    private $sentSignals = [];
-    /**
-     * @var bool|null
-     */
-    private static $sigchild;
-    /**
-     * @var mixed[]
-     */
-    private static $executables = [];
+    private array $sentSignals = [];
+    private static ?bool $sigchild = null;
+    private static array $executables = [];
     /**
      * Exit codes translation table.
      *
      * User-defined errors must use exit codes in the 64-113 range.
-     * @var mixed[]
      */
-    public static $exitCodes = [
+    public static array $exitCodes = [
         0 => 'OK',
         1 => 'General error',
         2 => 'Misuse of shell builtins',
@@ -427,7 +366,7 @@ class Process implements \IteratorAggregate
             pcntl_sigprocmask(\SIG_BLOCK, $this->ignoredSignals, $oldMask);
         }
         try {
-            $process = @proc_open(is_array($commandline) ? implode(' ', array_map('escapeshellarg', $commandline)) : $commandline, $descriptors, $this->processPipes->pipes, $this->cwd, $envPairs, $this->options);
+            $process = @proc_open($commandline, $descriptors, $this->processPipes->pipes, $this->cwd, $envPairs, $this->options);
             // Ensure array vs string commands behave the same
             if (!$process && \is_array($commandline)) {
                 $process = @proc_open('exec ' . $this->buildShellCommandline($commandline), $descriptors, $this->processPipes->pipes, $this->cwd, $envPairs, $this->options);
@@ -985,9 +924,7 @@ class Process implements \IteratorAggregate
         $this->lastOutputTime = microtime(\true);
         fseek($this->stdout, 0, \SEEK_END);
         if (\strlen($line) !== @fwrite($this->stdout, $line)) {
-            $this->callback = static function () {
-                return \false;
-            };
+            $this->callback = static fn() => \false;
             throw new RuntimeException('Unable to write process output to the temporary stream.');
         }
         fseek($this->stdout, $this->incrementalOutputOffset);
@@ -1002,9 +939,7 @@ class Process implements \IteratorAggregate
         $this->lastOutputTime = microtime(\true);
         fseek($this->stderr, 0, \SEEK_END);
         if (\strlen($line) !== @fwrite($this->stderr, $line)) {
-            $this->callback = static function () {
-                return \false;
-            };
+            $this->callback = static fn() => \false;
             throw new RuntimeException('Unable to write process output to the temporary stream.');
         }
         fseek($this->stderr, $this->incrementalErrorOutputOffset);
@@ -1296,7 +1231,7 @@ class Process implements \IteratorAggregate
     public static function isTtySupported(): bool
     {
         static $isTtySupported;
-        return $isTtySupported = $isTtySupported ?? '/' === \DIRECTORY_SEPARATOR && stream_isatty(\STDOUT) && @is_writable('/dev/tty');
+        return $isTtySupported ??= '/' === \DIRECTORY_SEPARATOR && stream_isatty(\STDOUT) && @is_writable('/dev/tty');
     }
     /**
      * Returns whether PTY is supported on the current operating system.
@@ -1340,9 +1275,7 @@ class Process implements \IteratorAggregate
     protected function buildCallback(?callable $callback = null): \Closure
     {
         if ($this->outputDisabled) {
-            return static function ($type, $data) use ($callback): bool {
-                return null !== $callback && $callback($type, $data);
-            };
+            return static fn($type, $data): bool => null !== $callback && $callback($type, $data);
         }
         return function ($type, $data) use ($callback): bool {
             switch ($type) {
@@ -1559,7 +1492,7 @@ class Process implements \IteratorAggregate
         if ('\\' === \DIRECTORY_SEPARATOR && isset($commandline[0][0]) && \strlen($commandline[0]) === strcspn($commandline[0], ':/\\')) {
             // On Windows, we don't rely on the OS to find the executable if possible to avoid lookups
             // in the current directory which could be untrusted. Instead we use the ExecutableFinder.
-            $commandline[0] = (self::$executables[$commandline[0]] = self::$executables[$commandline[0]] ?? (new ExecutableFinder())->find($commandline[0])) ?? $commandline[0];
+            $commandline[0] = (self::$executables[$commandline[0]] ??= (new ExecutableFinder())->find($commandline[0])) ?? $commandline[0];
         }
         return implode(' ', \array_map(\Closure::fromCallable([$this, 'escapeArgument']), $commandline));
     }

@@ -36,14 +36,8 @@ abstract class AbstractCheckerTestCase extends \Symplify\EasyCodingStandard\Test
         // if bin is located in /bin or nested vendor
         __DIR__ . '/../../../vendor/squizlabs/php_codesniffer/autoload.php',
     ];
-    /**
-     * @var \Symplify\EasyCodingStandard\FixerRunner\Application\FixerFileProcessor
-     */
-    private $fixerFileProcessor;
-    /**
-     * @var \Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor
-     */
-    private $sniffFileProcessor;
+    private FixerFileProcessor $fixerFileProcessor;
+    private SniffFileProcessor $sniffFileProcessor;
     #[Override]
     protected function setUp(): void
     {

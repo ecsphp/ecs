@@ -19,15 +19,11 @@ namespace PhpCsFixer\Console\Command;
  */
 final class DescribeNameNotFoundException extends \InvalidArgumentException
 {
-    /**
-     * @var string
-     */
-    private $name;
+    private string $name;
     /**
      * 'rule'|'set'.
-     * @var string
      */
-    private $type;
+    private string $type;
     public function __construct(string $name, string $type)
     {
         $this->name = $name;

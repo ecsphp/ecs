@@ -36,41 +36,34 @@ final class Annotation
      *
      * @var non-empty-list<Line>
      */
-    private $lines;
+    private array $lines;
     /**
      * The position of the first line of the annotation in the docblock.
-     * @var int
      */
-    private $start;
+    private int $start;
     /**
      * The position of the last line of the annotation in the docblock.
-     * @var int
      */
-    private $end;
+    private int $end;
     /**
      * The associated tag.
-     * @var \PhpCsFixer\DocBlock\Tag|null
      */
-    private $tag;
+    private ?\PhpCsFixer\DocBlock\Tag $tag = null;
     /**
      * Lazy loaded, cached types content.
-     * @var string|null
      */
-    private $typesContent;
+    private ?string $typesContent = null;
     /**
      * The cached types.
      *
      * @var null|list<string>
      */
-    private $types;
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceAnalysis|null
-     */
-    private $namespace;
+    private ?array $types = null;
+    private ?NamespaceAnalysis $namespace = null;
     /**
      * @var list<NamespaceUseAnalysis>
      */
-    private $namespaceUses;
+    private array $namespaceUses;
     /**
      * Create a new line instance.
      *
@@ -83,11 +76,8 @@ final class Annotation
         $this->lines = array_values($lines);
         $this->namespace = $namespace;
         $this->namespaceUses = $namespaceUses;
-        reset($lines);
-        $this->start = key($lines);
-        end($lines);
-        $this->end = key($lines);
-        reset($lines);
+        $this->start = array_key_first($lines);
+        $this->end = array_key_last($lines);
     }
     /**
      * Get the string representation of object.
@@ -206,11 +196,7 @@ final class Annotation
         if (null === $typeExpression) {
             return [];
         }
-        $normalizedTypeExpression = $typeExpression->mapTypes(static function (\PhpCsFixer\DocBlock\TypeExpression $v) {
-            return new \PhpCsFixer\DocBlock\TypeExpression(strtolower($v->toString()), null, []);
-        })->sortTypes(static function (\PhpCsFixer\DocBlock\TypeExpression $a, \PhpCsFixer\DocBlock\TypeExpression $b) {
-            return $a->toString() <=> $b->toString();
-        });
+        $normalizedTypeExpression = $typeExpression->mapTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $v) => new \PhpCsFixer\DocBlock\TypeExpression(strtolower($v->toString()), null, []))->sortTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $a, \PhpCsFixer\DocBlock\TypeExpression $b) => $a->toString() <=> $b->toString());
         return $normalizedTypeExpression->getTypes();
     }
     /**

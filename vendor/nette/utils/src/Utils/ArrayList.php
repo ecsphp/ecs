@@ -18,7 +18,7 @@ use function count, is_int;
 class ArrayList implements \ArrayAccess, \Countable, \IteratorAggregate
 {
     /** @var list<T> */
-    private $list = [];
+    private array $list = [];
     /**
      * Transforms array to ArrayList.
      * @param  list<T>  $array

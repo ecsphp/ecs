@@ -22,54 +22,44 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Reporter\ProcessedFileReporter
      */
-    private $processedFileReporter;
+    private ProcessedFileReporter $processedFileReporter;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\MemoryLimitter
      */
-    private $memoryLimitter;
+    private MemoryLimitter $memoryLimitter;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Configuration\ConfigInitializer
      */
-    private $configInitializer;
+    private ConfigInitializer $configInitializer;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Application\EasyCodingStandardApplication
      */
-    private $easyCodingStandardApplication;
+    private EasyCodingStandardApplication $easyCodingStandardApplication;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Configuration\ConfigurationFactory
      */
-    private $configurationFactory;
+    private ConfigurationFactory $configurationFactory;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkRunner
      */
-    private $blinkRunner;
+    private BlinkRunner $blinkRunner;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkCommitRunner
      */
-    private $blinkCommitRunner;
+    private BlinkCommitRunner $blinkCommitRunner;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkConfigDumper
      */
-    private $blinkConfigDumper;
+    private BlinkConfigDumper $blinkConfigDumper;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Blink\BlinkSupportResolver
      */
-    private $blinkSupportResolver;
+    private BlinkSupportResolver $blinkSupportResolver;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     public function __construct(ProcessedFileReporter $processedFileReporter, MemoryLimitter $memoryLimitter, ConfigInitializer $configInitializer, EasyCodingStandardApplication $easyCodingStandardApplication, ConfigurationFactory $configurationFactory, BlinkRunner $blinkRunner, BlinkCommitRunner $blinkCommitRunner, BlinkConfigDumper $blinkConfigDumper, BlinkSupportResolver $blinkSupportResolver, EasyCodingStandardStyle $easyCodingStandardStyle)
     {
         $this->processedFileReporter = $processedFileReporter;

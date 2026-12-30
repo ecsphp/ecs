@@ -8,9 +8,8 @@ final class Cache
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\ValueObject\Storage\FileCacheStorage
      */
-    private $fileCacheStorage;
+    private FileCacheStorage $fileCacheStorage;
     public function __construct(FileCacheStorage $fileCacheStorage)
     {
         $this->fileCacheStorage = $fileCacheStorage;

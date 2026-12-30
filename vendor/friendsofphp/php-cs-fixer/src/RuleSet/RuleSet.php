@@ -36,7 +36,7 @@ final class RuleSet implements \PhpCsFixer\RuleSet\RuleSetInterface
      *
      * @var array<string, array<string, mixed>|true>
      */
-    private $rules;
+    private array $rules;
     public function __construct(array $set = [])
     {
         foreach ($set as $name => $value) {
@@ -97,9 +97,7 @@ final class RuleSet implements \PhpCsFixer\RuleSet\RuleSetInterface
             }
         }
         // filter out all resolvedRules that are off
-        $resolvedRules = array_filter($resolvedRules, static function ($value): bool {
-            return \false !== $value;
-        });
+        $resolvedRules = array_filter($resolvedRules, static fn($value): bool => \false !== $value);
         return $resolvedRules;
     }
     /**

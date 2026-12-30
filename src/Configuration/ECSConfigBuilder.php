@@ -26,77 +26,46 @@ final class ECSConfigBuilder
     /**
      * @var string[]
      */
-    private $paths = [];
+    private array $paths = [];
     /**
      * @var string[]
      */
-    private $sets = [];
+    private array $sets = [];
     /**
      * @var array<mixed>
      */
-    private $skip = [];
+    private array $skip = [];
     /**
      * @var array<class-string<Sniff|FixerInterface>>
      */
-    private $rules = [];
+    private array $rules = [];
     /**
      * @var array<class-string<(FixerInterface|Sniff)>, mixed>
      */
-    private $rulesWithConfiguration = [];
+    private array $rulesWithConfiguration = [];
     /**
      * @var string[]
      */
-    private $fileExtensions = [];
-    /**
-     * @var string|null
-     */
-    private $cacheDirectory;
-    /**
-     * @var string|null
-     */
-    private $cacheNamespace;
+    private array $fileExtensions = [];
+    private ?string $cacheDirectory = null;
+    private ?string $cacheNamespace = null;
     /**
      * @var Option::INDENTATION_*
      */
-    private $indentation;
-    /**
-     * @var string|null
-     */
-    private $lineEnding;
-    /**
-     * @var bool|null
-     */
-    private $parallel;
-    /**
-     * @var int
-     */
-    private $parallelTimeoutSeconds = 120;
-    /**
-     * @var int
-     */
-    private $parallelMaxNumberOfProcess = 32;
-    /**
-     * @var int
-     */
-    private $parallelJobSize = 16;
+    private ?string $indentation = null;
+    private ?string $lineEnding = null;
+    private ?bool $parallel = null;
+    private int $parallelTimeoutSeconds = 120;
+    private int $parallelMaxNumberOfProcess = 32;
+    private int $parallelJobSize = 16;
     /**
      * To make sure each common set and its corresponding level are not
      * duplicated, as both contain the same rules.
-     * @var bool|null
      */
-    private $isArrayLevelUsed;
-    /**
-     * @var bool|null
-     */
-    private $isControlStructuresLevelUsed;
-    /**
-     * @var bool|null
-     */
-    private $isDocblockLevelUsed;
-    /**
-     * @var bool|null
-     */
-    private $isSpacesLevelUsed;
+    private ?bool $isArrayLevelUsed = null;
+    private ?bool $isControlStructuresLevelUsed = null;
+    private ?bool $isDocblockLevelUsed = null;
+    private ?bool $isSpacesLevelUsed = null;
     public function __invoke(ECSConfig $ecsConfig): void
     {
         $this->assertLevelAndSetNotMixed($this->isArrayLevelUsed, SetList::ARRAY, 'array', 'withArrayLevel');

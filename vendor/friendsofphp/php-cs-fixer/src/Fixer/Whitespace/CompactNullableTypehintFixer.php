@@ -25,10 +25,7 @@ use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
  */
 final class CompactNullableTypehintFixer extends AbstractProxyFixer implements DeprecatedFixerInterface
 {
-    /**
-     * @var \PhpCsFixer\Fixer\Whitespace\CompactNullableTypeDeclarationFixer
-     */
-    private $compactNullableTypeDeclarationFixer;
+    private \PhpCsFixer\Fixer\Whitespace\CompactNullableTypeDeclarationFixer $compactNullableTypeDeclarationFixer;
     public function __construct()
     {
         $this->compactNullableTypeDeclarationFixer = new \PhpCsFixer\Fixer\Whitespace\CompactNullableTypeDeclarationFixer();

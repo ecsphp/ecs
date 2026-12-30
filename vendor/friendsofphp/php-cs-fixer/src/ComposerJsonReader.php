@@ -24,22 +24,10 @@ use ECSPrefix202612\Symfony\Component\Filesystem\Exception\IOException;
 final class ComposerJsonReader
 {
     private const COMPOSER_FILENAME = 'composer.json';
-    /**
-     * @var bool
-     */
-    private $isProcessed = \false;
-    /**
-     * @var string|null
-     */
-    private $php;
-    /**
-     * @var string|null
-     */
-    private $phpUnit;
-    /**
-     * @var $this|null
-     */
-    private static $singleton;
+    private bool $isProcessed = \false;
+    private ?string $php = null;
+    private ?string $phpUnit = null;
+    private static ?self $singleton = null;
     public static function createSingleton(): self
     {
         if (null === self::$singleton) {
@@ -76,10 +64,7 @@ final class ComposerJsonReader
         if (\true === $this->isProcessed) {
             return;
         }
-        $composerJson = json_decode($json, \true, 512, 0);
-        if (json_last_error() !== \JSON_ERROR_NONE) {
-            throw new \Exception(json_last_error_msg());
-        }
+        $composerJson = json_decode($json, \true, 512, \JSON_THROW_ON_ERROR);
         $this->php = self::getMinSemVer(self::detectPhp($composerJson));
         $this->phpUnit = self::getMinSemVer(self::detectPackage($composerJson, 'phpunit/phpunit'));
         $this->isProcessed = \true;

@@ -40,7 +40,7 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
     /**
      * @var array{addLineNumbers: bool, collapseRanges: bool, commonLineThreshold: int, contextLines: int, emitDiffLineEndWarning: bool, emitNoLineEndEofWarning: bool, fromFile: null|string, fromFileDate: null|string, header: null|string, toFile: null|string, toFileDate: null|string}
      */
-    private static $default = [
+    private static array $default = [
         'addLineNumbers' => \true,
         // when false, hunk header is rendered as `@@ @@` (no line numbers); when true, as `@@ -from,range +to,range @@`
         'collapseRanges' => \true,
@@ -60,38 +60,20 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
         'toFile' => null,
         'toFileDate' => null,
     ];
-    /**
-     * @var bool
-     */
-    private $addLineNumbers;
-    /**
-     * @var bool
-     */
-    private $changed;
-    /**
-     * @var bool
-     */
-    private $collapseRanges;
+    private bool $addLineNumbers;
+    private bool $changed;
+    private bool $collapseRanges;
     /**
      * @var positive-int
      */
-    private $commonLineThreshold;
-    /**
-     * @var bool
-     */
-    private $emitDiffLineEndWarning;
-    /**
-     * @var bool
-     */
-    private $emitNoLineEndEofWarning;
-    /**
-     * @var string
-     */
-    private $header;
+    private int $commonLineThreshold;
+    private bool $emitDiffLineEndWarning;
+    private bool $emitNoLineEndEofWarning;
+    private string $header;
     /**
      * @var int<0, max>
      */
-    private $contextLines;
+    private int $contextLines;
     /**
      * @param array<string, mixed> $options
      */

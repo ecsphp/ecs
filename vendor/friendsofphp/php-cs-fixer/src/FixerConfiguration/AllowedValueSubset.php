@@ -24,7 +24,7 @@ final class AllowedValueSubset
     /**
      * @var non-empty-list<string>
      */
-    private $allowedValues;
+    private array $allowedValues;
     /**
      * @param non-empty-list<string> $allowedValues
      */

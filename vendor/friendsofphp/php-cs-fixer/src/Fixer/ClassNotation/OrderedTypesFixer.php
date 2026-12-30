@@ -155,11 +155,7 @@ PHP
     private function getElements(Tokens $tokens): array
     {
         $tokensAnalyzer = new TokensAnalyzer($tokens);
-        $elements = \array_map(static function (array $element): string {
-            return $element['type'];
-        }, array_filter($tokensAnalyzer->getClassyElements(), static function (array $element): bool {
-            return \in_array($element['type'], ['method', 'property'], \true);
-        }));
+        $elements = \array_map(static fn(array $element): string => $element['type'], array_filter($tokensAnalyzer->getClassyElements(), static fn(array $element): bool => \in_array($element['type'], ['method', 'property'], \true)));
         foreach ($tokens as $index => $token) {
             if ($token->isGivenKind(\T_CATCH)) {
                 $elements[$index] = 'catch';
@@ -290,9 +286,7 @@ PHP
      */
     private function runTypesThroughSortingAlgorithm(array $types): array
     {
-        $normalizeType = static function (string $type): string {
-            return Preg::replace('/^\\\\?/', '', $type);
-        };
+        $normalizeType = static fn(string $type): string => Preg::replace('/^\\\\?/', '', $type);
         usort($types, function ($a, $b) use ($normalizeType): int {
             if (\is_array($a)) {
                 $a = implode('&', $a);

@@ -30,7 +30,7 @@ final class FunctionsAnalyzer
     /**
      * @var array{tokens: string, imports: list<NamespaceUseAnalysis>, declarations: list<int>}
      */
-    private $functionsAnalysis = ['tokens' => '', 'imports' => [], 'declarations' => []];
+    private array $functionsAnalysis = ['tokens' => '', 'imports' => [], 'declarations' => []];
     public function isGlobalFunctionCall(Tokens $tokens, int $index): bool
     {
         return $this->isGlobalFunctionCallOrUsage($tokens, $index, \true);

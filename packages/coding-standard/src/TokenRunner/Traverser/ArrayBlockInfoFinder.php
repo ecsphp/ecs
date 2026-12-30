@@ -12,9 +12,8 @@ final class ArrayBlockInfoFinder
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder
      */
-    private $blockFinder;
+    private BlockFinder $blockFinder;
     public function __construct(BlockFinder $blockFinder)
     {
         $this->blockFinder = $blockFinder;

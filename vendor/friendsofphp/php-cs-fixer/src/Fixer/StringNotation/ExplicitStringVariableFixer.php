@@ -92,8 +92,7 @@ EOT
             krsort($variableTokens, \SORT_NUMERIC);
             foreach ($variableTokens as $distinctVariableSet) {
                 if (1 === \count($distinctVariableSet['tokens'])) {
-                    reset($distinctVariableSet['tokens']);
-                    $singleVariableIndex = key($distinctVariableSet['tokens']);
+                    $singleVariableIndex = array_key_first($distinctVariableSet['tokens']);
                     $singleVariableToken = current($distinctVariableSet['tokens']);
                     $tokens->overrideRange($singleVariableIndex, $singleVariableIndex, [new Token([\T_CURLY_OPEN, '{']), new Token([\T_VARIABLE, $singleVariableToken->getContent()]), new Token([CT::T_CURLY_CLOSE, '}'])]);
                 } else {

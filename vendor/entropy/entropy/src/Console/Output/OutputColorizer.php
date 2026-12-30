@@ -8,10 +8,7 @@ use ECSPrefix202612\Entropy\Console\Enum\Color;
 use ECSPrefix202612\Entropy\Tests\Console\Output\OutputColozierTest;
 final class OutputColorizer
 {
-    /**
-     * @var bool
-     */
-    private $useColors;
+    private bool $useColors;
     public function __construct()
     {
         if (defined('PHPUNIT_COMPOSER_INSTALL')) {
@@ -32,26 +29,18 @@ final class OutputColorizer
         }
         $text = $this->normalizeSymfonyTags($text);
         // foreground colors: <fg=green>text</>
-        $text = preg_replace_callback('#<fg=(green|yellow|red|cyan|grey)>(.*?)</>#su', function (array $match): string {
-            return $this->color($match[2], $match[1]);
-        }, $text) ?? $text;
+        $text = preg_replace_callback('#<fg=(green|yellow|red|cyan|grey)>(.*?)</>#su', fn(array $match): string => $this->color($match[2], $match[1]), $text) ?? $text;
         // background colors: <bg=green>text</>
         if (strpos($text, '<bg=') !== \false) {
-            $text = preg_replace_callback('#<bg=(green|yellow|red|cyan)>(.*?)</>#su', function (array $match): string {
-                return $this->background($match[2], $match[1]);
-            }, $text) ?? $text;
+            $text = preg_replace_callback('#<bg=(green|yellow|red|cyan)>(.*?)</>#su', fn(array $match): string => $this->background($match[2], $match[1]), $text) ?? $text;
         }
         if (strpos($text, '<options=') === \false) {
             return $text;
         }
         // underscore: <options=underscore>text</>
-        $text = preg_replace_callback('#<options=underscore>(.*?)</>#su', function (array $match): string {
-            return $this->underscore($match[1]);
-        }, $text) ?? $text;
+        $text = preg_replace_callback('#<options=underscore>(.*?)</>#su', fn(array $match): string => $this->underscore($match[1]), $text) ?? $text;
         // bold: <options=bold>text</>
-        return preg_replace_callback('#<options=bold>(.*?)</>#su', function (array $match): string {
-            return $this->bold($match[1]);
-        }, $text) ?? $text;
+        return preg_replace_callback('#<options=bold>(.*?)</>#su', fn(array $match): string => $this->bold($match[1]), $text) ?? $text;
     }
     /**
      * @api used in tests

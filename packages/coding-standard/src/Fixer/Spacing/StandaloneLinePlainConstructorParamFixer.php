@@ -27,14 +27,12 @@ final class StandaloneLinePlainConstructorParamFixer extends AbstractSymplifyFix
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\ParamNewliner
      */
-    private $paramNewliner;
+    private ParamNewliner $paramNewliner;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\Naming\MethodNameResolver
      */
-    private $methodNameResolver;
+    private MethodNameResolver $methodNameResolver;
     /**
      * @var string
      */

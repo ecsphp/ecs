@@ -8,14 +8,12 @@ final class BlockInfoMetadata
 {
     /**
      * @readonly
-     * @var string
      */
-    private $blockType;
+    private string $blockType;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo
      */
-    private $blockInfo;
+    private BlockInfo $blockInfo;
     public function __construct(string $blockType, BlockInfo $blockInfo)
     {
         $this->blockType = $blockType;

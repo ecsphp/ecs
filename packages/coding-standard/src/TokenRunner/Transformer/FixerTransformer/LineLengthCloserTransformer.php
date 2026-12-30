@@ -14,14 +14,12 @@ final class LineLengthCloserTransformer
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\CallAnalyzer
      */
-    private $callAnalyzer;
+    private CallAnalyzer $callAnalyzer;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\TokenFinder
      */
-    private $tokenFinder;
+    private TokenFinder $tokenFinder;
     public function __construct(CallAnalyzer $callAnalyzer, TokenFinder $tokenFinder)
     {
         $this->callAnalyzer = $callAnalyzer;

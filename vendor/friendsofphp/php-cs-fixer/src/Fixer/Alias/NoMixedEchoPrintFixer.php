@@ -45,7 +45,7 @@ final class NoMixedEchoPrintFixer extends AbstractFixer implements ConfigurableF
     /**
      * @var T_ECHO|T_PRINT
      */
-    private $candidateTokenType;
+    private int $candidateTokenType;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Either language construct `print` or `echo` should be used.', [new CodeSample("<?php print 'example';\n"), new CodeSample("<?php echo('example');\n", ['use' => 'print'])]);

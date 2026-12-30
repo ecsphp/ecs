@@ -15,15 +15,13 @@ if (\PHP_VERSION_ID < 80100) {
     {
         /**
          * @readonly
-         * @var string|null
          */
-        public $message;
+        public ?string $message;
 
         /**
          * @readonly
-         * @var string|null
          */
-        public $since;
+        public ?string $since;
 
         public function __construct(?string $message = null, ?string $since = null)
         {

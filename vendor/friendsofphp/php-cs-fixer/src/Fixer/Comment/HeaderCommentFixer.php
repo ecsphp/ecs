@@ -221,9 +221,7 @@ PHP
             throw new \LogicException(\sprintf("Cannot call '%s' method while missing config:validator.", __METHOD__));
         }
         $currentHeaderComment = $token->getContent();
-        $lines = implode("\n", \array_map(static function (string $line): string {
-            return ' *' === $line ? '' : (strncmp($line, ' * ', strlen(' * ')) === 0 ? (string) substr($line, 3) : $line);
-        }, \array_slice(explode("\n", $currentHeaderComment), 1, -1)));
+        $lines = implode("\n", \array_map(static fn(string $line): string => ' *' === $line ? '' : (strncmp($line, ' * ', strlen(' * ')) === 0 ? (string) substr($line, 3) : $line), \array_slice(explode("\n", $currentHeaderComment), 1, -1)));
         return Preg::match($this->configuration['validator'], $lines);
     }
     /**

@@ -26,7 +26,7 @@ class CachingIterator extends \CachingIterator implements \Countable
 {
     use Nette\SmartObject;
     /** @var int<0, max> */
-    private $counter = 0;
+    private int $counter = 0;
     /** @param  iterable<TKey, TValue>|\stdClass  $iterable */
     public function __construct($iterable)
     {

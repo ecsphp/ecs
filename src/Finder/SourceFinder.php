@@ -15,7 +15,7 @@ final class SourceFinder
      * @var string[]
      * @readonly
      */
-    private $fileExtensions;
+    private array $fileExtensions;
     public function __construct()
     {
         $this->fileExtensions = SimpleParameterProvider::getArrayParameter(Option::FILE_EXTENSIONS);

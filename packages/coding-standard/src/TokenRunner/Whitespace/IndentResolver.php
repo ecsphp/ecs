@@ -11,14 +11,12 @@ final class IndentResolver
 {
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\IndentDetector
      */
-    private $indentDetector;
+    private IndentDetector $indentDetector;
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     public function __construct(IndentDetector $indentDetector, WhitespacesFixerConfig $whitespacesFixerConfig)
     {
         $this->indentDetector = $indentDetector;

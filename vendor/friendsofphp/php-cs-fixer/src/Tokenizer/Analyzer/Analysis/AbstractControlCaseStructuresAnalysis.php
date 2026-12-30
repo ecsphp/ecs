@@ -21,18 +21,9 @@ namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
  */
 abstract class AbstractControlCaseStructuresAnalysis
 {
-    /**
-     * @var int
-     */
-    private $index;
-    /**
-     * @var int
-     */
-    private $open;
-    /**
-     * @var int
-     */
-    private $close;
+    private int $index;
+    private int $open;
+    private int $close;
     public function __construct(int $index, int $open, int $close)
     {
         $this->index = $index;

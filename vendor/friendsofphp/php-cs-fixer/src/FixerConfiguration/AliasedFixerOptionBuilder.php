@@ -21,14 +21,8 @@ namespace PhpCsFixer\FixerConfiguration;
  */
 final class AliasedFixerOptionBuilder
 {
-    /**
-     * @var \PhpCsFixer\FixerConfiguration\FixerOptionBuilder
-     */
-    private $optionBuilder;
-    /**
-     * @var string
-     */
-    private $alias;
+    private \PhpCsFixer\FixerConfiguration\FixerOptionBuilder $optionBuilder;
+    private string $alias;
     public function __construct(\PhpCsFixer\FixerConfiguration\FixerOptionBuilder $optionBuilder, string $alias)
     {
         $this->optionBuilder = $optionBuilder;

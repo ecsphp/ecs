@@ -19,32 +19,17 @@ use ECSPrefix202612\Symfony\Component\Process\Exception\RuntimeException;
  */
 abstract class AbstractPipes implements PipesInterface
 {
-    /**
-     * @var mixed[]
-     */
-    public $pipes = [];
-    /**
-     * @var bool
-     */
-    private $writing = \false;
+    public array $pipes = [];
+    private bool $writing = \false;
     /**
      * @var mixed
      */
     private $currentInput = null;
-    /**
-     * @var string
-     */
-    private $inputBuffer = '';
+    private string $inputBuffer = '';
     /** @var resource|\Iterator|null */
     private $input;
-    /**
-     * @var bool
-     */
-    private $blocked = \true;
-    /**
-     * @var bool
-     */
-    private $hasInput;
+    private bool $blocked = \true;
+    private bool $hasInput;
     /**
      * @param resource|string|\Iterator|null $input
      */
@@ -114,7 +99,7 @@ abstract class AbstractPipes implements PipesInterface
         if ($input instanceof \Iterator) {
             if (!$input->valid()) {
                 $input = null;
-            } elseif (\is_resource($input = $this->currentInput = $this->currentInput ?? $input->current())) {
+            } elseif (\is_resource($input = $this->currentInput ??= $input->current())) {
                 stream_set_blocking($input, \false);
             } elseif (!isset($this->inputBuffer[0])) {
                 if (!\is_string($input)) {
@@ -201,7 +186,7 @@ abstract class AbstractPipes implements PipesInterface
         if (!$this->input instanceof \Iterator || !$this->input->valid()) {
             return \false;
         }
-        $input = $this->currentInput = $this->currentInput ?? $this->input->current();
+        $input = $this->currentInput ??= $this->input->current();
         return \is_scalar($input) && '' !== (string) $input;
     }
     private function closeInputPipe(): void

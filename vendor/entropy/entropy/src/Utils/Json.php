@@ -17,10 +17,7 @@ final class Json
      */
     public static function encode($data): string
     {
-        $encoded = json_encode($data, \JSON_PRETTY_PRINT);
-        if (json_last_error() !== \JSON_ERROR_NONE) {
-            throw new \Exception(json_last_error_msg());
-        }
+        $encoded = json_encode($data, \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT);
         Assert::string($encoded);
         return $encoded . \PHP_EOL;
     }
@@ -29,10 +26,7 @@ final class Json
      */
     public static function decode(string $json): array
     {
-        $decoded = json_decode($json, \true, 512, 0);
-        if (json_last_error() !== \JSON_ERROR_NONE) {
-            throw new \Exception(json_last_error_msg());
-        }
+        $decoded = json_decode($json, \true, 512, \JSON_THROW_ON_ERROR);
         Assert::isArray($decoded);
         return $decoded;
     }

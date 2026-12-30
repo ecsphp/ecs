@@ -119,16 +119,12 @@ final class CLIRequestMapper
         // 1b) If user passed extra positionals and there was no array/variadic param to collect them, fail loudly
         if ($positionIndex < count($positionals)) {
             $extra = array_slice($positionals, $positionIndex);
-            throw new ConsoleInputMappingException(sprintf('Unknown argument%s: %s (tip: use a trailing "array $values" or a variadic "...$values" parameter to collect multiple values)', count($extra) > 1 ? 's' : '', implode(', ', array_map(static function (string $v): string {
-                return '"' . $v . '"';
-            }, $extra))));
+            throw new ConsoleInputMappingException(sprintf('Unknown argument%s: %s (tip: use a trailing "array $values" or a variadic "...$values" parameter to collect multiple values)', count($extra) > 1 ? 's' : '', implode(', ', array_map(static fn(string $v): string => '"' . $v . '"', $extra))));
         }
         // 2) Extra options (unknown to run() signature) - ignore global ones
         $unknownOptions = array_diff_key($options, $consumedOptionNames, self::IGNORED_OPTIONS);
         if ($unknownOptions !== []) {
-            throw new ConsoleInputMappingException(sprintf('Unknown option%s: %s', count($unknownOptions) > 1 ? 's' : '', implode(', ', array_map(static function (string $name): string {
-                return '"' . (strncmp($name, '-', strlen('-')) === 0 ? $name : '--' . $name) . '"';
-            }, array_keys($unknownOptions)))));
+            throw new ConsoleInputMappingException(sprintf('Unknown option%s: %s', count($unknownOptions) > 1 ? 's' : '', implode(', ', array_map(static fn(string $name): string => '"' . (strncmp($name, '-', strlen('-')) === 0 ? $name : '--' . $name) . '"', array_keys($unknownOptions)))));
         }
         return $args;
     }

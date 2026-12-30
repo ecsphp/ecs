@@ -17,10 +17,7 @@ use ReflectionMethod;
  */
 final class InputParser
 {
-    /**
-     * @var \Entropy\Console\CommandRegistry
-     */
-    private $commandRegistry;
+    private CommandRegistry $commandRegistry;
     public function __construct(CommandRegistry $commandRegistry)
     {
         $this->commandRegistry = $commandRegistry;

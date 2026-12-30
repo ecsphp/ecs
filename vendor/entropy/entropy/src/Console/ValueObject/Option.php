@@ -5,30 +5,15 @@ namespace ECSPrefix202612\Entropy\Console\ValueObject;
 
 final class Option
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var string
-     */
-    private $type;
-    /**
-     * @var string|null
-     */
-    private $description;
-    /**
-     * @var bool
-     */
-    private $acceptsMultipleValues;
+    private string $name;
+    private string $type;
+    private ?string $description;
+    private bool $acceptsMultipleValues;
     /**
      * @var string|bool|int|null
      */
     private $defaultValue;
-    /**
-     * @var string|null
-     */
-    private $shortName;
+    private ?string $shortName;
     /**
      * @param string|bool|int|null $defaultValue
      */

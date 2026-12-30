@@ -15,7 +15,7 @@ final class CommandRegistry
     /**
      * @var CommandInterface[]
      */
-    private $commands;
+    private array $commands;
     /**
      * @param CommandInterface[] $commands
      */
@@ -63,9 +63,7 @@ final class CommandRegistry
      */
     public function getVisible(): array
     {
-        return array_values(array_filter($this->commands, static function (CommandInterface $command): bool {
-            return !$command instanceof HiddenCommandInterface;
-        }));
+        return array_values(array_filter($this->commands, static fn(CommandInterface $command): bool => !$command instanceof HiddenCommandInterface));
     }
     public function getDefault(): ?CommandInterface
     {

@@ -10,7 +10,7 @@ final class ClassNameResolver
     /**
      * @var array<string, string>
      */
-    private $classNameByFilePath = [];
+    private array $classNameByFilePath = [];
     /**
      * @param Tokens<Token> $tokens
      */

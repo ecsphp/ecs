@@ -24,7 +24,7 @@ final class EnumAnalysis extends \PhpCsFixer\Tokenizer\Analyzer\Analysis\Abstrac
     /**
      * @var list<CaseAnalysis>
      */
-    private $cases;
+    private array $cases;
     /**
      * @param list<CaseAnalysis> $cases
      */

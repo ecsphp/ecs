@@ -16,9 +16,8 @@ final class Process
 {
     /**
      * @readonly
-     * @var float|null
      */
-    private $timeout;
+    private ?float $timeout;
     private const PollInterval = 10000;
     /** seconds in which a writing process refills the pipe, much sooner than a sleep ends */
     private const RefillTime = 0.0002;
@@ -33,25 +32,19 @@ final class Process
     /** @var resource */
     private $process;
     /** @var array<string, mixed>  result of proc_get_status() */
-    private $status = ['running' => \true];
+    private array $status = ['running' => \true];
     /** @var ?resource  null when the process reads the resource of the caller itself */
     private $inputPipe;
     /** @var array<int, resource|string[]>  pipe resources, or ['file', path, mode] descriptors for discarded output */
-    private $outputPipes = [];
+    private array $outputPipes = [];
     /** @var string[] */
-    private $outputBuffers = [];
+    private array $outputBuffers = [];
     /** @var int[] Number of bytes already read from buffers. */
-    private $outputBufferOffsets = [];
+    private array $outputBufferOffsets = [];
     /** @var array<int, true> Output IDs whose target resource was supplied by the caller and must not be closed here. */
-    private $callerOutputs = [];
-    /**
-     * @var float
-     */
-    private $startTime;
-    /**
-     * @var bool
-     */
-    private $detached = \false;
+    private array $callerOutputs = [];
+    private float $startTime;
+    private bool $detached = \false;
     /**
      * Starts an executable with given arguments. Because the arguments are passed as an array, the shell is
      * never involved, so they need no escaping and there is no risk of shell injection.

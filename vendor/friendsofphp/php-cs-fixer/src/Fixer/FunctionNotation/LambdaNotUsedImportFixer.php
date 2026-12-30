@@ -26,18 +26,9 @@ use PhpCsFixer\Tokenizer\TokensAnalyzer;
  */
 final class LambdaNotUsedImportFixer extends AbstractFixer
 {
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\ArgumentsAnalyzer
-     */
-    private $argumentsAnalyzer;
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer
-     */
-    private $functionAnalyzer;
-    /**
-     * @var \PhpCsFixer\Tokenizer\TokensAnalyzer
-     */
-    private $tokensAnalyzer;
+    private ArgumentsAnalyzer $argumentsAnalyzer;
+    private FunctionsAnalyzer $functionAnalyzer;
+    private TokensAnalyzer $tokensAnalyzer;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Lambda must not import variables it doesn\'t use.', [new CodeSample("<?php\n\$foo = function() use (\$bar) {};\n")]);

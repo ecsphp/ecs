@@ -58,7 +58,7 @@ final class PhpdocSeparationFixer extends AbstractFixer implements ConfigurableF
     /**
      * @var list<list<string>>
      */
-    private $groups;
+    private array $groups;
     public function getDefinition(): FixerDefinitionInterface
     {
         $code = <<<'EOF'

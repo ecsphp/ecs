@@ -20,12 +20,9 @@ use PhpCsFixer\Preg;
  */
 abstract class AbstractMigrationSetDefinition extends \PhpCsFixer\RuleSet\AbstractRuleSetDefinition
 {
-    /**
-     * @var string
-     */
-    private $entity;
+    private string $entity;
     /** @var array{'major': int, 'minor': int} */
-    private $version;
+    private array $version;
     public function __construct()
     {
         parent::__construct();

@@ -13,14 +13,8 @@ namespace ECSPrefix202612\Symfony\Component\OptionsResolver;
 use ECSPrefix202612\Symfony\Component\OptionsResolver\Exception\AccessException;
 final class OptionConfigurator
 {
-    /**
-     * @var string
-     */
-    private $name;
-    /**
-     * @var \Symfony\Component\OptionsResolver\OptionsResolver
-     */
-    private $resolver;
+    private string $name;
+    private OptionsResolver $resolver;
     public function __construct(string $name, OptionsResolver $resolver)
     {
         $this->name = $name;

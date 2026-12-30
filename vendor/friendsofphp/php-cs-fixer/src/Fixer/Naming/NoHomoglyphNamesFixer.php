@@ -66,9 +66,7 @@ final class NoHomoglyphNamesFixer extends AbstractFixer
             if (!$token->isGivenKind([\T_VARIABLE, \T_STRING])) {
                 continue;
             }
-            $replaced = Preg::replaceCallback('/[^[:ascii:]]/u', static function (array $matches): string {
-                return self::REPLACEMENTS[$matches[0]] ?? $matches[0];
-            }, $token->getContent(), -1, $count);
+            $replaced = Preg::replaceCallback('/[^[:ascii:]]/u', static fn(array $matches): string => self::REPLACEMENTS[$matches[0]] ?? $matches[0], $token->getContent(), -1, $count);
             if ($count > 0) {
                 $tokens->offsetSet($index, new Token([$token->getId(), $replaced]));
             }

@@ -29,9 +29,7 @@ final class FixerOptionSorter
         if (!\is_array($options)) {
             $options = iterator_to_array($options, \false);
         }
-        usort($options, static function (\PhpCsFixer\FixerConfiguration\FixerOptionInterface $a, \PhpCsFixer\FixerConfiguration\FixerOptionInterface $b): int {
-            return $a->getName() <=> $b->getName();
-        });
+        usort($options, static fn(\PhpCsFixer\FixerConfiguration\FixerOptionInterface $a, \PhpCsFixer\FixerConfiguration\FixerOptionInterface $b): int => $a->getName() <=> $b->getName());
         return $options;
     }
 }

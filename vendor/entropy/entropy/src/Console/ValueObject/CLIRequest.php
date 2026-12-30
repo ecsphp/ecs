@@ -9,18 +9,15 @@ use ECSPrefix202612\Entropy\Validation\Assert;
  */
 final class CLIRequest
 {
-    /**
-     * @var string|null
-     */
-    private $commandName;
+    private ?string $commandName;
     /**
      * @var mixed[]
      */
-    private $arguments;
+    private array $arguments;
     /**
      * @var array<string, mixed>
      */
-    private $options;
+    private array $options;
     /**
      * @param mixed[] $arguments
      * @param array<string, mixed> $options

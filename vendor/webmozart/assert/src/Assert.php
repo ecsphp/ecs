@@ -2017,9 +2017,7 @@ class Assert
     {
         static::isCountable($array);
         static::integerish($number);
-        static::eq(\count($array), $number, function () use ($message, $number, $array) {
-            return static::resolveMessage($message) ?: \sprintf($message ?: 'Expected an array to contain %d elements. Got: %d.', $number, \count($array));
-        });
+        static::eq(\count($array), $number, fn() => static::resolveMessage($message) ?: \sprintf($message ?: 'Expected an array to contain %d elements. Got: %d.', $number, \count($array)));
         return $array;
     }
     /**

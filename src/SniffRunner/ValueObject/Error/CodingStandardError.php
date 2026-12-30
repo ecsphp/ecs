@@ -9,24 +9,20 @@ final class CodingStandardError implements SerializableInterface
 {
     /**
      * @readonly
-     * @var int
      */
-    private $line;
+    private int $line;
     /**
      * @readonly
-     * @var string
      */
-    private $message;
+    private string $message;
     /**
      * @readonly
-     * @var string
      */
-    private $checkerClass;
+    private string $checkerClass;
     /**
      * @readonly
-     * @var string
      */
-    private $relativeFilePath;
+    private string $relativeFilePath;
     public function __construct(int $line, string $message, string $checkerClass, string $relativeFilePath)
     {
         $this->line = $line;
@@ -67,9 +63,8 @@ final class CodingStandardError implements SerializableInterface
     }
     /**
      * @param array{line: int, message: string, checker_class: string, relative_file_path: string} $json
-     * @return $this
      */
-    public static function decode(array $json): \Symplify\EasyCodingStandard\Parallel\Contract\SerializableInterface
+    public static function decode(array $json): self
     {
         return new self($json[Name::LINE], $json[Name::MESSAGE], $json[Name::CHECKER_CLASS], $json[Name::RELATIVE_FILE_PATH]);
     }

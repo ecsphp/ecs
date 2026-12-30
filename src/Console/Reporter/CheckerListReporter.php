@@ -8,9 +8,8 @@ final class CheckerListReporter
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     public function __construct(EasyCodingStandardStyle $easyCodingStandardStyle)
     {
         $this->easyCodingStandardStyle = $easyCodingStandardStyle;

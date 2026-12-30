@@ -6,22 +6,13 @@ namespace ECSPrefix202612\Entropy\Console\ConsoleTable\ValueObject;
 use ECSPrefix202612\Entropy\Validation\Assert;
 final class TableView
 {
-    /**
-     * @var string
-     */
-    private $title;
-    /**
-     * @var string
-     */
-    private $label;
+    private string $title;
+    private string $label;
     /**
      * @var TableRow[]
      */
-    private $tableRows;
-    /**
-     * @var bool
-     */
-    private $shouldIncludeRelative;
+    private array $tableRows;
+    private bool $shouldIncludeRelative;
     /**
      * @param TableRow[] $tableRows
      */

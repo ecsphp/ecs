@@ -47,7 +47,7 @@ final class PhpUnitExpectationFixer extends AbstractPhpUnitFixer implements Conf
     /**
      * @var array<string, string>
      */
-    private $methodMap = [];
+    private array $methodMap = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Usages of `->setExpectedException*` methods MUST be replaced by `->expectException*` methods.', [new CodeSample(<<<'PHP'

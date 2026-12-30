@@ -8,44 +8,37 @@ final class Configuration
 {
     /**
      * @readonly
-     * @var bool
      */
-    private $isFixer = \false;
+    private bool $isFixer = \false;
     /**
      * @readonly
-     * @var bool
      */
-    private $shouldClearCache = \false;
+    private bool $shouldClearCache = \false;
     /**
      * @readonly
-     * @var bool
      */
-    private $showProgressBar = \true;
+    private bool $showProgressBar = \true;
     /**
      * @readonly
-     * @var bool
      */
-    private $showErrorTable = \true;
+    private bool $showErrorTable = \true;
     /**
      * @var string[]
      * @readonly
      */
-    private $sources = [];
+    private array $sources = [];
     /**
      * @readonly
-     * @var string
      */
-    private $outputFormat = ConsoleOutputFormatter::NAME;
+    private string $outputFormat = ConsoleOutputFormatter::NAME;
     /**
      * @readonly
-     * @var bool
      */
-    private $isParallel = \false;
+    private bool $isParallel = \false;
     /**
      * @readonly
-     * @var string|null
      */
-    private $config;
+    private ?string $config = null;
     /**
      * @readonly
      * @var string|null
@@ -63,14 +56,12 @@ final class Configuration
     private $memoryLimit = null;
     /**
      * @readonly
-     * @var bool
      */
-    private $showDiffs = \true;
+    private bool $showDiffs = \true;
     /**
      * @readonly
-     * @var bool
      */
-    private $isDirty = \false;
+    private bool $isDirty = \false;
     /**
      * @param string[] $sources
      */

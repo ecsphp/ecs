@@ -68,15 +68,15 @@ final class SingleSpaceAroundConstructFixer extends AbstractFixer implements Con
     /**
      * @var array<string, int>
      */
-    private $fixTokenMapFollowedByASingleSpace = [];
+    private array $fixTokenMapFollowedByASingleSpace = [];
     /**
      * @var array<string, int>
      */
-    private $fixTokenMapContainASingleSpace = [];
+    private array $fixTokenMapContainASingleSpace = [];
     /**
      * @var array<string, int>
      */
-    private $fixTokenMapPrecededByASingleSpace = [];
+    private array $fixTokenMapPrecededByASingleSpace = [];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Ensures a single space after language constructs.', [new CodeSample(<<<'PHP'

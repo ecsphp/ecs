@@ -69,13 +69,11 @@ final class FixerAnnotationAnalyzer
         foreach ($matches[1] as $match) {
             $matchParts = explode(' ', $match, 2);
             \assert(2 === \count($matchParts));
-            $annotations[$matchParts[0]] = $annotations[$matchParts[0]] ?? [];
+            $annotations[$matchParts[0]] ??= [];
             array_push($annotations[$matchParts[0]], ...explode(',', $matchParts[1]));
         }
         foreach ($annotations as $annotation => $vals) {
-            $duplicates = array_keys(array_filter(array_count_values($vals), static function (int $c): bool {
-                return $c > 1;
-            }));
+            $duplicates = array_keys(array_filter(array_count_values($vals), static fn(int $c): bool => $c > 1));
             if (0 !== \count($duplicates)) {
                 throw new \RuntimeException(\sprintf('Duplicated values found for annotation "@%s": "%s".', $annotation, implode('", "', $duplicates)));
             }

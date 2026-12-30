@@ -16,14 +16,12 @@ final class JsonOutputFormatter implements OutputFormatterInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle
      */
-    private $easyCodingStandardStyle;
+    private EasyCodingStandardStyle $easyCodingStandardStyle;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver
      */
-    private $exitCodeResolver;
+    private \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver;
     /**
      * @var string
      */

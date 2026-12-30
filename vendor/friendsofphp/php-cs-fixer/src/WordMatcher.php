@@ -26,7 +26,7 @@ final class WordMatcher
     /**
      * @var list<string>
      */
-    private $candidates;
+    private array $candidates;
     /**
      * @param list<string> $candidates
      */

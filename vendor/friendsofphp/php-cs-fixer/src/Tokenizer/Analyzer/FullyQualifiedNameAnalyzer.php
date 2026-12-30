@@ -22,18 +22,15 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 final class FullyQualifiedNameAnalyzer
 {
-    /**
-     * @var \PhpCsFixer\Tokenizer\Tokens
-     */
-    private $tokens;
+    private Tokens $tokens;
     /**
      * @var list<NamespaceAnalysis>
      */
-    private $namespaceAnalyses = [];
+    private array $namespaceAnalyses = [];
     /**
      * @var array<int, list<NamespaceUseAnalysis>>
      */
-    private $namespaceUseAnalyses = [];
+    private array $namespaceUseAnalyses = [];
     public function __construct(Tokens $tokens)
     {
         $this->tokens = $tokens;
@@ -54,7 +51,7 @@ final class FullyQualifiedNameAnalyzer
             return $name;
         }
         $namespaceAnalysis = $this->getNamespaceAnalysis($indexInNamespace);
-        $this->namespaceUseAnalyses[$namespaceAnalysis->getStartIndex()] = $this->namespaceUseAnalyses[$namespaceAnalysis->getStartIndex()] ?? (new \PhpCsFixer\Tokenizer\Analyzer\NamespaceUsesAnalyzer())->getDeclarationsInNamespace($this->tokens, $namespaceAnalysis);
+        $this->namespaceUseAnalyses[$namespaceAnalysis->getStartIndex()] ??= (new \PhpCsFixer\Tokenizer\Analyzer\NamespaceUsesAnalyzer())->getDeclarationsInNamespace($this->tokens, $namespaceAnalysis);
         \assert(isset($this->namespaceUseAnalyses[$namespaceAnalysis->getStartIndex()]));
         $declarations = [];
         foreach ($this->namespaceUseAnalyses[$namespaceAnalysis->getStartIndex()] as $namespaceUseAnalysis) {

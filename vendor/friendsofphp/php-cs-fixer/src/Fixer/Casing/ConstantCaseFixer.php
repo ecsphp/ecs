@@ -60,14 +60,10 @@ final class ConstantCaseFixer extends AbstractFixer implements ConfigurableFixer
     protected function configurePostNormalisation(): void
     {
         if ('lower' === $this->configuration['case']) {
-            $this->fixFunction = static function (string $content): string {
-                return strtolower($content);
-            };
+            $this->fixFunction = static fn(string $content): string => strtolower($content);
         }
         if ('upper' === $this->configuration['case']) {
-            $this->fixFunction = static function (string $content): string {
-                return strtoupper($content);
-            };
+            $this->fixFunction = static fn(string $content): string => strtoupper($content);
         }
     }
     protected function createConfigurationDefinition(): FixerConfigurationResolverInterface

@@ -154,8 +154,7 @@ class Arrays
     public static function firstKey(array $array, ?callable $predicate = null)
     {
         if (!$predicate) {
-            reset($array);
-            return key($array);
+            return array_key_first($array);
         }
         foreach ($array as $k => $v) {
             if ($predicate($v, $k, $array)) {
@@ -175,8 +174,7 @@ class Arrays
      */
     public static function lastKey(array $array, ?callable $predicate = null)
     {
-        end($array);
-        return $predicate ? self::firstKey(array_reverse($array, \true), $predicate) : key($array);
+        return $predicate ? self::firstKey(array_reverse($array, \true), $predicate) : array_key_last($array);
     }
     /**
      * Inserts the contents of the $inserted array into the $array immediately before the $key.

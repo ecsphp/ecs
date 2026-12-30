@@ -330,8 +330,7 @@ PHP
     private function fixPropertyDocComment(string $content, Tokens $tokens, array $element, ?string $namespace, ?string $currentSymbol, array $shortNames): string
     {
         if (\count($element['types']) > 0) {
-            reset($element['types']);
-            $propertyTypeInfo = $this->parseTypeHint($tokens, key($element['types']));
+            $propertyTypeInfo = $this->parseTypeHint($tokens, array_key_first($element['types']));
         } else {
             $propertyTypeInfo = self::NO_TYPE_INFO;
         }

@@ -139,9 +139,7 @@ final class AttributeAnalyzer
         --$index;
         while ($tokens[$index]->isWhitespace()) {
             if (Preg::match('/\R/', $tokens[$index]->getContent())) {
-                end($elements);
-                $lastElementKey = key($elements);
-                reset($elements);
+                $lastElementKey = array_key_last($elements);
                 $elements[$lastElementKey]['end'] = $index - 1;
                 break;
             }

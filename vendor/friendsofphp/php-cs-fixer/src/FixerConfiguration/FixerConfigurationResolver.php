@@ -28,7 +28,7 @@ final class FixerConfigurationResolver implements \PhpCsFixer\FixerConfiguration
      *
      * @readonly
      */
-    private $options;
+    private array $options;
     /**
      * @param iterable<FixerOptionInterface> $options
      */
@@ -70,12 +70,10 @@ final class FixerConfigurationResolver implements \PhpCsFixer\FixerConfiguration
             if (null !== $allowedValues) {
                 foreach ($allowedValues as &$allowedValue) {
                     if (\is_object($allowedValue) && \is_callable($allowedValue)) {
-                        $allowedValue = static function (
+                        $allowedValue = static fn(
                             /* mixed */
                             $values
-                        ) use ($allowedValue) {
-                            return $allowedValue($values);
-                        };
+                        ) => $allowedValue($values);
                     }
                 }
                 $resolver->setAllowedValues($name, $allowedValues);

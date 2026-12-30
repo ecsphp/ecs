@@ -147,9 +147,7 @@ final class OrderedTraitsFixer extends AbstractFixer implements ConfigurableFixe
             return ltrim($string, '\\');
         };
         $sortedElements = $elements;
-        uasort($sortedElements, function (Tokens $useA, Tokens $useB) use ($toTraitName): int {
-            return \true === $this->configuration['case_sensitive'] ? $toTraitName($useA) <=> $toTraitName($useB) : strcasecmp($toTraitName($useA), $toTraitName($useB));
-        });
+        uasort($sortedElements, fn(Tokens $useA, Tokens $useB): int => \true === $this->configuration['case_sensitive'] ? $toTraitName($useA) <=> $toTraitName($useB) : strcasecmp($toTraitName($useA), $toTraitName($useB)));
         $sortedElements = array_combine(array_keys($elements), array_values($sortedElements));
         $beforeOverrideCount = $tokens->count();
         foreach (array_reverse($sortedElements, \true) as $index => $tokensToInsert) {

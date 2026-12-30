@@ -29,19 +29,16 @@ final class DocBlock
     /**
      * @var list<Line>
      */
-    private $lines = [];
+    private array $lines = [];
     /**
      * @var null|list<Annotation>
      */
-    private $annotations;
-    /**
-     * @var \PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceAnalysis|null
-     */
-    private $namespace;
+    private ?array $annotations = null;
+    private ?NamespaceAnalysis $namespace;
     /**
      * @var list<NamespaceUseAnalysis>
      */
-    private $namespaceUses;
+    private array $namespaceUses;
     /**
      * @param list<NamespaceUseAnalysis> $namespaceUses
      */
@@ -127,9 +124,7 @@ final class DocBlock
         if (!$this->isMultiLine()) {
             return;
         }
-        $usefulLines = array_filter($this->lines, static function (\PhpCsFixer\DocBlock\Line $line): bool {
-            return $line->containsUsefulContent();
-        });
+        $usefulLines = array_filter($this->lines, static fn(\PhpCsFixer\DocBlock\Line $line): bool => $line->containsUsefulContent());
         if (1 < \count($usefulLines)) {
             return;
         }

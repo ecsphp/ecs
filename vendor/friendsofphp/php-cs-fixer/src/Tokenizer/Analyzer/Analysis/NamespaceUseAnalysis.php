@@ -35,49 +35,43 @@ final class NamespaceUseAnalysis
      *
      * @var non-empty-string
      */
-    private $fullName;
+    private string $fullName;
     /**
      * The short version of use namespace or the alias name in case of aliased use statements.
      *
      * @var non-empty-string
      */
-    private $shortName;
+    private string $shortName;
     /**
      * Is the use statement part of multi-use (`use A, B, C;`, `use A\{B, C};`)?
-     * @var bool
      */
-    private $isInMulti;
+    private bool $isInMulti;
     /**
      * Is the use statement being aliased?
-     * @var bool
      */
-    private $isAliased;
+    private bool $isAliased;
     /**
      * The start index of the namespace declaration in the analysed Tokens.
-     * @var int
      */
-    private $startIndex;
+    private int $startIndex;
     /**
      * The end index of the namespace declaration in the analysed Tokens.
-     * @var int
      */
-    private $endIndex;
+    private int $endIndex;
     /**
      * The start index of the single import in the multi-use statement.
-     * @var int|null
      */
-    private $chunkStartIndex;
+    private ?int $chunkStartIndex;
     /**
      * The end index of the single import in the multi-use statement.
-     * @var int|null
      */
-    private $chunkEndIndex;
+    private ?int $chunkEndIndex;
     /**
      * The type of import: class, function or constant.
      *
      * @var self::TYPE_*
      */
-    private $type;
+    private int $type;
     /**
      * @param self::TYPE_*     $type
      * @param non-empty-string $fullName

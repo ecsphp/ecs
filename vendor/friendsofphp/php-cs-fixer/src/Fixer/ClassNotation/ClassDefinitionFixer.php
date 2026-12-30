@@ -279,12 +279,10 @@ PHP
         $def = ['classy' => $classyIndex, 'open' => $openIndex, 'extends' => \false, 'implements' => \false, 'anonymousClass' => \false, 'final' => \false, 'abstract' => \false, 'readonly' => \false];
         if (!$tokens[$classyIndex]->isGivenKind(\T_TRAIT)) {
             $extends = $tokens->findGivenKind(\T_EXTENDS, $classyIndex, $openIndex);
-            reset($extends);
-            $def['extends'] = [] !== $extends ? $this->getClassyInheritanceInfo($tokens, key($extends)) : \false;
+            $def['extends'] = [] !== $extends ? $this->getClassyInheritanceInfo($tokens, array_key_first($extends)) : \false;
             if (!$tokens[$classyIndex]->isGivenKind(\T_INTERFACE)) {
                 $implements = $tokens->findGivenKind(\T_IMPLEMENTS, $classyIndex, $openIndex);
-                reset($implements);
-                $def['implements'] = [] !== $implements ? $this->getClassyInheritanceInfo($tokens, key($implements)) : \false;
+                $def['implements'] = [] !== $implements ? $this->getClassyInheritanceInfo($tokens, array_key_first($implements)) : \false;
                 $def['anonymousClass'] = $tokensAnalyzer->isAnonymousClass($classyIndex);
             }
         }

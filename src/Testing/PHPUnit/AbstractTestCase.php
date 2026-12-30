@@ -9,10 +9,7 @@ use Symplify\EasyCodingStandard\DependencyInjection\ServiceContainerFactory;
 use ECSPrefix202612\Webmozart\Assert\Assert;
 abstract class AbstractTestCase extends TestCase
 {
-    /**
-     * @var \Symplify\EasyCodingStandard\Config\ECSConfig|null
-     */
-    private $ecsConfig;
+    private ?ECSConfig $ecsConfig = null;
     protected function setUp(): void
     {
         $serviceContainerFactory = new ServiceContainerFactory();

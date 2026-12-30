@@ -19,14 +19,12 @@ final class WorkerRunner
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Application\SingleFileProcessor
      */
-    private $singleFileProcessor;
+    private SingleFileProcessor $singleFileProcessor;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Utils\ParametersMerger
      */
-    private $parametersMerger;
+    private ParametersMerger $parametersMerger;
     public function __construct(SingleFileProcessor $singleFileProcessor, ParametersMerger $parametersMerger)
     {
         $this->singleFileProcessor = $singleFileProcessor;

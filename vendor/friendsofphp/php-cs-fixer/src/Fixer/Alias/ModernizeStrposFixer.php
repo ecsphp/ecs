@@ -180,26 +180,17 @@ PHP
         $openIndex = $tokens->getNextMeaningfulToken($functionIndex);
         $closeIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $openIndex);
         $arguments = $argumentsAnalyzer->getArguments($tokens, $openIndex, $closeIndex);
-        reset($arguments);
-        $firstArgumentIndexStart = key($arguments);
+        $firstArgumentIndexStart = array_key_first($arguments);
         \assert(isset($arguments[$firstArgumentIndexStart]));
         $firstArgumentIndexEnd = $arguments[$firstArgumentIndexStart] + 3 + ($shouldAddNamespace ? 1 : 0);
-        end($arguments);
-        $isSecondArgumentTokenWhiteSpace = $tokens[key($arguments)]->isGivenKind(\T_WHITESPACE);
-        reset($arguments);
+        $isSecondArgumentTokenWhiteSpace = $tokens[array_key_last($arguments)]->isGivenKind(\T_WHITESPACE);
         if ($isSecondArgumentTokenWhiteSpace) {
-            end($arguments);
-            $secondArgumentIndexStart = $tokens->getNextMeaningfulToken(key($arguments));
-            reset($arguments);
+            $secondArgumentIndexStart = $tokens->getNextMeaningfulToken(array_key_last($arguments));
         } else {
-            end($arguments);
-            $secondArgumentIndexStart = key($arguments);
-            reset($arguments);
+            $secondArgumentIndexStart = array_key_last($arguments);
         }
         $secondArgumentIndexStart += 3 + ($shouldAddNamespace ? 1 : 0);
-        end($arguments);
-        $secondArgumentIndexEnd = $arguments[key($arguments)] + 6 + ($shouldAddNamespace ? 1 : 0) + ($isSecondArgumentTokenWhiteSpace ? 1 : 0);
-        reset($arguments);
+        $secondArgumentIndexEnd = $arguments[array_key_last($arguments)] + 6 + ($shouldAddNamespace ? 1 : 0) + ($isSecondArgumentTokenWhiteSpace ? 1 : 0);
         if ($shouldAddNamespace) {
             $tokens->insertAt($firstArgumentIndexStart, new Token([\T_NS_SEPARATOR, '\\']));
             ++$firstArgumentIndexStart;

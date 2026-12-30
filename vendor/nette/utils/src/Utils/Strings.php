@@ -180,9 +180,7 @@ class Strings
             throw new Nette\InvalidStateException('Transliterator::create() failed.');
         }
         // long string by pieces, the transliterator needs quadratic time for a long run of some scripts (Greek)
-        $s = self::pcre('preg_replace_callback', ['#^.{1,500}$|[^\x00-\x20]{1,500}\pM*+#Dsu', function (array $m) use ($transliterator) {
-            return $transliterator->transliterate($m[0]);
-        }, $s]);
+        $s = self::pcre('preg_replace_callback', ['#^.{1,500}$|[^\x00-\x20]{1,500}\pM*+#Dsu', fn(array $m) => $transliterator->transliterate($m[0]), $s]);
         // use iconv because The transliterator leaves some characters out of ASCII, eg → ʾ
         if ($iconv === 'glibc') {
             $s = strtr($s, '?', "\x01");
@@ -547,9 +545,7 @@ class Strings
                         $offset += strlen(self::match($subject, $char, \false, $offset)[0] ?? ' ');
                     }
                     if (!$captureOffset) {
-                        $m = array_map(function ($item) {
-                            return is_string($item) ? $item : $item[0];
-                        }, $m);
+                        $m = array_map(fn($item) => is_string($item) ? $item : $item[0], $m);
                         // string is the name of (*MARK)
                     } elseif ($utf8) {
                         $m = $convert($m);
@@ -591,9 +587,7 @@ class Strings
             }
             $flags = ($captureOffset ? \PREG_OFFSET_CAPTURE : 0) | ($unmatchedAsNull ? \PREG_UNMATCHED_AS_NULL : 0);
             if ($utf8) {
-                $pattern = array_map(function ($item) {
-                    return $item . 'u';
-                }, (array) $pattern);
+                $pattern = array_map(fn($item) => $item . 'u', (array) $pattern);
                 if ($captureOffset) {
                     foreach ($pattern as $item) {
                         // each one is applied to the result of the previous one
@@ -614,9 +608,7 @@ class Strings
             $pattern = array_keys($pattern);
         }
         if ($utf8) {
-            $pattern = array_map(function ($item) {
-                return $item . 'u';
-            }, (array) $pattern);
+            $pattern = array_map(fn($item) => $item . 'u', (array) $pattern);
         }
         return self::pcre('preg_replace', [$pattern, $replacement, $subject, $limit]);
     }

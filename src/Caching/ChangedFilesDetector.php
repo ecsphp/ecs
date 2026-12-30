@@ -12,14 +12,12 @@ final class ChangedFilesDetector
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\FileHashComputer
      */
-    private $fileHashComputer;
+    private \Symplify\EasyCodingStandard\Caching\FileHashComputer $fileHashComputer;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Caching\Cache
      */
-    private $cache;
+    private \Symplify\EasyCodingStandard\Caching\Cache $cache;
     /**
      * @var string
      */

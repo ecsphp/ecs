@@ -22,7 +22,7 @@ use PhpCsFixer\Tokenizer\Tokens;
 final class SwitchAnalyzer
 {
     /** @var array<non-empty-string, list<int>> */
-    private static $cache = [];
+    private static array $cache = [];
     public static function belongsToSwitch(Tokens $tokens, int $index): bool
     {
         if (!$tokens[$index]->equals(':')) {

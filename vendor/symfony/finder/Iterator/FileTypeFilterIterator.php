@@ -22,7 +22,7 @@ class FileTypeFilterIterator extends \FilterIterator
     /**
      * @var int
      */
-    private $mode;
+    private int $mode;
     public const ONLY_FILES = 1;
     public const ONLY_DIRECTORIES = 2;
     /**

@@ -67,14 +67,8 @@ final class BracesFixer extends AbstractProxyFixer implements ConfigurableFixerI
      * @internal
      */
     public const LINE_SAME = 'same';
-    /**
-     * @var \PhpCsFixer\Fixer\Basic\BracesPositionFixer|null
-     */
-    private $bracesPositionFixer;
-    /**
-     * @var \PhpCsFixer\Fixer\ControlStructure\ControlStructureContinuationPositionFixer|null
-     */
-    private $controlStructureContinuationPositionFixer;
+    private ?\PhpCsFixer\Fixer\Basic\BracesPositionFixer $bracesPositionFixer = null;
+    private ?ControlStructureContinuationPositionFixer $controlStructureContinuationPositionFixer = null;
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('The body of each structure MUST be enclosed by braces. Braces should be properly placed. Body of braces should be properly indented.', [new CodeSample(<<<'PHP'

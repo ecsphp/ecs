@@ -22,19 +22,16 @@ final class MethodChainingNewlineFixer extends AbstractSymplifyFixer implements 
 {
     /**
      * @readonly
-     * @var \PhpCsFixer\WhitespacesFixerConfig
      */
-    private $whitespacesFixerConfig;
+    private WhitespacesFixerConfig $whitespacesFixerConfig;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder
      */
-    private $blockFinder;
+    private BlockFinder $blockFinder;
     /**
      * @readonly
-     * @var \Symplify\CodingStandard\TokenAnalyzer\ChainMethodCallAnalyzer
      */
-    private $chainMethodCallAnalyzer;
+    private ChainMethodCallAnalyzer $chainMethodCallAnalyzer;
     /**
      * @var string
      */

@@ -29,19 +29,16 @@ final class WorkerCommand implements CommandInterface, HiddenCommandInterface
 {
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Parallel\WorkerRunner
      */
-    private $workerRunner;
+    private WorkerRunner $workerRunner;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\MemoryLimitter
      */
-    private $memoryLimitter;
+    private MemoryLimitter $memoryLimitter;
     /**
      * @readonly
-     * @var \Symplify\EasyCodingStandard\Configuration\ConfigurationFactory
      */
-    private $configurationFactory;
+    private ConfigurationFactory $configurationFactory;
     public function __construct(WorkerRunner $workerRunner, MemoryLimitter $memoryLimitter, ConfigurationFactory $configurationFactory)
     {
         $this->workerRunner = $workerRunner;
