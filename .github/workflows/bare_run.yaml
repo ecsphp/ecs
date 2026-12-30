@@ -15,7 +15,7 @@ jobs:
                 php_version: ['7.4', '8.0', '8.4']
 
         steps:
-            -   uses: actions/checkout@v4
+            -   uses: actions/checkout@v7
 
             -
                 uses: shivammathur/setup-php@v2
