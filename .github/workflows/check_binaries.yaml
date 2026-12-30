@@ -1,0 +1,53 @@
+name: Check Binaries
+
+on:
+    push:
+
+# runs each bundled binary on its own platform, darwin-arm64 is not run anywhere else
+jobs:
+    check_binaries:
+        name: ${{ matrix.binary }}
+        runs-on: ${{ matrix.os }}
+        timeout-minutes: 30
+
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { binary: blink-linux-amd64, os: ubuntu-latest }
+                    - { binary: blink-linux-arm64, os: ubuntu-24.04-arm }
+                    - { binary: blink-darwin-amd64, os: macos-15-intel }
+                    - { binary: blink-darwin-arm64, os: macos-latest }
+                    - { binary: blink-windows-amd64.exe, os: windows-latest }
+                    - { binary: blink-windows-arm64.exe, os: windows-11-arm }
+
+        defaults:
+            run:
+                shell: bash
+
+        steps:
+            -   uses: actions/checkout@v7
+
+            -
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: 8.4
+                    coverage: none
+
+            -   run: php -r 'echo PHP_OS_FAMILY, " ", php_uname("m"), PHP_EOL;'
+
+            -
+                name: "Fix a file with the binary"
+                run: |
+                    mkdir smoke
+                    printf '<?php\n$a = array(1,2);\n' > smoke/a.php
+                    bin/${{ matrix.binary }} --fix smoke
+                    grep -F '[1, 2]' smoke/a.php
+
+            # --blink never falls back to the PHP engine
+            -
+                name: "Fix a file with bin/ecs"
+                run: |
+                    php bin/ecs check tests-released/Fixture --config tests-released/config/some_ecs.php --blink --fix
+                    php bin/ecs check tests-released/Fixture --config tests-released/config/some_ecs.php --blink
+                    ! git diff --exit-code tests-released/Fixture
