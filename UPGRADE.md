@@ -1,6 +1,6 @@
 # Upgrade
 
-## From 13.3.28: custom rules in Go have to be ported to Rust
+## From 13.3.28 to 13.4.0: custom rules in Go have to be ported to Rust
 
 The engine behind `--blink` is now written in Rust, and the Go one is removed, along with its `github.com/ecsphp/ecs-src/blink/extend` package. This concerns you only if you build your own blink binary with rules in Go. Rules in PHP work as before.
 
