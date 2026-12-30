@@ -13,6 +13,7 @@ use Throwable;
 /**
  * Registers project classes to services automatically
  */
+#[RelatedTest(AutodiscoveryTest::class)]
 final class Autodiscovery
 {
     /**

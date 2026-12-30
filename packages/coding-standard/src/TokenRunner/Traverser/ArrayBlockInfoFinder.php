@@ -10,13 +10,13 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 use Symplify\CodingStandard\TokenRunner\ValueObject\TokenKinds;
 final class ArrayBlockInfoFinder
 {
-    /**
-     * @readonly
-     */
-    private BlockFinder $blockFinder;
-    public function __construct(BlockFinder $blockFinder)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private BlockFinder $blockFinder
+    )
     {
-        $this->blockFinder = $blockFinder;
     }
     /**
      * @param Tokens<Token> $tokens

@@ -15,6 +15,7 @@ use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\AbstractBundle;
 use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\RequiredBundle;
 use ECSPrefix202612\Symfony\Component\DependencyInjection\Kernel\ServicesBundle;
 use ECSPrefix202612\Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+#[RequiredBundle(ServicesBundle::class)]
 class ProcessBundle extends AbstractBundle
 {
     public function getPath(): string

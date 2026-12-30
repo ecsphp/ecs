@@ -40,9 +40,8 @@ class Finder implements \IteratorAggregate
      * Begins search for files and directories matching mask. The ** wildcard searches recursively;
      * a trailing slash limits the mask to directories.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public static function find($masks = ['*'])
+    public static function find(string|array $masks = ['*']): static
     {
         $masks = is_array($masks) ? $masks : func_get_args();
         // compatibility with variadic
@@ -53,9 +52,8 @@ class Finder implements \IteratorAggregate
     /**
      * Begins search for files matching mask. The ** wildcard searches recursively.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public static function findFiles($masks = ['*'])
+    public static function findFiles(string|array $masks = ['*']): static
     {
         $masks = is_array($masks) ? $masks : func_get_args();
         // compatibility with variadic
@@ -64,9 +62,8 @@ class Finder implements \IteratorAggregate
     /**
      * Begins search for directories matching mask. The ** wildcard searches recursively.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public static function findDirectories($masks = ['*'])
+    public static function findDirectories(string|array $masks = ['*']): static
     {
         $masks = is_array($masks) ? $masks : func_get_args();
         // compatibility with variadic
@@ -75,26 +72,21 @@ class Finder implements \IteratorAggregate
     /**
      * Finds files matching the specified masks.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public function files($masks = ['*'])
+    public function files(string|array $masks = ['*']): static
     {
         return $this->addMask((array) $masks, 'file');
     }
     /**
      * Finds directories matching the specified masks.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public function directories($masks = ['*'])
+    public function directories(string|array $masks = ['*']): static
     {
         return $this->addMask((array) $masks, 'dir');
     }
-    /**
-     * @param list<string> $masks
-     * @return static
-     */
-    private function addMask(array $masks, string $mode)
+    /** @param  list<string>  $masks */
+    private function addMask(array $masks, string $mode): static
     {
         foreach ($masks as $mask) {
             $orig = $mask;
@@ -120,9 +112,8 @@ class Finder implements \IteratorAggregate
     /**
      * Searches in the given directories. Wildcards * and ? are allowed; unlike in masks, [ and ] are taken literally.
      * @param  string|list<string>  $paths
-     * @return static
      */
-    public function in($paths)
+    public function in(string|array $paths): static
     {
         $paths = is_array($paths) ? $paths : func_get_args();
         // compatibility with variadic
@@ -132,9 +123,8 @@ class Finder implements \IteratorAggregate
     /**
      * Searches recursively from the given directories. Wildcards * and ? are allowed; unlike in masks, [ and ] are taken literally.
      * @param  string|list<string>  $paths
-     * @return static
      */
-    public function from($paths)
+    public function from(string|array $paths): static
     {
         $paths = is_array($paths) ? $paths : func_get_args();
         // compatibility with variadic
@@ -154,18 +144,16 @@ class Finder implements \IteratorAggregate
     }
     /**
      * Lists directory's contents before the directory itself. By default, this is disabled.
-     * @return static
      */
-    public function childFirst(bool $state = \true)
+    public function childFirst(bool $state = \true): static
     {
         $this->childFirst = $state;
         return $this;
     }
     /**
      * Ignores unreadable directories. By default, this is enabled.
-     * @return static
      */
-    public function ignoreUnreadableDirs(bool $state = \true)
+    public function ignoreUnreadableDirs(bool $state = \true): static
     {
         $this->ignoreUnreadableDirs = $state;
         return $this;
@@ -173,18 +161,16 @@ class Finder implements \IteratorAggregate
     /**
      * Sets a comparison function for sorting entries within each directory.
      * @param  callable(FileInfo, FileInfo): int  $callback
-     * @return static
      */
-    public function sortBy(callable $callback)
+    public function sortBy(callable $callback): static
     {
         $this->sort = \Closure::fromCallable($callback);
         return $this;
     }
     /**
      * Sorts files in each directory naturally by name.
-     * @return static
      */
-    public function sortByName()
+    public function sortByName(): static
     {
         $this->sort = fn(FileInfo $a, FileInfo $b): int => strnatcmp($a->getBasename(), $b->getBasename());
         return $this;
@@ -192,9 +178,8 @@ class Finder implements \IteratorAggregate
     /**
      * Appends the specified file paths to results. Passing null creates and returns a new sub-finder whose results are appended.
      * @param  string|list<string>|null  $paths
-     * @return static
      */
-    public function append($paths = null)
+    public function append(string|array|null $paths = null): static
     {
         if ($paths === null) {
             return $this->appends[] = new static();
@@ -207,16 +192,15 @@ class Finder implements \IteratorAggregate
      * Skips entries that match the given masks, using the same grammar as find() masks, relative to the directories from in() or from().
      * A trailing slash excludes directories only; a trailing /* or /** excludes the contents while keeping the directory itself.
      * @param  string|list<string>  $masks
-     * @return static
      */
-    public function exclude($masks)
+    public function exclude(string|array $masks): static
     {
         $masks = is_array($masks) ? $masks : func_get_args();
         // compatibility with variadic
         foreach ($masks as $mask) {
             $orig = $mask;
             $mask = FileSystem::unixSlashes($mask);
-            if (FileSystem::isAbsolute($mask) || $mask === '..' || strncmp($mask, '../', strlen('../')) === 0) {
+            if (FileSystem::isAbsolute($mask) || $mask === '..' || str_starts_with($mask, '../')) {
                 trigger_error("Absolute or ../ mask '{$orig}' in exclude() is deprecated and will change meaning, use a mask relative to the searched directory.", \E_USER_DEPRECATED);
             }
             if (!preg_match('~^/?(\*\*/)?(.+?)(/\*\*|/\*|/|)$~D', $mask, $m)) {
@@ -235,9 +219,8 @@ class Finder implements \IteratorAggregate
     /**
      * Yields only entries which satisfy the given filter.
      * @param  callable(FileInfo): bool  $callback
-     * @return static
      */
-    public function filter(callable $callback)
+    public function filter(callable $callback): static
     {
         $this->filters[] = \Closure::fromCallable($callback);
         return $this;
@@ -245,18 +228,16 @@ class Finder implements \IteratorAggregate
     /**
      * It descends only to directories that match the specified filter.
      * @param  callable(FileInfo): bool  $callback
-     * @return static
      */
-    public function descentFilter(callable $callback)
+    public function descentFilter(callable $callback): static
     {
         $this->descentFilters[] = \Closure::fromCallable($callback);
         return $this;
     }
     /**
      * Sets the maximum depth of entries.
-     * @return static
      */
-    public function limitDepth(?int $depth)
+    public function limitDepth(?int $depth): static
     {
         $this->maxDepth = $depth ?? -1;
         return $this;
@@ -264,9 +245,8 @@ class Finder implements \IteratorAggregate
     /**
      * Restricts the search by size. $operator accepts "[operator] [size] [unit]" example: >=10kB
      * @param  '>'|'>='|'<'|'<='|'='|'=='|'==='|'!='|'!=='|'<>'  $operator  or predicate string
-     * @return static
      */
-    public function size(string $operator, ?int $size = null)
+    public function size(string $operator, ?int $size = null): static
     {
         if (func_num_args() === 1) {
             // in $operator is predicate
@@ -283,10 +263,8 @@ class Finder implements \IteratorAggregate
     /**
      * Restricts the search by modified time. $operator accepts "[operator] [date]" example: >1978-01-23
      * @param  '>'|'>='|'<'|'<='|'='|'=='|'==='|'!='|'!=='|'<>'  $operator  or predicate string
-     * @param \DateTimeInterface|int|string|null $date
-     * @return static
      */
-    public function date(string $operator, $date = null)
+    public function date(string $operator, string|int|\DateTimeInterface|null $date = null): static
     {
         if (func_num_args() === 1) {
             // in $operator is predicate
@@ -306,7 +284,7 @@ class Finder implements \IteratorAggregate
      */
     public function collect(): array
     {
-        return iterator_to_array($this->getIterator(), \false);
+        return iterator_to_array($this->getIterator(), preserve_keys: \false);
     }
     /** @return \Generator<string, FileInfo> */
     public function getIterator(): \Generator
@@ -439,8 +417,8 @@ class Finder implements \IteratorAggregate
     private static function splitRecursivePart(string $path): array
     {
         $pos = strrpos(strtr($path, '\\', '/'), '/');
-        $dir = $pos === \false ? '' : (string) substr($path, 0, $pos + 1);
-        $file = $pos === \false ? $path : (string) substr($path, $pos + 1);
+        $dir = $pos === \false ? '' : substr($path, 0, $pos + 1);
+        $file = $pos === \false ? $path : substr($path, $pos + 1);
         $parts = preg_split('~(?<=^|[\\\\/])\*\*($|[\\\\/])~', $dir, 2);
         return isset($parts[1]) ? [$parts[0], $parts[1] . $file, \true] : [$parts[0], $file, \false];
     }
@@ -452,9 +430,9 @@ class Finder implements \IteratorAggregate
         $mask = FileSystem::unixSlashes($mask);
         if ($mask === '*') {
             return '##';
-        } elseif (strncmp($mask, './', strlen('./')) === 0) {
+        } elseif (str_starts_with($mask, './')) {
             $anchor = '^';
-            $mask = (string) substr($mask, 2);
+            $mask = substr($mask, 2);
         } else {
             $anchor = '(?:^|/)';
         }

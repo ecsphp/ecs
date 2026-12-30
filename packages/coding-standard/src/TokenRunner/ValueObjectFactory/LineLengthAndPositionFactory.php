@@ -44,7 +44,7 @@ final class LineLengthAndPositionFactory
         if (!isset($tokens[$position])) {
             throw new TokenNotFoundException($position);
         }
-        if (strncmp($tokens[$position]->getContent(), "\n", strlen("\n")) === 0) {
+        if (\str_starts_with($tokens[$position]->getContent(), "\n")) {
             return \true;
         }
         return $tokens[$position]->isGivenKind(\T_OPEN_TAG);

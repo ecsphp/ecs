@@ -9,10 +9,6 @@ use Symplify\EasyCodingStandard\Exception\Configuration\OutputFormatterNotFoundE
 final class OutputFormatterCollector
 {
     /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
      * Formats dropped as ECS is a fixer, not a static analyzer; each maps to a still-supported fallback.
      *
      * @var array<string, string>
@@ -25,9 +21,14 @@ final class OutputFormatterCollector
     /**
      * @param OutputFormatterInterface[] $outputFormatters
      */
-    public function __construct(array $outputFormatters, EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(
+        array $outputFormatters,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle
+    )
     {
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
         foreach ($outputFormatters as $outputFormatter) {
             $this->outputFormatters[$outputFormatter->getName()] = $outputFormatter;
         }

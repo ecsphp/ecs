@@ -82,7 +82,7 @@ PHP
      */
     private function isCorrectlyFormatted(string $content): bool
     {
-        if (strpos(strtolower($content), strtolower('{@inheritdoc}')) !== \false) {
+        if (str_contains(strtolower($content), strtolower('{@inheritdoc}'))) {
             return \true;
         }
         return $content !== rtrim($content, '.:。!?¡¿！？');

@@ -71,10 +71,10 @@ final class SingleLineThrowFixer extends AbstractFixer
         for ($index = $startIndex; $index < $endIndex; ++$index) {
             $content = $tokens[$index]->getContent();
             if ($tokens[$index]->isGivenKind(\T_COMMENT)) {
-                if (strncmp($content, '//', strlen('//')) === 0) {
+                if (str_starts_with($content, '//')) {
                     $content = '/*' . substr($content, 2) . ' */';
                     $tokens->clearAt($index + 1);
-                } elseif (strncmp($content, '#', strlen('#')) === 0) {
+                } elseif (str_starts_with($content, '#')) {
                     $content = '/*' . substr($content, 1) . ' */';
                     $tokens->clearAt($index + 1);
                 } elseif (Preg::match('/\R/', $content)) {

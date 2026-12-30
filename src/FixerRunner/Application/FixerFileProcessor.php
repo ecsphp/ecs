@@ -25,26 +25,6 @@ use Throwable;
 final class FixerFileProcessor implements FileProcessorInterface
 {
     /**
-     * @readonly
-     */
-    private FileToTokensParser $fileToTokensParser;
-    /**
-     * @readonly
-     */
-    private Skipper $skipper;
-    /**
-     * @readonly
-     */
-    private DifferInterface $differ;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
-     * @readonly
-     */
-    private FileDiffFactory $fileDiffFactory;
-    /**
      * @var FixerInterface[]
      * @readonly
      */
@@ -56,13 +36,30 @@ final class FixerFileProcessor implements FileProcessorInterface
     /**
      * @param FixerInterface[] $fixers
      */
-    public function __construct(FileToTokensParser $fileToTokensParser, Skipper $skipper, DifferInterface $differ, EasyCodingStandardStyle $easyCodingStandardStyle, FileDiffFactory $fileDiffFactory, array $fixers)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private FileToTokensParser $fileToTokensParser,
+        /**
+         * @readonly
+         */
+        private Skipper $skipper,
+        /**
+         * @readonly
+         */
+        private DifferInterface $differ,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle,
+        /**
+         * @readonly
+         */
+        private FileDiffFactory $fileDiffFactory,
+        array $fixers
+    )
     {
-        $this->fileToTokensParser = $fileToTokensParser;
-        $this->skipper = $skipper;
-        $this->differ = $differ;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
-        $this->fileDiffFactory = $fileDiffFactory;
         $this->fixers = $this->sortFixers($fixers);
         $this->isDebug = $easyCodingStandardStyle->isDebug();
     }
@@ -82,7 +79,7 @@ final class FixerFileProcessor implements FileProcessorInterface
         $appliedFixers = [];
         foreach ($this->fixers as $fixer) {
             if ($this->processTokensByFixer($filePath, $tokens, $fixer)) {
-                $appliedFixers[] = get_class($fixer);
+                $appliedFixers[] = $fixer::class;
             }
         }
         if ($appliedFixers === []) {
@@ -124,12 +121,12 @@ final class FixerFileProcessor implements FileProcessorInterface
         }
         // show current fixer in --debug / -vvv
         if ($this->isDebug) {
-            $this->easyCodingStandardStyle->writeln('     [fixer] ' . get_class($fixer));
+            $this->easyCodingStandardStyle->writeln('     [fixer] ' . $fixer::class);
         }
         try {
             $fixer->fix(new SplFileInfo($filePath), $tokens);
         } catch (Throwable $throwable) {
-            throw new ShouldNotHappenException(sprintf('Fixing of "%s" file by "%s" failed: %s in file %s on line %d', $filePath, get_class($fixer), $throwable->getMessage(), $throwable->getFile(), $throwable->getLine()), $throwable->getCode(), $throwable);
+            throw new ShouldNotHappenException(sprintf('Fixing of "%s" file by "%s" failed: %s in file %s on line %d', $filePath, $fixer::class, $throwable->getMessage(), $throwable->getFile(), $throwable->getLine()), $throwable->getCode(), $throwable);
         }
         if (!$tokens->isChanged()) {
             return \false;

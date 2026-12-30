@@ -9,22 +9,17 @@ namespace Symplify\EasyCodingStandard\Caching\ValueObject;
  */
 final class CacheItem
 {
-    /**
-     * @readonly
-     */
-    private string $variableKey;
-    /**
-     * @readonly
-     * @var mixed
-     */
-    private $data;
-    /**
-     * @param mixed $data
-     */
-    public function __construct(string $variableKey, $data)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $variableKey,
+        /**
+         * @readonly
+         */
+        private mixed $data
+    )
     {
-        $this->variableKey = $variableKey;
-        $this->data = $data;
     }
     /**
      * @param mixed[] $properties
@@ -37,10 +32,7 @@ final class CacheItem
     {
         return $this->variableKey === $variableKey;
     }
-    /**
-     * @return mixed
-     */
-    public function getData()
+    public function getData(): mixed
     {
         return $this->data;
     }

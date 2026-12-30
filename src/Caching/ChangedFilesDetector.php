@@ -11,14 +11,6 @@ use ECSPrefix202612\Webmozart\Assert\Assert;
 final class ChangedFilesDetector
 {
     /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Caching\FileHashComputer $fileHashComputer;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Caching\Cache $cache;
-    /**
      * @var string
      */
     private const CONFIGURATION_HASH_KEY = 'configuration_hash';
@@ -26,10 +18,17 @@ final class ChangedFilesDetector
      * @var string
      */
     private const FILE_HASH = 'file_hash';
-    public function __construct(\Symplify\EasyCodingStandard\Caching\FileHashComputer $fileHashComputer, \Symplify\EasyCodingStandard\Caching\Cache $cache)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Caching\FileHashComputer $fileHashComputer,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Caching\Cache $cache
+    )
     {
-        $this->fileHashComputer = $fileHashComputer;
-        $this->cache = $cache;
     }
     /**
      * @api For tests

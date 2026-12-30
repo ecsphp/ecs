@@ -58,7 +58,7 @@ final class Differ
      * @param array<int|string, int|string>|string $from
      * @param array<int|string, int|string>|string $to
      */
-    public function diff($from, $to): string
+    public function diff(array|string $from, array|string $to): string
     {
         $diff = $this->diffToArray($from, $to);
         return $this->outputBuilder->getDiff($diff);
@@ -69,7 +69,7 @@ final class Differ
      *
      * @return list<array{0: mixed, 1: int}>
      */
-    public function diffToArray($from, $to): array
+    public function diffToArray(array|string $from, array|string $to): array
     {
         if (is_string($from)) {
             $from = $this->splitStringByLines($from);
@@ -142,10 +142,7 @@ final class Differ
         }
         return $found;
     }
-    /**
-     * @param int|string $line
-     */
-    private function getLinebreak($line): string
+    private function getLinebreak(int|string $line): string
     {
         if (!is_string($line)) {
             return '';
@@ -157,7 +154,7 @@ final class Differ
         if ("\n" !== $lc) {
             return '';
         }
-        if (substr_compare($line, "\r\n", -strlen("\r\n")) === 0) {
+        if (str_ends_with($line, "\r\n")) {
             return "\r\n";
         }
         return "\n";

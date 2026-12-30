@@ -154,7 +154,7 @@ final class CommentToPhpdocFixer extends AbstractFixer implements ConfigurableFi
             if (!$tokens[$index]->isComment()) {
                 continue;
             }
-            if (strpos($tokens[$index]->getContent(), '*/') !== \false) {
+            if (str_contains($tokens[$index]->getContent(), '*/')) {
                 return;
             }
             $message = $this->getMessage($tokens[$index]->getContent());
@@ -171,11 +171,11 @@ final class CommentToPhpdocFixer extends AbstractFixer implements ConfigurableFi
     }
     private function getMessage(string $content): string
     {
-        if (strncmp($content, '#', strlen('#')) === 0) {
-            return (string) substr($content, 1);
+        if (str_starts_with($content, '#')) {
+            return substr($content, 1);
         }
-        if (strncmp($content, '//', strlen('//')) === 0) {
-            return (string) substr($content, 2);
+        if (str_starts_with($content, '//')) {
+            return substr($content, 2);
         }
         return rtrim(ltrim($content, '/*'), '*/');
     }

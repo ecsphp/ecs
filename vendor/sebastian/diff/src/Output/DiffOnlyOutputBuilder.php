@@ -40,7 +40,7 @@ final class DiffOnlyOutputBuilder implements DiffOutputBuilderInterface
         assert(is_resource($buffer));
         if ('' !== $this->header) {
             fwrite($buffer, $this->header);
-            if (substr_compare($this->header, "\n", -strlen("\n")) !== 0) {
+            if (!str_ends_with($this->header, "\n")) {
                 fwrite($buffer, "\n");
             }
         }

@@ -53,7 +53,7 @@ final class FileHashComputer
                     break;
                 }
                 $fileName = (new ReflectionClass($class))->getFileName();
-                if ($fileName === \false || strpos($fileName, \DIRECTORY_SEPARATOR . 'vendor' . \DIRECTORY_SEPARATOR) !== \false) {
+                if ($fileName === \false || str_contains($fileName, \DIRECTORY_SEPARATOR . 'vendor' . \DIRECTORY_SEPARATOR)) {
                     break;
                 }
                 $fileHashes[$fileName] = $this->compute($fileName);
@@ -65,7 +65,7 @@ final class FileHashComputer
     {
         $found = \false;
         foreach (self::BUILT_IN_NAMESPACES as $namespace) {
-            if (strncmp($class, $namespace, strlen($namespace)) === 0) {
+            if (str_starts_with($class, $namespace)) {
                 $found = \true;
                 break;
             }

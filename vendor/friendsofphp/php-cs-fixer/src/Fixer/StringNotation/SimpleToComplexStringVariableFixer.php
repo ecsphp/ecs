@@ -76,7 +76,7 @@ EOT
             }
             $dollarCloseToken = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_COMPLEX_STRING_VARIABLE, $index);
             $prevTokenContent = $tokens[$index - 1]->getContent();
-            if (substr_compare($prevTokenContent, '$', -strlen('$')) === 0 && substr_compare($prevTokenContent, '\$', -strlen('\$')) !== 0) {
+            if (str_ends_with($prevTokenContent, '$') && !str_ends_with($prevTokenContent, '\$')) {
                 $tokens[$index - 1] = new Token([\T_ENCAPSED_AND_WHITESPACE, substr($prevTokenContent, 0, -1) . '\$']);
             }
             $tokens[$index] = new Token([\T_CURLY_OPEN, '{']);

@@ -217,7 +217,7 @@ final class DeclareStrictTypesFixer extends AbstractFixer implements Configurabl
         $tokens->insertAt($openTagIndex + 1, $sequence);
         // transform "<?php" or "<?php\n" to "<?php " if needed
         $content = $tokens[$openTagIndex]->getContent();
-        if (strpos($content, ' ') === \false || strpos($content, "\n") !== \false) {
+        if (!str_contains($content, ' ') || str_contains($content, "\n")) {
             $tokens[$openTagIndex] = new Token([$tokens[$openTagIndex]->getId(), trim($tokens[$openTagIndex]->getContent()) . ' ']);
         }
         if (\count($tokens) === $nextIndex) {

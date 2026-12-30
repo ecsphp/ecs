@@ -9,13 +9,13 @@ use PhpCsFixer\WhitespacesFixerConfig;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class ArrayItemNewliner
 {
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig
+    )
     {
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
     }
     /**
      * @param Tokens<Token> $tokens
@@ -44,7 +44,7 @@ final class ArrayItemNewliner
             if (!$nextToken instanceof Token) {
                 continue;
             }
-            if (strpos($nextToken->getContent(), "\n") !== \false) {
+            if (\str_contains($nextToken->getContent(), "\n")) {
                 continue;
             }
             $lookaheadPosition = $tokens->getNonWhitespaceSibling($position, 1, " \t\r\x00\v");

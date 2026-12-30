@@ -13,40 +13,32 @@ namespace ECSPrefix202612\Symfony\Component\Process\Messenger;
 /**
  * @author Kevin Bond <kevinbond@gmail.com>
  */
-class RunProcessMessage
+class RunProcessMessage implements \Stringable
 {
-    /**
-     * @readonly
-     */
-    public array $command;
-    /**
-     * @readonly
-     */
-    public ?string $cwd = null;
-    /**
-     * @readonly
-     */
-    public ?array $env = null;
-    /**
-     * @readonly
-     * @var mixed
-     */
-    public $input = null;
-    /**
-     * @readonly
-     */
-    public ?float $timeout = 60.0;
     public ?string $commandLine = null;
-    /**
-     * @param mixed $input
-     */
-    public function __construct(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60.0)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        public array $command,
+        /**
+         * @readonly
+         */
+        public ?string $cwd = null,
+        /**
+         * @readonly
+         */
+        public ?array $env = null,
+        /**
+         * @readonly
+         */
+        public mixed $input = null,
+        /**
+         * @readonly
+         */
+        public ?float $timeout = 60.0
+    )
     {
-        $this->command = $command;
-        $this->cwd = $cwd;
-        $this->env = $env;
-        $this->input = $input;
-        $this->timeout = $timeout;
     }
     public function __toString(): string
     {
@@ -56,9 +48,8 @@ class RunProcessMessage
      * Create a process message instance that will instantiate a Process using the fromShellCommandline method.
      *
      * @see Process::fromShellCommandline
-     * @param mixed $input
      */
-    public static function fromShellCommandline(string $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60): self
+    public static function fromShellCommandline(string $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 60): self
     {
         $message = new self([], $cwd, $env, $input, $timeout);
         $message->commandLine = $command;

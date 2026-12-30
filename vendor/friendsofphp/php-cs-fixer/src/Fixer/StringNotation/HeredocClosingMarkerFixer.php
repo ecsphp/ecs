@@ -115,10 +115,10 @@ EOD_
                 $existingClosingMarker = mb_strtoupper($existingClosingMarker);
                 do {
                     $newClosingMarker = $reservedClosingMarkersMap[$existingClosingMarker] ?? null;
-                    if (substr_compare($existingClosingMarker, '_', -strlen('_')) !== 0) {
+                    if (!str_ends_with($existingClosingMarker, '_')) {
                         break;
                     }
-                    $existingClosingMarker = (string) substr($existingClosingMarker, 0, -1);
+                    $existingClosingMarker = substr($existingClosingMarker, 0, -1);
                 } while (null === $newClosingMarker);
                 if (null === $newClosingMarker) {
                     $newClosingMarker = $this->configuration['closing_marker'];
@@ -138,7 +138,7 @@ EOD_
      */
     private function convertClosingMarker(Token $startToken, Token $endToken, string $newClosingMarker): array
     {
-        $isNowdoc = strpos($startToken->getContent(), '\'') !== \false;
+        $isNowdoc = str_contains($startToken->getContent(), '\'');
         $markerQuote = $isNowdoc ? '\'' : (\true === $this->configuration['explicit_heredoc_style'] ? '"' : '');
         return [new Token([$startToken->getId(), Preg::replace('/<<<\h*\K["\']?[^\s"\']+["\']?/', $markerQuote . $newClosingMarker . $markerQuote, $startToken->getContent())]), new Token([$endToken->getId(), Preg::replace('/\S+/', $newClosingMarker, $endToken->getContent())])];
     }

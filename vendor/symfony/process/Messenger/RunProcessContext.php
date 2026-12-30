@@ -19,10 +19,6 @@ final class RunProcessContext
     /**
      * @readonly
      */
-    public RunProcessMessage $message;
-    /**
-     * @readonly
-     */
     public ?int $exitCode;
     /**
      * @readonly
@@ -32,9 +28,14 @@ final class RunProcessContext
      * @readonly
      */
     public ?string $errorOutput;
-    public function __construct(RunProcessMessage $message, Process $process)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        public RunProcessMessage $message,
+        Process $process
+    )
     {
-        $this->message = $message;
         $this->exitCode = $process->getExitCode();
         $this->output = !$process->isStarted() || $process->isOutputDisabled() ? null : $process->getOutput();
         $this->errorOutput = !$process->isStarted() || $process->isOutputDisabled() ? null : $process->getErrorOutput();

@@ -107,7 +107,7 @@ class CamelCapsFunctionNameSniff extends AbstractScopeSniff
         $classNameLc = strtolower($className);
         // Is this a magic method. i.e., is prefixed with "__" ?
         if (preg_match('|^__[^_]|', $methodName) !== 0) {
-            $magicPart = (string) substr($methodNameLc, 2);
+            $magicPart = substr($methodNameLc, 2);
             if (isset(static::MAGIC_METHODS[$magicPart]) === \true || isset(static::DOUBLE_UNDERSCORE_METHODS[$magicPart]) === \true) {
                 return;
             }
@@ -158,7 +158,7 @@ class CamelCapsFunctionNameSniff extends AbstractScopeSniff
         $errorData = [$functionName];
         // Is this a magic function. i.e., it is prefixed with "__".
         if (preg_match('|^__[^_]|', $functionName) !== 0) {
-            $magicPart = strtolower((string) substr($functionName, 2));
+            $magicPart = strtolower(substr($functionName, 2));
             if (isset(static::MAGIC_FUNCTIONS[$magicPart]) === \true) {
                 return;
             }

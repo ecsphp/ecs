@@ -65,7 +65,7 @@ final class FullyQualifiedNameAnalyzer
             if ($lowercaseName === $lowercaseShortName) {
                 return $fullName;
             }
-            if (strncmp($lowercaseName, $lowercaseShortName . '\\', strlen($lowercaseShortName . '\\')) !== 0) {
+            if (!str_starts_with($lowercaseName, $lowercaseShortName . '\\')) {
                 continue;
             }
             return $fullName . substr($name, \strlen($lowercaseShortName));

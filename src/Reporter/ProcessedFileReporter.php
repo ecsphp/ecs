@@ -13,13 +13,13 @@ use Symplify\EasyCodingStandard\ValueObject\Error\FileDiff;
 use Symplify\EasyCodingStandard\ValueObject\Error\SystemError;
 final class ProcessedFileReporter
 {
-    /**
-     * @readonly
-     */
-    private OutputFormatterCollector $outputFormatterCollector;
-    public function __construct(OutputFormatterCollector $outputFormatterCollector)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private OutputFormatterCollector $outputFormatterCollector
+    )
     {
-        $this->outputFormatterCollector = $outputFormatterCollector;
     }
     /**
      * @param array{system_errors?: SystemError[]|string[], file_diffs?: FileDiff[], coding_standard_errors?: CodingStandardError[], system_errors_count?: int, files_count?: int} $errorsAndDiffs

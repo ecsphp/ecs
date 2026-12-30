@@ -10,13 +10,13 @@ use Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\CallAnalyzer;
 use Symplify\CodingStandard\TokenRunner\Exception\TokenNotFoundException;
 final class LineLengthOpenerTransformer
 {
-    /**
-     * @readonly
-     */
-    private CallAnalyzer $callAnalyzer;
-    public function __construct(CallAnalyzer $callAnalyzer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private CallAnalyzer $callAnalyzer
+    )
     {
-        $this->callAnalyzer = $callAnalyzer;
     }
     /**
      * @param Tokens<Token> $tokens

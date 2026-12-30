@@ -488,7 +488,7 @@ PHP
         if (!$tokens[$index]->isComment()) {
             return \false;
         }
-        if (strncmp($tokens[$index]->getContent(), '/*', strlen('/*')) === 0) {
+        if (str_starts_with($tokens[$index]->getContent(), '/*')) {
             return \true;
         }
         $indent = preg_quote($this->whitespacesConfig->getIndent(), '~');
@@ -533,7 +533,7 @@ PHP
             if (null === $siblingIndex) {
                 return null;
             }
-        } while (strncmp($tokens[$siblingIndex]->getContent(), '/*', strlen('/*')) === 0);
+        } while (str_starts_with($tokens[$siblingIndex]->getContent(), '/*'));
         $newLines = 0;
         for ($i = min($siblingIndex, $index) + 1, $max = max($siblingIndex, $index); $i < $max; ++$i) {
             if ($tokens[$i]->isWhitespace() && Preg::match('/\R/', $tokens[$i]->getContent())) {

@@ -37,10 +37,8 @@ final class RemoveExcludedCheckersCompilerPass
     }
     /**
      * @return class-string|null
-     * @param int|string $key
-     * @param mixed $value
      */
-    private function matchFullClassSkip($key, $value): ?string
+    private function matchFullClassSkip(int|string $key, mixed $value): ?string
     {
         // "SomeClass::class" => null
         if (is_string($key) && class_exists($key) && $value === null) {

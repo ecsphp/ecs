@@ -19,21 +19,20 @@ use Symplify\CodingStandard\TokenAnalyzer\ParamNewliner;
 final class StandaloneLinePromotedPropertyFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ParamNewliner $paramNewliner;
-    /**
-     * @readonly
-     */
-    private MethodNameResolver $methodNameResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Promoted property should be on standalone line';
-    public function __construct(ParamNewliner $paramNewliner, MethodNameResolver $methodNameResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ParamNewliner $paramNewliner,
+        /**
+         * @readonly
+         */
+        private MethodNameResolver $methodNameResolver
+    )
     {
-        $this->paramNewliner = $paramNewliner;
-        $this->methodNameResolver = $methodNameResolver;
     }
     /**
      * Must run before

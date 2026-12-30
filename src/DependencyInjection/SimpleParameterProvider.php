@@ -14,10 +14,7 @@ final class SimpleParameterProvider
     {
         self::$parameters = [];
     }
-    /**
-     * @param mixed $value
-     */
-    public static function addParameter(string $key, $value): void
+    public static function addParameter(string $key, mixed $value): void
     {
         if (is_array($value)) {
             $mergedParameters = array_merge(self::$parameters[$key] ?? [], $value);
@@ -26,10 +23,7 @@ final class SimpleParameterProvider
             self::$parameters[$key][] = $value;
         }
     }
-    /**
-     * @param mixed $value
-     */
-    public static function setParameter(string $key, $value): void
+    public static function setParameter(string $key, mixed $value): void
     {
         self::$parameters[$key] = $value;
     }

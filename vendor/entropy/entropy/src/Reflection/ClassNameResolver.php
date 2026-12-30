@@ -5,6 +5,7 @@ namespace ECSPrefix202612\Entropy\Reflection;
 
 use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Tests\Reflection\ClassNameResolver\ClassNameResolverTest;
+#[RelatedTest(ClassNameResolverTest::class)]
 final class ClassNameResolver
 {
     /**
@@ -83,7 +84,7 @@ final class ClassNameResolver
         }
         $lastMatch = end($matches[0]);
         $bracePosition = strpos($code, '{', $lastMatch[1]);
-        return $bracePosition === \false ? $code : (string) substr($code, 0, $bracePosition + 1);
+        return $bracePosition === \false ? $code : substr($code, 0, $bracePosition + 1);
     }
     /**
      * Handle "namespace Foo\Bar;" and "namespace Foo\Bar {"

@@ -20,18 +20,9 @@ use Symplify\EasyCodingStandard\SniffRunner\ValueObject\Error\CodingStandardErro
  */
 final class File extends BaseFile
 {
-    private Skipper $skipper;
-    private SniffMetadataCollector $sniffMetadataCollector;
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
     private string $relativePath;
-    /**
-     * @var string|null
-     */
-    private $activeSniffClass = null;
-    /**
-     * @var string|null
-     */
-    private $previousActiveSniffClass = null;
+    private string|null $activeSniffClass = null;
+    private string|null $previousActiveSniffClass = null;
     /**
      * @var array<int|string, Sniff[]>
      */
@@ -47,11 +38,8 @@ final class File extends BaseFile
      * @var array<class-string<Sniff>>
      */
     private array $reportSniffClassesWarnings = [];
-    public function __construct(string $path, string $content, Fixer $fixer, Skipper $skipper, SniffMetadataCollector $sniffMetadataCollector, EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(string $path, string $content, Fixer $fixer, private Skipper $skipper, private SniffMetadataCollector $sniffMetadataCollector, private EasyCodingStandardStyle $easyCodingStandardStyle)
     {
-        $this->skipper = $skipper;
-        $this->sniffMetadataCollector = $sniffMetadataCollector;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
         $this->path = $path;
         $this->relativePath = StaticRelativeFilePathHelper::resolveFromCwd($path);
         $this->content = $content;
@@ -89,12 +77,12 @@ final class File extends BaseFile
             }
             foreach ($this->tokenListeners[$token['code']] as $sniff) {
                 $shouldSkipSniff = $this->skipper->shouldSkipElementAndFilePath($sniff, $currentFilePath);
-                $sniffIsDisabled = $this->isSniffStillDisabled(get_class($sniff), $stackPtr);
+                $sniffIsDisabled = $this->isSniffStillDisabled($sniff::class, $stackPtr);
                 if ($shouldSkipSniff || $sniffIsDisabled) {
                     continue;
                 }
                 $this->reportActiveSniffClass($sniff);
-                $this->disableSnifferUntil(get_class($sniff), $sniff->process($this, $stackPtr));
+                $this->disableSnifferUntil($sniff::class, $sniff->process($this, $stackPtr));
             }
         }
         $this->fixedCount += $this->fixer->getFixCount();
@@ -174,7 +162,7 @@ final class File extends BaseFile
     private function reportActiveSniffClass(Sniff $sniff): void
     {
         // used in other places later
-        $this->activeSniffClass = get_class($sniff);
+        $this->activeSniffClass = $sniff::class;
         if (!$this->easyCodingStandardStyle->isDebug()) {
             return;
         }

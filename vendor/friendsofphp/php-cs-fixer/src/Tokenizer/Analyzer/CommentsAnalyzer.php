@@ -170,7 +170,7 @@ final class CommentsAnalyzer
         $docsContent = $docsToken->getContent();
         for ($index = $openParenthesisIndex + 1; $index < $closeParenthesisIndex; ++$index) {
             $token = $tokens[$index];
-            if ($token->isGivenKind(\T_VARIABLE) && strpos($docsContent, $token->getContent()) !== \false) {
+            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->getContent())) {
                 return \true;
             }
         }
@@ -192,7 +192,7 @@ final class CommentsAnalyzer
         $docsContent = $docsToken->getContent();
         for ($index = $languageConstructIndex + 1; $index < $endIndex; ++$index) {
             $token = $tokens[$index];
-            if ($token->isGivenKind(\T_VARIABLE) && strpos($docsContent, $token->getContent()) !== \false) {
+            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->getContent())) {
                 return \true;
             }
         }
@@ -231,7 +231,7 @@ final class CommentsAnalyzer
     }
     private function getCommentType(string $content): int
     {
-        if (strncmp($content, '#', strlen('#')) === 0) {
+        if (str_starts_with($content, '#')) {
             return self::TYPE_HASH;
         }
         if ('*' === $content[1]) {

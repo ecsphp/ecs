@@ -11,6 +11,7 @@ use ReflectionParameter;
 /**
  * Single place that turns a run() parameter into its "--option" name, shared by parsing, mapping and help
  */
+#[RelatedTest(OptionNameResolverTest::class)]
 final class OptionNameResolver
 {
     public static function resolve(ReflectionParameter $reflectionParameter): string
@@ -18,7 +19,7 @@ final class OptionNameResolver
         // dryRun => dry-run, phpURL => php-url
         $optionName = strtolower((string) preg_replace('/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/', '-', $reflectionParameter->getName()));
         // $skipFiles => repeatable --skip-file
-        if (self::isArray($reflectionParameter) && substr_compare($optionName, 's', -strlen('s')) === 0 && !self::isArgument($reflectionParameter)) {
+        if (self::isArray($reflectionParameter) && str_ends_with($optionName, 's') && !self::isArgument($reflectionParameter)) {
             // cast for PHP 7.4, where substr() is typed string|false
             return (string) substr($optionName, 0, -1);
         }

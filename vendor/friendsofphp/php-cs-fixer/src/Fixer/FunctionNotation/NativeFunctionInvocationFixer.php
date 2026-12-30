@@ -212,7 +212,7 @@ PHP
                     throw new InvalidOptionsException(\sprintf('Each element must be a non-empty, trimmed string, got "%s" instead.', get_debug_type($functionName)));
                 }
                 $sets = [self::SET_ALL, self::SET_INTERNAL, self::SET_COMPILER_OPTIMIZED];
-                if (strncmp($functionName, '@', strlen('@')) === 0 && !\in_array($functionName, $sets, \true)) {
+                if (str_starts_with($functionName, '@') && !\in_array($functionName, $sets, \true)) {
                     throw new InvalidOptionsException(\sprintf('Unknown set "%s", known sets are %s.', $functionName, Utils::naturalLanguageJoin($sets)));
                 }
             }
@@ -262,7 +262,7 @@ PHP
             // if `@internal` is set all compiler optimized function are already loaded
         }
         foreach ($this->configuration['include'] as $additional) {
-            if (strncmp($additional, '@', strlen('@')) !== 0) {
+            if (!str_starts_with($additional, '@')) {
                 $include[strtolower($additional)] = \true;
             }
         }

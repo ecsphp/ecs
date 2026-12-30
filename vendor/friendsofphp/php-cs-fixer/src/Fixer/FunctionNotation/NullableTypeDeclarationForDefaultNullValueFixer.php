@@ -100,7 +100,7 @@ final class NullableTypeDeclarationForDefaultNullValueFixer extends AbstractFixe
                 }
             }
             $typeAnalysisName = $argumentTypeInfo->getName();
-            if (strpos($typeAnalysisName, '|') !== \false || strpos($typeAnalysisName, '&') !== \false) {
+            if (str_contains($typeAnalysisName, '|') || str_contains($typeAnalysisName, '&')) {
                 $this->fixUnionTypeParameter($tokens, $argumentTypeInfo);
             } else {
                 $this->fixSingleTypeParameter($tokens, $argumentTypeInfo);
@@ -126,7 +126,7 @@ final class NullableTypeDeclarationForDefaultNullValueFixer extends AbstractFixe
             }
             $typeAnalysisName = $argumentTypeInfo->getName();
             $endIndex = $argumentTypeInfo->getEndIndex();
-            if (strpos($typeAnalysisName, '&') !== \false && strpos($typeAnalysisName, '|') === \false) {
+            if (str_contains($typeAnalysisName, '&') && !str_contains($typeAnalysisName, '|')) {
                 $endIndex += 2;
                 $tokens->insertAt($argumentTypeInfo->getStartIndex(), new Token([CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_OPEN, '(']));
                 $tokens->insertAt($endIndex, new Token([CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_CLOSE, ')']));
@@ -153,7 +153,7 @@ final class NullableTypeDeclarationForDefaultNullValueFixer extends AbstractFixe
                 }
             }
             $typeAnalysisName = $argumentTypeInfo->getName();
-            if (strpos($typeAnalysisName, '&') !== \false && 1 === substr_count($typeAnalysisName, '|')) {
+            if (str_contains($typeAnalysisName, '&') && 1 === substr_count($typeAnalysisName, '|')) {
                 $index = $tokens->getNextTokenOfKind($startIndex - 1, [[CT::T_DISJUNCTIVE_NORMAL_FORM_TYPE_PARENTHESIS_OPEN]]);
                 $tokens->removeTrailingWhitespace($index);
                 $tokens->clearTokenAndMergeSurroundingWhitespace($index);

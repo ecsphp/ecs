@@ -6,13 +6,13 @@ namespace Symplify\EasyCodingStandard\FileSystem;
 use Symplify\EasyCodingStandard\Caching\ChangedFilesDetector;
 final class FileFilter
 {
-    /**
-     * @readonly
-     */
-    private ChangedFilesDetector $changedFilesDetector;
-    public function __construct(ChangedFilesDetector $changedFilesDetector)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ChangedFilesDetector $changedFilesDetector
+    )
     {
-        $this->changedFilesDetector = $changedFilesDetector;
     }
     /**
      * @param string[] $filePaths

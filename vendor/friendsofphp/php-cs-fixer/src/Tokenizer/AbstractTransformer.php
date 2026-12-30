@@ -25,7 +25,7 @@ abstract class AbstractTransformer implements \PhpCsFixer\Tokenizer\TransformerI
     public function getName(): string
     {
         $nameParts = explode('\\', static::class);
-        $name = (string) substr(end($nameParts), 0, -\strlen('Transformer'));
+        $name = substr(end($nameParts), 0, -\strlen('Transformer'));
         return Utils::camelCaseToUnderscore($name);
     }
     public function getPriority(): int

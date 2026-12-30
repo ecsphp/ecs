@@ -22,11 +22,11 @@ class Arrays
      * @template T
      * @param  array<T>  $array
      * @param  array-key|array-key[]  $key
-     * @param  mixed  $default
+     * @param  ?T  $default
      * @return ?T
      * @throws Nette\InvalidArgumentException if item does not exist and default value is not provided
      */
-    public static function get(array $array, $key, $default = null)
+    public static function get(array $array, string|int|array $key, mixed $default = null): mixed
     {
         foreach (is_array($key) ? $key : [$key] as $k) {
             if (is_array($array) && array_key_exists($k, $array)) {
@@ -48,7 +48,7 @@ class Arrays
      * @return ?T
      * @throws Nette\InvalidArgumentException if traversed item is not an array
      */
-    public static function &getRef(array &$array, $key)
+    public static function &getRef(array &$array, string|int|array $key): mixed
     {
         foreach (is_array($key) ? $key : [$key] as $k) {
             if (is_array($array) || $array === null) {
@@ -83,28 +83,25 @@ class Arrays
      * Returns zero-indexed position of given array key. Returns null if key is not found.
      * @param  array<mixed>  $array
      * @return ?int<0, max>
-     * @param int|string $key
      */
-    public static function getKeyOffset(array $array, $key): ?int
+    public static function getKeyOffset(array $array, string|int $key): ?int
     {
-        return Helpers::falseToNull(array_search(self::toKey($key), array_keys($array), \true));
+        return Helpers::falseToNull(array_search(self::toKey($key), array_keys($array), strict: \true));
     }
     /**
      * @param  array<mixed>  $array
      * @return ?int<0, max>
      * @deprecated  use  getKeyOffset()
-     * @param int|string $key
      */
-    public static function searchKey(array $array, $key): ?int
+    public static function searchKey(array $array, string|int $key): ?int
     {
         return self::getKeyOffset($array, $key);
     }
     /**
      * Tests an array for the presence of value.
      * @param  array<mixed>  $array
-     * @param mixed $value
      */
-    public static function contains(array $array, $value): bool
+    public static function contains(array $array, mixed $value): bool
     {
         return in_array($value, $array, \true);
     }
@@ -120,7 +117,7 @@ class Arrays
      * @param-immediately-invoked-callable  $else
      * @return ($else is null ? ?V : V|E)
      */
-    public static function first(array $array, ?callable $predicate = null, ?callable $else = null)
+    public static function first(array $array, ?callable $predicate = null, ?callable $else = null): mixed
     {
         $key = self::firstKey($array, $predicate);
         return $key === null ? $else ? $else() : null : $array[$key];
@@ -137,7 +134,7 @@ class Arrays
      * @param-immediately-invoked-callable  $else
      * @return ($else is null ? ?V : V|E)
      */
-    public static function last(array $array, ?callable $predicate = null, ?callable $else = null)
+    public static function last(array $array, ?callable $predicate = null, ?callable $else = null): mixed
     {
         $key = self::lastKey($array, $predicate);
         return $key === null ? $else ? $else() : null : $array[$key];
@@ -151,7 +148,7 @@ class Arrays
      * @param-immediately-invoked-callable  $predicate
      * @return ?K
      */
-    public static function firstKey(array $array, ?callable $predicate = null)
+    public static function firstKey(array $array, ?callable $predicate = null): int|string|null
     {
         if (!$predicate) {
             return array_key_first($array);
@@ -172,43 +169,39 @@ class Arrays
      * @param-immediately-invoked-callable  $predicate
      * @return ?K
      */
-    public static function lastKey(array $array, ?callable $predicate = null)
+    public static function lastKey(array $array, ?callable $predicate = null): int|string|null
     {
-        return $predicate ? self::firstKey(array_reverse($array, \true), $predicate) : array_key_last($array);
+        return $predicate ? self::firstKey(array_reverse($array, preserve_keys: \true), $predicate) : array_key_last($array);
     }
     /**
      * Inserts the contents of the $inserted array into the $array immediately before the $key.
      * If $key is null (or does not exist), it is inserted at the beginning.
      * @param  array<mixed>  $array
      * @param  array<mixed>  $inserted
-     * @param int|string|null $key
      */
-    public static function insertBefore(array &$array, $key, array $inserted): void
+    public static function insertBefore(array &$array, string|int|null $key, array $inserted): void
     {
         $offset = $key === null ? 0 : (int) self::getKeyOffset($array, $key);
-        $array = array_slice($array, 0, $offset, \true) + $inserted + array_slice($array, $offset, count($array), \true);
+        $array = array_slice($array, 0, $offset, preserve_keys: \true) + $inserted + array_slice($array, $offset, count($array), preserve_keys: \true);
     }
     /**
      * Inserts the contents of the $inserted array into the $array immediately after the $key.
      * If $key is null (or does not exist), it is inserted at the end.
      * @param  array<mixed>  $array
      * @param  array<mixed>  $inserted
-     * @param int|string|null $key
      */
-    public static function insertAfter(array &$array, $key, array $inserted): void
+    public static function insertAfter(array &$array, string|int|null $key, array $inserted): void
     {
         if ($key === null || ($offset = self::getKeyOffset($array, $key)) === null) {
             $offset = count($array) - 1;
         }
-        $array = array_slice($array, 0, $offset + 1, \true) + $inserted + array_slice($array, $offset + 1, count($array), \true);
+        $array = array_slice($array, 0, $offset + 1, preserve_keys: \true) + $inserted + array_slice($array, $offset + 1, count($array), preserve_keys: \true);
     }
     /**
      * Renames key in array.
      * @param  array<mixed>  $array
-     * @param int|string $oldKey
-     * @param int|string $newKey
      */
-    public static function renameKey(array &$array, $oldKey, $newKey): bool
+    public static function renameKey(array &$array, string|int $oldKey, string|int $newKey): bool
     {
         $offset = self::getKeyOffset($array, $oldKey);
         if ($offset === null) {
@@ -226,16 +219,8 @@ class Arrays
      * @template K of array-key
      * @param  array<K, string>  $array
      * @return array<K, string>
-     * @param bool|int $invert
      */
-    public static function grep(
-        array $array,
-        /**
-         * @language
-         */
-        string $pattern,
-        $invert = \false
-    ): array
+    public static function grep(array $array, #[Language('RegExp')] string $pattern, bool|int $invert = \false): array
     {
         $flags = $invert ? \PREG_GREP_INVERT : 0;
         return Strings::pcre('preg_grep', [$pattern, $array, $flags]);
@@ -259,9 +244,8 @@ class Arrays
     /**
      * Checks if the array is indexed in ascending order of numeric keys from zero, a.k.a list.
      * @return ($value is list ? true : false)
-     * @param mixed $value
      */
-    public static function isList($value): bool
+    public static function isList(mixed $value): bool
     {
         $arrayIsListFunction = function (array $array): bool {
             if (function_exists('array_is_list')) {
@@ -287,7 +271,7 @@ class Arrays
      * @param  string|list<string>  $path
      * @return array<mixed>|\stdClass
      */
-    public static function associate(array $array, $path)
+    public static function associate(array $array, string|array $path): array|\stdClass
     {
         $parts = is_array($path) ? $path : preg_split('#(\[]|->|=|\|)#', $path, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
         if (!$parts || $parts === ['->'] || $parts[0] === '=' || $parts[0] === '|') {
@@ -331,9 +315,8 @@ class Arrays
      * Converts array to associative: items with numeric keys are converted to keys, with $filling as their value.
      * @param  array<mixed>  $array
      * @return array<string, mixed>
-     * @param mixed $filling
      */
-    public static function normalize(array $array, $filling = null): array
+    public static function normalize(array $array, mixed $filling = null): array
     {
         $res = [];
         foreach ($array as $k => $v) {
@@ -346,12 +329,11 @@ class Arrays
      * or returns $default, if provided.
      * @template T
      * @param  array<T>  $array
-     * @param  mixed  $default
+     * @param  ?T  $default
      * @return ?T
      * @throws Nette\InvalidArgumentException if item does not exist and default value is not provided
-     * @param int|string $key
      */
-    public static function pick(array &$array, $key, $default = null)
+    public static function pick(array &$array, string|int $key, mixed $default = null): mixed
     {
         if (array_key_exists($key, $array)) {
             $value = $array[$key];
@@ -461,9 +443,8 @@ class Arrays
      * Invokes all callbacks and returns array of results.
      * @param  iterable<callable>  $callbacks
      * @return array<mixed>
-     * @param mixed ...$args
      */
-    public static function invoke(iterable $callbacks, ...$args): array
+    public static function invoke(iterable $callbacks, mixed ...$args): array
     {
         $res = [];
         foreach ($callbacks as $k => $cb) {
@@ -475,9 +456,8 @@ class Arrays
      * Invokes method on every object in an array and returns array of results.
      * @param  iterable<object>  $objects
      * @return array<mixed>
-     * @param mixed ...$args
      */
-    public static function invokeMethod(iterable $objects, string $method, ...$args): array
+    public static function invokeMethod(iterable $objects, string $method, mixed ...$args): array
     {
         $res = [];
         foreach ($objects as $k => $obj) {
@@ -501,10 +481,8 @@ class Arrays
     }
     /**
      * Converts value to array key.
-     * @return int|string
-     * @param mixed $value
      */
-    public static function toKey($value)
+    public static function toKey(mixed $value): int|string
     {
         return key(@[$value => null]);
         // @ null as an array offset is deprecated in PHP 8.5

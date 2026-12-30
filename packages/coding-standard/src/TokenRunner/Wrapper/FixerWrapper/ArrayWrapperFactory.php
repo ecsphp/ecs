@@ -10,13 +10,13 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 use Symplify\CodingStandard\TokenRunner\ValueObject\Wrapper\FixerWrapper\ArrayWrapper;
 final class ArrayWrapperFactory
 {
-    /**
-     * @readonly
-     */
-    private TokenSkipper $tokenSkipper;
-    public function __construct(TokenSkipper $tokenSkipper)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenSkipper $tokenSkipper
+    )
     {
-        $this->tokenSkipper = $tokenSkipper;
     }
     /**
      * @param Tokens<Token> $tokens

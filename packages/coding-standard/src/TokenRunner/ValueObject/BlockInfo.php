@@ -5,18 +5,17 @@ namespace Symplify\CodingStandard\TokenRunner\ValueObject;
 
 final class BlockInfo
 {
-    /**
-     * @readonly
-     */
-    private int $start;
-    /**
-     * @readonly
-     */
-    private int $end;
-    public function __construct(int $start, int $end)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private int $start,
+        /**
+         * @readonly
+         */
+        private int $end
+    )
     {
-        $this->start = $start;
-        $this->end = $end;
     }
     public function getStart(): int
     {

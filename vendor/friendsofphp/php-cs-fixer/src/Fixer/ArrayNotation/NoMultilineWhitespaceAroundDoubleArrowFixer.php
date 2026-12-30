@@ -50,7 +50,7 @@ final class NoMultilineWhitespaceAroundDoubleArrowFixer extends AbstractFixer
             if (!$token->isGivenKind(\T_DOUBLE_ARROW)) {
                 continue;
             }
-            if (!$tokens[$index - 2]->isComment() || strncmp($tokens[$index - 2]->getContent(), '/*', strlen('/*')) === 0) {
+            if (!$tokens[$index - 2]->isComment() || str_starts_with($tokens[$index - 2]->getContent(), '/*')) {
                 $this->fixWhitespace($tokens, $index - 1);
             }
             // do not move anything about if there is a comment following the whitespace

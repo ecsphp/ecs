@@ -27,7 +27,7 @@ class PhpExecutableFinder
      * Finds The PHP executable.
      * @return string|false
      */
-    public function find(bool $includeArgs = \true)
+    public function find(bool $includeArgs = \true): string|bool
     {
         if ($php = getenv('PHP_BINARY')) {
             if (!is_executable($php) && !$php = $this->executableFinder->find($php)) {

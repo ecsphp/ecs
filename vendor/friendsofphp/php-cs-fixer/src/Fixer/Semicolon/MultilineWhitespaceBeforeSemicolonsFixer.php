@@ -123,11 +123,11 @@ PHP
                 // insert the new line with indented semicolon
                 $tokens->insertAt($index++, [$newline, new Token(';')]);
             } else {
-                if (!$previous->isWhitespace() || strpos($previous->getContent(), "\n") === \false) {
+                if (!$previous->isWhitespace() || !str_contains($previous->getContent(), "\n")) {
                     continue;
                 }
                 $content = $previous->getContent();
-                if (strncmp($content, $lineEnding, strlen($lineEnding)) === 0 && $tokens[$index - 2]->isComment()) {
+                if (str_starts_with($content, $lineEnding) && $tokens[$index - 2]->isComment()) {
                     // if there is comment between closing parenthesis and semicolon
                     // unset whitespace and semicolon
                     $tokens->clearAt($previousIndex);

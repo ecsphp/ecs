@@ -356,7 +356,7 @@ PHP
     }
     private function isReservedIdentifier(string $symbol): bool
     {
-        if (strpos($symbol, '\\') !== \false) {
+        if (str_contains($symbol, '\\')) {
             // optimization only
             return \false;
         }
@@ -380,8 +380,8 @@ PHP
      */
     private function resolveSymbol(string $symbol, string $importKind, array $uses, string $namespaceName): string
     {
-        if (strncmp($symbol, '\\', strlen('\\')) === 0) {
-            return (string) substr($symbol, 1);
+        if (str_starts_with($symbol, '\\')) {
+            return substr($symbol, 1);
             // @phpstan-ignore return.type
         }
         if ($this->isReservedIdentifier($symbol)) {
@@ -412,8 +412,8 @@ PHP
         $res = null;
         // try to shorten the name using namespace
         $iMin = 0;
-        if (strncmp($fqcn, $namespaceName . '\\', strlen($namespaceName . '\\')) === 0) {
-            $tmpRes = (string) substr($fqcn, \strlen($namespaceName) + 1);
+        if (str_starts_with($fqcn, $namespaceName . '\\')) {
+            $tmpRes = substr($fqcn, \strlen($namespaceName) + 1);
             if (!isset($this->cacheUseNameByShortNameLower[$importKind][strtolower(explode('\\', $tmpRes, 2)[0])]) && !$this->isReservedIdentifier($tmpRes)) {
                 $res = $tmpRes;
                 $iMin = substr_count($namespaceName, '\\') + 1;
@@ -431,7 +431,7 @@ PHP
             }
             if ($i > 0) {
                 \assert(\false !== strrpos($tmp, '\\'));
-                $tmp = (string) substr($tmp, 0, strrpos($tmp, '\\'));
+                $tmp = substr($tmp, 0, strrpos($tmp, '\\'));
             }
         }
         if (null === $res) {
@@ -459,7 +459,7 @@ PHP
             $discoveredFqcnByShortNameLower = [];
             if ('' === $namespaceName) {
                 foreach ($discoveredSymbols as $symbol) {
-                    if (strncmp($symbol, '\\', strlen('\\')) !== 0) {
+                    if (!str_starts_with($symbol, '\\')) {
                         $shortStartName = explode('\\', ltrim($symbol, '\\'), 2)[0];
                         \assert('' !== $shortStartName);
                         $shortStartNameLower = strtolower($shortStartName);
@@ -475,7 +475,7 @@ PHP
                 $useByShortNameLower[strtolower($useShortName)] = \true;
             }
             uasort($discoveredSymbols, static function ($a, $b) {
-                $res = (strncmp($a, '\\', strlen('\\')) === 0) <=> (strncmp($b, '\\', strlen('\\')) === 0);
+                $res = str_starts_with($a, '\\') <=> str_starts_with($b, '\\');
                 if (0 !== $res) {
                     return $res;
                 }
@@ -483,20 +483,20 @@ PHP
             });
             foreach ($discoveredSymbols as $symbol) {
                 while (\true) {
-                    $shortEndNameLower = strtolower(strpos($symbol, '\\') !== \false ? (string) substr($symbol, (int) strrpos($symbol, '\\') + 1) : $symbol);
+                    $shortEndNameLower = strtolower(str_contains($symbol, '\\') ? substr($symbol, (int) strrpos($symbol, '\\') + 1) : $symbol);
                     if (!isset($discoveredFqcnByShortNameLower[$kind][$shortEndNameLower])) {
                         $shortStartNameLower = strtolower(explode('\\', ltrim($symbol, '\\'), 2)[0]);
-                        if (strncmp($symbol, '\\', strlen('\\')) === 0 || '' === $namespaceName && !isset($useByShortNameLower[$shortStartNameLower]) || strpos($symbol, '\\') === \false) {
+                        if (str_starts_with($symbol, '\\') || '' === $namespaceName && !isset($useByShortNameLower[$shortStartNameLower]) || !str_contains($symbol, '\\')) {
                             $discoveredFqcnByShortNameLower[$kind][$shortEndNameLower] = $this->resolveSymbol($symbol, $kind, $uses, $namespaceName);
                             break;
                         }
                     }
                     // else short name collision - keep unimported
-                    if (strncmp($symbol, '\\', strlen('\\')) === 0 || '' === $namespaceName || strpos($symbol, '\\') === \false) {
+                    if (str_starts_with($symbol, '\\') || '' === $namespaceName || !str_contains($symbol, '\\')) {
                         break;
                     }
                     \assert(\false !== strrpos($symbol, '\\'));
-                    $symbol = (string) substr($symbol, 0, strrpos($symbol, '\\'));
+                    $symbol = substr($symbol, 0, strrpos($symbol, '\\'));
                 }
             }
             foreach ($uses[$kind] ?? [] as $useLongName => $useShortName) {
@@ -507,9 +507,9 @@ PHP
             }
             foreach ($discoveredFqcnByShortNameLower[$kind] ?? [] as $fqcn) {
                 $shortenedName = ltrim($this->shortenSymbol($fqcn, $kind, [], $namespaceName), '\\');
-                if (strpos($shortenedName, '\\') !== \false) {
+                if (str_contains($shortenedName, '\\')) {
                     // prevent importing non-namespaced names in global namespace
-                    $shortEndName = strpos($fqcn, '\\') !== \false ? (string) substr($fqcn, (int) strrpos($fqcn, '\\') + 1) : $fqcn;
+                    $shortEndName = str_contains($fqcn, '\\') ? substr($fqcn, (int) strrpos($fqcn, '\\') + 1) : $fqcn;
                     \assert('' !== $shortEndName);
                     if ($this->isReservedIdentifier($shortEndName)) {
                         continue;
@@ -553,7 +553,7 @@ PHP
         $phpDoc = $tokens[$index];
         $phpDocContent = $phpDoc->getContent();
         $phpDocContentNew = Preg::replaceCallback('/([*{]\h*@)(\S+)(\h+)(' . TypeExpression::REGEX_TYPES . ')(?!(?!\})\S)/', function ($matches) use ($allowedTags, $uses, $namespaceName) {
-            if (!\in_array($matches[2], $allowedTags, \true) || 'see' === $matches[2] && substr_compare($matches[4], '()', -strlen('()')) === 0) {
+            if (!\in_array($matches[2], $allowedTags, \true) || 'see' === $matches[2] && str_ends_with($matches[4], '()')) {
                 return $matches[0];
             }
             return $matches[1] . $matches[2] . $matches[3] . $this->fixPhpDocType($matches[4], $uses, $namespaceName);
@@ -805,9 +805,9 @@ PHP
     private function namespacedStringToTokens(string $input): array
     {
         $tokens = [];
-        if (strncmp($input, '\\', strlen('\\')) === 0) {
+        if (str_starts_with($input, '\\')) {
             $tokens[] = new Token([\T_NS_SEPARATOR, '\\']);
-            $input = (string) substr($input, 1);
+            $input = substr($input, 1);
         }
         $parts = explode('\\', $input);
         foreach ($parts as $index => $part) {
@@ -825,8 +825,8 @@ PHP
             return strtolower($input);
         }
         $namespacePartEndPosition = $backslashPosition + 1;
-        $mainPart = (string) substr($input, 0, $namespacePartEndPosition);
-        $lastPart = (string) substr($input, $namespacePartEndPosition);
+        $mainPart = substr($input, 0, $namespacePartEndPosition);
+        $lastPart = substr($input, $namespacePartEndPosition);
         return $mainPart . strtolower($lastPart);
     }
     /**

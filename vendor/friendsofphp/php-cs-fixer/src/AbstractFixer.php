@@ -36,7 +36,7 @@ abstract class AbstractFixer implements FixerInterface
     public function __construct()
     {
         $nameParts = explode('\\', static::class);
-        $name = \PhpCsFixer\Utils::camelCaseToUnderscore((string) substr(end($nameParts), 0, -\strlen('Fixer')));
+        $name = \PhpCsFixer\Utils::camelCaseToUnderscore(substr(end($nameParts), 0, -\strlen('Fixer')));
         \assert('' !== $name);
         $this->name = $name;
         if ($this instanceof ConfigurableFixerInterface) {

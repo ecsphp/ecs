@@ -13,12 +13,8 @@ namespace ECSPrefix202612\Symfony\Component\OptionsResolver;
 use ECSPrefix202612\Symfony\Component\OptionsResolver\Exception\AccessException;
 final class OptionConfigurator
 {
-    private string $name;
-    private OptionsResolver $resolver;
-    public function __construct(string $name, OptionsResolver $resolver)
+    public function __construct(private string $name, private OptionsResolver $resolver)
     {
-        $this->name = $name;
-        $this->resolver = $resolver;
         $this->resolver->setDefined($name);
     }
     /**
@@ -28,7 +24,7 @@ final class OptionConfigurator
      *
      * @throws AccessException If called from a lazy option or normalizer
      */
-    public function allowedTypes(string ...$types)
+    public function allowedTypes(string ...$types): static
     {
         $this->resolver->setAllowedTypes($this->name, $types);
         return $this;
@@ -42,7 +38,7 @@ final class OptionConfigurator
      *
      * @throws AccessException If called from a lazy option or normalizer
      */
-    public function allowedValues(...$values)
+    public function allowedValues(mixed ...$values): static
     {
         $this->resolver->setAllowedValues($this->name, $values);
         return $this;
@@ -53,9 +49,8 @@ final class OptionConfigurator
      * @return $this
      *
      * @throws AccessException If called from a lazy option or normalizer
-     * @param mixed $value
      */
-    public function default($value)
+    public function default(mixed $value): static
     {
         $this->resolver->setDefault($this->name, $value);
         return $this;
@@ -76,7 +71,7 @@ final class OptionConfigurator
      *
      * @return $this
      */
-    public function deprecated(string $package, string $version, $message = 'The option "%name%" is deprecated.')
+    public function deprecated(string $package, string $version, string|\Closure $message = 'The option "%name%" is deprecated.'): static
     {
         $this->resolver->setDeprecated($this->name, $package, $version, $message);
         return $this;
@@ -88,7 +83,7 @@ final class OptionConfigurator
      *
      * @throws AccessException If called from a lazy option or normalizer
      */
-    public function normalize(\Closure $normalizer)
+    public function normalize(\Closure $normalizer): static
     {
         $this->resolver->setNormalizer($this->name, $normalizer);
         return $this;
@@ -100,7 +95,7 @@ final class OptionConfigurator
      *
      * @throws AccessException If called from a lazy option or normalizer
      */
-    public function required()
+    public function required(): static
     {
         $this->resolver->setRequired($this->name);
         return $this;
@@ -112,7 +107,7 @@ final class OptionConfigurator
      *
      * @throws AccessException If called from a lazy option or normalizer
      */
-    public function info(string $info)
+    public function info(string $info): static
     {
         $this->resolver->setInfo($this->name, $info);
         return $this;
@@ -122,7 +117,7 @@ final class OptionConfigurator
      *
      * @return $this
      */
-    public function ignoreUndefined(bool $ignore = \true)
+    public function ignoreUndefined(bool $ignore = \true): static
     {
         $this->resolver->setIgnoreUndefined($ignore);
         return $this;
@@ -134,7 +129,7 @@ final class OptionConfigurator
      *
      * @return $this
      */
-    public function options(\Closure $nested)
+    public function options(\Closure $nested): static
     {
         $this->resolver->setOptions($this->name, $nested);
         return $this;

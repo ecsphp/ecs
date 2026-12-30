@@ -27,23 +27,21 @@ use Symplify\EasyCodingStandard\Parallel\WorkerRunner;
  */
 final class WorkerCommand implements CommandInterface, HiddenCommandInterface
 {
-    /**
-     * @readonly
-     */
-    private WorkerRunner $workerRunner;
-    /**
-     * @readonly
-     */
-    private MemoryLimitter $memoryLimitter;
-    /**
-     * @readonly
-     */
-    private ConfigurationFactory $configurationFactory;
-    public function __construct(WorkerRunner $workerRunner, MemoryLimitter $memoryLimitter, ConfigurationFactory $configurationFactory)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WorkerRunner $workerRunner,
+        /**
+         * @readonly
+         */
+        private MemoryLimitter $memoryLimitter,
+        /**
+         * @readonly
+         */
+        private ConfigurationFactory $configurationFactory
+    )
     {
-        $this->workerRunner = $workerRunner;
-        $this->memoryLimitter = $memoryLimitter;
-        $this->configurationFactory = $configurationFactory;
     }
     public function getName(): string
     {

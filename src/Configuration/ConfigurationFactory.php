@@ -12,23 +12,21 @@ use Symplify\EasyCodingStandard\ValueObject\Configuration;
 use Symplify\EasyCodingStandard\ValueObject\Option;
 final class ConfigurationFactory
 {
-    /**
-     * @readonly
-     */
-    private OutputFormatterCollector $outputFormatterCollector;
-    /**
-     * @readonly
-     */
-    private SourceFinder $sourceFinder;
-    /**
-     * @readonly
-     */
-    private Skipper $skipper;
-    public function __construct(OutputFormatterCollector $outputFormatterCollector, SourceFinder $sourceFinder, Skipper $skipper)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private OutputFormatterCollector $outputFormatterCollector,
+        /**
+         * @readonly
+         */
+        private SourceFinder $sourceFinder,
+        /**
+         * @readonly
+         */
+        private Skipper $skipper
+    )
     {
-        $this->outputFormatterCollector = $outputFormatterCollector;
-        $this->sourceFinder = $sourceFinder;
-        $this->skipper = $skipper;
     }
     /**
      * Needs to run in the start of the life cycle, since the rest of workflow uses it.

@@ -14,28 +14,25 @@ use Symplify\EasyCodingStandard\SniffRunner\ValueObject\File;
  */
 final class FileFactory
 {
-    /**
-     * @readonly
-     */
-    private Fixer $fixer;
-    /**
-     * @readonly
-     */
-    private Skipper $skipper;
-    /**
-     * @readonly
-     */
-    private SniffMetadataCollector $sniffMetadataCollector;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    public function __construct(Fixer $fixer, Skipper $skipper, SniffMetadataCollector $sniffMetadataCollector, EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private Fixer $fixer,
+        /**
+         * @readonly
+         */
+        private Skipper $skipper,
+        /**
+         * @readonly
+         */
+        private SniffMetadataCollector $sniffMetadataCollector,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle
+    )
     {
-        $this->fixer = $fixer;
-        $this->skipper = $skipper;
-        $this->sniffMetadataCollector = $sniffMetadataCollector;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
     }
     public function createFromFile(string $filePath): File
     {

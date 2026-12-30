@@ -57,7 +57,7 @@ final class RemoveCodeCoverageIgnoreFixer extends AbstractSymplifyFixer
     {
         for ($index = $tokens->count() - 1; $index >= 0; --$index) {
             $token = $tokens[$index];
-            if (strpos($token->getContent(), '@codeCoverageIgnore') === \false) {
+            if (!str_contains($token->getContent(), '@codeCoverageIgnore')) {
                 continue;
             }
             if ($token->isGivenKind(\T_COMMENT)) {
@@ -98,13 +98,13 @@ final class RemoveCodeCoverageIgnoreFixer extends AbstractSymplifyFixer
             return;
         }
         $nextIndex = $this->findNextNonEmptyIndex($tokens, $index);
-        if ($nextIndex === null || !$tokens[$nextIndex]->isWhitespace() || strpos($tokens[$nextIndex]->getContent(), "\n") === \false) {
+        if ($nextIndex === null || !$tokens[$nextIndex]->isWhitespace() || !str_contains($tokens[$nextIndex]->getContent(), "\n")) {
             return;
         }
         // comment on its own line, drop the line, and the blank lines above a closing brace
         $afterNextIndex = $this->findNextNonEmptyIndex($tokens, $nextIndex);
         $isBeforeClosingBrace = $afterNextIndex !== null && $tokens[$afterNextIndex]->equals('}');
-        $newPreviousContent = $isBeforeClosingBrace ? '' : (string) substr($previousContent, 0, $lastNewlinePosition);
+        $newPreviousContent = $isBeforeClosingBrace ? '' : substr($previousContent, 0, $lastNewlinePosition);
         $tokens->ensureWhitespaceAtIndex($index - 1, 0, $newPreviousContent);
     }
     /**

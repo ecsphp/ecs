@@ -102,11 +102,11 @@ final class NonPrintableCharacterFixer extends AbstractFixer implements Configur
                 $swapQuotes = \false;
                 if ($previousToken->isGivenKind(\T_START_HEREDOC)) {
                     $previousTokenContent = $previousToken->getContent();
-                    if (strpos($previousTokenContent, '\'') !== \false) {
+                    if (str_contains($previousTokenContent, '\'')) {
                         $tokens[$index - 1] = new Token([\T_START_HEREDOC, str_replace('\'', '', $previousTokenContent)]);
                         $stringTypeChanged = \true;
                     }
-                } elseif (strncmp($content, "'", strlen("'")) === 0) {
+                } elseif (str_starts_with($content, "'")) {
                     $stringTypeChanged = \true;
                     $swapQuotes = \true;
                 }
@@ -127,11 +127,11 @@ final class NonPrintableCharacterFixer extends AbstractFixer implements Configur
             if ($token->isGivenKind(self::TOKENS)) {
                 $newContent = strtr($content, $replacements);
                 // variable name cannot contain space
-                if ($token->isGivenKind([\T_STRING_VARNAME, \T_VARIABLE]) && strpos($newContent, ' ') !== \false) {
+                if ($token->isGivenKind([\T_STRING_VARNAME, \T_VARIABLE]) && str_contains($newContent, ' ')) {
                     continue;
                 }
                 // multiline comment must have "*/" only at the end
-                if ($token->isGivenKind([\T_COMMENT, \T_DOC_COMMENT]) && strncmp($newContent, '/*', strlen('/*')) === 0 && strpos($newContent, '*/') !== \strlen($newContent) - 2) {
+                if ($token->isGivenKind([\T_COMMENT, \T_DOC_COMMENT]) && str_starts_with($newContent, '/*') && strpos($newContent, '*/') !== \strlen($newContent) - 2) {
                     continue;
                 }
                 $tokens[$index] = new Token([$token->getId(), $newContent]);

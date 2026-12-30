@@ -56,7 +56,7 @@ class CharacterBeforePHPOpeningTagSniff implements Sniff
             $tokens = $phpcsFile->getTokens();
             foreach (static::BOM_DEFINITIONS as $expectedBomHex) {
                 $bomByteLength = strlen($expectedBomHex) / 2;
-                $htmlBomHex = bin2hex((string) substr($tokens[0]['content'], 0, $bomByteLength));
+                $htmlBomHex = bin2hex(substr($tokens[0]['content'], 0, $bomByteLength));
                 if ($htmlBomHex === $expectedBomHex) {
                     $expected++;
                     break;

@@ -257,7 +257,7 @@ PHP
             $spacing = $this->whitespacesConfig->getLineEnding();
         }
         $openIndex = $tokens->getNextTokenOfKind($classDefInfo['classy'], ['{']);
-        if (' ' !== $spacing && strpos($tokens[$openIndex - 1]->getContent(), "\n") !== \false) {
+        if (' ' !== $spacing && str_contains($tokens[$openIndex - 1]->getContent(), "\n")) {
             return $openIndex;
         }
         if ($tokens[$openIndex - 1]->isWhitespace()) {
@@ -318,7 +318,7 @@ PHP
                 ++$implementsInfo['count'];
                 continue;
             }
-            if (!$implementsInfo['multiLine'] && strpos($tokens[$i]->getContent(), "\n") !== \false) {
+            if (!$implementsInfo['multiLine'] && str_contains($tokens[$i]->getContent(), "\n")) {
                 $implementsInfo['multiLine'] = \true;
             }
         }
@@ -328,11 +328,11 @@ PHP
     {
         for ($i = $endIndex; $i >= $startIndex; --$i) {
             if ($tokens[$i]->isWhitespace()) {
-                if (strpos($tokens[$i]->getContent(), "\n") !== \false) {
+                if (str_contains($tokens[$i]->getContent(), "\n")) {
                     if ($tokens[$i - 1]->isGivenKind(CT::T_ATTRIBUTE_CLOSE) || $tokens[$i + 1]->isGivenKind(FCT::T_ATTRIBUTE)) {
                         continue;
                     }
-                    if ($tokens[$i - 1]->isComment() && substr_compare($tokens[$i - 1]->getContent(), ']', -strlen(']')) === 0 || $tokens[$i + 1]->isComment() && strncmp($tokens[$i + 1]->getContent(), '#[', strlen('#[')) === 0) {
+                    if ($tokens[$i - 1]->isComment() && str_ends_with($tokens[$i - 1]->getContent(), ']') || $tokens[$i + 1]->isComment() && str_starts_with($tokens[$i + 1]->getContent(), '#[')) {
                         continue;
                     }
                     if ($tokens[$i - 1]->isGivenKind(\T_DOC_COMMENT) || $tokens[$i + 1]->isGivenKind(\T_DOC_COMMENT)) {
@@ -341,14 +341,14 @@ PHP
                 }
                 if ($tokens[$i - 1]->isComment()) {
                     $content = $tokens[$i - 1]->getContent();
-                    if (strncmp($content, '//', strlen('//')) !== 0 && strncmp($content, '#', strlen('#')) !== 0) {
+                    if (!str_starts_with($content, '//') && !str_starts_with($content, '#')) {
                         $tokens[$i] = new Token([\T_WHITESPACE, ' ']);
                     }
                     continue;
                 }
                 if ($tokens[$i + 1]->isComment()) {
                     $content = $tokens[$i + 1]->getContent();
-                    if (strncmp($content, '//', strlen('//')) !== 0) {
+                    if (!str_starts_with($content, '//')) {
                         $tokens[$i] = new Token([\T_WHITESPACE, ' ']);
                     }
                     continue;
@@ -379,7 +379,7 @@ PHP
             if (!$tokens[$i]->isComment()) {
                 continue;
             }
-            if (!$tokens[$i + 1]->isWhitespace() && !$tokens[$i + 1]->isComment() && strpos($tokens[$i]->getContent(), "\n") === \false) {
+            if (!$tokens[$i + 1]->isWhitespace() && !$tokens[$i + 1]->isComment() && !str_contains($tokens[$i]->getContent(), "\n")) {
                 $tokens->insertAt($i + 1, new Token([\T_WHITESPACE, ' ']));
             }
             if (!$tokens[$i - 1]->isWhitespace() && !$tokens[$i - 1]->isComment()) {
@@ -397,7 +397,7 @@ PHP
             // make sure the part is on its own line
             $isOnOwnLine = \false;
             for ($j = $breakAtIndex; $j > $previousInterfaceImplementingIndex; --$j) {
-                if (strpos($tokens[$j]->getContent(), "\n") !== \false) {
+                if (str_contains($tokens[$j]->getContent(), "\n")) {
                     $isOnOwnLine = \true;
                     break;
                 }

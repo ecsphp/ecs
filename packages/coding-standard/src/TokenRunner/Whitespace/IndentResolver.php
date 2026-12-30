@@ -9,18 +9,17 @@ use PhpCsFixer\WhitespacesFixerConfig;
 use Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\IndentDetector;
 final class IndentResolver
 {
-    /**
-     * @readonly
-     */
-    private IndentDetector $indentDetector;
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    public function __construct(IndentDetector $indentDetector, WhitespacesFixerConfig $whitespacesFixerConfig)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private IndentDetector $indentDetector,
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig
+    )
     {
-        $this->indentDetector = $indentDetector;
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
     }
     /**
      * @param Tokens<Token> $tokens

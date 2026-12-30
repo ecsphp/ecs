@@ -24,7 +24,7 @@ use PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceUseAnalysis;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
-final class DocBlock
+final class DocBlock implements \Stringable
 {
     /**
      * @var list<Line>
@@ -192,10 +192,10 @@ final class DocBlock
         }
         $lineString = str_replace('*/', '', $lineString);
         $lineString = trim($lineString);
-        if (strncmp($lineString, '/**', strlen('/**')) === 0) {
-            $lineString = (string) substr($lineString, 3);
-        } elseif (strncmp($lineString, '*', strlen('*')) === 0) {
-            $lineString = (string) substr($lineString, 1);
+        if (str_starts_with($lineString, '/**')) {
+            $lineString = substr($lineString, 3);
+        } elseif (str_starts_with($lineString, '*')) {
+            $lineString = substr($lineString, 1);
         }
         return trim($lineString);
     }

@@ -19,10 +19,6 @@ use Symplify\CodingStandard\Utils\Regex;
 final class TypeToVarTagFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
      * Matches only "@type" at the start of a doc line, not inside a description
      * @var string
      */
@@ -36,9 +32,13 @@ final class TypeToVarTagFixer extends AbstractSymplifyFixer
      * @var string
      */
     private const ERROR_MESSAGE = 'Use "@var" doc tag instead of "@type"';
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

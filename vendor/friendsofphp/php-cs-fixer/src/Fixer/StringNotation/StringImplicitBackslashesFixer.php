@@ -92,7 +92,7 @@ EOF;
                 continue;
             }
             $content = $token->getContent();
-            if (strpos($content, '\\') === \false) {
+            if (!str_contains($content, '\\')) {
                 continue;
             }
             // nowdoc syntax

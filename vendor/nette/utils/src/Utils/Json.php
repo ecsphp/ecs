@@ -26,10 +26,8 @@ final class Json
      * Converts value to JSON format. Use $pretty for formatted output, $asciiSafe for ASCII-only output,
      * $htmlSafe for HTML-safe output, and $forceObjects to encode non-associative arrays as objects.
      * @throws JsonException
-     * @param bool|int $pretty
-     * @param mixed $value
      */
-    public static function encode($value, $pretty = \false, bool $asciiSafe = \false, bool $htmlSafe = \false, bool $forceObjects = \false): string
+    public static function encode(mixed $value, bool|int $pretty = \false, bool $asciiSafe = \false, bool $htmlSafe = \false, bool $forceObjects = \false): string
     {
         $flags = is_int($pretty) ? ($pretty & self::ESCAPE_UNICODE ? 0 : \JSON_UNESCAPED_UNICODE) | $pretty & ~self::ESCAPE_UNICODE : ($asciiSafe ? 0 : \JSON_UNESCAPED_UNICODE) | ($pretty ? \JSON_PRETTY_PRINT : 0) | ($forceObjects ? \JSON_FORCE_OBJECT : 0) | ($htmlSafe ? JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG : 0);
         $flags |= JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
@@ -42,14 +40,12 @@ final class Json
     /**
      * Decodes a JSON string to a PHP value. Use $forceArrays to decode objects as arrays.
      * @throws JsonException
-     * @param bool|int $forceArrays
-     * @return mixed
      */
-    public static function decode(string $json, $forceArrays = \false)
+    public static function decode(string $json, bool|int $forceArrays = \false): mixed
     {
         $flags = is_int($forceArrays) ? $forceArrays : ($forceArrays ? \JSON_OBJECT_AS_ARRAY : 0);
         $flags |= \JSON_BIGINT_AS_STRING;
-        $value = json_decode($json, null, 512, $flags);
+        $value = json_decode($json, flags: $flags);
         if ($error = json_last_error()) {
             throw new JsonException(json_last_error_msg(), $error);
         }

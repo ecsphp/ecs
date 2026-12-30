@@ -600,7 +600,7 @@ final class Tokens
             // PHP-supplied token name.
             return token_name($token);
         }
-        return (string) substr($token, 6);
+        return substr($token, 6);
     }
     /**
      * Returns the highest weighted token type.

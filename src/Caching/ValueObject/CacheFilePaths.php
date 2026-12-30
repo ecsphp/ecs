@@ -5,23 +5,21 @@ namespace Symplify\EasyCodingStandard\Caching\ValueObject;
 
 final class CacheFilePaths
 {
-    /**
-     * @readonly
-     */
-    private string $firstDirectory;
-    /**
-     * @readonly
-     */
-    private string $secondDirectory;
-    /**
-     * @readonly
-     */
-    private string $filePath;
-    public function __construct(string $firstDirectory, string $secondDirectory, string $filePath)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $firstDirectory,
+        /**
+         * @readonly
+         */
+        private string $secondDirectory,
+        /**
+         * @readonly
+         */
+        private string $filePath
+    )
     {
-        $this->firstDirectory = $firstDirectory;
-        $this->secondDirectory = $secondDirectory;
-        $this->filePath = $filePath;
     }
     public function getFirstDirectory(): string
     {

@@ -23,10 +23,8 @@ class DateTimeImmutable extends \DateTimeImmutable implements \JsonSerializable
     /**
      * Creates a DateTimeImmutable object from a string, UNIX timestamp, or other DateTimeInterface object.
      * @throws \Exception if the date and time are not valid.
-     * @param \DateTimeInterface|int|string|null $time
-     * @return static
      */
-    public static function from($time)
+    public static function from(string|int|\DateTimeInterface|null $time): static
     {
         if ($time instanceof \DateTimeInterface) {
             return static::createFromInterface($time);
@@ -40,18 +38,16 @@ class DateTimeImmutable extends \DateTimeImmutable implements \JsonSerializable
     /**
      * Creates DateTimeImmutable object.
      * @throws \Exception if the date and time are not valid.
-     * @return static
      */
-    public static function fromParts(int $year, int $month, int $day, int $hour = 0, int $minute = 0, float $second = 0.0)
+    public static function fromParts(int $year, int $month, int $day, int $hour = 0, int $minute = 0, float $second = 0.0): static
     {
         $sec = (int) floor($second);
         return (new static())->setDate($year, $month, $day)->setTime($hour, $minute, $sec, (int) round(($second - $sec) * 1000000.0));
     }
     /**
      * Returns a new DateTimeImmutable object formatted according to the specified format.
-     * @param \DateTimeZone|string|null $timezone
      */
-    public static function createFromFormat(string $format, string $datetime, $timezone = null)
+    public static function createFromFormat(string $format, string $datetime, string|\DateTimeZone|null $timezone = null): static|bool
     {
         if (is_string($timezone)) {
             $timezone = new \DateTimeZone($timezone);
@@ -70,27 +66,18 @@ class DateTimeImmutable extends \DateTimeImmutable implements \JsonSerializable
             self::handleErrors($datetime);
         }
     }
-    /**
-     * @return static
-     */
-    public function modify(string $modifier)
+    public function modify(string $modifier): static
     {
         return static::createFromInterface(self::resolve($this, $modifier, null));
     }
-    /**
-     * @return static
-     */
-    public function setDate(int $year, int $month, int $day)
+    public function setDate(int $year, int $month, int $day): static
     {
         if (!checkdate($month, $day, $year)) {
             throw new \Exception(sprintf('The date %04d-%02d-%02d is not valid.', $year, $month, $day));
         }
         return parent::setDate($year, $month, $day);
     }
-    /**
-     * @return static
-     */
-    public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0)
+    public function setTime(int $hour, int $minute, int $second = 0, int $microsecond = 0): static
     {
         if ($hour < 0 || $hour > 23 || $minute < 0 || $minute > 59 || $second < 0 || $second >= 60 || $microsecond < 0 || $microsecond >= 1000000) {
             throw new \Exception(sprintf('The time %02d:%02d:%08.5F is not valid.', $hour, $minute, $second + $microsecond / 1000000));

@@ -147,7 +147,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
             if ($tokens[$index]->isComment()) {
                 continue;
             }
-            if (!$tokens[$index]->isWhitespace() || strpos($tokens[$index]->getContent(), "\n") === \false) {
+            if (!$tokens[$index]->isWhitespace() || !str_contains($tokens[$index]->getContent(), "\n")) {
                 $tokens->clearAt($index);
                 continue;
             }
@@ -155,7 +155,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
             $prevIndex = $tokens->getPrevNonWhitespace($index);
             if ($tokens[$prevIndex]->isComment()) {
                 $content = $tokens[$index]->getContent();
-                $tokens[$index] = new Token([\T_WHITESPACE, (string) substr($content, strrpos($content, "\n"))]);
+                $tokens[$index] = new Token([\T_WHITESPACE, substr($content, strrpos($content, "\n"))]);
                 // preserve indent only
             } else {
                 $tokens->clearTokenAndMergeSurroundingWhitespace($index);
@@ -185,11 +185,11 @@ final class NoUnusedImportsFixer extends AbstractFixer
                 continue;
             }
             $useDeclarationFullName = ltrim($useDeclaration->getFullName(), '\\');
-            if (strncmp($useDeclarationFullName, $namespace . '\\', strlen($namespace . '\\')) !== 0) {
+            if (!str_starts_with($useDeclarationFullName, $namespace . '\\')) {
                 continue;
             }
-            $partName = (string) substr($useDeclarationFullName, $nsLength);
-            if (strpos($partName, '\\') === \false) {
+            $partName = substr($useDeclarationFullName, $nsLength);
+            if (!str_contains($partName, '\\')) {
                 $this->removeUseDeclaration($tokens, $useDeclaration);
             }
         }
@@ -310,7 +310,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
             }
             if (!$tokens[$index]->isWhitespace()) {
                 $hasNonEmptyToken = \true;
-            } elseif (strncmp($tokens[$index]->getContent(), "\n", strlen("\n")) === 0) {
+            } elseif (str_starts_with($tokens[$index]->getContent(), "\n")) {
                 $newLineTokenIndex = $index;
                 break;
             }

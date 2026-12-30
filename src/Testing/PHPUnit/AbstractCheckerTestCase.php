@@ -53,7 +53,7 @@ abstract class AbstractCheckerTestCase extends \Symplify\EasyCodingStandard\Test
         $this->ensureSomeCheckersAreRegistered();
         $fileContents = FileSystem::read($filePath);
         // before and after case - we want to see a change
-        if (strpos($fileContents, '-----') !== \false) {
+        if (\str_contains($fileContents, '-----')) {
             [$inputContents, $expectedContents] = Strings::split($fileContents, self::SPLIT_LINE_REGEX);
         } else {
             // no change, part before and after are the same
@@ -62,7 +62,7 @@ abstract class AbstractCheckerTestCase extends \Symplify\EasyCodingStandard\Test
         }
         $inputFilePath = sys_get_temp_dir() . '/ecs_tests/' . md5($inputContents) . '.php';
         FileSystem::write($inputFilePath, $inputContents, null);
-        $configuration = new Configuration(\true);
+        $configuration = new Configuration(isFixer: \true);
         // 1. process php-cs-fixer
         if ($this->fixerFileProcessor->getCheckers() !== []) {
             $this->fixerFileProcessor->processFile($inputFilePath, $configuration);

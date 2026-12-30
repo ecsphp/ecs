@@ -21,18 +21,6 @@ use Throwable;
  */
 final class ParallelProcess
 {
-    /**
-     * @readonly
-     */
-    private string $command;
-    /**
-     * @readonly
-     */
-    private LoopInterface $loop;
-    /**
-     * @readonly
-     */
-    private int $timetoutInSeconds;
     private Process $process;
     private Encoder $encoder;
     /**
@@ -48,11 +36,21 @@ final class ParallelProcess
      */
     private $onError;
     private ?TimerInterface $timer = null;
-    public function __construct(string $command, LoopInterface $loop, int $timetoutInSeconds)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $command,
+        /**
+         * @readonly
+         */
+        private LoopInterface $loop,
+        /**
+         * @readonly
+         */
+        private int $timetoutInSeconds
+    )
     {
-        $this->command = $command;
-        $this->loop = $loop;
-        $this->timetoutInSeconds = $timetoutInSeconds;
     }
     /**
      * @param callable(mixed[] $onData) : void $onData

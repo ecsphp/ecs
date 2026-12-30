@@ -188,7 +188,7 @@ final class ConfigurationResolver
                 if (isset($deprecatedConfigs[$configFileBasename])) {
                     throw new InvalidConfigurationException("Configuration file `{$configFileBasename}` is outdated, rename to `{$deprecatedConfigs[$configFileBasename]}`.");
                 }
-                if (null !== $this->deprecatedNestedConfigDir && strncmp($configFile, $this->deprecatedNestedConfigDir, strlen($this->deprecatedNestedConfigDir)) === 0) {
+                if (null !== $this->deprecatedNestedConfigDir && str_starts_with($configFile, $this->deprecatedNestedConfigDir)) {
                     // @TODO v4: when removing, remove also TODO with `MARKER-multi-paths-vs-only-cwd-config`
                     Future::triggerDeprecation(new InvalidConfigurationException("Configuration file `{$configFile}` is picked as file inside passed `path` CLI argument. This will be ignored in the future and only config file in `cwd` will be picked. Please use `config` CLI option instead if you want to keep current behaviour."));
                 }
@@ -541,7 +541,7 @@ final class ConfigurationResolver
         if ('' === $rules) {
             throw new InvalidConfigurationException('Empty rules value is not allowed.');
         }
-        if (strncmp($rules, '{', strlen('{')) === 0) {
+        if (str_starts_with($rules, '{')) {
             try {
                 return json_decode($rules, \true, 512, \JSON_THROW_ON_ERROR);
             } catch (\JsonException $e) {
@@ -554,7 +554,7 @@ final class ConfigurationResolver
             if ('' === $rule) {
                 throw new InvalidConfigurationException('Empty rule name is not allowed.');
             }
-            if (strncmp($rule, '-', strlen('-')) === 0) {
+            if (str_starts_with($rule, '-')) {
                 $rules[substr($rule, 1)] = \false;
             } else {
                 $rules[$rule] = \true;
@@ -672,7 +672,7 @@ final class ConfigurationResolver
                     return \true;
                 }
                 foreach ($pathsByType['dir'] as $path) {
-                    if (strncmp($currentRealPath, $path, strlen($path)) === 0) {
+                    if (str_starts_with($currentRealPath, $path)) {
                         return \true;
                     }
                 }

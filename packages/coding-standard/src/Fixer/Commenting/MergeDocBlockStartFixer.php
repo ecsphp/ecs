@@ -53,10 +53,10 @@ final class MergeDocBlockStartFixer extends AbstractSymplifyFixer
             }
             $content = $token->getContent();
             // only block comments that open with a single asterisk "/*"
-            if (strncmp($content, '/*', strlen('/*')) !== 0) {
+            if (!str_starts_with($content, '/*')) {
                 continue;
             }
-            if (strncmp($content, '/**', strlen('/**')) === 0) {
+            if (str_starts_with($content, '/**')) {
                 continue;
             }
             // must be a real doc block, i.e. carry a phpdoc tag ("@param", "@return", ...)

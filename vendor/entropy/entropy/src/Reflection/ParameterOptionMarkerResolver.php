@@ -6,6 +6,7 @@ namespace ECSPrefix202612\Entropy\Reflection;
 use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Tests\Reflection\ParameterOptionMarkerResolver\ParameterOptionMarkerResolverTest;
 use ReflectionMethod;
+#[RelatedTest(ParameterOptionMarkerResolverTest::class)]
 final class ParameterOptionMarkerResolver
 {
     /**

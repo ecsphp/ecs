@@ -25,7 +25,7 @@ final class Random
     public static function generate(int $length = 10, string $charlist = '0-9a-z'): string
     {
         $charlist = preg_replace_callback('#.-.#', fn(array $m): string => implode('', range($m[0][0], $m[0][2])), $charlist);
-        $charlist = count_chars($charlist, 3);
+        $charlist = count_chars($charlist, mode: 3);
         $chLen = strlen($charlist);
         if ($length < 1) {
             throw new Nette\InvalidArgumentException('Length must be greater than zero.');

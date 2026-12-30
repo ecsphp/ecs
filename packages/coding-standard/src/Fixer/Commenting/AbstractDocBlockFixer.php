@@ -17,17 +17,17 @@ use Symplify\CodingStandard\Utils\Regex;
 abstract class AbstractDocBlockFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    protected TokenReverser $tokenReverser;
-    /**
      * @see https://regex101.com/r/Nlxkd9/1
      * @var string
      */
     private const TYPE_ANNOTATION_REGEX = '#@(psalm-|phpstan-)?(param|return|var)#';
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        protected TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
     }
     /**
      * @param Tokens<Token> $tokens

@@ -31,7 +31,7 @@ final class Regex
     /**
      * @param string|callable(array<int|string, mixed>): string $replacement
      */
-    public static function replace(string $subject, string $pattern, $replacement = ''): string
+    public static function replace(string $subject, string $pattern, string|callable $replacement = ''): string
     {
         if (is_callable($replacement)) {
             return (string) preg_replace_callback($pattern, $replacement, $subject);

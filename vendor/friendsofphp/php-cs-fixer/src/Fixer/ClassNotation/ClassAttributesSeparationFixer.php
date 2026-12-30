@@ -437,7 +437,7 @@ PHP
         }
         $singleLineElement = \true;
         for ($i = $elementIndex + 1; $i < $elementEndIndex; ++$i) {
-            if (strpos($tokens[$i]->getContent(), "\n") !== \false) {
+            if (str_contains($tokens[$i]->getContent(), "\n")) {
                 $singleLineElement = \false;
                 break;
             }
@@ -445,7 +445,7 @@ PHP
         if ($singleLineElement) {
             while (\true) {
                 $nextToken = $tokens[$elementEndIndex + 1];
-                if (($nextToken->isComment() || $nextToken->isWhitespace()) && strpos($nextToken->getContent(), "\n") === \false) {
+                if (($nextToken->isComment() || $nextToken->isWhitespace()) && !str_contains($nextToken->getContent(), "\n")) {
                     ++$elementEndIndex;
                 } else {
                     break;

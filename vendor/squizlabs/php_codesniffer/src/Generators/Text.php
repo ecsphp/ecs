@@ -28,7 +28,7 @@ class Text extends \PHP_CodeSniffer\Generators\Generator
     public function processSniff(DOMElement $doc)
     {
         $content = '';
-        foreach ($doc->childNodes ?? [] as $node) {
+        foreach ($doc->childNodes as $node) {
             if ($node->nodeName === 'standard') {
                 $content .= $this->getFormattedTextBlock($node);
             } elseif ($node->nodeName === 'code_comparison') {

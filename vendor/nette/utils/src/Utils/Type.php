@@ -31,24 +31,20 @@ final class Type
     /**
      * Creates a Type object based on reflection. Resolves self, static and parent to the actual class name.
      * If the subject has no type, it returns null.
-     * @param \ReflectionFunctionAbstract|\ReflectionParameter|\ReflectionProperty $reflection
      */
-    public static function fromReflection($reflection): ?self
+    public static function fromReflection(\ReflectionFunctionAbstract|\ReflectionParameter|\ReflectionProperty $reflection): ?self
     {
         $type = $reflection instanceof \ReflectionFunctionAbstract ? $reflection->getReturnType() ?? ($reflection instanceof \ReflectionMethod ? $reflection->getTentativeReturnType() : null) : $reflection->getType();
-        return $type ? self::fromReflectionType($type, $reflection, \true) : null;
+        return $type ? self::fromReflectionType($type, $reflection, asObject: \true) : null;
     }
-    /**
-     * @return ($asObject is true ? self : self|string)
-     * @param \ReflectionFunctionAbstract|\ReflectionParameter|\ReflectionProperty $of
-     */
-    private static function fromReflectionType(\ReflectionType $type, $of, bool $asObject)
+    /** @return ($asObject is true ? self : self|string) */
+    private static function fromReflectionType(\ReflectionType $type, \ReflectionFunctionAbstract|\ReflectionParameter|\ReflectionProperty $of, bool $asObject): self|string
     {
         if ($type instanceof \ReflectionNamedType) {
             $name = self::resolve($type->getName(), $of);
             return $asObject ? new self($type->allowsNull() && strcasecmp($name, 'mixed') !== 0 ? [$name, 'null'] : [$name]) : $name;
         } elseif ($type instanceof \ReflectionUnionType || $type instanceof \ReflectionIntersectionType) {
-            return new self(array_map(fn($t) => self::fromReflectionType($t, $of, \false), $type->getTypes()), $type instanceof \ReflectionUnionType ? '|' : '&');
+            return new self(array_map(fn($t) => self::fromReflectionType($t, $of, asObject: \false), $type->getTypes()), $type instanceof \ReflectionUnionType ? '|' : '&');
         } else {
             throw new Nette\InvalidStateException('Unexpected type of ' . Reflection::toString($of));
         }
@@ -62,7 +58,7 @@ final class Type
             throw new Nette\InvalidArgumentException("Invalid type '{$type}'.");
         }
         if ($type[0] === '?') {
-            $name = (string) substr($type, 1);
+            $name = substr($type, 1);
             return new self(strcasecmp($name, 'mixed') === 0 ? [$name] : [$name, 'null']);
         }
         $unions = [];
@@ -74,24 +70,22 @@ final class Type
     }
     /**
      * Creates a Type object based on the actual type of value.
-     * @param mixed $value
      */
-    public static function fromValue($value): self
+    public static function fromValue(mixed $value): self
     {
         $type = get_debug_type($value);
         if (is_resource($value)) {
             $type = 'mixed';
-        } elseif (substr_compare($type, '@anonymous', -strlen('@anonymous')) === 0) {
-            $parent = (string) substr($type, 0, -10);
+        } elseif (str_ends_with($type, '@anonymous')) {
+            $parent = substr($type, 0, -10);
             $type = $parent === 'class' ? 'object' : $parent;
         }
         return new self([$type]);
     }
     /**
      * Resolves 'self', 'static' and 'parent' to the actual class name.
-     * @param \ReflectionFunction|\ReflectionMethod|\ReflectionParameter|\ReflectionProperty $of
      */
-    public static function resolve(string $type, $of): string
+    public static function resolve(string $type, \ReflectionFunction|\ReflectionMethod|\ReflectionParameter|\ReflectionProperty $of): string
     {
         $lower = strtolower($type);
         if ($of instanceof \ReflectionFunction) {
@@ -134,19 +128,15 @@ final class Type
     }
     /**
      * Returns a union type that accepts both the current type and the given type.
-     * @param mixed $type
      */
-    public function with($type): self
+    public function with(string|self $type): self
     {
         $type = is_string($type) ? self::fromString($type) : $type;
-        switch (\true) {
-            case $this->allows($type):
-                return $this;
-            case $type->allows($this):
-                return $type;
-            default:
-                return new self(array_unique(array_merge($this->isIntersection() ? [$this] : $this->types, is_array($type->isIntersection() ? [$type] : $type->types) ? $type->isIntersection() ? [$type] : $type->types : iterator_to_array($type->isIntersection() ? [$type] : $type->types)), \SORT_REGULAR));
-        }
+        return match (\true) {
+            $this->allows($type) => $this,
+            $type->allows($this) => $type,
+            default => new self(array_unique(array_merge($this->isIntersection() ? [$this] : $this->types, $type->isIntersection() ? [$type] : $type->types), \SORT_REGULAR)),
+        };
     }
     /**
      * Returns the array of subtypes that make up the compound type as strings.
@@ -222,9 +212,8 @@ final class Type
     }
     /**
      * Checks whether a value of the given type could be assigned to this type.
-     * @param mixed $type
      */
-    public function allows($type): bool
+    public function allows(string|self $type): bool
     {
         if ($this->singleName !== null && strcasecmp($this->singleName, 'mixed') === 0) {
             return \true;
@@ -243,6 +232,6 @@ final class Type
      */
     private function allowsAll(array $ourTypes, array $givenTypes): bool
     {
-        return Arrays::every($ourTypes, fn(string $ourType) => Arrays::some($givenTypes, fn(string $givenType) => Validators::isBuiltinType($ourType) ? strcasecmp($ourType, $givenType) === 0 : is_a($givenType, $ourType, \true)));
+        return Arrays::every($ourTypes, fn(string $ourType) => Arrays::some($givenTypes, fn(string $givenType) => Validators::isBuiltinType($ourType) ? strcasecmp($ourType, $givenType) === 0 : is_a($givenType, $ourType, allow_string: \true)));
     }
 }

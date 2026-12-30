@@ -228,7 +228,7 @@ PHP
     private function sortTypes(TypeAnalysis $typeAnalysis, Tokens $tokens): void
     {
         $type = $typeAnalysis->getName();
-        if (strpos($type, '|') !== \false && strpos($type, '&') !== \false) {
+        if (str_contains($type, '|') && str_contains($type, '&')) {
             // a DNF type of the form (A&B)|C, available as of PHP 8.2
             [$originalTypes, $glue] = $this->collectDisjunctiveNormalFormTypes($type);
         } else {
@@ -251,7 +251,7 @@ PHP
     }
     private function isTypeSortable(TypeAnalysis $type): bool
     {
-        return strpos($type->getName(), '|') !== \false || strpos($type->getName(), '&') !== \false;
+        return str_contains($type->getName(), '|') || str_contains($type->getName(), '&');
     }
     /**
      * @return array{0: non-empty-list<non-empty-list<string>|string>, 1: string}
@@ -259,7 +259,7 @@ PHP
     private function collectDisjunctiveNormalFormTypes(string $type): array
     {
         $types = \array_map(static function (string $subType) {
-            if (strncmp($subType, '(', strlen('(')) === 0) {
+            if (str_starts_with($subType, '(')) {
                 return explode('&', trim($subType, '()'));
             }
             return $subType;

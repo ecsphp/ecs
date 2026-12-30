@@ -14,6 +14,7 @@ use ECSPrefix202612\Entropy\Console\Output\HelpPrinter;
 use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
 use ECSPrefix202612\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationTest;
 use Throwable;
+#[RelatedTest(ConsoleApplicationTest::class)]
 final class ConsoleApplication
 {
     private HelpPrinter $helpPrinter;

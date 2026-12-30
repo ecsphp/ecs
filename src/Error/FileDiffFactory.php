@@ -10,13 +10,13 @@ use Symplify\EasyCodingStandard\FileSystem\StaticRelativeFilePathHelper;
 use Symplify\EasyCodingStandard\ValueObject\Error\FileDiff;
 final class FileDiffFactory
 {
-    /**
-     * @readonly
-     */
-    private ColorConsoleDiffFormatter $colorConsoleDiffFormatter;
-    public function __construct(ColorConsoleDiffFormatter $colorConsoleDiffFormatter)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ColorConsoleDiffFormatter $colorConsoleDiffFormatter
+    )
     {
-        $this->colorConsoleDiffFormatter = $colorConsoleDiffFormatter;
     }
     /**
      * @param array<class-string<FixerInterface|Sniff>|string> $appliedCheckers

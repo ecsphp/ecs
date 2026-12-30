@@ -250,7 +250,7 @@ PHP;
         \assert(isset($splitByDoubleColon[0]));
         if (1 === $splitByDoubleColonCount) {
             // naive guessing if it's a Trait or Class, as we do not have access to codebase to make sure, but it's better than nothing
-            $isTrait = substr_compare($splitByDoubleColon[0], 'Trait', -strlen('Trait')) === 0;
+            $isTrait = str_ends_with($splitByDoubleColon[0], 'Trait');
             return self::createAttributeTokens($tokens, $index, $isTrait ? 'CoversTrait' : 'CoversClass', ...self::toClassConstant($splitByDoubleColon[0]));
         }
         if (2 === $splitByDoubleColonCount) {
@@ -274,7 +274,7 @@ PHP;
         if (!isset($matches[1])) {
             return [];
         }
-        if (strpos($matches[1], '::') !== \false) {
+        if (str_contains($matches[1], '::')) {
             // @phpstan-ignore offsetAccess.notFound
             [$class, $method] = explode('::', $matches[1]);
             return self::createAttributeTokens($tokens, $index, 'DataProviderExternal', ...array_merge(self::toClassConstant($class), [new Token(','), new Token([\T_WHITESPACE, ' ']), self::fixNameAndCreateEscapedStringToken($method)]));
@@ -310,7 +310,7 @@ PHP;
         }
         $class = null;
         $method = $depended;
-        if (strpos($depended, '::') !== \false) {
+        if (str_contains($depended, '::')) {
             // @phpstan-ignore offsetAccess.notFound
             [$class, $method] = explode('::', $depended);
             if ('class' === $method) {
@@ -347,7 +347,7 @@ PHP;
             return [];
         }
         $attributeName = $map[$matches[1]];
-        if ('RequiresFunction' === $attributeName && strpos($matches[2], '::') !== \false) {
+        if ('RequiresFunction' === $attributeName && str_contains($matches[2], '::')) {
             // @phpstan-ignore offsetAccess.notFound
             [$class, $method] = explode('::', $matches[2]);
             $attributeName = 'RequiresMethod';
@@ -398,9 +398,9 @@ PHP;
         if (!isset($matches[1])) {
             return [];
         }
-        if (strncmp($matches[1], '::', strlen('::')) === 0) {
+        if (str_starts_with($matches[1], '::')) {
             $attributeName = 'UsesFunction';
-            $attributeTokens = [self::createEscapedStringToken((string) substr($matches[1], 2))];
+            $attributeTokens = [self::createEscapedStringToken(substr($matches[1], 2))];
         } elseif (Preg::match('/^[a-zA-Z\d\\\\]+$/', $matches[1])) {
             $attributeName = 'UsesClass';
             $attributeTokens = self::toClassConstant($matches[1]);

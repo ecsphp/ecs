@@ -20,33 +20,29 @@ use Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor;
  */
 final class BlinkConfigDumper
 {
-    /**
-     * @readonly
-     */
-    private SniffFileProcessor $sniffFileProcessor;
-    /**
-     * @readonly
-     */
-    private FixerFileProcessor $fixerFileProcessor;
-    /**
-     * @readonly
-     */
-    private SkippedCriteriaResolver $skippedCriteriaResolver;
-    /**
-     * @readonly
-     */
-    private ECSConfig $ecsConfig;
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory;
-    public function __construct(SniffFileProcessor $sniffFileProcessor, FixerFileProcessor $fixerFileProcessor, SkippedCriteriaResolver $skippedCriteriaResolver, ECSConfig $ecsConfig, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private SniffFileProcessor $sniffFileProcessor,
+        /**
+         * @readonly
+         */
+        private FixerFileProcessor $fixerFileProcessor,
+        /**
+         * @readonly
+         */
+        private SkippedCriteriaResolver $skippedCriteriaResolver,
+        /**
+         * @readonly
+         */
+        private ECSConfig $ecsConfig,
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory
+    )
     {
-        $this->sniffFileProcessor = $sniffFileProcessor;
-        $this->fixerFileProcessor = $fixerFileProcessor;
-        $this->skippedCriteriaResolver = $skippedCriteriaResolver;
-        $this->ecsConfig = $ecsConfig;
-        $this->whitespacesFixerConfigFactory = $whitespacesFixerConfigFactory;
     }
     /**
      * @param string[] $paths
@@ -63,10 +59,10 @@ final class BlinkConfigDumper
     {
         $rules = [];
         foreach ($this->fixerFileProcessor->getCheckers() as $fixer) {
-            $rules[] = ['class' => get_class($fixer), 'config' => $this->extractFixerConfiguration($fixer)];
+            $rules[] = ['class' => $fixer::class, 'config' => $this->extractFixerConfiguration($fixer)];
         }
         foreach ($this->sniffFileProcessor->getCheckers() as $sniff) {
-            $rules[] = ['class' => get_class($sniff), 'config' => $this->extractSniffConfiguration($sniff)];
+            $rules[] = ['class' => $sniff::class, 'config' => $this->extractSniffConfiguration($sniff)];
         }
         return $rules;
     }
@@ -102,19 +98,19 @@ final class BlinkConfigDumper
     {
         $checkerClasses = [];
         foreach ($this->fixerFileProcessor->getCheckers() as $fixer) {
-            $checkerClasses[] = get_class($fixer);
+            $checkerClasses[] = $fixer::class;
         }
         foreach ($this->sniffFileProcessor->getCheckers() as $sniff) {
-            $checkerClasses[] = get_class($sniff);
+            $checkerClasses[] = $sniff::class;
         }
         return array_values(array_unique($checkerClasses));
     }
     /**
      * @return object|array<string, mixed>
      */
-    private function extractSniffConfiguration(Sniff $sniff)
+    private function extractSniffConfiguration(Sniff $sniff): object|array
     {
-        $configuration = $this->ecsConfig->getCheckerConfiguration()[get_class($sniff)] ?? [];
+        $configuration = $this->ecsConfig->getCheckerConfiguration()[$sniff::class] ?? [];
         return $configuration === [] ? new stdClass() : $configuration;
     }
     /**
@@ -127,13 +123,13 @@ final class BlinkConfigDumper
      *
      * @return object|array<string, mixed>
      */
-    private function extractFixerConfiguration(FixerInterface $fixer)
+    private function extractFixerConfiguration(FixerInterface $fixer): object|array
     {
         if (!$fixer instanceof ConfigurableFixerInterface) {
             return new stdClass();
         }
         if (!property_exists($fixer, 'configuration')) {
-            $configuration = $this->ecsConfig->getCheckerConfiguration()[get_class($fixer)] ?? [];
+            $configuration = $this->ecsConfig->getCheckerConfiguration()[$fixer::class] ?? [];
             return $configuration === [] ? new stdClass() : $configuration;
         }
         $reflectionProperty = new ReflectionProperty($fixer, 'configuration');
@@ -144,7 +140,7 @@ final class BlinkConfigDumper
         if (!is_array($configuration) || $configuration === []) {
             return new stdClass();
         }
-        $fixerClass = get_class($fixer);
+        $fixerClass = $fixer::class;
         $defaults = $reflectionProperty->getValue(new $fixerClass());
         $changed = [];
         foreach ($configuration as $option => $value) {

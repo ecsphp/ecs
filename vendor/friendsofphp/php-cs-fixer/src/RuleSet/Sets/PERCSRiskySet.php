@@ -40,7 +40,7 @@ final class PERCSRiskySet extends AbstractRuleSetDefinition
         static $set = null;
         if (null === $set) {
             $currentSet = $this;
-            $sets = array_filter(RuleSets::getSetDefinitions(), static fn(RuleSetDefinitionInterface $set): bool => !$set instanceof DeprecatedRuleSetDefinitionInterface && $set->isRisky() === $currentSet->isRisky() && $set->getName() !== $currentSet->getName() && strncmp($set->getName(), str_replace(':risky', '', $currentSet->getName()), strlen(str_replace(':risky', '', $currentSet->getName()))) === 0);
+            $sets = array_filter(RuleSets::getSetDefinitions(), static fn(RuleSetDefinitionInterface $set): bool => !$set instanceof DeprecatedRuleSetDefinitionInterface && $set->isRisky() === $currentSet->isRisky() && $set->getName() !== $currentSet->getName() && str_starts_with($set->getName(), str_replace(':risky', '', $currentSet->getName())));
             ksort($sets, \SORT_NATURAL);
             $set = array_pop($sets);
         }

@@ -17,10 +17,6 @@ use Symplify\CodingStandard\Utils\Regex;
 final class RemovePHPStormAnnotationFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
      * @see https://regex101.com/r/nGZBzj/2
      * @var string
      */
@@ -29,9 +25,13 @@ final class RemovePHPStormAnnotationFixer extends AbstractSymplifyFixer
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove "Created by PhpStorm" annotations';
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

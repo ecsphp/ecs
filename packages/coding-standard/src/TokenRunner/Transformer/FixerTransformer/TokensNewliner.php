@@ -12,33 +12,29 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 use Symplify\CodingStandard\TokenRunner\Whitespace\IndentResolver;
 final class TokensNewliner
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer $lineLengthCloserTransformer;
-    /**
-     * @readonly
-     */
-    private TokenSkipper $tokenSkipper;
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer $lineLengthOpenerTransformer;
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    /**
-     * @readonly
-     */
-    private IndentResolver $indentResolver;
-    public function __construct(\Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer $lineLengthCloserTransformer, TokenSkipper $tokenSkipper, \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer $lineLengthOpenerTransformer, WhitespacesFixerConfig $whitespacesFixerConfig, IndentResolver $indentResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthCloserTransformer $lineLengthCloserTransformer,
+        /**
+         * @readonly
+         */
+        private TokenSkipper $tokenSkipper,
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthOpenerTransformer $lineLengthOpenerTransformer,
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig,
+        /**
+         * @readonly
+         */
+        private IndentResolver $indentResolver
+    )
     {
-        $this->lineLengthCloserTransformer = $lineLengthCloserTransformer;
-        $this->tokenSkipper = $tokenSkipper;
-        $this->lineLengthOpenerTransformer = $lineLengthOpenerTransformer;
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
-        $this->indentResolver = $indentResolver;
     }
     /**
      * @param Tokens<Token> $tokens
@@ -85,7 +81,7 @@ final class TokensNewliner
             throw new TokenNotFoundException($nextPosition);
         }
         $tokenContent = $tokens[$nextPosition]->getContent();
-        return strpos($tokenContent, $this->whitespacesFixerConfig->getLineEnding()) !== \false;
+        return \str_contains($tokenContent, $this->whitespacesFixerConfig->getLineEnding());
     }
     /**
      * @param Tokens<Token> $tokens

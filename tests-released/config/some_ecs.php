@@ -6,6 +6,6 @@ use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return (ECSConfig::configure())
     ->withSets([
-        // PHP 7.4+ compatible config, to enable PHP 7.4 tests
+        // PHP 8.0+ compatible config, to enable PHP 8.0 tests
         \Symplify\EasyCodingStandard\ValueObject\Set\SetList::PSR_12
     ]);

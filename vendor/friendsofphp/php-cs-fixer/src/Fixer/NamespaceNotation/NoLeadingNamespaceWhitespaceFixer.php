@@ -68,7 +68,7 @@ PHP
                     $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, ' ']);
                 }
             } else {
-                $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, (string) substr($beforeNamespace->getContent(), 0, $lastNewline + 1)]);
+                $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, substr($beforeNamespace->getContent(), 0, $lastNewline + 1)]);
             }
         }
     }

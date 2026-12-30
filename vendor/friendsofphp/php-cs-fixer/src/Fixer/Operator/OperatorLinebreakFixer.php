@@ -229,7 +229,7 @@ PHP
     private function isMultiline(Tokens $tokens, int $indexStart, int $indexEnd): bool
     {
         for ($index = $indexStart; $index <= $indexEnd; ++$index) {
-            if (strpos($tokens[$index]->getContent(), "\n") !== \false) {
+            if (str_contains($tokens[$index]->getContent(), "\n")) {
                 return \true;
             }
         }

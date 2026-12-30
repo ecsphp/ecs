@@ -21,7 +21,7 @@ final class FileSystem
      */
     public static function createDir(string $dir, int $mode = 0777): void
     {
-        if (!is_dir($dir) && !@mkdir($dir, $mode, \true) && !is_dir($dir)) {
+        if (!is_dir($dir) && !@mkdir($dir, $mode, recursive: \true) && !is_dir($dir)) {
             // @ - dir may already exist
             throw new Nette\IOException(sprintf("Unable to create directory '%s' with mode %s. %s", self::normalizePath($dir), decoct($mode), Helpers::getLastError()));
         }
@@ -141,9 +141,7 @@ final class FileSystem
         return (function ($f) use ($file, $stripNewLines) {
             $counter = 0;
             do {
-                $line = Callback::invokeSafe('fgets', [$f], function ($error) use ($file) {
-                    throw new Nette\IOException(sprintf("Unable to read file '%s'. %s", self::normalizePath($file), $error));
-                });
+                $line = Callback::invokeSafe('fgets', [$f], fn($error) => throw new Nette\IOException(sprintf("Unable to read file '%s'. %s", self::normalizePath($file), $error)));
                 if ($line === \false) {
                     fclose($f);
                     break;
@@ -181,7 +179,7 @@ final class FileSystem
     {
         $file = realpath($file) ?: $file;
         // writes through a symlink to its target, as write() does
-        $tmp = $file . '.' . uniqid('', \true) . '.tmp';
+        $tmp = $file . '.' . uniqid(more_entropy: \true) . '.tmp';
         try {
             static::write($tmp, $content, $mode);
             // plain rename() is atomic; static::rename() must not be used here, it deletes the target first
@@ -237,7 +235,7 @@ final class FileSystem
     public static function isValidFilename(string $name): bool
     {
         [$stem] = explode('.', $name, 2);
-        return $name !== '' && $name !== '.' && $name !== '..' && !preg_match('#[\x00-\x1F<>:"|?*\\\\/]#', $name) && substr_compare($name, '.', -strlen('.')) !== 0 && substr_compare($name, ' ', -strlen(' ')) !== 0 && !preg_match('#^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$#i', $stem);
+        return $name !== '' && $name !== '.' && $name !== '..' && !preg_match('#[\x00-\x1F<>:"|?*\\\\/]#', $name) && !str_ends_with($name, '.') && !str_ends_with($name, ' ') && !preg_match('#^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$#i', $stem);
         // Windows reserved device names
     }
     /**
@@ -246,7 +244,7 @@ final class FileSystem
     public static function normalizePath(string $path): string
     {
         $scheme = preg_match('#^[a-z][a-z0-9+.-]*://#i', $path, $m) ? $m[0] : '';
-        $path = (string) substr($path, strlen($scheme));
+        $path = substr($path, strlen($scheme));
         $parts = $path === '' ? [] : preg_split('~[/\\\\]+~', $path);
         $res = [];
         foreach ($parts as $part) {
@@ -270,14 +268,11 @@ final class FileSystem
      */
     public static function resolvePath(string $basePath, string $path): string
     {
-        switch (\true) {
-            case self::isAbsolute($path):
-                return self::platformSlashes($path);
-            case $path === '':
-                return self::platformSlashes($basePath);
-            default:
-                return self::joinPaths($basePath, $path);
-        }
+        return match (\true) {
+            self::isAbsolute($path) => self::platformSlashes($path),
+            $path === '' => self::platformSlashes($basePath),
+            default => self::joinPaths($basePath, $path),
+        };
     }
     /**
      * Converts backslashes to slashes.

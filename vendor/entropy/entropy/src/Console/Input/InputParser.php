@@ -15,6 +15,7 @@ use ReflectionMethod;
 /**
  * @see \Entropy\Tests\Console\Input\InputParserTest
  */
+#[RelatedTest(InputParserTest::class)]
 final class InputParser
 {
     private CommandRegistry $commandRegistry;
@@ -35,7 +36,7 @@ final class InputParser
         }
         // the first non-option token is the command name
         $command = null;
-        if (strncmp((string) $argv[0], '-', strlen('-')) !== 0) {
+        if (!str_starts_with((string) $argv[0], '-')) {
             $command = array_shift($argv);
         }
         $runReflectionMethod = $this->resolveRunReflectionMethod($command);
@@ -57,11 +58,11 @@ final class InputParser
                 continue;
             }
             // --option or --option=value
-            if (!$optionsEnded && strncmp((string) $item, '--', strlen('--')) === 0) {
+            if (!$optionsEnded && str_starts_with((string) $item, '--')) {
                 $name = ltrim((string) $item, '-');
-                if (strpos($name, '=') !== \false) {
+                if (str_contains($name, '=')) {
                     [$name, $value] = explode('=', $name, 2);
-                } elseif (isset($valueOptionNames[$name]) && isset($argv[$i + 1]) && strncmp((string) $argv[$i + 1], '-', strlen('-')) !== 0) {
+                } elseif (isset($valueOptionNames[$name]) && isset($argv[$i + 1]) && !str_starts_with((string) $argv[$i + 1], '-')) {
                     // only value options consume the next token; a flag never does
                     $value = $argv[++$i];
                 } else {
@@ -85,7 +86,7 @@ final class InputParser
                 continue;
             }
             // -v
-            if (!$optionsEnded && strncmp((string) $item, '-', strlen('-')) === 0) {
+            if (!$optionsEnded && str_starts_with((string) $item, '-')) {
                 $name = ltrim((string) $item, '-');
                 // "-c value" or "-c=value" short alias: re-read as its "--config" long form
                 $shortName = explode('=', $name, 2)[0];

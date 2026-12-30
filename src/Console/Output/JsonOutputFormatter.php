@@ -15,21 +15,20 @@ use Symplify\EasyCodingStandard\ValueObject\Error\ErrorAndDiffResult;
 final class JsonOutputFormatter implements OutputFormatterInterface
 {
     /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver;
-    /**
      * @var string
      */
     private const FILES = 'files';
-    public function __construct(EasyCodingStandardStyle $easyCodingStandardStyle, \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver
+    )
     {
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
-        $this->exitCodeResolver = $exitCodeResolver;
     }
     /**
      * @return ExitCode::*

@@ -120,11 +120,11 @@ PHP
                 continue;
             }
             $tokenContent = $token->getContent();
-            if (strpos(strtolower($tokenContent), strtolower('inheritdoc')) !== \false) {
+            if (str_contains(strtolower($tokenContent), strtolower('inheritdoc'))) {
                 continue;
             }
             // ignore one-line phpdocs like `/** foo */`, as there is no place to put new annotations
-            if (strpos($tokenContent, "\n") === \false) {
+            if (!str_contains($tokenContent, "\n")) {
                 continue;
             }
             $mainIndex = $index;
@@ -171,7 +171,7 @@ PHP
             $newLines = [];
             foreach ($arguments as $argument) {
                 $type = '' !== $argument['type'] ? $argument['type'] : 'mixed';
-                if (strncmp($type, '?', strlen('?')) !== 0 && 'null' === strtolower($argument['default'])) {
+                if (!str_starts_with($type, '?') && 'null' === strtolower($argument['default'])) {
                     $type = 'null|' . $type;
                 }
                 $newLines[] = new Line(\sprintf('%s* @param %s %s%s', $indent, $type, $argument['name'], $this->whitespacesConfig->getLineEnding()));

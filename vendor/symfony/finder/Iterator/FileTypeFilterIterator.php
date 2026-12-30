@@ -19,19 +19,14 @@ namespace ECSPrefix202612\Symfony\Component\Finder\Iterator;
  */
 class FileTypeFilterIterator extends \FilterIterator
 {
-    /**
-     * @var int
-     */
-    private int $mode;
     public const ONLY_FILES = 1;
     public const ONLY_DIRECTORIES = 2;
     /**
      * @param \Iterator<string, \SplFileInfo> $iterator The Iterator to filter
      * @param int                             $mode     The mode (self::ONLY_FILES or self::ONLY_DIRECTORIES)
      */
-    public function __construct(\Iterator $iterator, int $mode)
+    public function __construct(\Iterator $iterator, private int $mode)
     {
-        $this->mode = $mode;
         parent::__construct($iterator);
     }
     /**

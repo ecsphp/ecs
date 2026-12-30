@@ -9,6 +9,7 @@ use ECSPrefix202612\Entropy\Tests\Utils\StringsTest;
  * @api to be used outside
  * @see \Entropy\Tests\Utils\StringsTest
  */
+#[RelatedTest(StringsTest::class)]
 final class Strings
 {
     public static function webalize(string $text): string
@@ -31,7 +32,7 @@ final class Strings
             return null;
         }
         if ($needle === '') {
-            return (string) substr($haystack, $nth > 0 ? 0 : strlen($haystack));
+            return substr($haystack, $nth > 0 ? 0 : strlen($haystack));
         }
         if ($nth > 0) {
             $offset = 0;
@@ -47,14 +48,14 @@ final class Strings
             $end = strlen($haystack);
             $position = \false;
             for ($i = 0; $i < -$nth; ++$i) {
-                $position = strrpos((string) substr($haystack, 0, $end), $needle);
+                $position = strrpos(substr($haystack, 0, $end), $needle);
                 if ($position === \false) {
                     return null;
                 }
                 $end = $position;
             }
         }
-        return (string) substr($haystack, $position + strlen($needle));
+        return substr($haystack, $position + strlen($needle));
     }
     /**
      * Returns the part of $haystack before the $nth occurrence of $needle,
@@ -66,7 +67,7 @@ final class Strings
             return null;
         }
         if ($needle === '') {
-            return (string) substr($haystack, 0, $nth > 0 ? 0 : strlen($haystack));
+            return substr($haystack, 0, $nth > 0 ? 0 : strlen($haystack));
         }
         if ($nth > 0) {
             $offset = 0;
@@ -82,13 +83,13 @@ final class Strings
             $end = strlen($haystack);
             $position = \false;
             for ($i = 0; $i < -$nth; ++$i) {
-                $position = strrpos((string) substr($haystack, 0, $end), $needle);
+                $position = strrpos(substr($haystack, 0, $end), $needle);
                 if ($position === \false) {
                     return null;
                 }
                 $end = $position;
             }
         }
-        return (string) substr($haystack, 0, $position);
+        return substr($haystack, 0, $position);
     }
 }

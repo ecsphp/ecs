@@ -185,7 +185,7 @@ final class Php84
             // Characters are at most 4 bytes long, and only continuation bytes don't start one
             for ($i = $end - 1; $i > $start && $i > $end - 4 && 0x80 === (\ord($string[$i]) & 0xc0); --$i) {
             }
-            preg_match_all($regex, (string) substr($string, $i, $end - $i), $m);
+            preg_match_all($regex, substr($string, $i, $end - $i), $m);
             if (!isset($trimmed[end($m[1])])) {
                 break;
             }
@@ -194,7 +194,7 @@ final class Php84
         if (0 === $start && \strlen($string) === $end) {
             return $string;
         }
-        $string = (string) substr($string, $start, $end - $start);
+        $string = substr($string, $start, $end - $start);
         return 'none' === mb_substitute_character() ? preg_replace($regex, '$1', $string) : mb_convert_encoding($string, 'UTF-8', 'UTF-8');
     }
     public static function grapheme_str_split(string $string, int $length)
@@ -258,7 +258,7 @@ final class Php84
             if ('-' === $num[0]) {
                 $sign = -1;
             }
-            $num = (string) substr($num, 1);
+            $num = substr($num, 1);
         }
         if (\false !== strpos($num, '.')) {
             [$intPart, $fracPart] = array_pad(explode('.', $num, 2), 2, '');
@@ -285,7 +285,7 @@ final class Php84
             $intLength = \strlen($intPart);
             if ($shift <= $intLength) {
                 $splitPos = $intLength - $shift;
-                $scaledInt = (string) substr($intPart, 0, $splitPos);
+                $scaledInt = substr($intPart, 0, $splitPos);
                 $scaledInt = '' === $scaledInt ? '0' : $scaledInt;
                 $scaledFrac = substr($intPart, $splitPos) . $fracPart;
             } else {
@@ -357,8 +357,8 @@ final class Php84
             if (\strlen($roundedInt) <= $precision) {
                 $roundedInt = str_pad($roundedInt, $precision + 1, '0', \STR_PAD_LEFT);
             }
-            $intDigits = (string) substr($roundedInt, 0, -$precision);
-            $fracDigits = (string) substr($roundedInt, -$precision);
+            $intDigits = substr($roundedInt, 0, -$precision);
+            $fracDigits = substr($roundedInt, -$precision);
             $intDigits = self::trimLeadingZeros('' === $intDigits ? '0' : $intDigits);
             $fracDigits = str_pad($fracDigits, $precision, '0', \STR_PAD_LEFT);
             return $intDigits . '.' . $fracDigits;

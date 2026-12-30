@@ -14,10 +14,6 @@ use function is_resource, is_string, strlen;
  */
 final class Process
 {
-    /**
-     * @readonly
-     */
-    private ?float $timeout;
     private const PollInterval = 10000;
     /** seconds in which a writing process refills the pipe, much sooner than a sleep ends */
     private const RefillTime = 0.0002;
@@ -30,11 +26,11 @@ final class Process
     private const StdOut = 1;
     private const StdErr = 2;
     /** @var resource */
-    private $process;
+    private mixed $process;
     /** @var array<string, mixed>  result of proc_get_status() */
     private array $status = ['running' => \true];
     /** @var ?resource  null when the process reads the resource of the caller itself */
-    private $inputPipe;
+    private mixed $inputPipe;
     /** @var array<int, resource|string[]>  pipe resources, or ['file', path, mode] descriptors for discarded output */
     private array $outputPipes = [];
     /** @var string[] */
@@ -60,7 +56,7 @@ final class Process
      * @param  string|null    $directory  Working directory.
      * @param  float|null     $timeout    Time limit in seconds, checked while waiting for or reading the process; null disables it.
      */
-    public static function runExecutable(string $executable, array $arguments = [], ?array $env = null, array $options = [], $stdin = '', $stdout = null, $stderr = null, ?string $directory = null, ?float $timeout = self::DefaultTimeout): self
+    public static function runExecutable(string $executable, array $arguments = [], ?array $env = null, array $options = [], mixed $stdin = '', mixed $stdout = null, mixed $stderr = null, ?string $directory = null, ?float $timeout = self::DefaultTimeout): self
     {
         return new self(array_merge([$executable], $arguments), $env, $options, $directory, $stdin, $stdout, $stderr, $timeout);
     }
@@ -78,7 +74,7 @@ final class Process
      * @param  string|null    $directory  Working directory.
      * @param  float|null     $timeout    Time limit in seconds, checked while waiting for or reading the process; null disables it.
      */
-    public static function runCommand(string $command, ?array $env = null, array $options = [], $stdin = '', $stdout = null, $stderr = null, ?string $directory = null, ?float $timeout = self::DefaultTimeout): self
+    public static function runCommand(string $command, ?array $env = null, array $options = [], mixed $stdin = '', mixed $stdout = null, mixed $stderr = null, ?string $directory = null, ?float $timeout = self::DefaultTimeout): self
     {
         return new self($command, $env, $options, $directory, $stdin, $stdout, $stderr, $timeout);
     }
@@ -86,24 +82,32 @@ final class Process
      * @param  list<string>|string  $command
      * @param  array<string, string>|null  $env
      * @param  array<string, mixed>  $options
-     * @param mixed $stdin
-     * @param mixed $stdout
-     * @param mixed $stderr
      */
-    private function __construct($command, ?array $env, array $options, ?string $directory, $stdin, $stdout, $stderr, ?float $timeout)
+    private function __construct(
+        string|array $command,
+        ?array $env,
+        array $options,
+        ?string $directory,
+        mixed $stdin,
+        mixed $stdout,
+        mixed $stderr,
+        /**
+         * @readonly
+         */
+        private ?float $timeout
+    )
     {
-        $this->timeout = $timeout;
         $input = $this->spoolInput($stdin);
         $descriptors = [self::StdIn => $this->createInputDescriptor($input), self::StdOut => $this->createOutputDescriptor(self::StdOut, $stdout), self::StdErr => $this->createOutputDescriptor(self::StdErr, $stderr)];
         $pipes = [];
         $error = '';
-        $start = function () use ($command, &$descriptors, &$pipes, $directory, $env, $options, &$error) {
+        $start = function () use ($command, &$descriptors, &$pipes, $directory, $env, $options, &$error): mixed {
             return Callback::invokeSafe('proc_open', [$command, $descriptors, &$pipes, $directory, $env, $options], function (string $message) use (&$error): void {
                 $error = $message;
             });
         };
         $process = $start();
-        if (!$process && is_resource($stdin) && $input === $stdin && strpos($error, 'filtered stream') !== \false) {
+        if (!$process && is_resource($stdin) && $input === $stdin && str_contains($error, 'filtered stream')) {
             // a stream with a filter cannot be handed over, which only this failure reveals; nothing has been started yet
             $descriptors[self::StdIn] = $input = $this->storeInput($stdin);
             $process = $start();
@@ -124,7 +128,7 @@ final class Process
             // belongs to the caller
         }
         $this->writeInitialInput($input);
-        $this->startTime = microtime(\true);
+        $this->startTime = microtime(as_float: \true);
     }
     public function __destruct()
     {
@@ -188,11 +192,11 @@ final class Process
      */
     private function drainPipes(): void
     {
-        $now = $until = microtime(\true);
+        $now = $until = microtime(as_float: \true);
         $end = $now + self::MaxDrainTime;
         do {
             $length = $this->readFromPipe(self::StdOut) + $this->readFromPipe(self::StdErr);
-            $now = microtime(\true);
+            $now = microtime(as_float: \true);
             if ($length) {
                 $until = min($now + self::RefillTime, $end);
             }
@@ -252,10 +256,7 @@ final class Process
     public function getStdOutput(): string
     {
         $this->wait();
-        if (!isset($this->outputBuffers[self::StdOut])) {
-            throw new Nette\InvalidStateException('Cannot read output: it is not captured (it was redirected, discarded or piped).');
-        }
-        return $this->outputBuffers[self::StdOut];
+        return $this->outputBuffers[self::StdOut] ?? throw new Nette\InvalidStateException('Cannot read output: it is not captured (it was redirected, discarded or piped).');
     }
     /**
      * Waits for the process to finish and returns everything it wrote to STDERR.
@@ -263,10 +264,7 @@ final class Process
     public function getStdError(): string
     {
         $this->wait();
-        if (!isset($this->outputBuffers[self::StdErr])) {
-            throw new Nette\InvalidStateException('Cannot read output: it is not captured (it was redirected, discarded or piped).');
-        }
-        return $this->outputBuffers[self::StdErr];
+        return $this->outputBuffers[self::StdErr] ?? throw new Nette\InvalidStateException('Cannot read output: it is not captured (it was redirected, discarded or piped).');
     }
     /**
      * Returns the STDOUT data produced since the previous consumeStdOutput() call.
@@ -304,7 +302,7 @@ final class Process
         if (!isset($this->outputBuffers[$id])) {
             return '';
         }
-        $res = (string) substr($this->outputBuffers[$id], $this->outputBufferOffsets[$id]);
+        $res = substr($this->outputBuffers[$id], $this->outputBufferOffsets[$id]);
         $this->outputBufferOffsets[$id] = strlen($this->outputBuffers[$id]);
         return $res;
     }
@@ -327,7 +325,7 @@ final class Process
         assert($this->inputPipe !== null);
         $length = strlen($string);
         for ($written = 0; $written < $length; $written += $bytes) {
-            $bytes = fwrite($this->inputPipe, (string) substr($string, $written));
+            $bytes = fwrite($this->inputPipe, substr($string, $written));
             if (!$bytes) {
                 break;
             }
@@ -362,7 +360,7 @@ final class Process
      */
     private function enforceTimeout(): void
     {
-        if ($this->timeout !== null && microtime(\true) - $this->startTime >= $this->timeout) {
+        if ($this->timeout !== null && microtime(as_float: \true) - $this->startTime >= $this->timeout) {
             $this->terminate();
             throw new ProcessTimeoutException('Process exceeded the time limit of ' . $this->timeout . ' seconds');
         }
@@ -378,7 +376,7 @@ final class Process
             return 0;
         }
         // a pipe on Windows always blocks, so only what is waiting in it is read
-        stream_set_blocking($pipe, \false);
+        stream_set_blocking($pipe, enable: \false);
         $data = stream_get_contents($pipe, Helpers::IsWindows ? self::getWaitingBytes($pipe) : null);
         $this->outputBuffers[$id] .= $data;
         return strlen($data);
@@ -396,10 +394,8 @@ final class Process
     /**
      * Moves a string that might not fit into the pipe, or a stream the process cannot read itself (memory, HTTP,
      * a partly read file), to a temporary file, which the process reads at its own pace. Any other input is returned as is.
-     * @param mixed $input
-     * @return mixed
      */
-    private function spoolInput($input)
+    private function spoolInput(mixed $input): mixed
     {
         if (is_string($input)) {
             $direct = strlen($input) <= self::MaxPipedInput;
@@ -416,9 +412,8 @@ final class Process
     /**
      * Copies a string or the rest of a stream to a temporary file.
      * @return resource
-     * @param mixed $input
      */
-    private function storeInput($input)
+    private function storeInput(mixed $input): mixed
     {
         $file = tmpfile();
         if (is_string($input)) {
@@ -443,9 +438,8 @@ final class Process
      * Sends the initial input to the process: writes a string and closes STDIN (a resource needs no writing),
      * or leaves STDIN open when input is null (until closeStdInput()) or another Process (fed by that process).
      * The input type was already validated by createInputDescriptor().
-     * @param mixed $input
      */
-    private function writeInitialInput($input): void
+    private function writeInitialInput(mixed $input): void
     {
         if ($input === null || $input instanceof self) {
             return;
@@ -457,10 +451,8 @@ final class Process
     }
     /**
      * Validates the input and determines the STDIN descriptor based on its type.
-     * @param mixed $input
-     * @return mixed
      */
-    private function createInputDescriptor($input)
+    private function createInputDescriptor(mixed $input): mixed
     {
         if ($input === null || is_string($input)) {
             return ['pipe', 'r'];
@@ -477,10 +469,8 @@ final class Process
     }
     /**
      * Determines the descriptor for STDOUT or STDERR based on the specified output target.
-     * @param mixed $output
-     * @return mixed
      */
-    private function createOutputDescriptor(int $id, $output)
+    private function createOutputDescriptor(int $id, mixed $output): mixed
     {
         if (is_resource($output)) {
             $this->callerOutputs[$id] = \true;

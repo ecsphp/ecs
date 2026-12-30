@@ -57,7 +57,7 @@ EOF
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
-            if (!$token->isGivenKind(\T_START_HEREDOC) || strpos($token->getContent(), "'") !== \false) {
+            if (!$token->isGivenKind(\T_START_HEREDOC) || str_contains($token->getContent(), "'")) {
                 continue;
             }
             if ($tokens[$index + 1]->isGivenKind(\T_END_HEREDOC)) {

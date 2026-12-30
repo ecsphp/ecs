@@ -13,10 +13,6 @@ use ECSPrefix202612\Webmozart\Assert\Assert;
 final class SkippedCriteriaResolver
 {
     /**
-     * @readonly
-     */
-    private PathNormalizer $pathNormalizer;
-    /**
      * @var string[]
      */
     private array $skippedPaths = [];
@@ -33,9 +29,13 @@ final class SkippedCriteriaResolver
      */
     private array $skippedMessages = [];
     private bool $isResolved = \false;
-    public function __construct(PathNormalizer $pathNormalizer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private PathNormalizer $pathNormalizer
+    )
     {
-        $this->pathNormalizer = $pathNormalizer;
     }
     /**
      * @return string[]
@@ -78,7 +78,7 @@ final class SkippedCriteriaResolver
         foreach ($skip as $key => $value) {
             // e.g. [SomeClass::class] → shift values to [SomeClass::class => null]
             if (is_int($key)) {
-                if (strpos((string) $value, '*') !== \false) {
+                if (\str_contains((string) $value, '*')) {
                     $this->skippedPaths[] = $this->pathNormalizer->normalizePath($value);
                 } elseif (file_exists($value)) {
                     $this->skippedPaths[] = $this->pathNormalizer->normalizePath($value);

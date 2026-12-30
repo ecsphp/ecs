@@ -380,7 +380,7 @@ Custom values:
         if ($nameToken->equalsAny([[\T_STRING, 'setUpBeforeClass'], [\T_STRING, 'doSetUpBeforeClass'], [\T_STRING, 'tearDownAfterClass'], [\T_STRING, 'doTearDownAfterClass'], [\T_STRING, 'setUp'], [\T_STRING, 'doSetUp'], [\T_STRING, 'assertPreConditions'], [\T_STRING, 'assertPostConditions'], [\T_STRING, 'tearDown'], [\T_STRING, 'doTearDown']], \false)) {
             return ['phpunit', strtolower($nameToken->getContent())];
         }
-        return strncmp($nameToken->getContent(), '__', strlen('__')) === 0 ? 'magic' : 'method';
+        return str_starts_with($nameToken->getContent(), '__') ? 'magic' : 'method';
     }
     private function findElementEnd(Tokens $tokens, int $index): int
     {

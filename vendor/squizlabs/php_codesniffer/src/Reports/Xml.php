@@ -70,9 +70,9 @@ class Xml implements \PHP_CodeSniffer\Reports\Report
         // properly set the encoding.
         $content = $out->flush();
         if (strpos($content, \PHP_EOL) !== \false) {
-            $content = (string) substr($content, strpos($content, \PHP_EOL) + strlen(\PHP_EOL));
+            $content = substr($content, strpos($content, \PHP_EOL) + strlen(\PHP_EOL));
         } elseif (strpos($content, "\n") !== \false) {
-            $content = (string) substr($content, strpos($content, "\n") + 1);
+            $content = substr($content, strpos($content, "\n") + 1);
         }
         echo $content;
         return \true;

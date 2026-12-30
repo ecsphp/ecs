@@ -196,9 +196,9 @@ PHP
         $params = [];
         \assert(isset($annotations['expectedException']));
         $exceptionClass = ltrim($annotations['expectedException'], '\\');
-        if (strpos($exceptionClass, '*') !== \false) {
+        if (str_contains($exceptionClass, '*')) {
             \assert(\is_int(strpos($exceptionClass, '*')));
-            $exceptionClass = (string) substr($exceptionClass, 0, strpos($exceptionClass, '*'));
+            $exceptionClass = substr($exceptionClass, 0, strpos($exceptionClass, '*'));
         }
         $exceptionClass = trim($exceptionClass);
         if (\true === $this->configuration['use_class_const']) {

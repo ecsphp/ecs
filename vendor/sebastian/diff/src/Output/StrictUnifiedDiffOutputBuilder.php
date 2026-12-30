@@ -139,7 +139,7 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
         assert(is_resource($buffer));
         if ('' !== $this->header) {
             fwrite($buffer, $this->header);
-            if (substr_compare($this->header, "\n", -strlen("\n")) !== 0) {
+            if (!str_ends_with($this->header, "\n")) {
                 fwrite($buffer, "\n");
             }
         }
@@ -157,9 +157,8 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
     }
     /**
      * @param non-empty-list<array{0: mixed, 1: int}> $diff
-     * @param mixed $output
      */
-    private function writeDiffHunks($output, array $diff): void
+    private function writeDiffHunks(mixed $output, array $diff): void
     {
         assert(is_resource($output));
         // detect "No newline at end of file" and insert into `$diff` if needed
@@ -259,9 +258,8 @@ final class StrictUnifiedDiffOutputBuilder implements DiffOutputBuilderInterface
     }
     /**
      * @param list<array{0: mixed, 1: int}> $diff
-     * @param mixed $output
      */
-    private function writeHunk(array $diff, int $diffStartIndex, int $diffEndIndex, int $fromStart, int $fromRange, int $toStart, int $toRange, $output): void
+    private function writeHunk(array $diff, int $diffStartIndex, int $diffEndIndex, int $fromStart, int $fromRange, int $toStart, int $toRange, mixed $output): void
     {
         assert(is_resource($output));
         if ($this->addLineNumbers) {

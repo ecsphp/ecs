@@ -18,10 +18,8 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class ProcessFailedException extends RuntimeException
 {
-    private Process $process;
-    public function __construct(Process $process)
+    public function __construct(private Process $process)
     {
-        $this->process = $process;
         if ($process->isSuccessful()) {
             throw new InvalidArgumentException('Expected a failed process, but the given process was successful.');
         }

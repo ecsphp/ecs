@@ -6,6 +6,7 @@ namespace ECSPrefix202612\Entropy\Reflection;
 use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Tests\Reflection\ParameterDescriptionResolver\ParameterDescriptionResolverTest;
 use ReflectionMethod;
+#[RelatedTest(ParameterDescriptionResolverTest::class)]
 final class ParameterDescriptionResolver
 {
     /**

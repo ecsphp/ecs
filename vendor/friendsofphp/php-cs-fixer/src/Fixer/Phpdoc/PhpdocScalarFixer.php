@@ -111,8 +111,8 @@ PHP
     protected function normalize(string $type): string
     {
         $suffix = '';
-        while (substr_compare($type, '[]', -strlen('[]')) === 0) {
-            $type = (string) substr($type, 0, -2);
+        while (str_ends_with($type, '[]')) {
+            $type = substr($type, 0, -2);
             $suffix .= '[]';
         }
         if (\in_array($type, $this->configuration['types'], \true)) {

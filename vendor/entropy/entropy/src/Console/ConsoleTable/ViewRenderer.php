@@ -11,6 +11,7 @@ use ECSPrefix202612\Entropy\Tests\Console\ConsoleTable\ViewRendererTest;
 /**
  * @see \Entropy\Tests\Console\ConsoleTable\ViewRendererTest
  */
+#[RelatedTest(ViewRendererTest::class)]
 final class ViewRenderer
 {
     /**

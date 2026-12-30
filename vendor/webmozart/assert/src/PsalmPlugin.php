@@ -51,24 +51,18 @@ final class PsalmPlugin implements PluginEntryPointInterface, AfterMethodCallAna
             if ($valuesType === null || !$valuesType->hasArray()) {
                 return;
             }
-            switch (\true) {
-                case $valuesType->getArray() instanceof TKeyedArray:
-                    $allowedType = $valuesType->getArray()->getGenericValueType();
-                    break;
-                case $valuesType->getArray() instanceof TArray:
-                    $allowedType = $valuesType->getArray()->type_params[1];
-                    break;
-                default:
-                    $allowedType = null;
-                    break;
-            }
+            $allowedType = match (\true) {
+                $valuesType->getArray() instanceof TKeyedArray => $valuesType->getArray()->getGenericValueType(),
+                $valuesType->getArray() instanceof TArray => $valuesType->getArray()->type_params[1],
+                default => null,
+            };
             if ($allowedType === null) {
                 return;
             }
-            if (strncmp(\strtolower($method), 'nullor', strlen('nullor')) === 0 || strncmp(\strtolower($method), 'allnullor', strlen('allnullor')) === 0) {
+            if (\str_starts_with(\strtolower($method), 'nullor') || \str_starts_with(\strtolower($method), 'allnullor')) {
                 $allowedType = Type::combineUnionTypes($allowedType, Type::getNull(), $event->getCodebase());
             }
-            $isAll = strncmp(\strtolower($method), 'all', strlen('all')) === 0;
+            $isAll = \str_starts_with(\strtolower($method), 'all');
             $candidateType = $isAll ? self::narrowIterable($candidateType, $allowedType, $event) : self::intersect($candidateType, $allowedType, $event);
             $event->getContext()->vars_in_scope[$varId] = $candidateType;
             $event->setReturnTypeCandidate($candidateType);
@@ -82,7 +76,7 @@ final class PsalmPlugin implements PluginEntryPointInterface, AfterMethodCallAna
     private static function getArgument(array $args, string $name, int $position): ?\ECSPrefix202612\PhpParser\Node\Arg
     {
         foreach ($args as $arg) {
-            if (!$arg->unpack && (($nullsafeVariable1 = $arg->name) ? $nullsafeVariable1->name : null) === $name) {
+            if (!$arg->unpack && $arg->name?->name === $name) {
                 return $arg;
             }
         }

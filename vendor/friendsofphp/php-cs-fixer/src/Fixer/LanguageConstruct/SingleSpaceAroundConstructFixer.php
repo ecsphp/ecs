@@ -197,7 +197,7 @@ PHP
                 continue;
             }
             if ($token->isGivenKind(\T_OPEN_TAG)) {
-                if ($tokens[$whitespaceTokenIndex]->isGivenKind(\T_WHITESPACE) && strpos($tokens[$whitespaceTokenIndex]->getContent(), "\n") === \false && strpos($token->getContent(), "\n") === \false) {
+                if ($tokens[$whitespaceTokenIndex]->isGivenKind(\T_WHITESPACE) && !str_contains($tokens[$whitespaceTokenIndex]->getContent(), "\n") && !str_contains($token->getContent(), "\n")) {
                     $tokens->clearAt($whitespaceTokenIndex);
                 }
                 continue;
@@ -218,13 +218,13 @@ PHP
                 continue;
             }
             if ($token->isComment() || $token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
-                if ($tokens[$whitespaceTokenIndex]->isGivenKind(\T_WHITESPACE) && strpos($tokens[$whitespaceTokenIndex]->getContent(), "\n") !== \false) {
+                if ($tokens[$whitespaceTokenIndex]->isGivenKind(\T_WHITESPACE) && str_contains($tokens[$whitespaceTokenIndex]->getContent(), "\n")) {
                     continue;
                 }
             }
-            if ($tokens[$whitespaceTokenIndex]->isWhitespace() && strpos($tokens[$whitespaceTokenIndex]->getContent(), "\n") !== \false) {
+            if ($tokens[$whitespaceTokenIndex]->isWhitespace() && str_contains($tokens[$whitespaceTokenIndex]->getContent(), "\n")) {
                 $nextNextToken = $tokens[$whitespaceTokenIndex + 1];
-                if ($nextNextToken->isGivenKind(FCT::T_ATTRIBUTE) || $nextNextToken->isComment() && strncmp($nextNextToken->getContent(), '#[', strlen('#[')) === 0) {
+                if ($nextNextToken->isGivenKind(FCT::T_ATTRIBUTE) || $nextNextToken->isComment() && str_starts_with($nextNextToken->getContent(), '#[')) {
                     continue;
                 }
                 if ($nextNextToken->isGivenKind(\T_DOC_COMMENT)) {
@@ -245,12 +245,12 @@ PHP
     {
         ++$index;
         $tokenFollowingReturn = $tokens[$index];
-        if (!$tokenFollowingReturn->isGivenKind(\T_WHITESPACE) || strpos($tokenFollowingReturn->getContent(), "\n") === \false) {
+        if (!$tokenFollowingReturn->isGivenKind(\T_WHITESPACE) || !str_contains($tokenFollowingReturn->getContent(), "\n")) {
             return \false;
         }
         $nestedCount = 0;
         for ($indexEnd = \count($tokens) - 1, ++$index; $index < $indexEnd; ++$index) {
-            if (strpos($tokens[$index]->getContent(), "\n") !== \false) {
+            if (str_contains($tokens[$index]->getContent(), "\n")) {
                 return \true;
             }
             if ($tokens[$index]->equals('{')) {
@@ -276,7 +276,7 @@ PHP
             if ($token->equals('{')) {
                 return \false;
             }
-            if ($hasMoreThanOneAncestor && strpos($token->getContent(), "\n") !== \false) {
+            if ($hasMoreThanOneAncestor && str_contains($token->getContent(), "\n")) {
                 return \true;
             }
         }
@@ -290,7 +290,7 @@ PHP
         $index = $constantIndex;
         while (!$tokens[$index]->equalsAny([';', [\T_CLOSE_TAG]])) {
             ++$index;
-            $isMultilineConstant = $isMultilineConstant || strpos($tokens[$index]->getContent(), "\n") !== \false;
+            $isMultilineConstant = $isMultilineConstant || str_contains($tokens[$index]->getContent(), "\n");
             if ($tokens[$index]->equals(',')) {
                 $hasMoreThanOneConstant = \true;
             }
@@ -308,6 +308,6 @@ PHP
             return \false;
         }
         $content = $tokens[$beforeIndex]->getContent();
-        return strncmp($content, '#', strlen('#')) === 0 || strncmp($content, '//', strlen('//')) === 0;
+        return str_starts_with($content, '#') || str_starts_with($content, '//');
     }
 }

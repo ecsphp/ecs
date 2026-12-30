@@ -18,6 +18,7 @@ use ReflectionNamedType;
 /**
  * @see \Entropy\Tests\Console\Mapper\CommandRunParametersMapperTest
  */
+#[RelatedTest(CommandRunParametersMapperTest::class)]
 final class CommandRunParametersMapper
 {
     public function map(CommandInterface $command): ArgumentsAndOptions

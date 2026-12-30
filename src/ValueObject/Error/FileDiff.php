@@ -10,30 +10,24 @@ use Symplify\EasyCodingStandard\Parallel\ValueObject\Name;
 final class FileDiff implements SerializableInterface
 {
     /**
-     * @readonly
-     */
-    private string $relativeFilePath;
-    /**
-     * @readonly
-     */
-    private string $diff;
-    /**
-     * @readonly
-     */
-    private string $consoleFormattedDiff;
-    /**
-     * @var array<class-string<Sniff|FixerInterface>|string>
-     */
-    private array $appliedCheckers;
-    /**
      * @param array<class-string<Sniff|FixerInterface>|string> $appliedCheckers
      */
-    public function __construct(string $relativeFilePath, string $diff, string $consoleFormattedDiff, array $appliedCheckers)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $relativeFilePath,
+        /**
+         * @readonly
+         */
+        private string $diff,
+        /**
+         * @readonly
+         */
+        private string $consoleFormattedDiff,
+        private array $appliedCheckers
+    )
     {
-        $this->relativeFilePath = $relativeFilePath;
-        $this->diff = $diff;
-        $this->consoleFormattedDiff = $consoleFormattedDiff;
-        $this->appliedCheckers = $appliedCheckers;
     }
     public function getDiff(): string
     {

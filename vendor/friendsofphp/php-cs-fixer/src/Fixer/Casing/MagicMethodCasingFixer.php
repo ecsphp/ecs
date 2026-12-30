@@ -82,7 +82,7 @@ PHP
                 // wrong type
             }
             $content = $tokens[$index]->getContent();
-            if (strncmp($content, '__', strlen('__')) !== 0) {
+            if (!str_starts_with($content, '__')) {
                 continue;
                 // cheap look ahead
             }

@@ -12,18 +12,17 @@ use Symplify\CodingStandard\TokenRunner\TokenFinder;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class LineLengthCloserTransformer
 {
-    /**
-     * @readonly
-     */
-    private CallAnalyzer $callAnalyzer;
-    /**
-     * @readonly
-     */
-    private TokenFinder $tokenFinder;
-    public function __construct(CallAnalyzer $callAnalyzer, TokenFinder $tokenFinder)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private CallAnalyzer $callAnalyzer,
+        /**
+         * @readonly
+         */
+        private TokenFinder $tokenFinder
+    )
     {
-        $this->callAnalyzer = $callAnalyzer;
-        $this->tokenFinder = $tokenFinder;
     }
     /**
      * @param Tokens<Token> $tokens

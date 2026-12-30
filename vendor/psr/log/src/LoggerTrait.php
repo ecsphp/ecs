@@ -14,9 +14,8 @@ trait LoggerTrait
 {
     /**
      * System is unusable.
-     * @param string|\Stringable $message
      */
-    public function emergency($message, array $context = []): void
+    public function emergency(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::EMERGENCY, $message, $context);
     }
@@ -25,9 +24,8 @@ trait LoggerTrait
      *
      * Example: Entire website down, database unavailable, etc. This should
      * trigger the SMS alerts and wake you up.
-     * @param string|\Stringable $message
      */
-    public function alert($message, array $context = []): void
+    public function alert(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::ALERT, $message, $context);
     }
@@ -35,18 +33,16 @@ trait LoggerTrait
      * Critical conditions.
      *
      * Example: Application component unavailable, unexpected exception.
-     * @param string|\Stringable $message
      */
-    public function critical($message, array $context = []): void
+    public function critical(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::CRITICAL, $message, $context);
     }
     /**
      * Runtime errors that do not require immediate action but should typically
      * be logged and monitored.
-     * @param string|\Stringable $message
      */
-    public function error($message, array $context = []): void
+    public function error(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::ERROR, $message, $context);
     }
@@ -55,17 +51,15 @@ trait LoggerTrait
      *
      * Example: Use of deprecated APIs, poor use of an API, undesirable things
      * that are not necessarily wrong.
-     * @param string|\Stringable $message
      */
-    public function warning($message, array $context = []): void
+    public function warning(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::WARNING, $message, $context);
     }
     /**
      * Normal but significant events.
-     * @param string|\Stringable $message
      */
-    public function notice($message, array $context = []): void
+    public function notice(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::NOTICE, $message, $context);
     }
@@ -73,17 +67,15 @@ trait LoggerTrait
      * Interesting events.
      *
      * Example: User logs in, SQL logs.
-     * @param string|\Stringable $message
      */
-    public function info($message, array $context = []): void
+    public function info(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::INFO, $message, $context);
     }
     /**
      * Detailed debug information.
-     * @param string|\Stringable $message
      */
-    public function debug($message, array $context = []): void
+    public function debug(string|\Stringable $message, array $context = []): void
     {
         $this->log(LogLevel::DEBUG, $message, $context);
     }
@@ -93,7 +85,6 @@ trait LoggerTrait
      * @param mixed $level
      *
      * @throws \Psr\Log\InvalidArgumentException
-     * @param string|\Stringable $message
      */
-    abstract public function log($level, $message, array $context = []): void;
+    abstract public function log($level, string|\Stringable $message, array $context = []): void;
 }

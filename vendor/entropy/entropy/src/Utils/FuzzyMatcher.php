@@ -8,6 +8,7 @@ use ECSPrefix202612\Entropy\Tests\Utils\FuzzyMatcherTest;
 /**
  * @see \Entropy\Tests\Utils\FuzzyMatcherTest
  */
+#[RelatedTest(FuzzyMatcherTest::class)]
 final class FuzzyMatcher
 {
     /**
@@ -24,11 +25,11 @@ final class FuzzyMatcher
         }
         // 1. handle single-letter input STRICTLY
         if (strlen($input) === 1) {
-            $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => strncmp($candidate, $input, strlen($input)) === 0));
+            $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => str_starts_with($candidate, $input)));
             return count($prefixMatches) === 1 ? $prefixMatches[0] : null;
         }
         // 2. prefix match (multi-letter)
-        $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => strncmp($candidate, $input, strlen($input)) === 0));
+        $prefixMatches = array_values(array_filter($candidates, static fn(string $candidate): bool => str_starts_with($candidate, $input)));
         if (count($prefixMatches) === 1) {
             return $prefixMatches[0];
         }

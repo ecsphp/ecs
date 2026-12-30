@@ -11,22 +11,6 @@ use Symplify\EasyCodingStandard\SniffRunner\ValueObject\Error\CodingStandardErro
 final class EasyCodingStandardStyle
 {
     /**
-     * @readonly
-     */
-    private OutputPrinter $outputPrinter;
-    /**
-     * @readonly
-     */
-    private ProgressBar $progressBar;
-    /**
-     * @readonly
-     */
-    private OutputColorizer $outputColorizer;
-    /**
-     * @readonly
-     */
-    private bool $isDebug = \false;
-    /**
      * To fit in Linux/Windows terminal windows to prevent overflow.
      * @var int
      */
@@ -35,12 +19,25 @@ final class EasyCodingStandardStyle
      * @var int
      */
     private const DEFAULT_TERMINAL_WIDTH = 120;
-    public function __construct(OutputPrinter $outputPrinter, ProgressBar $progressBar, OutputColorizer $outputColorizer, bool $isDebug = \false)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private OutputPrinter $outputPrinter,
+        /**
+         * @readonly
+         */
+        private ProgressBar $progressBar,
+        /**
+         * @readonly
+         */
+        private OutputColorizer $outputColorizer,
+        /**
+         * @readonly
+         */
+        private bool $isDebug = \false
+    )
     {
-        $this->outputPrinter = $outputPrinter;
-        $this->progressBar = $progressBar;
-        $this->outputColorizer = $outputColorizer;
-        $this->isDebug = $isDebug;
     }
     public function writeln(string $message): void
     {

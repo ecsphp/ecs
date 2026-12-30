@@ -46,11 +46,11 @@ final class EasyCodingStandardContainerFactory
             if ($arg === '--config' || $arg === '-c') {
                 return $argv[$index + 1] ?? null;
             }
-            if (strncmp($arg, '--config=', strlen('--config=')) === 0) {
-                return (string) substr($arg, strlen('--config='));
+            if (str_starts_with($arg, '--config=')) {
+                return substr($arg, strlen('--config='));
             }
-            if (strncmp($arg, '-c=', strlen('-c=')) === 0) {
-                return (string) substr($arg, strlen('-c='));
+            if (str_starts_with($arg, '-c=')) {
+                return substr($arg, strlen('-c='));
             }
         }
         return null;

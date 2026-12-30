@@ -80,7 +80,7 @@ final class ConcatSpaceFixer extends AbstractFixer implements ConfigurableFixerI
     private function fixConcatenationToNoSpace(Tokens $tokens, int $index): void
     {
         $prevNonWhitespaceToken = $tokens[$tokens->getPrevNonWhitespace($index)];
-        if (!$prevNonWhitespaceToken->isGivenKind([\T_LNUMBER, \T_COMMENT, \T_DOC_COMMENT]) || strncmp($prevNonWhitespaceToken->getContent(), '/*', strlen('/*')) === 0) {
+        if (!$prevNonWhitespaceToken->isGivenKind([\T_LNUMBER, \T_COMMENT, \T_DOC_COMMENT]) || str_starts_with($prevNonWhitespaceToken->getContent(), '/*')) {
             $tokens->removeLeadingWhitespace($index, " \t");
         }
         if (!$tokens[$tokens->getNextNonWhitespace($index)]->isGivenKind([\T_LNUMBER, \T_COMMENT, \T_DOC_COMMENT])) {
@@ -109,7 +109,7 @@ final class ConcatSpaceFixer extends AbstractFixer implements ConfigurableFixerI
             $tokens->insertAt($index + (1 === $offset ? 1 : 0), new Token([\T_WHITESPACE, ' ']));
             return;
         }
-        if (strpos($tokens[$offsetIndex]->getContent(), "\n") !== \false) {
+        if (str_contains($tokens[$offsetIndex]->getContent(), "\n")) {
             return;
         }
         if ($tokens[$index + $offset * 2]->isComment()) {

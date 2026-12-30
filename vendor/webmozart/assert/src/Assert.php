@@ -39,9 +39,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function string($value, $message = ''): string
+    public static function string(mixed $value, string|callable $message = ''): string
     {
         if (!\is_string($value)) {
             $message = static::resolveMessage($message);
@@ -60,9 +59,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function stringNotEmpty($value, $message = ''): string
+    public static function stringNotEmpty(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         static::notSame($value, '', $message);
@@ -78,9 +76,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function integer($value, $message = ''): int
+    public static function integer(mixed $value, string|callable $message = ''): int
     {
         if (!\is_int($value)) {
             $message = self::resolveMessage($message);
@@ -97,10 +94,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return float|int|string
-     * @param mixed $value
      */
-    public static function integerish($value, $message = '')
+    public static function integerish(mixed $value, string|callable $message = ''): int|float|string
     {
         if (!\is_numeric($value) || $value != (int) $value) {
             $message = self::resolveMessage($message);
@@ -120,9 +115,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function positiveInteger($value, $message = ''): int
+    public static function positiveInteger(mixed $value, string|callable $message = ''): int
     {
         static::integer($value, $message);
         if ($value < 1) {
@@ -141,9 +135,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function notNegativeInteger($value, $message = ''): int
+    public static function notNegativeInteger(mixed $value, string|callable $message = ''): int
     {
         static::integer($value, $message);
         if ($value < 0) {
@@ -162,9 +155,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function negativeInteger($value, $message = ''): int
+    public static function negativeInteger(mixed $value, string|callable $message = ''): int
     {
         static::integer($value, $message);
         if ($value >= 0) {
@@ -183,9 +175,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function float($value, $message = ''): float
+    public static function float(mixed $value, string|callable $message = ''): float
     {
         if (!\is_float($value)) {
             $message = self::resolveMessage($message);
@@ -203,10 +194,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return float|int|string
-     * @param mixed $value
      */
-    public static function numeric($value, $message = '')
+    public static function numeric(mixed $value, string|callable $message = ''): int|float|string
     {
         if (!\is_numeric($value)) {
             $message = self::resolveMessage($message);
@@ -226,9 +215,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function natural($value, $message = ''): int
+    public static function natural(mixed $value, string|callable $message = ''): int
     {
         if (!\is_int($value) || $value < 0) {
             $message = self::resolveMessage($message);
@@ -246,9 +234,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function boolean($value, $message = ''): bool
+    public static function boolean(mixed $value, string|callable $message = ''): bool
     {
         if (!\is_bool($value)) {
             $message = self::resolveMessage($message);
@@ -266,10 +253,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return bool|float|int|string
-     * @param mixed $value
      */
-    public static function scalar($value, $message = '')
+    public static function scalar(mixed $value, string|callable $message = ''): int|bool|float|string
     {
         if (!\is_scalar($value)) {
             $message = self::resolveMessage($message);
@@ -287,9 +272,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function object($value, $message = ''): object
+    public static function object(mixed $value, string|callable $message = ''): object
     {
         if (!\is_object($value)) {
             $message = self::resolveMessage($message);
@@ -309,9 +293,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function objectish($value, $message = '')
+    public static function objectish(mixed $value, string|callable $message = ''): object|string
     {
         if (!\is_object($value) && !\is_string($value)) {
             $message = self::resolveMessage($message);
@@ -337,9 +320,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function resource($value, ?string $type = null, $message = '')
+    public static function resource(mixed $value, ?string $type = null, string|callable $message = ''): mixed
     {
         if (!\is_resource($value)) {
             $message = self::resolveMessage($message);
@@ -361,9 +343,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isInitialized($value, string $property, $message = ''): object
+    public static function isInitialized(mixed $value, string $property, string|callable $message = ''): object
     {
         Assert::object($value);
         $reflectionProperty = new ReflectionProperty($value, $property);
@@ -386,9 +367,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isCallable($value, $message = ''): callable
+    public static function isCallable(mixed $value, string|callable $message = ''): callable
     {
         if (!\is_callable($value)) {
             $message = self::resolveMessage($message);
@@ -406,9 +386,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isArray($value, $message = ''): array
+    public static function isArray(mixed $value, string|callable $message = ''): array
     {
         if (!\is_array($value)) {
             $message = self::resolveMessage($message);
@@ -426,10 +405,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\ArrayAccess
-     * @param mixed $value
      */
-    public static function isArrayAccessible($value, $message = '')
+    public static function isArrayAccessible(mixed $value, string|callable $message = ''): array|ArrayAccess
     {
         if (!\is_array($value) && !$value instanceof ArrayAccess) {
             $message = self::resolveMessage($message);
@@ -447,10 +424,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\Countable
-     * @param mixed $value
      */
-    public static function isCountable($value, $message = '')
+    public static function isCountable(mixed $value, string|callable $message = ''): array|Countable
     {
         if (!\is_array($value) && !$value instanceof Countable) {
             $message = self::resolveMessage($message);
@@ -468,9 +443,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isIterable($value, $message = ''): iterable
+    public static function isIterable(mixed $value, string|callable $message = ''): iterable
     {
         if (!\is_array($value) && !$value instanceof Traversable) {
             $message = self::resolveMessage($message);
@@ -486,16 +460,15 @@ class Assert
      * @psalm-assert T $value
      *
      * @param string|callable():string $message
-     * @param mixed $class
+     * @param class-string<T> $class
      *
      * @return T
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isInstanceOf($value, $class, $message = ''): object
+    public static function isInstanceOf(mixed $value, mixed $class, string|callable $message = ''): object
     {
         static::string($class, 'Expected class as a string. Got: %s');
         if (!$value instanceof $class) {
@@ -510,15 +483,14 @@ class Assert
      * @psalm-assert object $value
      *
      * @param string|callable():string $message
-     * @param mixed $class
+     * @param class-string<T> $class
      *
      * @psalm-taint-specialize
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function notInstanceOf($value, $class, $message = ''): object
+    public static function notInstanceOf(mixed $value, mixed $class, string|callable $message = ''): object
     {
         static::string($class, 'Expected class as a string. Got: %s');
         if (!\is_object($value) || $value instanceof $class) {
@@ -532,7 +504,7 @@ class Assert
      *
      * @psalm-assert T $value
      *
-     * @param mixed $classes
+     * @param iterable<class-string<T>> $classes
      * @param string|callable():string $message
      *
      * @return T
@@ -541,9 +513,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isInstanceOfAny($value, $classes, $message = ''): object
+    public static function isInstanceOfAny(mixed $value, mixed $classes, string|callable $message = ''): object
     {
         static::isIterable($classes);
         foreach ($classes as $class) {
@@ -560,7 +531,7 @@ class Assert
      *
      * @psalm-assert object|class-string $value
      *
-     * @param mixed $value
+     * @param T $value
      * @param string|callable():string $message
      *
      * @return T
@@ -569,9 +540,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $classes
      */
-    public static function isNotInstanceOfAny($value, $classes, $message = '')
+    public static function isNotInstanceOfAny(mixed $value, mixed $classes, string|callable $message = ''): mixed
     {
         static::isIterable($classes);
         foreach ($classes as $class) {
@@ -591,16 +561,15 @@ class Assert
      * @psalm-assert T|class-string<T> $value
      *
      * @param string|callable():string $message
-     * @param mixed $class
+     * @param class-string<T> $class
      *
      * @return T|class-string<T>
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isAOf($value, $class, $message = '')
+    public static function isAOf(mixed $value, mixed $class, string|callable $message = ''): object|string
     {
         static::string($class, 'Expected class as a string. Got: %s');
         if (!\is_a($value, $class, \is_string($value))) {
@@ -616,7 +585,7 @@ class Assert
      *
      * @psalm-assert object|class-string $value
      *
-     * @param mixed $value
+     * @param T $value
      * @param string|callable():string $message
      *
      * @return object|class-string
@@ -624,9 +593,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $class
      */
-    public static function isNotA($value, $class, $message = '')
+    public static function isNotA(mixed $value, mixed $class, string|callable $message = ''): object|string
     {
         static::objectish($value, $message);
         static::string($class, 'Expected class as a string. Got: %s');
@@ -643,16 +611,15 @@ class Assert
      *
      * @template T as object
      *
-     * @param mixed $classes
+     * @param array<class-string<T>> $classes
      * @param string|callable():string $message
      *
      * @return T
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isAnyOf($value, $classes, $message = '')
+    public static function isAnyOf(mixed $value, mixed $classes, string|callable $message = ''): object|string
     {
         static::objectish($value, $message);
         static::isIterable($classes);
@@ -677,9 +644,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function isEmpty($value, $message = '')
+    public static function isEmpty(mixed $value, string|callable $message = ''): mixed
     {
         if (!empty($value)) {
             $message = self::resolveMessage($message);
@@ -697,10 +663,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @return mixed
      */
-    public static function notEmpty($value, $message = '')
+    public static function notEmpty(mixed $value, string|callable $message = ''): mixed
     {
         if (empty($value)) {
             $message = self::resolveMessage($message);
@@ -719,9 +683,8 @@ class Assert
      *
      * @throws InvalidArgumentException
      * @return null
-     * @param mixed $value
      */
-    public static function null($value, $message = '')
+    public static function null(mixed $value, string|callable $message = ''): mixed
     {
         if (null !== $value) {
             $message = self::resolveMessage($message);
@@ -737,13 +700,13 @@ class Assert
      * @param string|callable():string $message
      *
      * @template T
-     * @param mixed $value
+     * @param T|null $value
      * @return T
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function notNull($value, $message = '')
+    public static function notNull(mixed $value, string|callable $message = ''): mixed
     {
         if (null === $value) {
             $message = self::resolveMessage($message);
@@ -762,9 +725,8 @@ class Assert
      *
      * @throws InvalidArgumentException
      * @return true
-     * @param mixed $value
      */
-    public static function true($value, $message = ''): bool
+    public static function true(mixed $value, string|callable $message = ''): bool
     {
         if (\true !== $value) {
             $message = self::resolveMessage($message);
@@ -783,9 +745,8 @@ class Assert
      *
      * @throws InvalidArgumentException
      * @return false
-     * @param mixed $value
      */
-    public static function false($value, $message = ''): bool
+    public static function false(mixed $value, string|callable $message = ''): bool
     {
         if (\false !== $value) {
             $message = self::resolveMessage($message);
@@ -801,13 +762,13 @@ class Assert
      * @param string|callable():string $message
      *
      * @template T
-     * @param mixed $value
+     * @param T|false $value
      * @return T
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function notFalse($value, $message = '')
+    public static function notFalse(mixed $value, string|callable $message = ''): mixed
     {
         if (\false === $value) {
             $message = self::resolveMessage($message);
@@ -819,13 +780,13 @@ class Assert
      * @psalm-pure
      *
      * @param string|callable():string $message
-     * @param mixed $value
+     * @param string $value
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function ip($value, $message = ''): string
+    public static function ip(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         if (\false === \filter_var($value, \FILTER_VALIDATE_IP)) {
@@ -838,13 +799,13 @@ class Assert
      * @psalm-pure
      *
      * @param string|callable():string $message
-     * @param mixed $value
+     * @param string $value
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function ipv4($value, $message = ''): string
+    public static function ipv4(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         if (\false === \filter_var($value, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV4)) {
@@ -857,13 +818,13 @@ class Assert
      * @psalm-pure
      *
      * @param string|callable():string $message
-     * @param mixed $value
+     * @param string $value
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function ipv6($value, $message = ''): string
+    public static function ipv6(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         if (\false === \filter_var($value, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6)) {
@@ -876,13 +837,13 @@ class Assert
      * @psalm-pure
      *
      * @param string|callable():string $message
-     * @param mixed $value
+     * @param string $value
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
      */
-    public static function email($value, $message = ''): string
+    public static function email(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         if (\false === \filter_var($value, \FILTER_VALIDATE_EMAIL, \FILTER_FLAG_EMAIL_UNICODE)) {
@@ -903,9 +864,8 @@ class Assert
      * @psalm-flow ($values) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $values
      */
-    public static function uniqueValues($values, $message = ''): array
+    public static function uniqueValues(mixed $values, string|callable $message = ''): array
     {
         static::isArray($values);
         $allValues = \count($values);
@@ -924,11 +884,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
-     * @return mixed
      */
-    public static function eq($value, $expect, $message = '')
+    public static function eq(mixed $value, mixed $expect, string|callable $message = ''): mixed
     {
         if ($expect != $value) {
             $message = self::resolveMessage($message);
@@ -943,11 +900,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
-     * @return mixed
      */
-    public static function notEq($value, $expect, $message = '')
+    public static function notEq(mixed $value, mixed $expect, string|callable $message = ''): mixed
     {
         if ($expect == $value) {
             $message = self::resolveMessage($message);
@@ -963,11 +917,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
-     * @return mixed
      */
-    public static function same($value, $expect, $message = '')
+    public static function same(mixed $value, mixed $expect, string|callable $message = ''): mixed
     {
         if ($expect !== $value) {
             $message = self::resolveMessage($message);
@@ -983,11 +934,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
-     * @return mixed
      */
-    public static function notSame($value, $expect, $message = '')
+    public static function notSame(mixed $value, mixed $expect, string|callable $message = ''): mixed
     {
         if ($expect === $value) {
             $message = self::resolveMessage($message);
@@ -1003,11 +951,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
-     * @return mixed
      */
-    public static function greaterThan($value, $limit, $message = '')
+    public static function greaterThan(mixed $value, mixed $limit, string|callable $message = ''): mixed
     {
         if ($value <= $limit) {
             $message = self::resolveMessage($message);
@@ -1023,11 +968,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
-     * @return mixed
      */
-    public static function greaterThanEq($value, $limit, $message = '')
+    public static function greaterThanEq(mixed $value, mixed $limit, string|callable $message = ''): mixed
     {
         if ($value < $limit) {
             $message = self::resolveMessage($message);
@@ -1043,11 +985,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
-     * @return mixed
      */
-    public static function lessThan($value, $limit, $message = '')
+    public static function lessThan(mixed $value, mixed $limit, string|callable $message = ''): mixed
     {
         if ($value >= $limit) {
             $message = self::resolveMessage($message);
@@ -1063,11 +1002,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
-     * @return mixed
      */
-    public static function lessThanEq($value, $limit, $message = '')
+    public static function lessThanEq(mixed $value, mixed $limit, string|callable $message = ''): mixed
     {
         if ($value > $limit) {
             $message = self::resolveMessage($message);
@@ -1085,12 +1021,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
-     * @return mixed
      */
-    public static function range($value, $min, $max, $message = '')
+    public static function range(mixed $value, mixed $min, mixed $max, string|callable $message = ''): mixed
     {
         if ($value < $min || $value > $max) {
             $message = self::resolveMessage($message);
@@ -1104,16 +1036,15 @@ class Assert
      * @psalm-pure
      *
      * @template TAllowed
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string $message
      * @return TAllowed
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function oneOf($value, $values, $message = '')
+    public static function oneOf(mixed $value, mixed $values, string|callable $message = ''): mixed
     {
         static::inArray($value, $values, $message);
         return $value;
@@ -1124,16 +1055,15 @@ class Assert
      * @psalm-pure
      *
      * @template TAllowed
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string $message
      * @return TAllowed
      *
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function inArray($value, $values, $message = '')
+    public static function inArray(mixed $value, mixed $values, string|callable $message = ''): mixed
     {
         static::isArray($values);
         if (!\in_array($value, $values, \true)) {
@@ -1152,11 +1082,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
-     * @return mixed
      */
-    public static function notOneOf($value, $values, $message = '')
+    public static function notOneOf(mixed $value, mixed $values, string|callable $message = ''): mixed
     {
         static::notInArray($value, $values, $message);
         return $value;
@@ -1174,11 +1101,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
-     * @return mixed
      */
-    public static function notInArray($value, $values, $message = '')
+    public static function notInArray(mixed $value, mixed $values, string|callable $message = ''): mixed
     {
         static::isArray($values);
         if (\in_array($value, $values, \true)) {
@@ -1195,14 +1119,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function contains($value, $subString, $message = ''): string
+    public static function contains(mixed $value, mixed $subString, string|callable $message = ''): string
     {
         static::string($value);
         static::string($subString);
-        if (strpos($value, $subString) === \false) {
+        if (!\str_contains($value, $subString)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: 'Expected a value to contain %2$s. Got: %s', static::valueToString($value), static::valueToString($subString)));
         }
@@ -1216,14 +1138,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function notContains($value, $subString, $message = ''): string
+    public static function notContains(mixed $value, mixed $subString, string|callable $message = ''): string
     {
         static::string($value);
         static::string($subString);
-        if (strpos($value, $subString) !== \false) {
+        if (\str_contains($value, $subString)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: '%2$s was not expected to be contained in a value. Got: %s', static::valueToString($value), static::valueToString($subString)));
         }
@@ -1237,9 +1157,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function notWhitespaceOnly($value, $message = ''): string
+    public static function notWhitespaceOnly(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (\preg_match('/^\s*$/', $value)) {
@@ -1256,14 +1175,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function startsWith($value, $prefix, $message = ''): string
+    public static function startsWith(mixed $value, mixed $prefix, string|callable $message = ''): string
     {
         static::string($value);
         static::string($prefix);
-        if (strncmp($value, $prefix, strlen($prefix)) !== 0) {
+        if (!\str_starts_with($value, $prefix)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: 'Expected a value to start with %2$s. Got: %s', static::valueToString($value), static::valueToString($prefix)));
         }
@@ -1277,14 +1194,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function notStartsWith($value, $prefix, $message = ''): string
+    public static function notStartsWith(mixed $value, mixed $prefix, string|callable $message = ''): string
     {
         static::string($value);
         static::string($prefix);
-        if (strncmp($value, $prefix, strlen($prefix)) === 0) {
+        if (\str_starts_with($value, $prefix)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: 'Expected a value not to start with %2$s. Got: %s', static::valueToString($value), static::valueToString($prefix)));
         }
@@ -1298,9 +1213,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function startsWithLetter($value, $message = ''): string
+    public static function startsWithLetter(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         $valid = isset($value[0]);
@@ -1324,14 +1238,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function endsWith($value, $suffix, $message = ''): string
+    public static function endsWith(mixed $value, mixed $suffix, string|callable $message = ''): string
     {
         static::string($value);
         static::string($suffix);
-        if (substr_compare($value, $suffix, -strlen($suffix)) !== 0) {
+        if (!\str_ends_with($value, $suffix)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: 'Expected a value to end with %2$s. Got: %s', static::valueToString($value), static::valueToString($suffix)));
         }
@@ -1345,14 +1257,12 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function notEndsWith($value, $suffix, $message = ''): string
+    public static function notEndsWith(mixed $value, mixed $suffix, string|callable $message = ''): string
     {
         static::string($value);
         static::string($suffix);
-        if (substr_compare($value, $suffix, -strlen($suffix)) === 0) {
+        if (\str_ends_with($value, $suffix)) {
             $message = self::resolveMessage($message);
             static::reportInvalidArgument(\sprintf($message ?: 'Expected a value not to end with %2$s. Got: %s', static::valueToString($value), static::valueToString($suffix)));
         }
@@ -1366,10 +1276,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function regex($value, $pattern, $message = ''): string
+    public static function regex(mixed $value, mixed $pattern, string|callable $message = ''): string
     {
         static::string($value);
         static::string($pattern);
@@ -1387,10 +1295,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function notRegex($value, $pattern, $message = ''): string
+    public static function notRegex(mixed $value, mixed $pattern, string|callable $message = ''): string
     {
         static::string($value);
         static::string($pattern);
@@ -1408,9 +1314,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function unicodeLetters($value, $message = ''): string
+    public static function unicodeLetters(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         if (!\preg_match('/^\p{L}+$/uD', $value)) {
@@ -1427,9 +1332,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function alpha($value, $message = ''): string
+    public static function alpha(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $locale = \setlocale(\LC_CTYPE, '0');
@@ -1450,9 +1354,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function digits($value, $message = ''): string
+    public static function digits(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $locale = \setlocale(\LC_CTYPE, '0');
@@ -1473,9 +1376,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function alnum($value, $message = ''): string
+    public static function alnum(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $locale = \setlocale(\LC_CTYPE, '0');
@@ -1500,9 +1402,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function lower($value, $message = ''): string
+    public static function lower(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $locale = \setlocale(\LC_CTYPE, '0');
@@ -1525,9 +1426,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function upper($value, $message = ''): string
+    public static function upper(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $locale = \setlocale(\LC_CTYPE, '0');
@@ -1548,10 +1448,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $length
      */
-    public static function length($value, $length, $message = ''): string
+    public static function length(mixed $value, mixed $length, string|callable $message = ''): string
     {
         static::string($value);
         static::integerish($length);
@@ -1571,10 +1469,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
      */
-    public static function minLength($value, $min, $message = ''): string
+    public static function minLength(mixed $value, mixed $min, string|callable $message = ''): string
     {
         static::string($value);
         static::integerish($min);
@@ -1594,10 +1490,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $max
      */
-    public static function maxLength($value, $max, $message = ''): string
+    public static function maxLength(mixed $value, mixed $max, string|callable $message = ''): string
     {
         static::string($value);
         static::integerish($max);
@@ -1617,11 +1511,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function lengthBetween($value, $min, $max, $message = ''): string
+    public static function lengthBetween(mixed $value, mixed $min, mixed $max, string|callable $message = ''): string
     {
         static::string($value);
         static::integerish($min);
@@ -1642,9 +1533,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function fileExists($value, $message = ''): string
+    public static function fileExists(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\file_exists($value)) {
@@ -1660,9 +1550,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function file($value, $message = ''): string
+    public static function file(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\is_file($value)) {
@@ -1678,9 +1567,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function directory($value, $message = ''): string
+    public static function directory(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\is_dir($value)) {
@@ -1696,9 +1584,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function readable($value, $message = ''): string
+    public static function readable(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\is_readable($value)) {
@@ -1714,9 +1601,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function writable($value, $message = ''): string
+    public static function writable(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\is_writable($value)) {
@@ -1736,9 +1622,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function classExists($value, $message = ''): string
+    public static function classExists(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\class_exists($value)) {
@@ -1754,7 +1639,7 @@ class Assert
      *
      * @psalm-assert class-string<ExpectedType> $value
      *
-     * @param mixed $class
+     * @param class-string<ExpectedType> $class
      * @param string|callable():string $message
      *
      * @return class-string<ExpectedType>
@@ -1762,9 +1647,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function subclassOf($value, $class, $message = ''): string
+    public static function subclassOf(mixed $value, mixed $class, string|callable $message = ''): string
     {
         static::string($value);
         static::string($class);
@@ -1785,9 +1669,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function interfaceExists($value, $message = ''): string
+    public static function interfaceExists(mixed $value, string|callable $message = ''): string
     {
         static::string($value);
         if (!\interface_exists($value)) {
@@ -1803,7 +1686,7 @@ class Assert
      *
      * @psalm-assert class-string<ExpectedType>|ExpectedType $value
      *
-     * @param mixed $interface
+     * @param class-string<ExpectedType> $interface
      * @param string|callable():string $message
      *
      * @return class-string<ExpectedType>|ExpectedType
@@ -1811,9 +1694,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function implementsInterface($value, $interface, $message = '')
+    public static function implementsInterface(mixed $value, mixed $interface, string|callable $message = ''): object|string
     {
         static::objectish($value);
         $implements = \class_implements($value);
@@ -1828,16 +1710,15 @@ class Assert
      * @psalm-pure
      *
      * @template T as class-string|object
-     * @param mixed $classOrObject
+     * @param T $classOrObject
      * @param string|callable():string $message
      *
      * @return T
      * @psalm-flow ($classOrObject) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function propertyExists($classOrObject, $property, $message = '')
+    public static function propertyExists(mixed $classOrObject, mixed $property, string|callable $message = ''): object|string
     {
         static::objectish($classOrObject);
         if (!\property_exists($classOrObject, $property)) {
@@ -1850,16 +1731,15 @@ class Assert
      * @psalm-pure
      *
      * @template T as class-string|object
-     * @param mixed $classOrObject
+     * @param T $classOrObject
      * @param string|callable():string $message
      *
      * @return T
      * @psalm-flow ($classOrObject) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function propertyNotExists($classOrObject, $property, $message = '')
+    public static function propertyNotExists(mixed $classOrObject, mixed $property, string|callable $message = ''): mixed
     {
         if (!(\is_string($classOrObject) || \is_object($classOrObject)) || \property_exists($classOrObject, $property)) {
             $message = self::resolveMessage($message);
@@ -1871,16 +1751,15 @@ class Assert
      * @psalm-pure
      *
      * @template T as class-string|object
-     * @param mixed $classOrObject
+     * @param T $classOrObject
      * @param string|callable():string $message
      *
      * @return T
      * @psalm-flow ($classOrObject) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function methodExists($classOrObject, $method, $message = '')
+    public static function methodExists(mixed $classOrObject, mixed $method, string|callable $message = ''): object|string
     {
         static::objectish($classOrObject);
         if (!\method_exists($classOrObject, $method)) {
@@ -1893,16 +1772,15 @@ class Assert
      * @psalm-pure
      *
      * @template T as class-string|object
-     * @param mixed $classOrObject
+     * @param T $classOrObject
      * @param string|callable():string $message
      *
      * @return T
      * @psalm-flow ($classOrObject) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function methodNotExists($classOrObject, $method, $message = '')
+    public static function methodNotExists(mixed $classOrObject, mixed $method, string|callable $message = ''): mixed
     {
         static::objectish($classOrObject);
         if (\method_exists($classOrObject, $method)) {
@@ -1920,9 +1798,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function keyExists($array, $key, $message = ''): array
+    public static function keyExists(mixed $array, string|int $key, string|callable $message = ''): array
     {
         static::isArray($array, $message);
         if (!(isset($array[$key]) || \array_key_exists($key, $array))) {
@@ -1934,15 +1811,14 @@ class Assert
     /**
      * @psalm-pure
      *
-     * @param mixed $keys
+     * @param iterable<string|int> $keys
      * @param string|callable():string $message
      *
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function keysExist($array, $keys, $message = ''): array
+    public static function keysExist(mixed $array, mixed $keys, string|callable $message = ''): array
     {
         static::isArray($array, $message);
         static::isIterable($keys);
@@ -1968,9 +1844,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function keyNotExists($array, $key, $message = ''): array
+    public static function keyNotExists(mixed $array, string|int $key, string|callable $message = ''): array
     {
         static::isArray($array, $message);
         if (isset($array[$key]) || \array_key_exists($key, $array)) {
@@ -1991,10 +1866,8 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @return int|string
-     * @param mixed $value
      */
-    public static function validArrayKey($value, $message = '')
+    public static function validArrayKey(mixed $value, string|callable $message = ''): string|int
     {
         if (!(\is_int($value) || \is_string($value))) {
             $message = self::resolveMessage($message);
@@ -2009,11 +1882,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\Countable
-     * @param mixed $array
-     * @param mixed $number
      */
-    public static function count($array, $number, $message = '')
+    public static function count(mixed $array, mixed $number, string|callable $message = ''): array|Countable
     {
         static::isCountable($array);
         static::integerish($number);
@@ -2027,11 +1897,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\Countable
-     * @param mixed $array
-     * @param mixed $min
      */
-    public static function minCount($array, $min, $message = '')
+    public static function minCount(mixed $array, mixed $min, string|callable $message = ''): array|Countable
     {
         static::isCountable($array);
         static::integerish($min);
@@ -2048,11 +1915,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\Countable
-     * @param mixed $array
-     * @param mixed $max
      */
-    public static function maxCount($array, $max, $message = '')
+    public static function maxCount(mixed $array, mixed $max, string|callable $message = ''): array|Countable
     {
         static::isCountable($array);
         static::integerish($max);
@@ -2069,12 +1933,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @return mixed[]|\Countable
-     * @param mixed $array
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function countBetween($array, $min, $max, $message = '')
+    public static function countBetween(mixed $array, mixed $min, mixed $max, string|callable $message = ''): array|Countable
     {
         static::isCountable($array);
         static::integerish($min);
@@ -2098,9 +1958,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function isList($array, $message = ''): array
+    public static function isList(mixed $array, string|callable $message = ''): array
     {
         $arrayIsListFunction = function (array $array): bool {
             if (function_exists('array_is_list')) {
@@ -2136,9 +1995,8 @@ class Assert
      * @psalm-flow ($array) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function isNonEmptyList($array, $message = ''): array
+    public static function isNonEmptyList(mixed $array, string|callable $message = ''): array
     {
         static::isList($array, $message);
         static::notEmpty($array, $message);
@@ -2151,15 +2009,14 @@ class Assert
      *
      * @psalm-assert list<T> $array
      *
-     * @param mixed $class
+     * @param class-string<T> $class
      * @param string|callable():string $message
      *
      * @return list<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function isListOf($array, $class, $message = ''): array
+    public static function isListOf(mixed $array, mixed $class, string|callable $message = ''): array
     {
         static::isList($array, $message);
         foreach ($array as $entry) {
@@ -2174,15 +2031,14 @@ class Assert
      *
      * @psalm-assert non-empty-list<T> $array
      *
-     * @param mixed $class
+     * @param class-string<T> $class
      * @param string|callable():string $message
      *
      * @return non-empty-list<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function isNonEmptyListOf($array, $class, $message = ''): array
+    public static function isNonEmptyListOf(mixed $array, mixed $class, string|callable $message = ''): array
     {
         static::isListOf($array, $class, $message);
         static::notEmpty($array, $message);
@@ -2195,7 +2051,7 @@ class Assert
      *
      * @psalm-assert array<string, T> $array
      *
-     * @param mixed $array
+     * @param mixed|array<array-key, T> $array
      * @param string|callable():string $message
      *
      * @return array<string, T>
@@ -2204,7 +2060,7 @@ class Assert
      *
      * @throws InvalidArgumentException
      */
-    public static function isMap($array, $message = ''): array
+    public static function isMap(mixed $array, string|callable $message = ''): array
     {
         static::isArray($array, $message);
         $arrayIsListFunction = function (array $array): bool {
@@ -2230,7 +2086,7 @@ class Assert
         return $array;
     }
     /**
-     * @param mixed $callable
+     * @param callable $callable
      * @param string|callable():string $message
      *
      * @return Closure|callable-string
@@ -2240,7 +2096,7 @@ class Assert
      *
      * @throws InvalidArgumentException
      */
-    public static function isStatic($callable, $message = '')
+    public static function isStatic(mixed $callable, string|callable $message = ''): Closure|string
     {
         static::isCallable($callable, $message);
         $callable = static::callableToClosure($callable);
@@ -2252,7 +2108,7 @@ class Assert
         return $callable;
     }
     /**
-     * @param mixed $callable
+     * @param callable $callable
      * @param string|callable():string $message
      *
      * @return Closure|callable-string
@@ -2262,7 +2118,7 @@ class Assert
      *
      * @throws InvalidArgumentException
      */
-    public static function notStatic($callable, $message = '')
+    public static function notStatic(mixed $callable, string|callable $message = ''): Closure|string
     {
         static::isCallable($callable, $message);
         $callable = static::callableToClosure($callable);
@@ -2281,7 +2137,7 @@ class Assert
      * @psalm-assert array<string, T> $array
      * @psalm-assert !empty $array
      *
-     * @param mixed $array
+     * @param array<string, T> $array
      * @param string|callable():string $message
      *
      * @return non-empty-array<string, T>
@@ -2290,7 +2146,7 @@ class Assert
      *
      * @throws InvalidArgumentException
      */
-    public static function isNonEmptyMap($array, $message = ''): array
+    public static function isNonEmptyMap(mixed $array, string|callable $message = ''): array
     {
         static::isMap($array, $message);
         static::notEmpty($array, $message);
@@ -2304,22 +2160,21 @@ class Assert
      * @psalm-flow ($value) -> return
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function uuid($value, $message = ''): string
+    public static function uuid(mixed $value, string|callable $message = ''): string
     {
         static::string($value, $message);
         $uuid = '[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}';
         // URN form as specified by RFC 9562, e.g. "urn:uuid:ff6f8cb0-...".
-        if (strncmp($value, 'urn:uuid:', strlen('urn:uuid:')) === 0 && \preg_match('/^urn:uuid:' . $uuid . '$/D', $value)) {
+        if (\str_starts_with($value, 'urn:uuid:') && \preg_match('/^urn:uuid:' . $uuid . '$/D', $value)) {
             return $value;
         }
         // "uuid:" prefix, optionally combined with the curly-braced form.
-        if (strncmp($value, 'uuid:', strlen('uuid:')) === 0 && \preg_match('/^uuid:(?:' . $uuid . '|\{' . $uuid . '\})$/D', $value)) {
+        if (\str_starts_with($value, 'uuid:') && \preg_match('/^uuid:(?:' . $uuid . '|\{' . $uuid . '\})$/D', $value)) {
             return $value;
         }
         // Curly-braced form; the braces must be a matching pair.
-        if (strncmp($value, '{', strlen('{')) === 0 && substr_compare($value, '}', -strlen('}')) === 0 && \preg_match('/^\{' . $uuid . '\}$/D', $value)) {
+        if (\str_starts_with($value, '{') && \str_ends_with($value, '}') && \preg_match('/^\{' . $uuid . '\}$/D', $value)) {
             return $value;
         }
         // Plain form, including the nil UUID with all 128 bits set to zero.
@@ -2332,7 +2187,7 @@ class Assert
     /**
      * @template T as callable
      *
-     * @param mixed $expression
+     * @param T $expression
      * @param string|callable():string $message
      * @param class-string<Throwable> $class
      *
@@ -2343,7 +2198,7 @@ class Assert
      *
      * @throws InvalidArgumentException
      */
-    public static function throws($expression, string $class = Throwable::class, $message = ''): callable
+    public static function throws(mixed $expression, string $class = Throwable::class, string|callable $message = ''): callable
     {
         static::string($class);
         static::isCallable($expression);
@@ -2364,7 +2219,7 @@ class Assert
      *
      * @return Closure|callable-string
      */
-    protected static function callableToClosure(callable $callable)
+    protected static function callableToClosure(callable $callable): Closure|string
     {
         if (\is_string($callable) && \function_exists($callable)) {
             return $callable;
@@ -2376,9 +2231,8 @@ class Assert
     }
     /**
      * @psalm-pure
-     * @param mixed $value
      */
-    protected static function valueToString($value): string
+    protected static function valueToString(mixed $value): string
     {
         if (null === $value) {
             return 'null';
@@ -2414,9 +2268,8 @@ class Assert
     }
     /**
      * @psalm-pure
-     * @param mixed $value
      */
-    protected static function typeToString($value): string
+    protected static function typeToString(mixed $value): string
     {
         return \is_object($value) ? \get_class($value) : \gettype($value);
     }
@@ -2445,7 +2298,7 @@ class Assert
      *
      * @param string|callable():string $message
      */
-    protected static function resolveMessage($message): string
+    protected static function resolveMessage(string|callable $message): string
     {
         return \is_callable($message) ? $message() : $message;
     }

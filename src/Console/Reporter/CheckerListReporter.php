@@ -6,13 +6,13 @@ namespace Symplify\EasyCodingStandard\Console\Reporter;
 use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 final class CheckerListReporter
 {
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    public function __construct(EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle
+    )
     {
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
     }
     /**
      * @param string[] $checkerClasses

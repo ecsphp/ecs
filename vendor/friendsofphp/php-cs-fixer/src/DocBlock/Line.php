@@ -20,7 +20,7 @@ use PhpCsFixer\Preg;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
-final class Line
+final class Line implements \Stringable
 {
     /**
      * The content of this line.
@@ -70,14 +70,14 @@ final class Line
      */
     public function isTheStart(): bool
     {
-        return strpos($this->content, '/**') !== \false;
+        return str_contains($this->content, '/**');
     }
     /**
      * Is the line the end of a docblock?
      */
     public function isTheEnd(): bool
     {
-        return strpos($this->content, '*/') !== \false;
+        return str_contains($this->content, '*/');
     }
     /**
      * Set the content of this line.

@@ -30,26 +30,6 @@ use Symplify\EasyCodingStandard\ValueObject\Error\FileDiff;
 final class SniffFileProcessor implements FileProcessorInterface
 {
     /**
-     * @readonly
-     */
-    private Fixer $fixer;
-    /**
-     * @readonly
-     */
-    private FileFactory $fileFactory;
-    /**
-     * @readonly
-     */
-    private DifferInterface $differ;
-    /**
-     * @readonly
-     */
-    private SniffMetadataCollector $sniffMetadataCollector;
-    /**
-     * @readonly
-     */
-    private FileDiffFactory $fileDiffFactory;
-    /**
      * @var int
      */
     private const MAX_FIXER_LOOPS = 100;
@@ -68,13 +48,30 @@ final class SniffFileProcessor implements FileProcessorInterface
     /**
      * @param Sniff[] $sniffs
      */
-    public function __construct(Fixer $fixer, FileFactory $fileFactory, DifferInterface $differ, SniffMetadataCollector $sniffMetadataCollector, FileDiffFactory $fileDiffFactory, array $sniffs)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private Fixer $fixer,
+        /**
+         * @readonly
+         */
+        private FileFactory $fileFactory,
+        /**
+         * @readonly
+         */
+        private DifferInterface $differ,
+        /**
+         * @readonly
+         */
+        private SniffMetadataCollector $sniffMetadataCollector,
+        /**
+         * @readonly
+         */
+        private FileDiffFactory $fileDiffFactory,
+        array $sniffs
+    )
     {
-        $this->fixer = $fixer;
-        $this->fileFactory = $fileFactory;
-        $this->differ = $differ;
-        $this->sniffMetadataCollector = $sniffMetadataCollector;
-        $this->fileDiffFactory = $fileDiffFactory;
         foreach ($sniffs as $sniff) {
             $this->addSniff($sniff);
         }

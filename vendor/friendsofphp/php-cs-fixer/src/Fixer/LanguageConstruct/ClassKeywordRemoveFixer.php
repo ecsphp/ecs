@@ -158,7 +158,7 @@ PHP
             }
         }
         for ($i = $classBeginIndex; $i <= $classIndex; ++$i) {
-            if (!$tokens[$i]->isComment() && !($tokens[$i]->isWhitespace() && strpos($tokens[$i]->getContent(), "\n") !== \false)) {
+            if (!$tokens[$i]->isComment() && !($tokens[$i]->isWhitespace() && str_contains($tokens[$i]->getContent(), "\n"))) {
                 $tokens->clearAt($i);
             }
         }

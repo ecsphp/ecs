@@ -42,7 +42,7 @@ class CamelCapsMethodNameSniff extends GenericCamelCapsFunctionNameSniff
         }
         // Ignore magic methods.
         if (preg_match('|^__[^_]|', $methodName) !== 0) {
-            $magicPart = strtolower((string) substr($methodName, 2));
+            $magicPart = strtolower(substr($methodName, 2));
             if (isset(static::MAGIC_METHODS[$magicPart]) === \true || isset(static::DOUBLE_UNDERSCORE_METHODS[$magicPart]) === \true) {
                 return;
             }

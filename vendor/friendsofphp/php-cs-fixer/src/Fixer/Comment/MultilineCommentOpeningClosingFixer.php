@@ -54,7 +54,7 @@ EOT
     {
         foreach ($tokens as $index => $token) {
             $originalContent = $token->getContent();
-            if (!$token->isGivenKind(\T_DOC_COMMENT) && !($token->isGivenKind(\T_COMMENT) && strncmp($originalContent, '/*', strlen('/*')) === 0)) {
+            if (!$token->isGivenKind(\T_DOC_COMMENT) && !($token->isGivenKind(\T_COMMENT) && str_starts_with($originalContent, '/*'))) {
                 continue;
             }
             $newContent = $originalContent;

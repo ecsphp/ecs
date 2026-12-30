@@ -10,28 +10,25 @@ use Symplify\CodingStandard\TokenRunner\Enum\LineKind;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class LineLengthTransformer
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthResolver $lineLengthResolver;
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensInliner $tokensInliner;
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\FirstLineLengthResolver $firstLineLengthResolver;
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner $tokensNewliner;
-    public function __construct(\Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthResolver $lineLengthResolver, \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensInliner $tokensInliner, \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\FirstLineLengthResolver $firstLineLengthResolver, \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner $tokensNewliner)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\LineLengthResolver $lineLengthResolver,
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensInliner $tokensInliner,
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\FirstLineLengthResolver $firstLineLengthResolver,
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewliner $tokensNewliner
+    )
     {
-        $this->lineLengthResolver = $lineLengthResolver;
-        $this->tokensInliner = $tokensInliner;
-        $this->firstLineLengthResolver = $firstLineLengthResolver;
-        $this->tokensNewliner = $tokensNewliner;
     }
     /**
      * @param Tokens<Token> $tokens

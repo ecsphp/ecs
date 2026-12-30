@@ -18,21 +18,20 @@ use Symplify\CodingStandard\TokenAnalyzer\ParamNewliner;
 final class StandaloneLineConstructorParamFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ParamNewliner $paramNewliner;
-    /**
-     * @readonly
-     */
-    private MethodNameResolver $methodNameResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Constructor param should be on a standalone line to ease git diffs on new dependency';
-    public function __construct(ParamNewliner $paramNewliner, MethodNameResolver $methodNameResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ParamNewliner $paramNewliner,
+        /**
+         * @readonly
+         */
+        private MethodNameResolver $methodNameResolver
+    )
     {
-        $this->paramNewliner = $paramNewliner;
-        $this->methodNameResolver = $methodNameResolver;
     }
     /**
      * Must run before

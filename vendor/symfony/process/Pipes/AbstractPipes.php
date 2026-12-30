@@ -21,10 +21,7 @@ abstract class AbstractPipes implements PipesInterface
 {
     public array $pipes = [];
     private bool $writing = \false;
-    /**
-     * @var mixed
-     */
-    private $currentInput = null;
+    private mixed $currentInput = null;
     private string $inputBuffer = '';
     /** @var resource|\Iterator|null */
     private $input;
@@ -135,7 +132,7 @@ abstract class AbstractPipes implements PipesInterface
                     $this->closeInputPipe();
                     return null;
                 }
-                $this->inputBuffer = (string) substr($this->inputBuffer, $written);
+                $this->inputBuffer = substr($this->inputBuffer, $written);
                 if (isset($this->inputBuffer[0]) && isset($this->pipes[0])) {
                     return [$this->pipes[0]];
                 }
@@ -154,7 +151,7 @@ abstract class AbstractPipes implements PipesInterface
                         $this->closeInputPipe();
                         return null;
                     }
-                    $data = (string) substr($data, $written);
+                    $data = substr($data, $written);
                     if (isset($data[0])) {
                         $this->inputBuffer = $data;
                         return isset($this->pipes[0]) ? [$this->pipes[0]] : null;

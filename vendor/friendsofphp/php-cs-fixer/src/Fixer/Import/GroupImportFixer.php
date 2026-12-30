@@ -205,14 +205,14 @@ PHP
         if (\false === $position || 0 === $position) {
             return $useDeclaration->getFullName();
         }
-        return (string) substr($useDeclaration->getFullName(), 0, $position + 1);
+        return substr($useDeclaration->getFullName(), 0, $position + 1);
     }
     /**
      * Insert use with alias to the group.
      */
     private function insertToGroupUseWithAlias(Tokens $tokens, int $insertIndex, NamespaceUseAnalysis $useDeclaration): int
     {
-        $newTokens = [new Token([\T_STRING, (string) substr($useDeclaration->getFullName(), (int) strripos($useDeclaration->getFullName(), '\\') + 1)]), new Token([\T_WHITESPACE, ' ']), new Token([\T_AS, 'as']), new Token([\T_WHITESPACE, ' '])];
+        $newTokens = [new Token([\T_STRING, substr($useDeclaration->getFullName(), (int) strripos($useDeclaration->getFullName(), '\\') + 1)]), new Token([\T_WHITESPACE, ' ']), new Token([\T_AS, 'as']), new Token([\T_WHITESPACE, ' '])];
         $tokens->insertAt($insertIndex, $newTokens);
         return \count($newTokens);
     }

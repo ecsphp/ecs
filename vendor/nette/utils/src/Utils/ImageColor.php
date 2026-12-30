@@ -14,10 +14,6 @@ use function strlen;
  */
 class ImageColor
 {
-    public int $red;
-    public int $green;
-    public int $blue;
-    public float $opacity = 1;
     /**
      * Creates a color from RGB components (0..255) and opacity (0..1).
      */
@@ -40,12 +36,8 @@ class ImageColor
             throw new Nette\InvalidArgumentException('Invalid hex color format.');
         }
     }
-    private function __construct(int $red, int $green, int $blue, float $opacity = 1)
+    private function __construct(public int $red, public int $green, public int $blue, public float $opacity = 1)
     {
-        $this->red = $red;
-        $this->green = $green;
-        $this->blue = $blue;
-        $this->opacity = $opacity;
         $this->red = max(0, min(255, $red));
         $this->green = max(0, min(255, $green));
         $this->blue = max(0, min(255, $blue));

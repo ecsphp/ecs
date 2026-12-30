@@ -81,9 +81,8 @@ class Filesystem
      * Creates a directory recursively.
      *
      * @throws IOException On any directory creation failure
-     * @param iterable|string $dirs
      */
-    public function mkdir($dirs, int $mode = 0777): void
+    public function mkdir(string|iterable $dirs, int $mode = 0777): void
     {
         foreach ($this->toIterable($dirs) as $dir) {
             if (is_dir($dir)) {
@@ -96,9 +95,8 @@ class Filesystem
     }
     /**
      * Checks the existence of files or directories.
-     * @param iterable|string $files
      */
-    public function exists($files): bool
+    public function exists(string|iterable $files): bool
     {
         $maxPathLength = \PHP_MAXPATHLEN - 2;
         foreach ($this->toIterable($files) as $file) {
@@ -118,9 +116,8 @@ class Filesystem
      * @param int|null $atime The access time as a Unix timestamp, if not supplied the current system time is used
      *
      * @throws IOException When touch fails
-     * @param iterable|string $files
      */
-    public function touch($files, ?int $time = null, ?int $atime = null): void
+    public function touch(string|iterable $files, ?int $time = null, ?int $atime = null): void
     {
         foreach ($this->toIterable($files) as $file) {
             if (!(null !== $time ? self::box('touch', $file, $time, $atime) : self::box('touch', $file))) {
@@ -132,9 +129,8 @@ class Filesystem
      * Removes files or directories.
      *
      * @throws IOException When removal fails
-     * @param iterable|string $files
      */
-    public function remove($files): void
+    public function remove(string|iterable $files): void
     {
         if ($files instanceof \Traversable) {
             $files = iterator_to_array($files, \false);
@@ -194,7 +190,7 @@ class Filesystem
                         self::box('rmdir', $tmpDir);
                     }
                 }
-            } elseif (!self::box('unlink', $file) && (self::$lastError && strpos(self::$lastError, 'Permission denied') !== \false || file_exists($file))) {
+            } elseif (!self::box('unlink', $file) && (self::$lastError && str_contains(self::$lastError, 'Permission denied') || file_exists($file))) {
                 throw new IOException(\sprintf('Failed to remove file "%s": ', $file) . self::$lastError);
             }
         }
@@ -207,9 +203,8 @@ class Filesystem
      * @param bool $recursive Whether change the mod recursively or not
      *
      * @throws IOException When the change fails
-     * @param iterable|string $files
      */
-    public function chmod($files, int $mode, int $umask = 00, bool $recursive = \false): void
+    public function chmod(string|iterable $files, int $mode, int $umask = 00, bool $recursive = \false): void
     {
         foreach ($this->toIterable($files) as $file) {
             if (!self::box('chmod', $file, $mode & ~$umask)) {
@@ -231,9 +226,8 @@ class Filesystem
      * @param bool       $recursive Whether change the owner recursively or not
      *
      * @throws IOException When the change fails
-     * @param iterable|string $files
      */
-    public function chown($files, $user, bool $recursive = \false): void
+    public function chown(string|iterable $files, string|int $user, bool $recursive = \false): void
     {
         foreach ($this->toIterable($files) as $file) {
             if ($recursive && is_dir($file) && !is_link($file)) {
@@ -259,9 +253,8 @@ class Filesystem
      * @param bool       $recursive Whether change the group recursively or not
      *
      * @throws IOException When the change fails
-     * @param iterable|string $files
      */
-    public function chgrp($files, $group, bool $recursive = \false): void
+    public function chgrp(string|iterable $files, string|int $group, bool $recursive = \false): void
     {
         foreach ($this->toIterable($files) as $file) {
             if ($recursive && is_dir($file) && !is_link($file)) {
@@ -348,7 +341,7 @@ class Filesystem
      * @throws FileNotFoundException When original file is missing or not a file
      * @throws IOException           When link fails, including if link already exists
      */
-    public function hardlink(string $originFile, $targetFiles): void
+    public function hardlink(string $originFile, string|iterable $targetFiles): void
     {
         self::assertFunctionExists('link');
         if (!$this->exists($originFile)) {
@@ -376,7 +369,7 @@ class Filesystem
     private function linkException(string $origin, string $target, string $linkType)
     {
         if (self::$lastError) {
-            if ('\\' === \DIRECTORY_SEPARATOR && strpos(self::$lastError, 'error code(1314)') !== \false) {
+            if ('\\' === \DIRECTORY_SEPARATOR && str_contains(self::$lastError, 'error code(1314)')) {
                 throw new IOException(\sprintf('Unable to create "%s" link due to error code 1314: \'A required privilege is not held by the client\'. Do you have the required Administrator-rights?', $linkType), 0, null, $target);
             }
         }
@@ -423,7 +416,7 @@ class Filesystem
             $endPath = str_replace('\\', '/', $endPath);
             $startPath = str_replace('\\', '/', $startPath);
         }
-        $splitDriveLetter = static fn($path) => \strlen($path) > 2 && ':' === $path[1] && '/' === $path[2] && ctype_alpha($path[0]) ? [(string) substr($path, 2), strtoupper($path[0])] : [$path, null];
+        $splitDriveLetter = static fn($path) => \strlen($path) > 2 && ':' === $path[1] && '/' === $path[2] && ctype_alpha($path[0]) ? [substr($path, 2), strtoupper($path[0])] : [$path, null];
         $splitPath = static function ($path) {
             $result = [];
             foreach (explode('/', trim($path, '/')) as $segment) {
@@ -460,8 +453,8 @@ class Filesystem
         // Construct $endPath from traversing to the common path, then to the remaining $endPath
         $relativePath = $traverser . ('' !== $endPathRemainder ? $endPathRemainder . '/' : '');
         // Remove ending "/" if $endPath points to an existing file
-        if (substr_compare($relativePath, '/', -strlen('/')) === 0 && is_file($originalEndPath)) {
-            $relativePath = (string) substr($relativePath, 0, -1);
+        if (str_ends_with($relativePath, '/') && is_file($originalEndPath)) {
+            $relativePath = substr($relativePath, 0, -1);
         }
         return '' === $relativePath ? './' : $relativePath;
     }
@@ -674,10 +667,7 @@ class Filesystem
         }
         return $content;
     }
-    /**
-     * @param iterable|string $files
-     */
-    private function toIterable($files): iterable
+    private function toIterable(string|iterable $files): iterable
     {
         return is_iterable($files) ? $files : [$files];
     }
@@ -717,11 +707,7 @@ class Filesystem
             throw new IOException(\sprintf('Unable to perform filesystem operation because the "%s()" function has been disabled.', $func));
         }
     }
-    /**
-     * @param mixed ...$args
-     * @return mixed
-     */
-    private static function box(string $func, ...$args)
+    private static function box(string $func, mixed ...$args): mixed
     {
         self::assertFunctionExists($func);
         self::$lastError = null;

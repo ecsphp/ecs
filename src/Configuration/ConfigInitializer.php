@@ -9,28 +9,25 @@ use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 use Symplify\EasyCodingStandard\Contract\Application\FileProcessorInterface;
 final class ConfigInitializer
 {
-    /**
-     * @readonly
-     */
-    private FileProcessorCollector $fileProcessorCollector;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Configuration\InitPathsResolver $initPathsResolver;
-    /**
-     * @readonly
-     */
-    private \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem;
-    public function __construct(FileProcessorCollector $fileProcessorCollector, EasyCodingStandardStyle $easyCodingStandardStyle, \Symplify\EasyCodingStandard\Configuration\InitPathsResolver $initPathsResolver, \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private FileProcessorCollector $fileProcessorCollector,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Configuration\InitPathsResolver $initPathsResolver,
+        /**
+         * @readonly
+         */
+        private \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem
+    )
     {
-        $this->fileProcessorCollector = $fileProcessorCollector;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
-        $this->initPathsResolver = $initPathsResolver;
-        $this->filesystem = $filesystem;
     }
     public function areSomeCheckersRegistered(): bool
     {
@@ -85,12 +82,7 @@ final class ConfigInitializer
     private function fillPreparedSets(string $projectDirectory, string $templateFileContents): string
     {
         $templateFileContents = $this->fillPaths($projectDirectory, $templateFileContents);
-        if (\PHP_VERSION_ID < 80000) {
-            $preparedSetTemplate = FileSystem::read(__DIR__ . '/../../templates/include/prepared_sets_php74.php.inc');
-        } else {
-            // PHP 8.0+ uses named arguments
-            $preparedSetTemplate = FileSystem::read(__DIR__ . '/../../templates/include/prepared_sets_php80.php.inc');
-        }
+        $preparedSetTemplate = FileSystem::read(__DIR__ . '/../../templates/include/prepared_sets.php.inc');
         return str_replace('__PREPARED_SETS__', rtrim($preparedSetTemplate), $templateFileContents);
     }
 }

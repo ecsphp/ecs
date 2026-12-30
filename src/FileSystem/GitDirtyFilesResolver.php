@@ -33,10 +33,10 @@ final class GitDirtyFilesResolver
                 continue;
             }
             // porcelain line is "XY <path>"; a rename shows "R  <old> -> <new>"
-            $path = (string) substr($statusLine, 3);
+            $path = substr($statusLine, 3);
             $arrowPosition = strpos($path, ' -> ');
             if ($arrowPosition !== \false) {
-                $path = (string) substr($path, $arrowPosition + 4);
+                $path = substr($path, $arrowPosition + 4);
             }
             $relativePaths[] = trim($path, '"');
         }

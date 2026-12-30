@@ -18,9 +18,8 @@ final class Iterables
     /**
      * Tests for the presence of value.
      * @param  iterable<mixed>  $iterable
-     * @param mixed $value
      */
-    public static function contains(iterable $iterable, $value): bool
+    public static function contains(iterable $iterable, mixed $value): bool
     {
         foreach ($iterable as $v) {
             if ($v === $value) {
@@ -32,9 +31,8 @@ final class Iterables
     /**
      * Tests for the presence of key.
      * @param  iterable<mixed>  $iterable
-     * @param mixed $key
      */
-    public static function containsKey(iterable $iterable, $key): bool
+    public static function containsKey(iterable $iterable, mixed $key): bool
     {
         foreach ($iterable as $k => $v) {
             if ($k === $key) {
@@ -55,7 +53,7 @@ final class Iterables
      * @param-immediately-invoked-callable  $else
      * @return ($else is null ? ?V : V|E)
      */
-    public static function first(iterable $iterable, ?callable $predicate = null, ?callable $else = null)
+    public static function first(iterable $iterable, ?callable $predicate = null, ?callable $else = null): mixed
     {
         foreach ($iterable as $k => $v) {
             if (!$predicate || $predicate($v, $k, $iterable)) {
@@ -76,7 +74,7 @@ final class Iterables
      * @param-immediately-invoked-callable  $else
      * @return ($else is null ? ?K : K|E)
      */
-    public static function firstKey(iterable $iterable, ?callable $predicate = null, ?callable $else = null)
+    public static function firstKey(iterable $iterable, ?callable $predicate = null, ?callable $else = null): mixed
     {
         foreach ($iterable as $k => $v) {
             if (!$predicate || $predicate($v, $k, $iterable)) {
@@ -181,14 +179,14 @@ final class Iterables
     {
         return new class(\Closure::fromCallable($factory)) implements \IteratorAggregate
         {
-            /**
-             * @readonly
-             */
-            private \Closure $factory;
-            public function __construct(\Closure $factory)
+            public function __construct(
+                /**
+                 * @var \Closure(): iterable<mixed, mixed>
+                 * @readonly
+                 */
+                private \Closure $factory
+            )
             {
-                /** @var \Closure(): iterable<mixed, mixed> */
-                $this->factory = $factory;
             }
             public function getIterator(): \Iterator
             {
@@ -208,16 +206,15 @@ final class Iterables
     {
         return new class(self::toIterator($iterable)) implements \IteratorAggregate
         {
-            /**
-             * @readonly
-             */
-            private \Iterator $iterator;
-            private array $cache = [];
-            public function __construct(\Iterator $iterator, array $cache = [])
-            {
-                $this->iterator = $iterator;
+            public function __construct(
+                /**
+                 * @readonly
+                 */
+                private \Iterator $iterator,
                 /** @var array<array{mixed, mixed}> */
-                $this->cache = $cache;
+                private array $cache = []
+            )
+            {
             }
             public function getIterator(): \Generator
             {
@@ -251,15 +248,11 @@ final class Iterables
      */
     public static function toIterator(iterable $iterable): \Iterator
     {
-        switch (\true) {
-            case $iterable instanceof \Iterator:
-                return $iterable;
-            case $iterable instanceof \IteratorAggregate:
-                return self::toIterator($iterable->getIterator());
-            case is_array($iterable):
-                return new \ArrayIterator($iterable);
-            default:
-                throw new Nette\ShouldNotHappenException();
-        }
+        return match (\true) {
+            $iterable instanceof \Iterator => $iterable,
+            $iterable instanceof \IteratorAggregate => self::toIterator($iterable->getIterator()),
+            is_array($iterable) => new \ArrayIterator($iterable),
+            default => throw new Nette\ShouldNotHappenException(),
+        };
     }
 }

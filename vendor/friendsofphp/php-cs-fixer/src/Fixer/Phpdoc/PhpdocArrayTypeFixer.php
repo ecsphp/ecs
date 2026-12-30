@@ -62,15 +62,15 @@ PHP
             return $type;
         }
         $prefix = '';
-        if (strncmp($type, '?', strlen('?')) === 0) {
+        if (str_starts_with($type, '?')) {
             $prefix = '?';
-            $type = (string) substr($type, 1);
+            $type = substr($type, 1);
         }
         return $prefix . Preg::replaceCallback('/^(.+?)((?:\h*\[\h*\])+)$/', static function (array $matches): string {
             $type = $matches[1];
             $level = substr_count($matches[2], '[');
-            if (strncmp($type, '(', strlen('(')) === 0 && substr_compare($type, ')', -strlen(')')) === 0) {
-                $type = (string) substr($type, 1, -1);
+            if (str_starts_with($type, '(') && str_ends_with($type, ')')) {
+                $type = substr($type, 1, -1);
             }
             return str_repeat('array<', $level) . $type . str_repeat('>', $level);
         }, $type);

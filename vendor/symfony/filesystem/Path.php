@@ -68,7 +68,7 @@ final class Path
         }
         $path = self::normalize($path);
         // Replace "~" with user's home directory, but not in names that only start with it, like "~$report.docx".
-        if ('~' === $path || strncmp($path, '~/', strlen('~/')) === 0) {
+        if ('~' === $path || str_starts_with($path, '~/')) {
             $path = self::getHomeDirectory() . substr($path, 1);
         }
         [$root, $pathWithoutRoot] = self::split($path);
@@ -128,8 +128,8 @@ final class Path
         $path = self::canonicalize($path);
         // Maintain scheme
         if (\false !== $schemeSeparatorPosition = strpos($path, '://')) {
-            $scheme = (string) substr($path, 0, $schemeSeparatorPosition + 3);
-            $path = (string) substr($path, $schemeSeparatorPosition + 3);
+            $scheme = substr($path, 0, $schemeSeparatorPosition + 3);
+            $path = substr($path, $schemeSeparatorPosition + 3);
         } else {
             $scheme = '';
         }
@@ -188,7 +188,7 @@ final class Path
         // Maintain scheme
         if (preg_match('{^[a-zA-Z0-9+.-]{2,}://}', $path, $m)) {
             $scheme = $m[0];
-            $path = (string) substr($path, \strlen($scheme));
+            $path = substr($path, \strlen($scheme));
         } else {
             $scheme = '';
         }
@@ -229,11 +229,11 @@ final class Path
         }
         if (null !== $extension) {
             $filename = basename($path);
-            if (strncmp($extension, '.', strlen('.')) !== 0) {
+            if (!str_starts_with($extension, '.')) {
                 $extension = '.' . $extension;
             }
-            if (substr_compare($filename, $extension, -strlen($extension)) === 0) {
-                $filename = (string) substr($filename, 0, -\strlen($extension));
+            if (str_ends_with($filename, $extension)) {
+                $filename = substr($filename, 0, -\strlen($extension));
             }
             return rtrim($filename, '.');
         }
@@ -304,12 +304,12 @@ final class Path
         $actualExtension = self::getExtension($path);
         $extension = ltrim($extension, '.');
         // No extension for paths
-        if (substr_compare($path, '/', -strlen('/')) === 0) {
+        if (str_ends_with($path, '/')) {
             return $path;
         }
         // No actual extension in path
         if ('' === $actualExtension) {
-            return $path . (substr_compare($path, '.', -strlen('.')) === 0 ? '' : '.') . $extension;
+            return $path . (str_ends_with($path, '.') ? '' : '.') . $extension;
         }
         return substr($path, 0, -\strlen($actualExtension)) . $extension;
     }
@@ -401,7 +401,7 @@ final class Path
         }
         if (preg_match('{^[a-zA-Z0-9+.-]{2,}://}', $basePath, $m)) {
             $scheme = $m[0];
-            $basePath = (string) substr($basePath, \strlen($scheme));
+            $basePath = substr($basePath, \strlen($scheme));
         } else {
             $scheme = '';
         }
@@ -473,8 +473,8 @@ final class Path
                 // "../" segments resolves to the root itself and "./" prefixes
                 // carry no information. Remove them as segments: a leading dot
                 // that is not one (e.g. ".htaccess") must survive.
-                while (strncmp($relativePath, './', strlen('./')) === 0 || strncmp($relativePath, '../', strlen('../')) === 0) {
-                    $relativePath = (string) substr($relativePath, strncmp($relativePath, '../', strlen('../')) === 0 ? 3 : 2);
+                while (str_starts_with($relativePath, './') || str_starts_with($relativePath, '../')) {
+                    $relativePath = substr($relativePath, str_starts_with($relativePath, '../') ? 3 : 2);
                 }
                 if ('..' === $relativePath) {
                     $relativePath = '';
@@ -574,7 +574,7 @@ final class Path
                 }
                 // Prevent false positives for common prefixes
                 // see isBasePath()
-                if (strncmp($path . '/', $basePath . '/', strlen($basePath . '/')) === 0) {
+                if (str_starts_with($path . '/', $basePath . '/')) {
                     // next path
                     continue 2;
                 }
@@ -597,7 +597,7 @@ final class Path
             if (null === $finalPath) {
                 // For first part we keep slashes, like '/top', 'C:\' or 'phar://'
                 $finalPath = $path;
-                $wasScheme = strpos($path, '://') !== \false;
+                $wasScheme = str_contains($path, '://');
                 continue;
             }
             // Only add slash if previous part didn't end with '/' or '\' (Windows)
@@ -645,7 +645,7 @@ final class Path
         // Don't append a slash for the root "/", because then that root
         // won't be discovered as common prefix ("//" is not a prefix of
         // "/foobar/").
-        return strncmp($ofPath . '/', rtrim($basePath, '/') . '/', strlen(rtrim($basePath, '/') . '/')) === 0;
+        return str_starts_with($ofPath . '/', rtrim($basePath, '/') . '/');
     }
     /**
      * @return string[]
@@ -697,15 +697,15 @@ final class Path
         // Remember scheme as part of the root, if any
         if (preg_match('{^[a-zA-Z0-9+.-]{2,}://}', $path, $m)) {
             $root = $m[0];
-            $path = (string) substr($path, \strlen($root));
+            $path = substr($path, \strlen($root));
         } else {
             $root = '';
         }
         $length = \strlen($path);
         // Remove and remember root directory
-        if (strncmp($path, '/', strlen('/')) === 0) {
+        if (str_starts_with($path, '/')) {
             $root .= '/';
-            $path = $length > 1 ? (string) substr($path, 1) : '';
+            $path = $length > 1 ? substr($path, 1) : '';
         } elseif ('\\' === \DIRECTORY_SEPARATOR && $length > 1 && ctype_alpha($path[0]) && ':' === $path[1]) {
             if (2 === $length) {
                 // Windows special case: "C:"
@@ -714,7 +714,7 @@ final class Path
             } elseif ('/' === $path[2]) {
                 // Windows normal case: "C:/"..
                 $root .= substr($path, 0, 3);
-                $path = $length > 3 ? (string) substr($path, 3) : '';
+                $path = $length > 3 ? substr($path, 3) : '';
             }
         }
         return [$root, $path];

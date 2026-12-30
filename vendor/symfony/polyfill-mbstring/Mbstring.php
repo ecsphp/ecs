@@ -85,7 +85,7 @@ final class Mbstring
     public static function mb_convert_encoding($s, $toEncoding, $fromEncoding = null)
     {
         if (\is_string($fromEncoding) && 2 < \strlen($fromEncoding) && '"' === $fromEncoding[0] && '"' === $fromEncoding[-1]) {
-            $fromEncoding = (string) substr($fromEncoding, 1, -1);
+            $fromEncoding = substr($fromEncoding, 1, -1);
         }
         if (80000 <= \PHP_VERSION_ID && (!isset(self::$convertibleEncodings[$toEncoding]) || null !== $fromEncoding && !(\is_string($fromEncoding) && isset(self::$convertibleEncodings[$fromEncoding]))) && null !== $error = self::getConversionError('mb_convert_encoding', 2, $toEncoding, $fromEncoding)) {
             throw new \ValueError($error);
@@ -155,7 +155,7 @@ final class Mbstring
     public static function mb_convert_variables($toEncoding, $fromEncoding, &...$vars)
     {
         if (\is_string($fromEncoding) && 2 < \strlen($fromEncoding) && '"' === $fromEncoding[0] && '"' === $fromEncoding[-1]) {
-            $fromEncoding = (string) substr($fromEncoding, 1, -1);
+            $fromEncoding = substr($fromEncoding, 1, -1);
         }
         if (80000 <= \PHP_VERSION_ID && null !== $error = self::getConversionError('mb_convert_variables', 1, $toEncoding, $fromEncoding)) {
             throw new \ValueError($error);
@@ -273,7 +273,7 @@ final class Mbstring
         $result = '';
         while ($i < $len) {
             $ulen = $s[$i] < "\x80" ? 1 : $ulenMask[$s[$i] & "\xf0"] ?? 1;
-            $uchr = (string) substr($s, $i, $ulen);
+            $uchr = substr($s, $i, $ulen);
             $i += $ulen;
             // code points above U+10FFFF are outside any convmap, but mb_ord() rejects them
             if (\false === $c = self::mb_ord($uchr)) {
@@ -341,7 +341,7 @@ final class Mbstring
             $len = \strlen($s);
             while ($i < $len) {
                 $ulen = $s[$i] < "\x80" ? 1 : $ulenMask[$s[$i] & "\xf0"] ?? 1;
-                $uchr = (string) substr($s, $i, $ulen);
+                $uchr = substr($s, $i, $ulen);
                 $i += $ulen;
                 if (isset($map[$uchr])) {
                     $uchr = $map[$uchr];
@@ -865,7 +865,7 @@ final class Mbstring
         } else {
             $pos = strrpos($haystack, $needle, 0 > $offset ? $start - \strlen($haystack) : $start);
         }
-        return \false === $pos || $bytes ? $pos : self::utf8Length((string) substr($haystack, 0, $pos));
+        return \false === $pos || $bytes ? $pos : self::utf8Length(substr($haystack, 0, $pos));
     }
     /**
      * Returns the part of $haystack before or from $needle like native mbstring.
@@ -890,15 +890,15 @@ final class Mbstring
             return \false;
         }
         if ($bytes) {
-            return (string) ($part ? (string) substr($haystack, 0, $pos) : (string) substr($haystack, $pos));
+            return (string) ($part ? substr($haystack, 0, $pos) : substr($haystack, $pos));
         }
         if ($fold || 'UTF-8' === $encoding && (!preg_match('//u', $haystack) || !preg_match('//u', $needle))) {
             // Cut after as many characters as native mbstring counts before the match
-            $pos = self::utf8Length((string) substr($h, 0, $pos));
+            $pos = self::utf8Length(substr($h, 0, $pos));
             $h = 'UTF-8' === $encoding ? self::markIllFormedUtf8($haystack) : self::utf8($haystack, $encoding);
             $pos = self::utf8Offset($h, $pos, \false);
         }
-        $h = (string) ($part ? (string) substr($h, 0, $pos) : (string) substr($h, $pos));
+        $h = (string) ($part ? substr($h, 0, $pos) : substr($h, $pos));
         if (\false !== strpos($h, "\xff")) {
             $h = str_replace("\xff", 'none' === mb_substitute_character() ? '' : '?', $h);
         }
@@ -959,7 +959,7 @@ final class Mbstring
         }
         // iconv() drops the ill-formed sequences, but fails on a truncated one at the end
         for ($i = 0; $i < 4; ++$i) {
-            if (\false !== $u = @self::iconv($encoding, 'UTF-8', $i ? (string) substr($s, 0, -$i) : $s)) {
+            if (\false !== $u = @self::iconv($encoding, 'UTF-8', $i ? substr($s, 0, -$i) : $s)) {
                 $dropped = \strlen($s) - $i - \strlen((string) @iconv('UTF-8', $encoding, $u));
                 return $i || '' === $u ? $u . "\xff" : $u;
             }
@@ -1168,7 +1168,7 @@ final class Mbstring
             // Characters are at most 4 bytes long, and only continuation bytes don't start one
             for ($i = $end - 1; $i > $start && $i > $end - 4 && 0x80 === (\ord($string[$i]) & 0xc0); --$i) {
             }
-            preg_match_all($regex, (string) substr($string, $i, $end - $i), $m);
+            preg_match_all($regex, substr($string, $i, $end - $i), $m);
             if (!isset($trimmed[end($m[1])])) {
                 break;
             }
@@ -1177,7 +1177,7 @@ final class Mbstring
         if (0 === $start && \strlen($string) === $end) {
             return $string;
         }
-        $string = (string) substr($string, $start, $end - $start);
+        $string = substr($string, $start, $end - $start);
         return 'none' === mb_substitute_character() ? self::scrubUtf8($string) : mb_convert_encoding($string, 'UTF-8', 'UTF-8');
     }
     private static function scrubUtf8(string $s): string

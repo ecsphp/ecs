@@ -7,28 +7,25 @@ use Symplify\EasyCodingStandard\Parallel\Contract\SerializableInterface;
 use Symplify\EasyCodingStandard\Parallel\ValueObject\Name;
 final class CodingStandardError implements SerializableInterface
 {
-    /**
-     * @readonly
-     */
-    private int $line;
-    /**
-     * @readonly
-     */
-    private string $message;
-    /**
-     * @readonly
-     */
-    private string $checkerClass;
-    /**
-     * @readonly
-     */
-    private string $relativeFilePath;
-    public function __construct(int $line, string $message, string $checkerClass, string $relativeFilePath)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private int $line,
+        /**
+         * @readonly
+         */
+        private string $message,
+        /**
+         * @readonly
+         */
+        private string $checkerClass,
+        /**
+         * @readonly
+         */
+        private string $relativeFilePath
+    )
     {
-        $this->line = $line;
-        $this->message = $message;
-        $this->checkerClass = $checkerClass;
-        $this->relativeFilePath = $relativeFilePath;
     }
     public function getLine(): int
     {

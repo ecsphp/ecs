@@ -10,9 +10,8 @@ final class TokenFinder
 {
     /**
      * @param Tokens<Token> $tokens
-     * @param int|\PhpCsFixer\Tokenizer\Token $position
      */
-    public function getPreviousMeaningfulToken(Tokens $tokens, $position): Token
+    public function getPreviousMeaningfulToken(Tokens $tokens, int|Token $position): Token
     {
         if (is_int($position)) {
             return $this->findPreviousTokenByPosition($tokens, $position);

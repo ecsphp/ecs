@@ -96,7 +96,7 @@ class FunctionCommentThrowTagSniff implements Sniff
                     if ($tokens[$currException]['code'] === \T_NAME_RELATIVE) {
                         // Strip the `namespace\` prefix off the exception name
                         // to prevent confusing the name comparison.
-                        $thrownExceptions[] = (string) substr($tokens[$currException]['content'], 10);
+                        $thrownExceptions[] = substr($tokens[$currException]['content'], 10);
                     } else {
                         $thrownExceptions[] = $tokens[$currException]['content'];
                     }
@@ -134,7 +134,7 @@ class FunctionCommentThrowTagSniff implements Sniff
                 $exception = $tokens[$tag + 2]['content'];
                 $space = strpos($exception, ' ');
                 if ($space !== \false) {
-                    $exception = (string) substr($exception, 0, $space);
+                    $exception = substr($exception, 0, $space);
                 }
                 $throwTags[$exception] = \true;
             }

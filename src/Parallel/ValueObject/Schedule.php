@@ -10,21 +10,19 @@ namespace Symplify\EasyCodingStandard\Parallel\ValueObject;
 final class Schedule
 {
     /**
-     * @readonly
-     */
-    private int $numberOfProcesses;
-    /**
-     * @var array<array<string>>
-     * @readonly
-     */
-    private array $jobs;
-    /**
      * @param array<array<string>> $jobs
      */
-    public function __construct(int $numberOfProcesses, array $jobs)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private int $numberOfProcesses,
+        /**
+         * @readonly
+         */
+        private array $jobs
+    )
     {
-        $this->numberOfProcesses = $numberOfProcesses;
-        $this->jobs = $jobs;
     }
     public function getNumberOfProcesses(): int
     {

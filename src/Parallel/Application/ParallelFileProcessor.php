@@ -35,16 +35,16 @@ use Throwable;
 final class ParallelFileProcessor
 {
     /**
-     * @readonly
-     */
-    private WorkerCommandLineFactory $workerCommandLineFactory;
-    /**
      * @var int
      */
     private const SYSTEM_ERROR_LIMIT = 50;
-    public function __construct(WorkerCommandLineFactory $workerCommandLineFactory)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WorkerCommandLineFactory $workerCommandLineFactory
+    )
     {
-        $this->workerCommandLineFactory = $workerCommandLineFactory;
     }
     /**
      * @api

@@ -8,13 +8,13 @@ use PhpCsFixer\Tokenizer\Tokens;
 use PhpCsFixer\WhitespacesFixerConfig;
 final class IndentDetector
 {
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig
+    )
     {
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
     }
     /**
      * @param Tokens<Token> $tokens

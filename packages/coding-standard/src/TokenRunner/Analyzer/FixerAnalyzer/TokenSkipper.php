@@ -11,13 +11,13 @@ use Symplify\CodingStandard\TokenRunner\Exception\TokenNotFoundException;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class TokenSkipper
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder $blockFinder;
-    public function __construct(\Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder $blockFinder)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\BlockFinder $blockFinder
+    )
     {
-        $this->blockFinder = $blockFinder;
     }
     /**
      * @param Tokens<Token> $tokens

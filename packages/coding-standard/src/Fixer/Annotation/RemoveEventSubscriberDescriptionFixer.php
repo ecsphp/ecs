@@ -17,10 +17,6 @@ use Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser;
 final class RemoveEventSubscriberDescriptionFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove event subscriber docblock description that only repeats the method name words plus "event"';
@@ -28,9 +24,13 @@ final class RemoveEventSubscriberDescriptionFixer extends AbstractSymplifyFixer
      * @readonly
      */
     private MethodNameResolver $methodNameResolver;
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
         $this->methodNameResolver = new MethodNameResolver();
     }
     public function getDefinition(): FixerDefinitionInterface

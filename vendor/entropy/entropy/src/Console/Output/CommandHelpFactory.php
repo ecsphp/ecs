@@ -10,6 +10,7 @@ use ECSPrefix202612\Entropy\Console\Terminal\Terminal;
 use ECSPrefix202612\Entropy\Console\ValueObject\Argument;
 use ECSPrefix202612\Entropy\Console\ValueObject\Option;
 use ECSPrefix202612\Entropy\Tests\Console\Output\CommandHelpFactory\CommandHelpFactoryTest;
+#[RelatedTest(CommandHelpFactoryTest::class)]
 final class CommandHelpFactory
 {
     private CommandRunParametersMapper $commandRunParametersMapper;

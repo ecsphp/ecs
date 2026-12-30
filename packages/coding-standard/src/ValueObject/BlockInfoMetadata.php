@@ -6,18 +6,17 @@ namespace Symplify\CodingStandard\ValueObject;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class BlockInfoMetadata
 {
-    /**
-     * @readonly
-     */
-    private string $blockType;
-    /**
-     * @readonly
-     */
-    private BlockInfo $blockInfo;
-    public function __construct(string $blockType, BlockInfo $blockInfo)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $blockType,
+        /**
+         * @readonly
+         */
+        private BlockInfo $blockInfo
+    )
     {
-        $this->blockType = $blockType;
-        $this->blockInfo = $blockInfo;
     }
     public function getBlockType(): string
     {

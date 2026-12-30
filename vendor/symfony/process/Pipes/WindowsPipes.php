@@ -24,19 +24,12 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class WindowsPipes extends AbstractPipes
 {
-    private bool $haveReadSupport;
-    private bool $stdioInherited = \false;
     private array $files = [];
     private array $fileHandles = [];
     private array $lockHandles = [];
     private array $readBytes = [Process::STDOUT => 0, Process::STDERR => 0];
-    /**
-     * @param mixed $input
-     */
-    public function __construct($input, bool $haveReadSupport, bool $stdioInherited = \false)
+    public function __construct(mixed $input, private bool $haveReadSupport, private bool $stdioInherited = \false)
     {
-        $this->haveReadSupport = $haveReadSupport;
-        $this->stdioInherited = $stdioInherited;
         if ($this->haveReadSupport && !$this->stdioInherited) {
             // Fix for PHP bug #51800: reading from STDOUT pipe hangs forever on Windows if the output is too big.
             // Workaround for this problem is to use temporary files instead of pipes on Windows platform.

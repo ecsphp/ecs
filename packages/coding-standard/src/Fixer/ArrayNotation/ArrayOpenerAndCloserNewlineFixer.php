@@ -23,26 +23,24 @@ use Symplify\CodingStandard\ValueObject\BlockInfoMetadata;
 final class ArrayOpenerAndCloserNewlineFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ArrayBlockInfoFinder $arrayBlockInfoFinder;
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    /**
-     * @readonly
-     */
-    private ArrayAnalyzer $arrayAnalyzer;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Indexed PHP array opener [ and closer ] must be on own line';
-    public function __construct(ArrayBlockInfoFinder $arrayBlockInfoFinder, WhitespacesFixerConfig $whitespacesFixerConfig, ArrayAnalyzer $arrayAnalyzer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ArrayBlockInfoFinder $arrayBlockInfoFinder,
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig,
+        /**
+         * @readonly
+         */
+        private ArrayAnalyzer $arrayAnalyzer
+    )
     {
-        $this->arrayBlockInfoFinder = $arrayBlockInfoFinder;
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
-        $this->arrayAnalyzer = $arrayAnalyzer;
     }
     public function getDefinition(): FixerDefinitionInterface
     {
@@ -158,7 +156,7 @@ final class ArrayOpenerAndCloserNewlineFixer extends AbstractSymplifyFixer
             return null;
         }
         // already has newline
-        if (strpos($borderToken->getContent(), "\n") !== \false) {
+        if (\str_contains($borderToken->getContent(), "\n")) {
             return null;
         }
         if (!$borderToken->isWhitespace()) {

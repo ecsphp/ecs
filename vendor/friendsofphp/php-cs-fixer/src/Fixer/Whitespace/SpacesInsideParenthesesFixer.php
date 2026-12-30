@@ -168,7 +168,7 @@ PHP
     private function removeSpaceAroundToken(Tokens $tokens, int $index): void
     {
         $token = $tokens[$index];
-        if ($token->isWhitespace() && strpos($token->getContent(), "\n") === \false) {
+        if ($token->isWhitespace() && !str_contains($token->getContent(), "\n")) {
             $tokens->clearAt($index);
         }
     }
@@ -177,7 +177,7 @@ PHP
         // fix white space before ')'
         if ($tokens[$end - 1]->isWhitespace()) {
             $content = $tokens[$end - 1]->getContent();
-            if (' ' !== $content && strpos($content, "\n") === \false && !$tokens[$tokens->getPrevNonWhitespace($end - 1)]->isComment()) {
+            if (' ' !== $content && !str_contains($content, "\n") && !$tokens[$tokens->getPrevNonWhitespace($end - 1)]->isComment()) {
                 $tokens[$end - 1] = new Token([\T_WHITESPACE, ' ']);
             }
         } else {
@@ -186,7 +186,7 @@ PHP
         // fix white space after '('
         if ($tokens[$start + 1]->isWhitespace()) {
             $content = $tokens[$start + 1]->getContent();
-            if (' ' !== $content && strpos($content, "\n") === \false && !$tokens[$tokens->getNextNonWhitespace($start + 1)]->isComment()) {
+            if (' ' !== $content && !str_contains($content, "\n") && !$tokens[$tokens->getNextNonWhitespace($start + 1)]->isComment()) {
                 $tokens[$start + 1] = new Token([\T_WHITESPACE, ' ']);
             }
         } else {

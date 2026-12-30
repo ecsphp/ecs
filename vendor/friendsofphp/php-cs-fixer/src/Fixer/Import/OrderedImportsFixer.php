@@ -346,7 +346,7 @@ PHP
                                     continue;
                                 }
                                 // if there is any line ending inside the group import, it should be indented properly
-                                if ('' === $firstIndent && $namespaceTokens[$k2]->isWhitespace() && strpos($namespaceTokens[$k2]->getContent(), $lineEnding) !== \false) {
+                                if ('' === $firstIndent && $namespaceTokens[$k2]->isWhitespace() && str_contains($namespaceTokens[$k2]->getContent(), $lineEnding)) {
                                     $lastIndent = $lineEnding;
                                     $firstIndent = $lineEnding . $this->whitespacesConfig->getIndent();
                                     $separator = ',' . $firstIndent;

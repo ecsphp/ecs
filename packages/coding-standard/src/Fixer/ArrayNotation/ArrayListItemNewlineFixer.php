@@ -20,26 +20,24 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\TokenKinds;
 final class ArrayListItemNewlineFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ArrayItemNewliner $arrayItemNewliner;
-    /**
-     * @readonly
-     */
-    private ArrayAnalyzer $arrayAnalyzer;
-    /**
-     * @readonly
-     */
-    private ArrayBlockInfoFinder $arrayBlockInfoFinder;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Indexed PHP array item has to have one line per item';
-    public function __construct(ArrayItemNewliner $arrayItemNewliner, ArrayAnalyzer $arrayAnalyzer, ArrayBlockInfoFinder $arrayBlockInfoFinder)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ArrayItemNewliner $arrayItemNewliner,
+        /**
+         * @readonly
+         */
+        private ArrayAnalyzer $arrayAnalyzer,
+        /**
+         * @readonly
+         */
+        private ArrayBlockInfoFinder $arrayBlockInfoFinder
+    )
     {
-        $this->arrayItemNewliner = $arrayItemNewliner;
-        $this->arrayAnalyzer = $arrayAnalyzer;
-        $this->arrayBlockInfoFinder = $arrayBlockInfoFinder;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

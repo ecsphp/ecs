@@ -46,7 +46,7 @@ final class ObjectHelpers
         $trace = debug_backtrace(0, 3);
         // suppose this method is called from __call()
         $context = ($trace[1]['function'] ?? null) === '__call' ? $trace[2]['class'] ?? null : null;
-        if ($context && is_a($class, $context, \true) && method_exists($context, $method)) {
+        if ($context && is_a($class, $context, allow_string: \true) && method_exists($context, $method)) {
             // called parent::$method()
             $class = get_parent_class($context);
         }
@@ -72,7 +72,7 @@ final class ObjectHelpers
         $trace = debug_backtrace(0, 3);
         // suppose this method is called from __callStatic()
         $context = ($trace[1]['function'] ?? null) === '__callStatic' ? $trace[2]['class'] ?? null : null;
-        if ($context && is_a($class, $context, \true) && method_exists($context, $method)) {
+        if ($context && is_a($class, $context, allow_string: \true) && method_exists($context, $method)) {
             // called parent::$method()
             $class = get_parent_class($context);
         }
@@ -155,9 +155,8 @@ final class ObjectHelpers
      * Checks if the public non-static property exists.
      * Returns 'event' if the property exists and has event like name
      * @internal
-     * @return bool|string
      */
-    public static function hasProperty(string $class, string $name)
+    public static function hasProperty(string $class, string $name): bool|string
     {
         static $cache;
         $prop =& $cache[$class][$name];
@@ -171,7 +170,7 @@ final class ObjectHelpers
                 if ($rp->isPublic() && !$rp->isStatic()) {
                     $prop = $name >= 'onA' && $name < 'on_' ? 'event' : \true;
                 }
-            } catch (\ReflectionException $exception) {
+            } catch (\ReflectionException) {
             }
         }
         return $prop;

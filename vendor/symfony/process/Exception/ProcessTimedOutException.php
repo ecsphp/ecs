@@ -18,14 +18,10 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class ProcessTimedOutException extends RuntimeException
 {
-    private Process $process;
-    private int $timeoutType;
     public const TYPE_GENERAL = 1;
     public const TYPE_IDLE = 2;
-    public function __construct(Process $process, int $timeoutType)
+    public function __construct(private Process $process, private int $timeoutType)
     {
-        $this->process = $process;
-        $this->timeoutType = $timeoutType;
         parent::__construct(\sprintf('The process "%s" exceeded the timeout of %s seconds.', $process->getCommandLine(), $this->getExceededTimeout()));
     }
     public function getProcess(): Process
@@ -42,13 +38,10 @@ class ProcessTimedOutException extends RuntimeException
     }
     public function getExceededTimeout(): ?float
     {
-        switch ($this->timeoutType) {
-            case self::TYPE_GENERAL:
-                return $this->process->getTimeout();
-            case self::TYPE_IDLE:
-                return $this->process->getIdleTimeout();
-            default:
-                throw new \LogicException(\sprintf('Unknown timeout type "%d".', $this->timeoutType));
-        }
+        return match ($this->timeoutType) {
+            self::TYPE_GENERAL => $this->process->getTimeout(),
+            self::TYPE_IDLE => $this->process->getIdleTimeout(),
+            default => throw new \LogicException(\sprintf('Unknown timeout type "%d".', $this->timeoutType)),
+        };
     }
 }

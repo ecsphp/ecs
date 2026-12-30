@@ -6,6 +6,7 @@ namespace ECSPrefix202612\Entropy\Console\Output;
 use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Console\Enum\Color;
 use ECSPrefix202612\Entropy\Tests\Console\Output\OutputColozierTest;
+#[RelatedTest(OutputColozierTest::class)]
 final class OutputColorizer
 {
     private bool $useColors;
@@ -24,17 +25,17 @@ final class OutputColorizer
     public function colorize(string $text): string
     {
         // no tags, nothing to do
-        if (strpos($text, '<') === \false) {
+        if (!str_contains($text, '<')) {
             return $text;
         }
         $text = $this->normalizeSymfonyTags($text);
         // foreground colors: <fg=green>text</>
         $text = preg_replace_callback('#<fg=(green|yellow|red|cyan|grey)>(.*?)</>#su', fn(array $match): string => $this->color($match[2], $match[1]), $text) ?? $text;
         // background colors: <bg=green>text</>
-        if (strpos($text, '<bg=') !== \false) {
+        if (str_contains($text, '<bg=')) {
             $text = preg_replace_callback('#<bg=(green|yellow|red|cyan)>(.*?)</>#su', fn(array $match): string => $this->background($match[2], $match[1]), $text) ?? $text;
         }
-        if (strpos($text, '<options=') === \false) {
+        if (!str_contains($text, '<options=')) {
             return $text;
         }
         // underscore: <options=underscore>text</>

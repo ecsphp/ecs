@@ -812,7 +812,7 @@ class ScopeIndentSniff implements Sniff
                 $closer = $tokens[$i]['scope_closer'];
                 if ($tokens[$i]['line'] === $tokens[$closer]['line']) {
                     if ($this->debug === \true) {
-                        $type = str_replace('_', ' ', strtolower((string) substr($tokens[$i]['type'], 2)));
+                        $type = str_replace('_', ' ', strtolower(substr($tokens[$i]['type'], 2)));
                         $line = $tokens[$i]['line'];
                         StatusWriter::write("* ignoring single-line {$type} on line {$line} *");
                     }
@@ -820,7 +820,7 @@ class ScopeIndentSniff implements Sniff
                     continue;
                 }
                 if ($this->debug === \true) {
-                    $type = str_replace('_', ' ', strtolower((string) substr($tokens[$i]['type'], 2)));
+                    $type = str_replace('_', ' ', strtolower(substr($tokens[$i]['type'], 2)));
                     $line = $tokens[$i]['line'];
                     StatusWriter::write("Open {$type} on line {$line}");
                 }
@@ -905,7 +905,7 @@ class ScopeIndentSniff implements Sniff
             // use return as a closer, like CASE statements.
             if (isset($tokens[$i]['scope_condition']) === \true && $tokens[$i]['scope_closer'] === $i && ($tokens[$tokens[$i]['scope_condition']]['code'] === \T_CLOSURE || $tokens[$tokens[$i]['scope_condition']]['code'] === \T_ANON_CLASS || $tokens[$tokens[$i]['scope_condition']]['code'] === \T_MATCH || $tokens[$tokens[$i]['scope_condition']]['code'] === \T_FN)) {
                 if ($this->debug === \true) {
-                    $type = str_replace('_', ' ', strtolower((string) substr($tokens[$tokens[$i]['scope_condition']]['type'], 2)));
+                    $type = str_replace('_', ' ', strtolower(substr($tokens[$tokens[$i]['scope_condition']]['type'], 2)));
                     $line = $tokens[$i]['line'];
                     StatusWriter::write("Close {$type} on line {$line}");
                 }

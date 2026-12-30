@@ -38,10 +38,10 @@ class Comment
         $lastChars = substr($comment, -2);
         if ($char === $numChars && $lastChars === '*/') {
             // Edge case: docblock without whitespace or contents.
-            $openTag = (string) substr($comment, 0, -2);
+            $openTag = substr($comment, 0, -2);
             $comment = $lastChars;
         } else {
-            $openTag = (string) substr($comment, 0, $char);
+            $openTag = substr($comment, 0, $char);
             $comment = ltrim($comment, '/*');
         }
         $tokens[$stackPtr] = ['content' => $openTag, 'code' => \T_DOC_COMMENT_OPEN_TAG, 'type' => 'T_DOC_COMMENT_OPEN_TAG', 'comment_opener' => $stackPtr, 'comment_tags' => []];
@@ -56,7 +56,7 @@ class Comment
             of our comment line processing. The token will be added to the
             stack just before we return it.
         */
-        $closeTag = ['content' => (string) substr($comment, strlen(rtrim($comment, '/*'))), 'code' => \T_DOC_COMMENT_CLOSE_TAG, 'type' => 'T_DOC_COMMENT_CLOSE_TAG', 'comment_opener' => $openPtr];
+        $closeTag = ['content' => substr($comment, strlen(rtrim($comment, '/*'))), 'code' => \T_DOC_COMMENT_CLOSE_TAG, 'type' => 'T_DOC_COMMENT_CLOSE_TAG', 'comment_opener' => $openPtr];
         if ($closeTag['content'] === \false) {
             // In PHP < 8.0 substr() can return `false` instead of always returning a string.
             $closeTag['content'] = '';
@@ -175,10 +175,10 @@ class Comment
             $eol = $end;
         }
         if ($eol > $start) {
-            $tokens[] = ['content' => (string) substr($comment, $start, $eol - $start), 'code' => \T_DOC_COMMENT_STRING, 'type' => 'T_DOC_COMMENT_STRING'];
+            $tokens[] = ['content' => substr($comment, $start, $eol - $start), 'code' => \T_DOC_COMMENT_STRING, 'type' => 'T_DOC_COMMENT_STRING'];
         }
         if ($eol !== $end) {
-            $tokens[] = ['content' => (string) substr($comment, $eol, strlen($eolChar)), 'code' => \T_DOC_COMMENT_WHITESPACE, 'type' => 'T_DOC_COMMENT_WHITESPACE'];
+            $tokens[] = ['content' => substr($comment, $eol, strlen($eolChar)), 'code' => \T_DOC_COMMENT_WHITESPACE, 'type' => 'T_DOC_COMMENT_WHITESPACE'];
         }
         return $tokens;
     }

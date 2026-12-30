@@ -130,9 +130,8 @@ class Image
      * @param-out ?string  $warnings
      * @throws Nette\NotSupportedException if gd extension is not loaded
      * @throws UnknownImageFileException if file not found or file type is not known
-     * @return static
      */
-    public static function fromFile(string $file, ?int &$type = null, ?string &$warnings = self::Sentinel)
+    public static function fromFile(string $file, ?int &$type = null, ?string &$warnings = self::Sentinel): static
     {
         self::ensureExtension();
         $type = self::detectTypeFromFile($file);
@@ -147,9 +146,8 @@ class Image
      * @param-out ?string  $warnings
      * @throws Nette\NotSupportedException if gd extension is not loaded
      * @throws ImageException
-     * @return static
      */
-    public static function fromString(string $s, ?int &$type = null, ?string &$warnings = self::Sentinel)
+    public static function fromString(string $s, ?int &$type = null, ?string &$warnings = self::Sentinel): static
     {
         self::ensureExtension();
         $type = self::detectTypeFromString($s);
@@ -158,11 +156,8 @@ class Image
         }
         return self::invokeSafe('imagecreatefromstring', $s, 'Unable to open image from string.', __METHOD__, $warnings);
     }
-    /**
-     * @param callable-string $func
-     * @return static
-     */
-    private static function invokeSafe(string $func, string $arg, string $message, string $callee, ?string &$warnings = self::Sentinel)
+    /** @param  callable-string  $func */
+    private static function invokeSafe(string $func, string $arg, string $message, string $callee, ?string &$warnings = self::Sentinel): static
     {
         $errors = [];
         $res = Callback::invokeSafe($func, [$arg], function (string $message) use (&$errors): void {
@@ -183,9 +178,8 @@ class Image
      * @param  positive-int  $height
      * @param  ImageColor|array{red: int, green: int, blue: int, alpha?: int}|null  $color
      * @throws Nette\NotSupportedException if gd extension is not loaded
-     * @return static
      */
-    public static function fromBlank(int $width, int $height, $color = null)
+    public static function fromBlank(int $width, int $height, ImageColor|array|null $color = null): static
     {
         self::ensureExtension();
         if ($width < 1 || $height < 1) {
@@ -204,10 +198,8 @@ class Image
      * @param-out ?int  $width
      * @param-out ?int  $height
      * @return ?ImageType::*
-     * @param mixed $width
-     * @param mixed $height
      */
-    public static function detectTypeFromFile(string $file, &$width = null, &$height = null): ?int
+    public static function detectTypeFromFile(string $file, mixed &$width = null, mixed &$height = null): ?int
     {
         [$width, $height, $type] = Helpers::falseToNull(@getimagesize($file));
         // @ - files smaller than 12 bytes causes read error
@@ -218,10 +210,8 @@ class Image
      * @param-out ?int  $width
      * @param-out ?int  $height
      * @return ?ImageType::*
-     * @param mixed $width
-     * @param mixed $height
      */
-    public static function detectTypeFromString(string $s, &$width = null, &$height = null): ?int
+    public static function detectTypeFromString(string $s, mixed &$width = null, mixed &$height = null): ?int
     {
         [$width, $height, $type] = Helpers::falseToNull(@getimagesizefromstring($s));
         // @ - strings smaller than 12 bytes causes read error
@@ -267,22 +257,15 @@ class Image
     public static function isTypeSupported(int $type): bool
     {
         self::ensureExtension();
-        switch ($type) {
-            case ImageType::JPEG:
-                return (bool) (imagetypes() & \IMG_JPG);
-            case ImageType::PNG:
-                return (bool) (imagetypes() & \IMG_PNG);
-            case ImageType::GIF:
-                return (bool) (imagetypes() & \IMG_GIF);
-            case ImageType::WEBP:
-                return (bool) (imagetypes() & \IMG_WEBP);
-            case ImageType::AVIF:
-                return (bool) (imagetypes() & \IMG_AVIF);
-            case ImageType::BMP:
-                return (bool) (imagetypes() & \IMG_BMP);
-            default:
-                return (bool) (imagetypes() & 0);
-        }
+        return (bool) (imagetypes() & match ($type) {
+            ImageType::JPEG => \IMG_JPG,
+            ImageType::PNG => \IMG_PNG,
+            ImageType::GIF => \IMG_GIF,
+            ImageType::WEBP => \IMG_WEBP,
+            ImageType::AVIF => \IMG_AVIF,
+            ImageType::BMP => \IMG_BMP,
+            default => 0,
+        });
     }
     /**
      * Returns list of image types supported by the GD extension.
@@ -320,9 +303,8 @@ class Image
     }
     /**
      * Sets image resource.
-     * @return static
      */
-    protected function setImageResource(\GdImage $image)
+    protected function setImageResource(\GdImage $image): static
     {
         $this->image = $image;
         return $this;
@@ -337,11 +319,8 @@ class Image
     /**
      * Scales an image. Width and height accept pixels or percent.
      * @param  int-mask-of<self::OrSmaller|self::OrBigger|self::Stretch|self::Cover|self::ShrinkOnly>  $mode
-     * @param int|string|null $width
-     * @param int|string|null $height
-     * @return static
      */
-    public function resize($width, $height, int $mode = self::OrSmaller)
+    public function resize(int|string|null $width, int|string|null $height, int $mode = self::OrSmaller): static
     {
         if ($mode & self::Cover) {
             if ($width === null || $height === null) {
@@ -365,10 +344,8 @@ class Image
      * Calculates dimensions of resized image. Width and height accept pixels or percent.
      * @param  int-mask-of<self::OrSmaller|self::OrBigger|self::Stretch|self::Cover|self::ShrinkOnly>  $mode
      * @return array{int<1, max>, int<1, max>}
-     * @param int|string|null $newWidth
-     * @param int|string|null $newHeight
      */
-    public static function calculateSize(int $srcWidth, int $srcHeight, $newWidth, $newHeight, int $mode = self::OrSmaller): array
+    public static function calculateSize(int $srcWidth, int $srcHeight, int|string|null $newWidth, int|string|null $newHeight, int $mode = self::OrSmaller): array
     {
         if ($newWidth === null) {
         } elseif (self::isPercent($newWidth)) {
@@ -421,13 +398,8 @@ class Image
     }
     /**
      * Crops image. Arguments accepts pixels or percent.
-     * @param int|string $left
-     * @param int|string $top
-     * @param int|string $width
-     * @param int|string $height
-     * @return static
      */
-    public function crop($left, $top, $width, $height)
+    public function crop(int|string $left, int|string $top, int|string $width, int|string $height): static
     {
         [$r['x'], $r['y'], $r['width'], $r['height']] = static::calculateCutout($this->getWidth(), $this->getHeight(), $left, $top, $width, $height);
         if (gd_info()['GD Version'] === 'bundled (2.1.0 compatible)') {
@@ -443,12 +415,8 @@ class Image
     /**
      * Calculates dimensions of cutout in image. Arguments accepts pixels or percent.
      * @return array{int, int, int, int}
-     * @param int|string $left
-     * @param int|string $top
-     * @param int|string $newWidth
-     * @param int|string $newHeight
      */
-    public static function calculateCutout(int $srcWidth, int $srcHeight, $left, $top, $newWidth, $newHeight): array
+    public static function calculateCutout(int $srcWidth, int $srcHeight, int|string $left, int|string $top, int|string $newWidth, int|string $newHeight): array
     {
         $newWidth = (int) (self::isPercent($newWidth) ? round($srcWidth / 100 * $newWidth) : $newWidth);
         $newHeight = (int) (self::isPercent($newHeight) ? round($srcHeight / 100 * $newHeight) : $newHeight);
@@ -468,9 +436,8 @@ class Image
     }
     /**
      * Sharpens image a little bit.
-     * @return static
      */
-    public function sharpen()
+    public function sharpen(): static
     {
         imageconvolution($this->image, [
             // my magic numbers ;)
@@ -483,11 +450,8 @@ class Image
     /**
      * Puts another image into this image. Left and top accepts pixels or percent.
      * @param  int<0, 100>  $opacity 0..100
-     * @param int|string $left
-     * @param int|string $top
-     * @return static
      */
-    public function place(self $image, $left = 0, $top = 0, int $opacity = 100)
+    public function place(self $image, int|string $left = 0, int|string $top = 0, int $opacity = 100): static
     {
         $opacity = max(0, min(100, $opacity));
         if ($opacity === 0) {
@@ -595,28 +559,15 @@ class Image
      */
     private function output(int $type, ?int $quality, ?string $file = null): void
     {
-        switch ($type) {
-            case ImageType::JPEG:
-                [$defQuality, $min, $max] = [85, 0, 100];
-                break;
-            case ImageType::PNG:
-                [$defQuality, $min, $max] = [9, 0, 9];
-                break;
-            case ImageType::GIF:
-                [$defQuality, $min, $max] = [null, null, null];
-                break;
-            case ImageType::WEBP:
-                [$defQuality, $min, $max] = [80, 0, 100];
-                break;
-            case ImageType::AVIF:
-                [$defQuality, $min, $max] = [30, 0, 100];
-                break;
-            case ImageType::BMP:
-                [$defQuality, $min, $max] = [null, null, null];
-                break;
-            default:
-                throw new Nette\InvalidArgumentException("Unsupported image type '{$type}'.");
-        }
+        [$defQuality, $min, $max] = match ($type) {
+            ImageType::JPEG => [85, 0, 100],
+            ImageType::PNG => [9, 0, 9],
+            ImageType::GIF => [null, null, null],
+            ImageType::WEBP => [80, 0, 100],
+            ImageType::AVIF => [30, 0, 100],
+            ImageType::BMP => [null, null, null],
+            default => throw new Nette\InvalidArgumentException("Unsupported image type '{$type}'."),
+        };
         $args = [$this->image, $file];
         if ($defQuality !== null) {
             $args[] = $quality === null ? $defQuality : max($min, min($max, $quality));
@@ -633,9 +584,8 @@ class Image
      * Call to undefined method.
      * @param  mixed[]  $args
      * @throws Nette\MemberAccessException
-     * @return mixed
      */
-    public function __call(string $name, array $args)
+    public function __call(string $name, array $args): mixed
     {
         $function = 'image' . $name;
         if (!function_exists($function)) {
@@ -650,25 +600,18 @@ class Image
             }
         }
         $res = $function($this->image, ...$args);
-        return is_resource($res) || $res instanceof \GdImage ? $this->setImageResource($res) : $res;
+        return $res instanceof \GdImage ? $this->setImageResource($res) : $res;
     }
     public function __clone()
     {
         ob_start(fn() => '');
         imagepng($this->image, null, 0);
-        $arg = imagecreatefromstring(ob_get_clean());
-        if (!$arg) {
-            throw new Nette\ShouldNotHappenException();
-        }
-        $this->setImageResource($arg);
+        $this->setImageResource(imagecreatefromstring(ob_get_clean()) ?: throw new Nette\ShouldNotHappenException());
     }
-    /**
-     * @param-out int|float $num
-     * @param int|string $num
-     */
-    private static function isPercent(&$num): bool
+    /** @param-out int|float $num */
+    private static function isPercent(int|string &$num): bool
     {
-        if (is_string($num) && substr_compare($num, '%', -strlen('%')) === 0) {
+        if (is_string($num) && str_ends_with($num, '%')) {
             $num = (float) substr($num, 0, -1);
             return \true;
         } elseif (is_int($num) || $num === (string) (int) $num) {
@@ -688,13 +631,13 @@ class Image
      * Resolves a color to a GD color index for the current image.
      * @param  ImageColor|array{red: int, green: int, blue: int, alpha?: int}  $color
      */
-    public function resolveColor($color): int
+    public function resolveColor(ImageColor|array $color): int
     {
         $color = self::normalizeColor($color)->toRGBA();
         return imagecolorallocatealpha($this->image, ...$color) ?: imagecolorresolvealpha($this->image, ...$color);
     }
     /** @param  ImageColor|array{red: int, green: int, blue: int, alpha?: int}  $color */
-    private static function normalizeColor($color): ImageColor
+    private static function normalizeColor(ImageColor|array $color): ImageColor
     {
         return $color instanceof ImageColor ? $color : ImageColor::rgb($color['red'], $color['green'], $color['blue'], (127 - ($color['alpha'] ?? 0)) / 127);
     }

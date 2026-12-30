@@ -45,21 +45,16 @@ class Helpers
     }
     /**
      * Converts false to null, does not change other values.
-     * @param mixed $value
-     * @return mixed
      */
-    public static function falseToNull($value)
+    public static function falseToNull(mixed $value): mixed
     {
         return $value === \false ? null : $value;
     }
     /**
      * Returns value clamped to the inclusive range of min and max.
      * @return ($value is float ? float : ($min is float ? float : ($max is float ? float : int)))
-     * @param float|int $value
-     * @param float|int $min
-     * @param float|int $max
      */
-    public static function clamp($value, $min, $max)
+    public static function clamp(int|float $value, int|float $min, int|float $max): int|float
     {
         if ($min > $max) {
             throw new Nette\InvalidArgumentException("Minimum ({$min}) is not less than maximum ({$max}).");
@@ -85,35 +80,22 @@ class Helpers
     /**
      * Compares two values in the same way that PHP does. Recognizes operators: >, >=, <, <=, =, ==, ===, !=, !==, <>
      * @param  '>'|'>='|'<'|'<='|'='|'=='|'==='|'!='|'!=='|'<>'  $operator
-     * @param mixed $left
-     * @param mixed $right
      */
-    public static function compare($left, string $operator, $right): bool
+    public static function compare(mixed $left, string $operator, mixed $right): bool
     {
-        switch ($operator) {
-            case '>':
-                return $left > $right;
-            case '>=':
-                return $left >= $right;
-            case '<':
-                return $left < $right;
-            case '<=':
-                return $left <= $right;
-            case '=':
-            case '==':
-                return $left == $right;
+        return match ($operator) {
+            '>' => $left > $right,
+            '>=' => $left >= $right,
+            '<' => $left < $right,
+            '<=' => $left <= $right,
+            '=', '==' => $left == $right,
             // intentionally ==
-            case '===':
-                return $left === $right;
-            case '!=':
-            case '<>':
-                return $left != $right;
+            '===' => $left === $right,
+            '!=', '<>' => $left != $right,
             // intentionally !=
-            case '!==':
-                return $left !== $right;
-            default:
-                throw new Nette\InvalidArgumentException("Unknown operator '{$operator}'");
-        }
+            '!==' => $left !== $right,
+            default => throw new Nette\InvalidArgumentException("Unknown operator '{$operator}'"),
+        };
     }
     /**
      * Splits a class name into namespace and short class name.
@@ -121,6 +103,6 @@ class Helpers
      */
     public static function splitClassName(string $name): array
     {
-        return ($pos = strrpos($name, '\\')) === \false ? ['', $name] : [(string) substr($name, 0, $pos), (string) substr($name, $pos + 1)];
+        return ($pos = strrpos($name, '\\')) === \false ? ['', $name] : [substr($name, 0, $pos), substr($name, $pos + 1)];
     }
 }

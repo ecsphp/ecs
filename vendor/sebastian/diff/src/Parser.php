@@ -135,7 +135,7 @@ final class Parser
                     $type = Line::REMOVED;
                 }
                 $diffLines[] = new Line($type, $match['line']);
-                ($nullsafeVariable1 = $chunk) ? $nullsafeVariable1->setLines($diffLines) : null;
+                $chunk?->setLines($diffLines);
             }
         }
         $diff->setChunks($chunks);

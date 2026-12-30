@@ -12,17 +12,17 @@ use Symplify\EasyCodingStandard\Blink\Exception\EcsRustBinaryNotFoundException;
 final class EcsRustBinaryLocator
 {
     /**
-     * @readonly
-     */
-    private string $binDirectory = __DIR__ . '/../../bin';
-    /**
      * @var string
      */
     private const ENV_OVERRIDE = 'ECS_BLINK_BIN';
-    public function __construct(string $binDirectory = __DIR__ . '/../../bin')
-    {
+    public function __construct(
         // filled with per-platform blink binaries by the release build, see .github/workflows/buid_release.yaml
-        $this->binDirectory = $binDirectory;
+        /**
+         * @readonly
+         */
+        private string $binDirectory = __DIR__ . '/../../bin'
+    )
+    {
     }
     public function locate(): string
     {

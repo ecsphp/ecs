@@ -18,22 +18,12 @@ namespace ECSPrefix202612\Symfony\Component\Finder;
 class SplFileInfo extends \SplFileInfo
 {
     /**
-     * @var string
-     */
-    private string $relativePath;
-    /**
-     * @var string
-     */
-    private string $relativePathname;
-    /**
      * @param string $file             The file name
      * @param string $relativePath     The relative path
      * @param string $relativePathname The relative path name
      */
-    public function __construct(string $file, string $relativePath, string $relativePathname)
+    public function __construct(string $file, private string $relativePath, private string $relativePathname)
     {
-        $this->relativePath = $relativePath;
-        $this->relativePathname = $relativePathname;
         parent::__construct($file);
     }
     /**

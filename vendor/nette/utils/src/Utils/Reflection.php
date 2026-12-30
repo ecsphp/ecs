@@ -30,16 +30,11 @@ final class Reflection
     /**
      * Returns the default value of a parameter. Resolves constants and class constants used as default values.
      * @throws \ReflectionException if the constant cannot be resolved
-     * @return mixed
      */
-    public static function getParameterDefaultValue(\ReflectionParameter $param)
+    public static function getParameterDefaultValue(\ReflectionParameter $param): mixed
     {
         if ($param->isDefaultValueConstant()) {
-            $result = $param->getDefaultValueConstantName();
-            if ($result === null) {
-                throw new Nette\ShouldNotHappenException();
-            }
-            $const = $orig = $result;
+            $const = $orig = $param->getDefaultValueConstantName() ?? throw new Nette\ShouldNotHappenException();
             $pair = explode('::', $const);
             if (isset($pair[1])) {
                 $pair[0] = Type::resolve($pair[0], $param);
@@ -51,7 +46,7 @@ final class Reflection
                 }
                 return $rcc->getValue();
             } elseif (!defined($const)) {
-                $const = (string) substr((string) strrchr($const, '\\'), 1);
+                $const = substr((string) strrchr($const, '\\'), 1);
                 if (!defined($const)) {
                     $name = self::toString($param);
                     throw new \ReflectionException("Unable to resolve constant {$orig} used as default value of {$name}.");
@@ -183,7 +178,7 @@ final class Reflection
     private static function parseUseStatements(string $code, ?string $forClass = null): array
     {
         try {
-            $tokens = token_get_all($code, \TOKEN_PARSE);
+            $tokens = \PhpToken::tokenize($code, \TOKEN_PARSE);
         } catch (\ParseError $e) {
             trigger_error($e->getMessage());
             $tokens = [];
@@ -194,7 +189,7 @@ final class Reflection
         $nameTokens = [\T_STRING, \T_NS_SEPARATOR, \T_NAME_QUALIFIED, \T_NAME_FULLY_QUALIFIED];
         while ($token = current($tokens)) {
             next($tokens);
-            switch (is_array($token) ? $token[0] : $token) {
+            switch ($token->id) {
                 case \T_NAMESPACE:
                     $namespace = ltrim(self::fetch($tokens, $nameTokens) . '\\', '\\');
                     $uses = [];
@@ -256,12 +251,12 @@ final class Reflection
      * @param  \PhpToken[]  $tokens
      * @param  string|int|int[]  $take
      */
-    private static function fetch(array &$tokens, $take): ?string
+    private static function fetch(array &$tokens, string|int|array $take): ?string
     {
         $res = null;
         while ($token = current($tokens)) {
             if ($token->is($take)) {
-                $res .= is_array($token) ? $token[1] : $token;
+                $res .= $token->text;
             } elseif (!$token->is([\T_DOC_COMMENT, \T_WHITESPACE, \T_COMMENT])) {
                 break;
             }

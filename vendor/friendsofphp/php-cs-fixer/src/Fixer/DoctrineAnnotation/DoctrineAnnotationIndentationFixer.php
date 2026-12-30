@@ -66,7 +66,7 @@ final class DoctrineAnnotationIndentationFixer extends AbstractDoctrineAnnotatio
         }
         $indentLevel = 0;
         foreach ($doctrineAnnotationTokens as $index => $token) {
-            if (!$token->isType(DocLexer::T_NONE) || strpos($token->getContent(), "\n") === \false) {
+            if (!$token->isType(DocLexer::T_NONE) || !str_contains($token->getContent(), "\n")) {
                 continue;
             }
             if (!$this->indentationCanBeFixed($doctrineAnnotationTokens, $index, $annotationPositions)) {
@@ -97,7 +97,7 @@ final class DoctrineAnnotationIndentationFixer extends AbstractDoctrineAnnotatio
         $closing = 0;
         while (isset($tokens[++$index])) {
             $token = $tokens[$index];
-            if ($token->isType(DocLexer::T_NONE) && strpos($token->getContent(), "\n") !== \false) {
+            if ($token->isType(DocLexer::T_NONE) && str_contains($token->getContent(), "\n")) {
                 break;
             }
             if ($token->isType([DocLexer::T_OPEN_PARENTHESIS, DocLexer::T_OPEN_CURLY_BRACES])) {
@@ -120,7 +120,7 @@ final class DoctrineAnnotationIndentationFixer extends AbstractDoctrineAnnotatio
         while (isset($tokens[++$index])) {
             $token = $tokens[$index];
             if ($token->isType(DocLexer::T_NONE)) {
-                if (strpos($token->getContent(), "\n") !== \false) {
+                if (str_contains($token->getContent(), "\n")) {
                     return \false;
                 }
                 continue;
@@ -141,7 +141,7 @@ final class DoctrineAnnotationIndentationFixer extends AbstractDoctrineAnnotatio
         }
         for ($index = $newLineTokenIndex + 1, $max = \count($tokens); $index < $max; ++$index) {
             $token = $tokens[$index];
-            if (strpos($token->getContent(), "\n") !== \false) {
+            if (str_contains($token->getContent(), "\n")) {
                 return \false;
             }
             return $tokens[$index]->isType(DocLexer::T_AT);

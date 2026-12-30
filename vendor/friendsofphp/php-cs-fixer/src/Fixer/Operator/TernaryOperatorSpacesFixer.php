@@ -94,7 +94,7 @@ final class TernaryOperatorSpacesFixer extends AbstractFixer
     private function ensureWhitespaceExistence(Tokens $tokens, int $index, bool $after): void
     {
         if ($tokens[$index]->isWhitespace()) {
-            if (strpos($tokens[$index]->getContent(), "\n") === \false && !$tokens[$index - 1]->isComment()) {
+            if (!str_contains($tokens[$index]->getContent(), "\n") && !$tokens[$index - 1]->isComment()) {
                 $tokens[$index] = new Token([\T_WHITESPACE, ' ']);
             }
             return;

@@ -207,7 +207,7 @@ class Fixer
         }
         $cwd = getcwd() . \DIRECTORY_SEPARATOR;
         if (strpos($filePath, $cwd) === 0) {
-            $filename = (string) substr($filePath, strlen($cwd));
+            $filename = substr($filePath, strlen($cwd));
         } else {
             $filename = $filePath;
         }
@@ -551,9 +551,9 @@ class Fixer
     {
         $current = $this->getTokenContent($stackPtr);
         if ($length === null) {
-            $newContent = (string) substr($current, $start);
+            $newContent = substr($current, $start);
         } else {
-            $newContent = (string) substr($current, $start, $length);
+            $newContent = substr($current, $start, $length);
         }
         return $this->replaceToken($stackPtr, $newContent);
     }

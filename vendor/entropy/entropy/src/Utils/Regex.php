@@ -9,6 +9,7 @@ use ECSPrefix202612\Entropy\Tests\Utils\RegexTest;
  * @api to be used
  * @see \Entropy\Tests\Utils\RegexTest
  */
+#[RelatedTest(RegexTest::class)]
 final class Regex
 {
     /**

@@ -48,7 +48,7 @@ class ExcludeDirectoryFilterIterator extends \FilterIterator implements \Recursi
                 continue;
             }
             $directory = rtrim($directory, '/');
-            if (!$this->isRecursive || strpos($directory, '/') !== \false) {
+            if (!$this->isRecursive || str_contains($directory, '/')) {
                 $patterns[] = preg_quote($directory, '#');
             } else {
                 $this->excludedDirs[$directory] = \true;

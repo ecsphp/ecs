@@ -59,7 +59,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            if (strpos(strtolower($token->getContent()), strtolower('@var')) === \false && strpos(strtolower($token->getContent()), strtolower('@type')) === \false) {
+            if (!str_contains(strtolower($token->getContent()), strtolower('@var')) && !str_contains(strtolower($token->getContent()), strtolower('@type'))) {
                 continue;
             }
             $newContent = Preg::replace('/(@(?:type|var)\s*)(\$\S+)(\h+)([^\$](?:[^<\s]|<[^>]*>)*)(\s|\*)/i', '$1$4$3$2$5', $token->getContent());

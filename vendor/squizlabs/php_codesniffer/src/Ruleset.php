@@ -257,7 +257,7 @@ class Ruleset
             if ($i === $sniffCount) {
                 $currentStandard = null;
             } else {
-                $currentStandard = (string) substr($sniff, 0, strpos($sniff, '.'));
+                $currentStandard = substr($sniff, 0, strpos($sniff, '.'));
                 if ($lastStandard === null) {
                     $lastStandard = $currentStandard;
                 }
@@ -829,8 +829,8 @@ class Ruleset
                 // Work out the sniff path.
                 $sepPos = strpos($ref, \DIRECTORY_SEPARATOR);
                 if ($sepPos !== \false) {
-                    $stdName = (string) substr($ref, 0, $sepPos);
-                    $path = (string) substr($ref, $sepPos);
+                    $stdName = substr($ref, 0, $sepPos);
+                    $path = substr($ref, $sepPos);
                 } else {
                     $parts = explode('.', $ref);
                     $stdName = $parts[0];
@@ -1150,7 +1150,7 @@ class Ruleset
             if ($sniffPos === \false) {
                 continue;
             }
-            $slashPos = strrpos((string) substr($file, 0, $sniffPos), \DIRECTORY_SEPARATOR);
+            $slashPos = strrpos(substr($file, 0, $sniffPos), \DIRECTORY_SEPARATOR);
             if ($slashPos === \false) {
                 continue;
             }
@@ -1285,7 +1285,7 @@ class Ruleset
         $name = trim($name);
         $propertyName = $name;
         if (substr($propertyName, -2) === '[]') {
-            $propertyName = (string) substr($propertyName, 0, -2);
+            $propertyName = substr($propertyName, 0, -2);
         }
         $isSettable = \false;
         $sniffObject = $this->sniffs[$sniffClass];

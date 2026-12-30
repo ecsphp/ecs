@@ -7,79 +7,63 @@ use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
 final class Configuration
 {
     /**
-     * @readonly
-     */
-    private bool $isFixer = \false;
-    /**
-     * @readonly
-     */
-    private bool $shouldClearCache = \false;
-    /**
-     * @readonly
-     */
-    private bool $showProgressBar = \true;
-    /**
-     * @readonly
-     */
-    private bool $showErrorTable = \true;
-    /**
-     * @var string[]
-     * @readonly
-     */
-    private array $sources = [];
-    /**
-     * @readonly
-     */
-    private string $outputFormat = ConsoleOutputFormatter::NAME;
-    /**
-     * @readonly
-     */
-    private bool $isParallel = \false;
-    /**
-     * @readonly
-     */
-    private ?string $config = null;
-    /**
-     * @readonly
-     * @var string|null
-     */
-    private $parallelPort = null;
-    /**
-     * @readonly
-     * @var string|null
-     */
-    private $parallelIdentifier = null;
-    /**
-     * @readonly
-     * @var string|null
-     */
-    private $memoryLimit = null;
-    /**
-     * @readonly
-     */
-    private bool $showDiffs = \true;
-    /**
-     * @readonly
-     */
-    private bool $isDirty = \false;
-    /**
      * @param string[] $sources
      */
-    public function __construct(bool $isFixer = \false, bool $shouldClearCache = \false, bool $showProgressBar = \true, bool $showErrorTable = \true, array $sources = [], string $outputFormat = ConsoleOutputFormatter::NAME, bool $isParallel = \false, ?string $config = null, ?string $parallelPort = null, ?string $parallelIdentifier = null, ?string $memoryLimit = null, bool $showDiffs = \true, bool $isDirty = \false)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private bool $isFixer = \false,
+        /**
+         * @readonly
+         */
+        private bool $shouldClearCache = \false,
+        /**
+         * @readonly
+         */
+        private bool $showProgressBar = \true,
+        /**
+         * @readonly
+         */
+        private bool $showErrorTable = \true,
+        /**
+         * @readonly
+         */
+        private array $sources = [],
+        /**
+         * @readonly
+         */
+        private string $outputFormat = ConsoleOutputFormatter::NAME,
+        /**
+         * @readonly
+         */
+        private bool $isParallel = \false,
+        /**
+         * @readonly
+         */
+        private ?string $config = null,
+        /**
+         * @readonly
+         */
+        private string|null $parallelPort = null,
+        /**
+         * @readonly
+         */
+        private string|null $parallelIdentifier = null,
+        /**
+         * @readonly
+         */
+        private string|null $memoryLimit = null,
+        /**
+         * @readonly
+         */
+        private bool $showDiffs = \true,
+        /**
+         * @readonly
+         */
+        private bool $isDirty = \false
+    )
     {
-        $this->isFixer = $isFixer;
-        $this->shouldClearCache = $shouldClearCache;
-        $this->showProgressBar = $showProgressBar;
-        $this->showErrorTable = $showErrorTable;
-        $this->sources = $sources;
-        $this->outputFormat = $outputFormat;
-        $this->isParallel = $isParallel;
-        $this->config = $config;
-        $this->parallelPort = $parallelPort;
-        $this->parallelIdentifier = $parallelIdentifier;
-        $this->memoryLimit = $memoryLimit;
-        $this->showDiffs = $showDiffs;
-        $this->isDirty = $isDirty;
     }
     public function isFixer(): bool
     {

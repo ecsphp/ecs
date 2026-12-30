@@ -263,7 +263,7 @@ PHP
             if ($token->isGivenKind(\T_DOC_COMMENT)) {
                 $docBlocks[$index] = new DocBlock($token->getContent());
                 $this->traverseDocBlockTypes($docBlocks[$index], static function (string $type) use ($global, &$other): void {
-                    if (strpos($type, '\\') !== \false) {
+                    if (str_contains($type, '\\')) {
                         return;
                     }
                     $name = strtolower($type);
@@ -313,9 +313,9 @@ PHP
                     return $type;
                 }
                 /** @var non-empty-string $name */
-                $name = (string) substr($type, 1);
+                $name = substr($type, 1);
                 $checkName = strtolower($name);
-                if (strpos($checkName, '\\') !== \false || isset($other[$checkName])) {
+                if (str_contains($checkName, '\\') || isset($other[$checkName])) {
                     return $type;
                 }
                 if (isset($global[$checkName])) {
@@ -475,7 +475,7 @@ PHP
                 continue;
             }
             $fullName = ltrim($declaration->getFullName(), '\\');
-            if (strpos($fullName, '\\') !== \false) {
+            if (str_contains($fullName, '\\')) {
                 $name = $caseSensitive ? $declaration->getShortName() : strtolower($declaration->getShortName());
                 $other[$name] = \true;
                 continue;

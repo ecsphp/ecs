@@ -14,18 +14,17 @@ use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
  */
 final class BlinkCommitRunner
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Blink\BlinkRunner $blinkRunner;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    public function __construct(\Symplify\EasyCodingStandard\Blink\BlinkRunner $blinkRunner, EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Blink\BlinkRunner $blinkRunner,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle
+    )
     {
-        $this->blinkRunner = $blinkRunner;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
     }
     /**
      * @param array{paths: string[], rules: array<array{class: string, config: object|array<string, mixed>}>, skips: array<mixed>} $configData

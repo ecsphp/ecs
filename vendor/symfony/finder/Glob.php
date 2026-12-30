@@ -45,7 +45,7 @@ class Glob
         $bracketScanEnd = 0;
         $regex = '';
         $notSlash = '/' === $delimiter ? '[^\/]' : '[^/]';
-        if ($unanchored = strncmp($glob, '**/', strlen('**/')) === 0) {
+        if ($unanchored = str_starts_with($glob, '**/')) {
             $glob = '/' . $glob;
         }
         $sizeGlob = \strlen($glob);
@@ -74,7 +74,7 @@ class Glob
             } elseif ('[' === $car && !$escaping) {
                 $regex .= self::bracketExpressionToRegex($glob, $i, $delimiter, $bracketScanEnd);
             } elseif ('*' === $car) {
-                if ($escaping || $strictWildcardSlash || substr_compare($regex, '.*', -strlen('.*')) !== 0) {
+                if ($escaping || $strictWildcardSlash || !str_ends_with($regex, '.*')) {
                     // ".*.*" matches the same as ".*" but backtracks quadratically
                     $regex .= $escaping ? '\*' : ($strictWildcardSlash ? $notSlash . '*' : '.*');
                 }
@@ -154,7 +154,7 @@ class Glob
                     break;
                 }
                 $class .= preg_quote($glob[$j], $delimiter);
-            } elseif ($delimiter === $car || strpos('.()|+^$:', $car) !== \false) {
+            } elseif ($delimiter === $car || str_contains('.()|+^$:', $car)) {
                 // ":" is escaped so that a class such as "[:alpha:]" is not read as a POSIX one
                 $class .= '\\' . $car;
             } else {

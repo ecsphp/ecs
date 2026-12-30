@@ -48,7 +48,7 @@ class ValidVariableNameSniff extends AbstractVariableSniff
                     // check the main part of the variable name.
                     $originalVarName = $objVarName;
                     if (substr($objVarName, 0, 1) === '_') {
-                        $objVarName = (string) substr($objVarName, 1);
+                        $objVarName = substr($objVarName, 1);
                     }
                     if (Common::isCamelCaps($objVarName, \false, \true, \false) === \false) {
                         $error = 'Variable "%s" is not in valid camel caps format';
@@ -76,7 +76,7 @@ class ValidVariableNameSniff extends AbstractVariableSniff
                 $inClass = $phpcsFile->hasCondition($stackPtr, Tokens::OO_SCOPE_TOKENS);
             }
             if ($inClass === \true) {
-                $varName = (string) substr($varName, 1);
+                $varName = substr($varName, 1);
             }
         }
         if (Common::isCamelCaps($varName, \false, \true, \false) === \false) {

@@ -138,7 +138,7 @@ SAMPLE
             return;
         }
         $content = $tokens[$index]->getContent();
-        if (!\in_array($content[0], ["\r", "\n"], \true) && ('' === $currentIndent || strncmp($content, $currentIndent, strlen($currentIndent)) === 0)) {
+        if (!\in_array($content[0], ["\r", "\n"], \true) && ('' === $currentIndent || str_starts_with($content, $currentIndent))) {
             $content = $indent . substr($content, $currentIndentLength);
         } elseif ('' !== $currentIndent) {
             $content = Preg::replace('/^(?!' . $currentIndent . ')\h+/', '', $content);

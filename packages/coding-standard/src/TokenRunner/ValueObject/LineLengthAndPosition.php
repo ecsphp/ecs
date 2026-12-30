@@ -5,18 +5,17 @@ namespace Symplify\CodingStandard\TokenRunner\ValueObject;
 
 final class LineLengthAndPosition
 {
-    /**
-     * @readonly
-     */
-    private int $lineLength;
-    /**
-     * @readonly
-     */
-    private int $currentPosition;
-    public function __construct(int $lineLength, int $currentPosition)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private int $lineLength,
+        /**
+         * @readonly
+         */
+        private int $currentPosition
+    )
     {
-        $this->lineLength = $lineLength;
-        $this->currentPosition = $currentPosition;
     }
     public function getLineLength(): int
     {

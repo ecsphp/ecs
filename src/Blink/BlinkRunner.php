@@ -18,13 +18,13 @@ use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;
  */
 final class BlinkRunner
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator;
-    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator
+    )
     {
-        $this->ecsRustBinaryLocator = $ecsRustBinaryLocator;
     }
     /**
      * @param array{paths: string[], rules: array<mixed>, skips: array<mixed>} $configData

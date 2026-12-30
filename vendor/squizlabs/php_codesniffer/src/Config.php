@@ -402,7 +402,7 @@ class Config
                     continue;
                 }
                 if ($arg[1] === '-') {
-                    $this->processLongArgument((string) substr($arg, 2), $i);
+                    $this->processLongArgument(substr($arg, 2), $i);
                 } else {
                     $switches = str_split($arg);
                     foreach ($switches as $switch) {
@@ -746,13 +746,13 @@ class Config
                     if (isset($this->overriddenDefaults['sniffs']) === \true) {
                         break;
                     }
-                    $this->sniffs = $this->parseSniffCodes((string) substr($arg, 7), 'sniffs');
+                    $this->sniffs = $this->parseSniffCodes(substr($arg, 7), 'sniffs');
                     $this->overriddenDefaults['sniffs'] = \true;
                 } elseif (substr($arg, 0, 8) === 'exclude=') {
                     if (isset($this->overriddenDefaults['exclude']) === \true) {
                         break;
                     }
-                    $this->exclude = $this->parseSniffCodes((string) substr($arg, 8), 'exclude');
+                    $this->exclude = $this->parseSniffCodes(substr($arg, 8), 'exclude');
                     $this->overriddenDefaults['exclude'] = \true;
                 } elseif (substr($arg, 0, 6) === 'cache=') {
                     if (isset($this->overriddenDefaults['cache']) === \true && $this->cache === \false || isset($this->overriddenDefaults['cacheFile']) === \true) {
@@ -761,10 +761,10 @@ class Config
                     // Turn caching on.
                     $this->cache = \true;
                     $this->overriddenDefaults['cache'] = \true;
-                    $this->cacheFile = Common::realpath((string) substr($arg, 6));
+                    $this->cacheFile = Common::realpath(substr($arg, 6));
                     // It may not exist and return false instead.
                     if ($this->cacheFile === \false) {
-                        $this->cacheFile = (string) substr($arg, 6);
+                        $this->cacheFile = substr($arg, 6);
                         $dir = dirname($this->cacheFile);
                         if (is_dir($dir) === \false) {
                             $error = 'ERROR: The specified cache file path "' . $this->cacheFile . '" points to a non-existent directory' . \PHP_EOL . \PHP_EOL;
@@ -794,7 +794,7 @@ class Config
                         throw new DeepExitException($error, ExitCode::PROCESS_ERROR);
                     }
                 } elseif (substr($arg, 0, 10) === 'bootstrap=') {
-                    $files = explode(',', (string) substr($arg, 10));
+                    $files = explode(',', substr($arg, 10));
                     $bootstrap = [];
                     foreach ($files as $file) {
                         $path = Common::realpath($file);
@@ -808,7 +808,7 @@ class Config
                     $this->bootstrap = array_merge($this->bootstrap, $bootstrap);
                     $this->overriddenDefaults['bootstrap'] = \true;
                 } elseif (substr($arg, 0, 10) === 'file-list=') {
-                    $fileList = (string) substr($arg, 10);
+                    $fileList = substr($arg, 10);
                     $path = Common::realpath($fileList);
                     if ($path === \false) {
                         $error = 'ERROR: The specified file list "' . $fileList . '" does not exist' . \PHP_EOL . \PHP_EOL;
@@ -828,20 +828,20 @@ class Config
                     if (isset($this->overriddenDefaults['stdinPath']) === \true) {
                         break;
                     }
-                    $this->stdinPath = Common::realpath((string) substr($arg, 11));
+                    $this->stdinPath = Common::realpath(substr($arg, 11));
                     // It may not exist and return false instead, so use whatever they gave us.
                     if ($this->stdinPath === \false) {
-                        $this->stdinPath = trim((string) substr($arg, 11));
+                        $this->stdinPath = trim(substr($arg, 11));
                     }
                     $this->overriddenDefaults['stdinPath'] = \true;
                 } elseif (substr($arg, 0, 12) === 'report-file=') {
                     if (\PHP_CODESNIFFER_CBF === \true || isset($this->overriddenDefaults['reportFile']) === \true) {
                         break;
                     }
-                    $this->reportFile = Common::realpath((string) substr($arg, 12));
+                    $this->reportFile = Common::realpath(substr($arg, 12));
                     // It may not exist and return false instead.
                     if ($this->reportFile === \false) {
-                        $this->reportFile = (string) substr($arg, 12);
+                        $this->reportFile = substr($arg, 12);
                         $dir = Common::realpath(dirname($this->reportFile));
                         if (is_dir($dir) === \false) {
                             $error = 'ERROR: The specified report file path "' . $this->reportFile . '" points to a non-existent directory' . \PHP_EOL . \PHP_EOL;
@@ -860,21 +860,21 @@ class Config
                     if (isset($this->overriddenDefaults['reportWidth']) === \true) {
                         break;
                     }
-                    $this->reportWidth = (string) substr($arg, 13);
+                    $this->reportWidth = substr($arg, 13);
                     $this->overriddenDefaults['reportWidth'] = \true;
                 } elseif (substr($arg, 0, 9) === 'basepath=') {
                     if (isset($this->overriddenDefaults['basepath']) === \true) {
                         break;
                     }
                     $this->overriddenDefaults['basepath'] = \true;
-                    if ((string) substr($arg, 9) === '') {
+                    if (substr($arg, 9) === '') {
                         $this->basepath = null;
                         break;
                     }
-                    $basepath = Common::realpath((string) substr($arg, 9));
+                    $basepath = Common::realpath(substr($arg, 9));
                     // It may not exist and return false instead.
                     if ($basepath === \false) {
-                        $this->basepath = (string) substr($arg, 9);
+                        $this->basepath = substr($arg, 9);
                     } else {
                         $this->basepath = $basepath;
                     }
@@ -889,11 +889,11 @@ class Config
                         // This is a report with file output.
                         $split = strpos($arg, '=');
                         if ($split === \false) {
-                            $report = (string) substr($arg, 7);
+                            $report = substr($arg, 7);
                             $output = null;
                         } else {
-                            $report = (string) substr($arg, 7, $split - 7);
-                            $output = (string) substr($arg, $split + 1);
+                            $report = substr($arg, 7, $split - 7);
+                            $output = substr($arg, $split + 1);
                             if ($output === \false) {
                                 $output = null;
                             } else {
@@ -917,7 +917,7 @@ class Config
                         if (isset($this->overriddenDefaults['reports']) === \true) {
                             break;
                         }
-                        $reportNames = explode(',', (string) substr($arg, 7));
+                        $reportNames = explode(',', substr($arg, 7));
                         foreach ($reportNames as $report) {
                             $reports[$report] = null;
                         }
@@ -933,10 +933,10 @@ class Config
                     if (isset($this->overriddenDefaults['filter']) === \true) {
                         break;
                     }
-                    $this->filter = (string) substr($arg, 7);
+                    $this->filter = substr($arg, 7);
                     $this->overriddenDefaults['filter'] = \true;
                 } elseif (substr($arg, 0, 9) === 'standard=') {
-                    $standards = trim((string) substr($arg, 9));
+                    $standards = trim(substr($arg, 9));
                     if ($standards !== '') {
                         $this->standards = explode(',', $standards);
                     }
@@ -945,7 +945,7 @@ class Config
                     if (isset($this->overriddenDefaults['extensions']) === \true) {
                         break;
                     }
-                    $extensionsString = (string) substr($arg, 11);
+                    $extensionsString = substr($arg, 11);
                     $newExtensions = [];
                     if (empty($extensionsString) === \false) {
                         $extensions = explode(',', $extensionsString);
@@ -970,7 +970,7 @@ class Config
                     if (isset($this->overriddenDefaults['suffix']) === \true) {
                         break;
                     }
-                    $this->suffix = (string) substr($arg, 7);
+                    $this->suffix = substr($arg, 7);
                     $this->overriddenDefaults['suffix'] = \true;
                 } elseif (substr($arg, 0, 9) === 'parallel=') {
                     if (isset($this->overriddenDefaults['parallel']) === \true) {
@@ -1005,7 +1005,7 @@ class Config
                     }
                     // Split the ignore string on commas, unless the comma is escaped
                     // using 1 or 3 slashes (\, or \\\,).
-                    $patterns = preg_split('/(?<=(?<!\\\\)\\\\\\\\),|(?<!\\\\),/', (string) substr($arg, 7));
+                    $patterns = preg_split('/(?<=(?<!\\\\)\\\\\\\\),|(?<!\\\\),/', substr($arg, 7));
                     $ignored = [];
                     foreach ($patterns as $pattern) {
                         $pattern = trim($pattern);
@@ -1020,7 +1020,7 @@ class Config
                     if (isset($this->overriddenDefaults['generator']) === \true) {
                         break;
                     }
-                    $generatorName = (string) substr($arg, 10);
+                    $generatorName = substr($arg, 10);
                     $lowerCaseGeneratorName = strtolower($generatorName);
                     if (isset(self::VALID_GENERATORS[$lowerCaseGeneratorName]) === \false) {
                         $validOptions = implode(', ', self::VALID_GENERATORS);
@@ -1035,7 +1035,7 @@ class Config
                     if (isset($this->overriddenDefaults['encoding']) === \true) {
                         break;
                     }
-                    $this->encoding = strtolower((string) substr($arg, 9));
+                    $this->encoding = strtolower(substr($arg, 9));
                     $this->overriddenDefaults['encoding'] = \true;
                 } elseif (substr($arg, 0, 10) === 'tab-width=') {
                     if (isset($this->overriddenDefaults['tabWidth']) === \true) {
@@ -1050,8 +1050,8 @@ class Config
                         if ($eqPos === \false) {
                             $unknown[$arg] = $arg;
                         } else {
-                            $value = (string) substr($arg, $eqPos + 1);
-                            $arg = (string) substr($arg, 0, $eqPos);
+                            $value = substr($arg, $eqPos + 1);
+                            $arg = substr($arg, 0, $eqPos);
                             $unknown[$arg] = $value;
                         }
                         $this->unknown = $unknown;

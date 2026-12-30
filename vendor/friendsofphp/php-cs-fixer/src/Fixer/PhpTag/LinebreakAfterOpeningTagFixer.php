@@ -38,12 +38,12 @@ final class LinebreakAfterOpeningTagFixer extends AbstractFixer implements White
     {
         $openTagIndex = $tokens[0]->isGivenKind(\T_INLINE_HTML) ? 1 : 0;
         // ignore if linebreak already present
-        if (strpos($tokens[$openTagIndex]->getContent(), "\n") !== \false) {
+        if (str_contains($tokens[$openTagIndex]->getContent(), "\n")) {
             return;
         }
         $newlineFound = \false;
         foreach ($tokens as $token) {
-            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && strpos($token->getContent(), "\n") !== \false) {
+            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->getContent(), "\n")) {
                 $newlineFound = \true;
                 break;
             }

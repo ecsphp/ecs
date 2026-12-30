@@ -61,12 +61,12 @@ class RecursiveDirectoryIterator extends \RecursiveDirectoryIterator
         }
         $subPathname .= $this->getFilename();
         $basePath = $this->rootPath;
-        if ('/' !== $basePath && substr_compare($basePath, $this->directorySeparator, -strlen($this->directorySeparator)) !== 0 && substr_compare($basePath, '/', -strlen('/')) !== 0) {
+        if ('/' !== $basePath && !str_ends_with($basePath, $this->directorySeparator) && !str_ends_with($basePath, '/')) {
             $basePath .= $this->directorySeparator;
         }
         return new SplFileInfo($basePath . $subPathname, $this->subPath, $subPathname);
     }
-    public function hasChildren($allowLinks = \false): bool
+    public function hasChildren(bool $allowLinks = \false): bool
     {
         $hasChildren = parent::hasChildren($allowLinks);
         // don't loop on a directory that resolves to one of its parents
@@ -79,7 +79,7 @@ class RecursiveDirectoryIterator extends \RecursiveDirectoryIterator
         try {
             parent::getChildren();
             return \true;
-        } catch (\UnexpectedValueException $exception) {
+        } catch (\UnexpectedValueException) {
             // If directory is unreadable and finder is set to ignore it, skip children
             return \false;
         }

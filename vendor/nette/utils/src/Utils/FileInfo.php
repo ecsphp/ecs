@@ -14,13 +14,14 @@ use ECSPrefix202612\Nette;
  */
 final class FileInfo extends \SplFileInfo
 {
-    /**
-     * @readonly
-     */
-    private string $relativePath = '';
-    public function __construct(string $file, string $relativePath = '')
+    public function __construct(
+        string $file,
+        /**
+         * @readonly
+         */
+        private string $relativePath = ''
+    )
     {
-        $this->relativePath = $relativePath;
         parent::__construct($file);
         $this->setInfoClass(self::class);
     }

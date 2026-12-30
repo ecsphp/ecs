@@ -17,7 +17,7 @@ final class FunctionCallNameMatcher
     {
         try {
             $blockStart = $tokens->findBlockStart(Tokens::BLOCK_TYPE_PARENTHESIS_BRACE, $position);
-        } catch (Throwable $exception) {
+        } catch (Throwable) {
             // not a block start
             return null;
         }

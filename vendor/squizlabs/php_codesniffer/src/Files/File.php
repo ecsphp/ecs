@@ -697,7 +697,7 @@ class File
             if ($parts[0] !== $code) {
                 // The full message code has been passed in.
                 $sniffCode = $code;
-                $listenerCode = (string) substr($sniffCode, 0, strrpos($sniffCode, '.'));
+                $listenerCode = substr($sniffCode, 0, strrpos($sniffCode, '.'));
             } else {
                 $listenerCode = Common::getSniffCode($this->activeListener);
                 $sniffCode = $listenerCode . '.' . $code;

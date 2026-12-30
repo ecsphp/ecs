@@ -71,17 +71,17 @@ final class FopenFlagsFixer extends AbstractFopenFlagFixer implements Configurab
             $binPrefix = $contentQuote;
             $contentQuote = $content[1];
             // `'` or `"`
-            $mode = (string) substr($content, 2, -1);
+            $mode = substr($content, 2, -1);
         } else {
             $binPrefix = '';
-            $mode = (string) substr($content, 1, -1);
+            $mode = substr($content, 1, -1);
         }
         if (\false === $this->isValidModeString($mode)) {
             return;
         }
         $mode = str_replace('t', '', $mode);
         if (\true === $this->configuration['b_mode']) {
-            if (strpos($mode, 'b') === \false) {
+            if (!str_contains($mode, 'b')) {
                 $mode .= 'b';
             }
         } else {

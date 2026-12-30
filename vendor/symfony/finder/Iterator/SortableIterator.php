@@ -32,17 +32,14 @@ class SortableIterator implements \IteratorAggregate
     public const SORT_BY_SIZE = 10;
     /** @var \Traversable<string, \SplFileInfo> */
     private \Traversable $iterator;
-    /**
-     * @var \Closure|int
-     */
-    private $sort;
+    private \Closure|int $sort;
     /**
      * @param \Traversable<string, \SplFileInfo> $iterator
      * @param int|callable                       $sort     The sort type (SORT_BY_NAME, SORT_BY_TYPE, or a PHP callback)
      *
      * @throws \InvalidArgumentException
      */
-    public function __construct(\Traversable $iterator, $sort, bool $reverseOrder = \false)
+    public function __construct(\Traversable $iterator, int|callable $sort, bool $reverseOrder = \false)
     {
         $this->iterator = $iterator;
         $order = $reverseOrder ? -1 : 1;

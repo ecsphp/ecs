@@ -11,16 +11,16 @@ use Symplify\EasyCodingStandard\Parallel\Exception\ParallelShouldNotHappenExcept
 final class ProcessPool
 {
     /**
-     * @readonly
-     */
-    private TcpServer $tcpServer;
-    /**
      * @var array<string, ParallelProcess>
      */
     private array $processes = [];
-    public function __construct(TcpServer $tcpServer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TcpServer $tcpServer
+    )
     {
-        $this->tcpServer = $tcpServer;
     }
     public function getProcess(string $identifier): \Symplify\EasyCodingStandard\Parallel\ValueObject\ParallelProcess
     {

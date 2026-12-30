@@ -21,26 +21,24 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class MethodChainingNewlineFixer extends AbstractSymplifyFixer implements DeprecatedFixerInterface
 {
     /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    /**
-     * @readonly
-     */
-    private BlockFinder $blockFinder;
-    /**
-     * @readonly
-     */
-    private ChainMethodCallAnalyzer $chainMethodCallAnalyzer;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Each chain method call must be on own line';
-    public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig, BlockFinder $blockFinder, ChainMethodCallAnalyzer $chainMethodCallAnalyzer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig,
+        /**
+         * @readonly
+         */
+        private BlockFinder $blockFinder,
+        /**
+         * @readonly
+         */
+        private ChainMethodCallAnalyzer $chainMethodCallAnalyzer
+    )
     {
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
-        $this->blockFinder = $blockFinder;
-        $this->chainMethodCallAnalyzer = $chainMethodCallAnalyzer;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

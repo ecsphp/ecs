@@ -208,13 +208,13 @@ abstract class Tokenizer
                     // If the @phpcs: syntax is being used, strip the @ to make
                     // comparisons easier.
                     if ($commentText[0] === '@') {
-                        $commentText = (string) substr($commentText, 1);
+                        $commentText = substr($commentText, 1);
                         $commentTextLower = strtolower($commentText);
                     }
                     // If there is a comment on the end, strip it off.
                     $commentStart = strpos($commentTextLower, ' --');
                     if ($commentStart !== \false) {
-                        $commentText = (string) substr($commentText, 0, $commentStart);
+                        $commentText = substr($commentText, 0, $commentStart);
                         $commentTextLower = strtolower($commentText);
                     }
                     // If this comment is the only thing on the line, it tells us
@@ -268,7 +268,7 @@ abstract class Tokenizer
                             $this->ignoredLines[$this->tokens[$i]['line']] = $ignoreAll;
                         }
                         // Need to maintain case here, to get the correct sniff code.
-                        $parts = explode(' ', (string) substr($commentText, 10));
+                        $parts = explode(' ', substr($commentText, 10));
                         if (count($parts) >= 2) {
                             $sniffParts = explode('.', $parts[0]);
                             if (count($sniffParts) >= 3) {
@@ -289,7 +289,7 @@ abstract class Tokenizer
                             $this->ignoredLines[$this->tokens[$i]['line']] = $ignoreAll;
                         }
                         $disabledSniffs = [];
-                        $additionalText = (string) substr($commentText, 14);
+                        $additionalText = substr($commentText, 14);
                         if (empty($additionalText) === \true) {
                             $ignoring = $ignoreAll;
                         } else {
@@ -307,7 +307,7 @@ abstract class Tokenizer
                     } elseif (substr($commentTextLower, 0, 12) === 'phpcs:enable') {
                         if ($ignoring !== null) {
                             $enabledSniffs = [];
-                            $additionalText = (string) substr($commentText, 13);
+                            $additionalText = substr($commentText, 13);
                             if (empty($additionalText) === \true) {
                                 $ignoring = null;
                             } else {
@@ -336,7 +336,7 @@ abstract class Tokenizer
                         $this->tokens[$i]['type'] = 'T_PHPCS_ENABLE';
                     } elseif (substr($commentTextLower, 0, 12) === 'phpcs:ignore') {
                         $ignoreRules = [];
-                        $additionalText = (string) substr($commentText, 13);
+                        $additionalText = substr($commentText, 13);
                         if (empty($additionalText) === \true) {
                             $ignoreRules = ['.all' => \true];
                             $lineIgnoring = $ignoreAll;

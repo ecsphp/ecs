@@ -11,30 +11,27 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class ArrayWrapper
 {
     /**
-     * @var Tokens<Token>
-     * @readonly
-     */
-    private Tokens $tokens;
-    /**
-     * @readonly
-     */
-    private BlockInfo $blockInfo;
-    /**
-     * @readonly
-     */
-    private TokenSkipper $tokenSkipper;
-    /**
      * @var int[]
      */
     private const ARRAY_OPEN_TOKENS = [\T_ARRAY, CT::T_ARRAY_SQUARE_BRACE_OPEN];
     /**
      * @param Tokens<Token> $tokens
      */
-    public function __construct(Tokens $tokens, BlockInfo $blockInfo, TokenSkipper $tokenSkipper)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private Tokens $tokens,
+        /**
+         * @readonly
+         */
+        private BlockInfo $blockInfo,
+        /**
+         * @readonly
+         */
+        private TokenSkipper $tokenSkipper
+    )
     {
-        $this->tokens = $tokens;
-        $this->blockInfo = $blockInfo;
-        $this->tokenSkipper = $tokenSkipper;
     }
     public function isAssociativeArray(): bool
     {

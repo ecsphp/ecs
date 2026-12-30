@@ -7,6 +7,7 @@ use ECSPrefix202612\Entropy\Attribute\RelatedTest;
 use ECSPrefix202612\Entropy\Tests\Reflection\ValueOptionNameResolver\ValueOptionNameResolverTest;
 use ReflectionMethod;
 use ReflectionNamedType;
+#[RelatedTest(ValueOptionNameResolverTest::class)]
 final class ValueOptionNameResolver
 {
     /**

@@ -45,7 +45,7 @@ final class ImportProcessor
             $tokens->insertAt($prevIndex, Tokens::fromCode("<?php\n?>"));
             $atIndex = $prevIndex + 1;
         }
-        if (!$tokens[$atIndex]->isWhitespace() || strpos($tokens[$atIndex]->getContent(), "\n") === \false) {
+        if (!$tokens[$atIndex]->isWhitespace() || !str_contains($tokens[$atIndex]->getContent(), "\n")) {
             $tokens->insertAt($atIndex, new Token([\T_WHITESPACE, $lineEnding]));
         }
         foreach ($imports as $type => $typeImports) {
@@ -76,7 +76,7 @@ final class ImportProcessor
         $tokens = [];
         if ('\\' === $name[0]) {
             $tokens[] = new Token([\T_NS_SEPARATOR, '\\']);
-            $name = (string) substr($name, 1);
+            $name = substr($name, 1);
         }
         foreach (explode('\\', $name) as $i => $part) {
             if ($i > 0) {

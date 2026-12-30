@@ -303,7 +303,7 @@ PHP
             if ($this->tokens[$i]->isGivenKind([CT::T_ARRAY_BRACKET_OPEN, CT::T_DESTRUCTURING_BRACKET_OPEN])) {
                 return;
             }
-            if ($this->tokens[$i]->isWhitespace() && strpos($this->tokens[$i]->getContent(), "\n") !== \false) {
+            if ($this->tokens[$i]->isWhitespace() && str_contains($this->tokens[$i]->getContent(), "\n")) {
                 break;
             }
         }
@@ -339,7 +339,7 @@ PHP
         $blockTypeInfo = Tokens::detectBlockType($this->tokens[$index]);
         $bodyEnd = $this->tokens->findBlockEnd($blockTypeInfo['type'], $index);
         for ($i = $bodyEnd - 1; $i >= $index; --$i) {
-            if (strpos($this->tokens[$i]->getContent(), "\n") !== \false) {
+            if (str_contains($this->tokens[$i]->getContent(), "\n")) {
                 $this->removeEmptyLinesAfterLineWithTokenAt($i);
                 $this->removeEmptyLinesAfterLineWithTokenAt($index);
                 break;
@@ -363,7 +363,7 @@ PHP
                 }
                 continue;
             }
-            if ($this->tokens[$end]->equals('}') || strpos($this->tokens[$end]->getContent(), "\n") !== \false) {
+            if ($this->tokens[$end]->equals('}') || str_contains($this->tokens[$end]->getContent(), "\n")) {
                 break;
             }
         }

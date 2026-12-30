@@ -34,10 +34,10 @@ class InputStream implements \IteratorAggregate
     /**
      * Appends an input to the write buffer.
      *
-     * @param mixed $input The input to append as scalar,
+     * @param resource|string|int|float|bool|\Traversable|null $input The input to append as scalar,
      *                                                                stream resource or \Traversable
      */
-    public function write($input): void
+    public function write(mixed $input): void
     {
         if (null === $input) {
             return;

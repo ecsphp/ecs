@@ -7,11 +7,6 @@ use Symplify\EasyCodingStandard\SniffRunner\ValueObject\Error\CodingStandardErro
 final class ErrorAndDiffResult
 {
     /**
-     * @var array<SystemError|string>
-     * @readonly
-     */
-    private array $systemErrors;
-    /**
      * @var CodingStandardError[]
      * @readonly
      */
@@ -26,9 +21,15 @@ final class ErrorAndDiffResult
      * @param FileDiff[] $fileDiffs
      * @param array<SystemError|string> $systemErrors
      */
-    public function __construct(array $codingStandardErrors, array $fileDiffs, array $systemErrors)
+    public function __construct(
+        array $codingStandardErrors,
+        array $fileDiffs,
+        /**
+         * @readonly
+         */
+        private array $systemErrors
+    )
     {
-        $this->systemErrors = $systemErrors;
         $this->codingStandardErrors = $this->sortByFileAndLine($codingStandardErrors);
         $this->fileDiffs = $this->sortByFilePath($fileDiffs);
     }

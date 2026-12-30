@@ -98,7 +98,7 @@ final class NoEmptyCommentFixer extends AbstractFixer
     }
     private function getCommentType(string $content): int
     {
-        if (strncmp($content, '#', strlen('#')) === 0) {
+        if (str_starts_with($content, '#')) {
             return self::TYPE_HASH;
         }
         if ('*' === $content[1]) {

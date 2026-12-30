@@ -50,7 +50,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
     {
         $path = $this->normalizePath($this->current()->getPathname());
         // git matches a symlink by its own path, so only the search directory is resolved
-        if (strncmp($path, $this->searchDir, strlen($this->searchDir)) === 0) {
+        if (str_starts_with($path, $this->searchDir)) {
             $path = $this->realSearchDir . substr($path, \strlen($this->searchDir));
         }
         return !$this->isIgnored($path);
@@ -80,7 +80,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
                 if (null === $rules = $this->readGitignoreFile($gitignoreFile)) {
                     continue;
                 }
-                $fileRelativePath = (string) substr($path, \strlen(rtrim($parentDirectory, '/')) + 1);
+                $fileRelativePath = substr($path, \strlen(rtrim($parentDirectory, '/')) + 1);
                 foreach ($rules as [$regex, $isNegated, $isDirOnly]) {
                     if ($isDirOnly && !$isDir) {
                         continue;
@@ -113,7 +113,7 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
     }
     private function parentDirectoriesUpTo(string $from, string $upTo): array
     {
-        return array_filter($this->parentDirectoriesUpwards($from), static fn(string $directory): bool => strncmp($directory, $upTo, strlen($upTo)) === 0);
+        return array_filter($this->parentDirectoriesUpwards($from), static fn(string $directory): bool => str_starts_with($directory, $upTo));
     }
     /**
      * @return list<string>
@@ -162,20 +162,20 @@ final class VcsIgnoredFilterIterator extends \FilterIterator
         // git skips a UTF-8 BOM at the start of the file
         foreach (preg_split('~^\xEF\xBB\xBF|\r\n?|\n~', file_get_contents($path)) as $line) {
             // only a line starting with "#" is a comment, and only trailing spaces are stripped
-            if (strncmp($line, '#', strlen('#')) === 0) {
+            if (str_starts_with($line, '#')) {
                 continue;
             }
             $line = preg_replace('~(?<!\\\\) +$~', '', $line);
-            if ($isNegated = strncmp($line, '!', strlen('!')) === 0) {
-                $line = (string) substr($line, 1);
+            if ($isNegated = str_starts_with($line, '!')) {
+                $line = substr($line, 1);
             }
-            if ($isDirOnly = substr_compare($line, '/', -strlen('/')) === 0) {
-                $line = (string) substr($line, 0, -1);
+            if ($isDirOnly = str_ends_with($line, '/')) {
+                $line = substr($line, 0, -1);
             }
             if ('' === $line) {
                 continue;
             }
-            if (strncmp($line, '#', strlen('#')) === 0 || strncmp($line, "﻿", strlen("﻿")) === 0) {
+            if (str_starts_with($line, '#') || str_starts_with($line, "﻿")) {
                 // the leading "!" and BOM are already stripped, so a "#" or a BOM here starts a pattern
                 $line = '\\' . $line;
             }

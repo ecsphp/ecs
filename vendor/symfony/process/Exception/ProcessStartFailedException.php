@@ -16,10 +16,8 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class ProcessStartFailedException extends ProcessFailedException
 {
-    private Process $process;
-    public function __construct(Process $process, ?string $message)
+    public function __construct(private Process $process, ?string $message)
     {
-        $this->process = $process;
         if ($process->isStarted()) {
             throw new InvalidArgumentException('Expected a process that failed during startup, but the given process was started successfully.');
         }

@@ -18,10 +18,6 @@ use Symplify\CodingStandard\Utils\Regex;
 final class RemoveMethodNameDuplicateDescriptionFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove docblock descriptions which duplicate their method name';
@@ -29,9 +25,13 @@ final class RemoveMethodNameDuplicateDescriptionFixer extends AbstractSymplifyFi
      * @readonly
      */
     private MethodNameResolver $methodNameResolver;
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
         $this->methodNameResolver = new MethodNameResolver();
     }
     public function getDefinition(): FixerDefinitionInterface
@@ -105,8 +105,8 @@ final class RemoveMethodNameDuplicateDescriptionFixer extends AbstractSymplifyFi
     private function resolveGetterSetterNoun(string $value): ?string
     {
         foreach (['get', 'set'] as $prefix) {
-            if (strncmp($value, $prefix, strlen($prefix)) === 0 && strlen($value) > strlen($prefix)) {
-                return (string) substr($value, strlen($prefix));
+            if (str_starts_with($value, $prefix) && strlen($value) > strlen($prefix)) {
+                return substr($value, strlen($prefix));
             }
         }
         return null;

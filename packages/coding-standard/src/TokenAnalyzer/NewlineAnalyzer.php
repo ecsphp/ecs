@@ -36,6 +36,6 @@ final class NewlineAnalyzer
         if (!$currentToken->isWhitespace()) {
             return \false;
         }
-        return strpos($currentToken->getContent(), "\n") !== \false;
+        return \str_contains($currentToken->getContent(), "\n");
     }
 }

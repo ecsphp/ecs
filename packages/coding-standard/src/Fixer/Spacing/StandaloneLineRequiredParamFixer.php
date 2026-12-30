@@ -25,10 +25,6 @@ use Symplify\CodingStandard\TokenAnalyzer\ParamNewliner;
 final class StandaloneLineRequiredParamFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ParamNewliner $paramNewliner;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Parameter of a #[Required] method should be on a standalone line to ease git diffs on new dependency';
@@ -36,9 +32,13 @@ final class StandaloneLineRequiredParamFixer extends AbstractSymplifyFixer
      * @var int[]
      */
     private const METHOD_HEAD_KINDS = [\T_WHITESPACE, \T_COMMENT, \T_DOC_COMMENT, \T_PUBLIC, \T_PROTECTED, \T_PRIVATE, \T_STATIC, \T_FINAL, \T_ABSTRACT, \T_READONLY];
-    public function __construct(ParamNewliner $paramNewliner)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ParamNewliner $paramNewliner
+    )
     {
-        $this->paramNewliner = $paramNewliner;
     }
     /**
      * Must run before

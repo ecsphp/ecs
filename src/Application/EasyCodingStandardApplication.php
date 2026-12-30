@@ -25,61 +25,52 @@ use Symplify\EasyCodingStandard\ValueObject\Option;
 final class EasyCodingStandardApplication
 {
     /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
-     * @readonly
-     */
-    private SourceFinder $sourceFinder;
-    /**
-     * @readonly
-     */
-    private ChangedFilesDetector $changedFilesDetector;
-    /**
-     * @readonly
-     */
-    private FileFilter $fileFilter;
-    /**
-     * @readonly
-     */
-    private GitDirtyFilesResolver $gitDirtyFilesResolver;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Application\SingleFileProcessor $singleFileProcessor;
-    /**
-     * @readonly
-     */
-    private ScheduleFactory $scheduleFactory;
-    /**
-     * @readonly
-     */
-    private ParallelFileProcessor $parallelFileProcessor;
-    /**
-     * @readonly
-     */
-    private CpuCoreCountProvider $cpuCoreCountProvider;
-    /**
-     * @readonly
-     */
-    private ParametersMerger $parametersMerger;
-    /**
      * @var string
      */
     private const ARGV = 'argv';
-    public function __construct(EasyCodingStandardStyle $easyCodingStandardStyle, SourceFinder $sourceFinder, ChangedFilesDetector $changedFilesDetector, FileFilter $fileFilter, GitDirtyFilesResolver $gitDirtyFilesResolver, \Symplify\EasyCodingStandard\Application\SingleFileProcessor $singleFileProcessor, ScheduleFactory $scheduleFactory, ParallelFileProcessor $parallelFileProcessor, CpuCoreCountProvider $cpuCoreCountProvider, ParametersMerger $parametersMerger)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle,
+        /**
+         * @readonly
+         */
+        private SourceFinder $sourceFinder,
+        /**
+         * @readonly
+         */
+        private ChangedFilesDetector $changedFilesDetector,
+        /**
+         * @readonly
+         */
+        private FileFilter $fileFilter,
+        /**
+         * @readonly
+         */
+        private GitDirtyFilesResolver $gitDirtyFilesResolver,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Application\SingleFileProcessor $singleFileProcessor,
+        /**
+         * @readonly
+         */
+        private ScheduleFactory $scheduleFactory,
+        /**
+         * @readonly
+         */
+        private ParallelFileProcessor $parallelFileProcessor,
+        /**
+         * @readonly
+         */
+        private CpuCoreCountProvider $cpuCoreCountProvider,
+        /**
+         * @readonly
+         */
+        private ParametersMerger $parametersMerger
+    )
     {
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
-        $this->sourceFinder = $sourceFinder;
-        $this->changedFilesDetector = $changedFilesDetector;
-        $this->fileFilter = $fileFilter;
-        $this->gitDirtyFilesResolver = $gitDirtyFilesResolver;
-        $this->singleFileProcessor = $singleFileProcessor;
-        $this->scheduleFactory = $scheduleFactory;
-        $this->parallelFileProcessor = $parallelFileProcessor;
-        $this->cpuCoreCountProvider = $cpuCoreCountProvider;
-        $this->parametersMerger = $parametersMerger;
     }
     /**
      * @return array{coding_standard_errors?: CodingStandardError[], file_diffs?: FileDiff[], system_errors?: SystemError[]|string[], system_errors_count?: int, files_count?: int}

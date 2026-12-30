@@ -112,7 +112,7 @@ class InlineCommentSniff implements Sniff
         $commentText = '';
         foreach ($commentTokens as $lastCommentToken) {
             $comment = rtrim($tokens[$lastCommentToken]['content']);
-            if (trim((string) substr($comment, 2)) === '') {
+            if (trim(substr($comment, 2)) === '') {
                 continue;
             }
             $spaceCount = 0;
@@ -131,22 +131,22 @@ class InlineCommentSniff implements Sniff
             $fix = \false;
             if ($tabFound === \true) {
                 $error = 'Tab found before comment text; expected "// %s" but found "%s"';
-                $data = [ltrim((string) substr($comment, 2)), $comment];
+                $data = [ltrim(substr($comment, 2)), $comment];
                 $fix = $phpcsFile->addFixableError($error, $lastCommentToken, 'TabBefore', $data);
             } elseif ($spaceCount === 0) {
                 $error = 'No space found before comment text; expected "// %s" but found "%s"';
-                $data = [(string) substr($comment, 2), $comment];
+                $data = [substr($comment, 2), $comment];
                 $fix = $phpcsFile->addFixableError($error, $lastCommentToken, 'NoSpaceBefore', $data);
             } elseif ($spaceCount > 1) {
                 $error = 'Expected 1 space before comment text but found %s; use block comment if you need indentation';
-                $data = [$spaceCount, (string) substr($comment, 2 + $spaceCount), $comment];
+                $data = [$spaceCount, substr($comment, 2 + $spaceCount), $comment];
                 $fix = $phpcsFile->addFixableError($error, $lastCommentToken, 'SpacingBefore', $data);
             }
             if ($fix === \true) {
                 $newComment = '// ' . ltrim($tokens[$lastCommentToken]['content'], "/\t ");
                 $phpcsFile->fixer->replaceToken($lastCommentToken, $newComment);
             }
-            $commentText .= trim((string) substr($tokens[$lastCommentToken]['content'], 2));
+            $commentText .= trim(substr($tokens[$lastCommentToken]['content'], 2));
         }
         if ($commentText === '') {
             $error = 'Blank comments are not allowed';

@@ -79,7 +79,7 @@ final class IndentationTypeFixer extends AbstractFixer implements WhitespacesAwa
         $content = $tokens[$index]->getContent();
         $previousTokenHasTrailingLinebreak = \false;
         // @TODO this can be removed when we have a transformer for "T_OPEN_TAG" to "T_OPEN_TAG + T_WHITESPACE"
-        if (strpos($tokens[$index - 1]->getContent(), "\n") !== \false) {
+        if (str_contains($tokens[$index - 1]->getContent(), "\n")) {
             $content = "\n" . $content;
             $previousTokenHasTrailingLinebreak = \true;
         }
@@ -96,7 +96,7 @@ final class IndentationTypeFixer extends AbstractFixer implements WhitespacesAwa
             $content
         );
         if ($previousTokenHasTrailingLinebreak) {
-            $newContent = (string) substr($newContent, 1);
+            $newContent = substr($newContent, 1);
         }
         return new Token([\T_WHITESPACE, $newContent]);
     }

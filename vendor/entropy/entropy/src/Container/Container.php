@@ -18,6 +18,7 @@ use ReflectionParameter;
  *
  * @api extendable container
  */
+#[RelatedTest(ContainerTest::class)]
 class Container
 {
     /**

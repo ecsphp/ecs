@@ -20,23 +20,12 @@ use ECSPrefix202612\Symfony\Component\Process\Process;
  */
 class UnixPipes extends AbstractPipes
 {
-    private ?bool $ttyMode;
-    private bool $ptyMode;
-    private bool $haveReadSupport;
-    private bool $stdioInherited = \false;
     /**
      * Stops reading a pipe once this many bytes were read, so that one piece of output stays bounded.
      */
     private const MAX_READ_SIZE = 1048576;
-    /**
-     * @param mixed $input
-     */
-    public function __construct(?bool $ttyMode, bool $ptyMode, $input, bool $haveReadSupport, bool $stdioInherited = \false)
+    public function __construct(private ?bool $ttyMode, private bool $ptyMode, mixed $input, private bool $haveReadSupport, private bool $stdioInherited = \false)
     {
-        $this->ttyMode = $ttyMode;
-        $this->ptyMode = $ptyMode;
-        $this->haveReadSupport = $haveReadSupport;
-        $this->stdioInherited = $stdioInherited;
         parent::__construct($input);
     }
     public function __serialize(): array

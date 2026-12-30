@@ -9,13 +9,13 @@ use Symplify\CodingStandard\TokenRunner\Analyzer\FixerAnalyzer\TokenSkipper;
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class TokensInliner
 {
-    /**
-     * @readonly
-     */
-    private TokenSkipper $tokenSkipper;
-    public function __construct(TokenSkipper $tokenSkipper)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenSkipper $tokenSkipper
+    )
     {
-        $this->tokenSkipper = $tokenSkipper;
     }
     /**
      * @param Tokens<Token> $tokens

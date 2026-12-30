@@ -24,6 +24,7 @@ use ECSPrefix202612\Symfony\Component\Console\Input\InputOption;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
+#[AsCommand(name: 'check', description: 'Checks if configured files/directories comply with configured rules.')]
 final class CheckCommand extends \PhpCsFixer\Console\Command\FixCommand
 {
     public function __construct(ToolInfoInterface $toolInfo)

@@ -19,5 +19,5 @@ if (extension_loaded('intl') && !function_exists('grapheme_str_split')) {
     /**
      * @return mixed[]|false
      */
-    function grapheme_str_split(string $string, int $length = 1) { return p\Php84::grapheme_str_split($string, $length); }
+    function grapheme_str_split(string $string, int $length = 1): array|bool { return p\Php84::grapheme_str_split($string, $length); }
 }

@@ -18,10 +18,6 @@ use Symplify\CodingStandard\Utils\Regex;
 final class FixParamNameTypoFixer extends \Symplify\CodingStandard\Fixer\Commenting\AbstractDocBlockFixer
 {
     /**
-     * @readonly
-     */
-    private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Fix a typo in the @param variable name to match the real argument';
@@ -30,9 +26,14 @@ final class FixParamNameTypoFixer extends \Symplify\CodingStandard\Fixer\Comment
      * @var string
      */
     private const PARAM_NAME_REGEX = '#@param(\s+)(?<callable>callable)?(.*?)(?<paramName>\$(?!this\b)\w+)#';
-    public function __construct(TokenReverser $tokenReverser, DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver)
+    public function __construct(
+        TokenReverser $tokenReverser,
+        /**
+         * @readonly
+         */
+        private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver
+    )
     {
-        $this->docblockRelatedParamNamesResolver = $docblockRelatedParamNamesResolver;
         parent::__construct($tokenReverser);
     }
     public function getDefinition(): FixerDefinitionInterface

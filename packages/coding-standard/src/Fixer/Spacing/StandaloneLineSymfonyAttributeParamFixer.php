@@ -27,10 +27,6 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class StandaloneLineSymfonyAttributeParamFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokensNewliner $tokensNewliner;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Symfony attribute argument should be on a standalone line to ease git diffs on change';
@@ -43,9 +39,13 @@ final class StandaloneLineSymfonyAttributeParamFixer extends AbstractSymplifyFix
      * @var string[]
      */
     private const SYMFONY_ATTRIBUTE_SHORT_NAMES = ['AsCommand', 'Route', 'Autowire', 'AutowireIterator', 'AutowireLocator', 'AsAlias', 'AsDecorator', 'AsTaggedItem', 'When', 'AsEventListener', 'AsMessageHandler', 'AsController', 'MapRequestPayload', 'MapQueryParameter', 'MapQueryString', 'MapEntity', 'IsGranted'];
-    public function __construct(TokensNewliner $tokensNewliner)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokensNewliner $tokensNewliner
+    )
     {
-        $this->tokensNewliner = $tokensNewliner;
     }
     /**
      * Must run before

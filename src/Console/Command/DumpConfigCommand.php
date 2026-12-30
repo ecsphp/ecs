@@ -15,18 +15,17 @@ use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
  */
 final class DumpConfigCommand implements CommandInterface
 {
-    /**
-     * @readonly
-     */
-    private ConfigurationFactory $configurationFactory;
-    /**
-     * @readonly
-     */
-    private BlinkConfigDumper $blinkConfigDumper;
-    public function __construct(ConfigurationFactory $configurationFactory, BlinkConfigDumper $blinkConfigDumper)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ConfigurationFactory $configurationFactory,
+        /**
+         * @readonly
+         */
+        private BlinkConfigDumper $blinkConfigDumper
+    )
     {
-        $this->configurationFactory = $configurationFactory;
-        $this->blinkConfigDumper = $blinkConfigDumper;
     }
     public function getName(): string
     {

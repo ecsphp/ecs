@@ -162,11 +162,11 @@ PHP
         if ('null' === strtolower($type) || !$typeAnalysis->isNullable()) {
             return \false;
         }
-        if (strpos($type, '&') !== \false) {
+        if (str_contains($type, '&')) {
             return \false;
             // skip DNF types
         }
-        if (strpos($type, '|') === \false) {
+        if (!str_contains($type, '|')) {
             return \true;
         }
         return 1 === substr_count($type, '|') && Preg::match('/(?:\|null$|^null\|)/i', $type);
@@ -204,7 +204,7 @@ PHP
     private function normalizeNullableType(Tokens $tokens, TypeAnalysis $typeAnalysis): void
     {
         $type = $typeAnalysis->getName();
-        if (strpos($type, '|') === \false && strpos($type, '&') === \false) {
+        if (!str_contains($type, '|') && !str_contains($type, '&')) {
             $type = ($typeAnalysis->isNullable() ? '?' : '') . $type;
         }
         $isQuestionMarkSyntax = self::OPTION_SYNTAX_QUESTION_MARK === $this->configuration['syntax'];
@@ -230,7 +230,7 @@ PHP
      */
     private function convertToNullableType(string $type): array
     {
-        if (strncmp($type, '?', strlen('?')) === 0) {
+        if (str_starts_with($type, '?')) {
             return [$type];
             // no need to convert; already fixed
         }
@@ -241,11 +241,11 @@ PHP
      */
     private function convertToExplicitUnionType(string $type): array
     {
-        if (strpos($type, '|') !== \false) {
+        if (str_contains($type, '|')) {
             return [$type];
             // no need to convert; already fixed
         }
-        return ['null', (string) substr($type, 1)];
+        return ['null', substr($type, 1)];
     }
     /**
      * @param list<string> $types

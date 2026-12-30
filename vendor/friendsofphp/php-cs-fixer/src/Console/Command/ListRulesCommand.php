@@ -32,6 +32,7 @@ use ECSPrefix202612\Symfony\Component\Console\Output\OutputInterface;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
+#[AsCommand(name: 'list-rules', description: 'List all available Rules.')]
 final class ListRulesCommand extends Command
 {
     public function __construct()

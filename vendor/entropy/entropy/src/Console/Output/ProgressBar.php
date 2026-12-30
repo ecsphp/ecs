@@ -14,6 +14,7 @@ use ECSPrefix202612\Entropy\Tests\Console\Output\ProgressBarTest;
  * @api used by console applications to report progress
  * @see \Entropy\Tests\Console\Output\ProgressBarTest
  */
+#[RelatedTest(ProgressBarTest::class)]
 final class ProgressBar
 {
     private const BAR_WIDTH = 28;

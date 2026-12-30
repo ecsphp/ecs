@@ -193,7 +193,7 @@ PHP
         if (\strlen($name) < 3 || 'b' === $name[0] || 'B' === $name[0]) {
             return \false;
         }
-        $name = (string) substr($name, 1, -1);
+        $name = substr($name, 1, -1);
         if ($name !== trim($name)) {
             return \false;
         }

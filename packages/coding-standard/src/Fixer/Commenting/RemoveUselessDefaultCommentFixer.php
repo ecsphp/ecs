@@ -19,26 +19,24 @@ use Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser;
 final class RemoveUselessDefaultCommentFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private UselessDocBlockCleaner $uselessDocBlockCleaner;
-    /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
-     * @readonly
-     */
-    private ClassNameResolver $classNameResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove useless PHPStorm-generated @todo comments, redundant "Class XY" or "gets service" comments etc.';
-    public function __construct(UselessDocBlockCleaner $uselessDocBlockCleaner, TokenReverser $tokenReverser, ClassNameResolver $classNameResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private UselessDocBlockCleaner $uselessDocBlockCleaner,
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser,
+        /**
+         * @readonly
+         */
+        private ClassNameResolver $classNameResolver
+    )
     {
-        $this->uselessDocBlockCleaner = $uselessDocBlockCleaner;
-        $this->tokenReverser = $tokenReverser;
-        $this->classNameResolver = $classNameResolver;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

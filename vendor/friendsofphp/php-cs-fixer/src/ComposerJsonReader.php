@@ -78,9 +78,9 @@ final class ComposerJsonReader
         $arr = \PhpCsFixer\Preg::split('/\s*\|\|?\s*/', trim($version));
         $arr = \array_map(static function ($v) {
             $v = ltrim($v, 'v^~>= ');
-            $v = (string) substr($v, 0, strcspn($v, ' ,-'));
-            if (substr_compare($v, '.*', -strlen('.*')) === 0) {
-                $v = (string) substr($v, 0, -\strlen('.*'));
+            $v = substr($v, 0, strcspn($v, ' ,-'));
+            if (str_ends_with($v, '.*')) {
+                $v = substr($v, 0, -\strlen('.*'));
             }
             return $v;
         }, $arr);

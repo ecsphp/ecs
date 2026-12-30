@@ -322,7 +322,7 @@ PHP
                     if ($tokens[$indexAfterOpenBrace]->isWhitespace() && \false !== strpbrk($tokens[$indexAfterOpenBrace]->getContent(), "\r\n")) {
                         break;
                     }
-                    if ($tokens[$indexAfterOpenBrace]->isComment() && strncmp($tokens[$indexAfterOpenBrace]->getContent(), '/*', strlen('/*')) !== 0) {
+                    if ($tokens[$indexAfterOpenBrace]->isComment() && !str_starts_with($tokens[$indexAfterOpenBrace]->getContent(), '/*')) {
                         $moveBraceToIndex = $indexAfterOpenBrace + 1;
                     }
                 }

@@ -11,13 +11,13 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 use Symplify\CodingStandard\TokenRunner\ValueObjectFactory\LineLengthAndPositionFactory;
 final class FirstLineLengthResolver
 {
-    /**
-     * @readonly
-     */
-    private LineLengthAndPositionFactory $lineLengthAndPositionFactory;
-    public function __construct(LineLengthAndPositionFactory $lineLengthAndPositionFactory)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private LineLengthAndPositionFactory $lineLengthAndPositionFactory
+    )
     {
-        $this->lineLengthAndPositionFactory = $lineLengthAndPositionFactory;
     }
     /**
      * @param Tokens<Token> $tokens
@@ -66,7 +66,7 @@ final class FirstLineLengthResolver
         if (!isset($tokens[$position])) {
             throw new TokenNotFoundException($position);
         }
-        if (strncmp($tokens[$position]->getContent(), "\n", strlen("\n")) === 0) {
+        if (\str_starts_with($tokens[$position]->getContent(), "\n")) {
             return \true;
         }
         return $tokens[$position]->isGivenKind(CT::T_USE_LAMBDA);

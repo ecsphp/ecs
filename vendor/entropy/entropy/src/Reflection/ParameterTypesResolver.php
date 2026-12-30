@@ -9,6 +9,7 @@ use ECSPrefix202612\Entropy\Tests\Reflection\ParameterTypesResolver\ParameterTyp
 use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionParameter;
+#[RelatedTest(ParameterTypesResolverTest::class)]
 final class ParameterTypesResolver
 {
     /**

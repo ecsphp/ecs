@@ -107,8 +107,8 @@ if (class_exists('PHP_CodeSniffer\Autoload', \false) === \false) {
             if ($path === \false) {
                 foreach (self::$searchPaths as $searchPath => $nsPrefix) {
                     $className = $className;
-                    if ($nsPrefix !== '' && (string) substr($className, 0, strlen($nsPrefix)) === $nsPrefix) {
-                        $className = (string) substr($className, strlen($nsPrefix) + 1);
+                    if ($nsPrefix !== '' && substr($className, 0, strlen($nsPrefix)) === $nsPrefix) {
+                        $className = substr($className, strlen($nsPrefix) + 1);
                     }
                     $path = $searchPath . $ds . str_replace('\\', $ds, $className) . '.php';
                     if (is_file($path) === \true) {

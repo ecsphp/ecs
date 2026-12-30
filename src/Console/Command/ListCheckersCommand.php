@@ -15,28 +15,25 @@ use Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaReso
 use Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor;
 final class ListCheckersCommand implements CommandInterface
 {
-    /**
-     * @readonly
-     */
-    private SniffFileProcessor $sniffFileProcessor;
-    /**
-     * @readonly
-     */
-    private FixerFileProcessor $fixerFileProcessor;
-    /**
-     * @readonly
-     */
-    private CheckerListReporter $checkerListReporter;
-    /**
-     * @readonly
-     */
-    private SkippedCriteriaResolver $skippedCriteriaResolver;
-    public function __construct(SniffFileProcessor $sniffFileProcessor, FixerFileProcessor $fixerFileProcessor, CheckerListReporter $checkerListReporter, SkippedCriteriaResolver $skippedCriteriaResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private SniffFileProcessor $sniffFileProcessor,
+        /**
+         * @readonly
+         */
+        private FixerFileProcessor $fixerFileProcessor,
+        /**
+         * @readonly
+         */
+        private CheckerListReporter $checkerListReporter,
+        /**
+         * @readonly
+         */
+        private SkippedCriteriaResolver $skippedCriteriaResolver
+    )
     {
-        $this->sniffFileProcessor = $sniffFileProcessor;
-        $this->fixerFileProcessor = $fixerFileProcessor;
-        $this->checkerListReporter = $checkerListReporter;
-        $this->skippedCriteriaResolver = $skippedCriteriaResolver;
     }
     public function getName(): string
     {
@@ -94,7 +91,7 @@ final class ListCheckersCommand implements CommandInterface
      */
     private function getObjectClasses(array $checkers): array
     {
-        $objectClasses = array_map(static fn(object $fixer): string => get_class($fixer), $checkers);
+        $objectClasses = array_map(static fn(object $fixer): string => $fixer::class, $checkers);
         sort($objectClasses);
         return $objectClasses;
     }

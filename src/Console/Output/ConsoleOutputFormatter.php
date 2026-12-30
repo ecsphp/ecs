@@ -13,21 +13,20 @@ use Symplify\EasyCodingStandard\ValueObject\Error\SystemError;
 final class ConsoleOutputFormatter implements OutputFormatterInterface
 {
     /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver;
-    /**
      * @var string
      */
     public const NAME = 'console';
-    public function __construct(EasyCodingStandardStyle $easyCodingStandardStyle, \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Console\Output\ExitCodeResolver $exitCodeResolver
+    )
     {
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
-        $this->exitCodeResolver = $exitCodeResolver;
     }
     /**
      * @return ExitCode::*

@@ -20,9 +20,8 @@ class ArrayHash extends \stdClass implements \ArrayAccess, \Countable, \Iterator
     /**
      * Transforms array to ArrayHash.
      * @param  array<T>  $array
-     * @return static
      */
-    public static function from(array $array, bool $recursive = \true)
+    public static function from(array $array, bool $recursive = \true): static
     {
         $obj = new static();
         foreach ($array as $key => $value) {
@@ -62,8 +61,7 @@ class ArrayHash extends \stdClass implements \ArrayAccess, \Countable, \Iterator
      * @param  array-key  $key
      * @return T
      */
-    #[\ReturnTypeWillChange]
-    public function offsetGet($key)
+    public function offsetGet($key): mixed
     {
         return $this->{$key};
     }

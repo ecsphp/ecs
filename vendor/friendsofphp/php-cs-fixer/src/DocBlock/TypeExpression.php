@@ -347,8 +347,8 @@ final class TypeExpression
             if ('null' === $type) {
                 continue;
             }
-            if (strncmp($type, '?', strlen('?')) === 0) {
-                $type = (string) substr($type, 1);
+            if (str_starts_with($type, '?')) {
+                $type = substr($type, 1);
             }
             if (Preg::match('/\[\h*\]$/', $type)) {
                 $type = 'array';
@@ -372,7 +372,7 @@ final class TypeExpression
     public function allowsNull(): bool
     {
         foreach ($this->getTypes() as $type) {
-            if (\in_array($type, ['null', 'mixed'], \true) || strncmp($type, '?', strlen('?')) === 0) {
+            if (\in_array($type, ['null', 'mixed'], \true) || str_starts_with($type, '?')) {
                 return \true;
             }
         }
@@ -435,9 +435,9 @@ final class TypeExpression
         $this->isCompositeType = \false;
         \assert(isset($matches['nullable'], $matches['array'], $matches['class_constant']));
         if ('' !== $matches['nullable'][0]) {
-            $this->innerTypeExpressions[] = ['start_index' => \strlen($matches['nullable'][0]), 'expression' => $this->inner((string) substr($matches['type'][0], \strlen($matches['nullable'][0])))];
+            $this->innerTypeExpressions[] = ['start_index' => \strlen($matches['nullable'][0]), 'expression' => $this->inner(substr($matches['type'][0], \strlen($matches['nullable'][0])))];
         } elseif ('' !== $matches['array'][0]) {
-            $this->innerTypeExpressions[] = ['start_index' => 0, 'expression' => $this->inner((string) substr($matches['type'][0], 0, -\strlen($matches['array'][0])))];
+            $this->innerTypeExpressions[] = ['start_index' => 0, 'expression' => $this->inner(substr($matches['type'][0], 0, -\strlen($matches['array'][0])))];
         } elseif ('' !== ($matches['generic'][0] ?? '') && 0 === $matches['generic'][1]) {
             \assert(isset($matches['generic_name'], $matches['generic_start'], $matches['generic_types']));
             $this->innerTypeExpressions[] = ['start_index' => 0, 'expression' => $this->inner($matches['generic_name'][0])];
@@ -579,8 +579,8 @@ final class TypeExpression
         if (Preg::match('/^(.+?)</', $type, $matches)) {
             return $matches[1];
         }
-        if (strncmp($type, '\\', strlen('\\')) === 0) {
-            return (string) substr($type, 1);
+        if (str_starts_with($type, '\\')) {
+            return substr($type, 1);
         }
         foreach ($this->namespaceUses as $namespaceUse) {
             if ($namespaceUse->getShortName() === $type) {

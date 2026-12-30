@@ -49,7 +49,7 @@ final class BlankLineAfterOpeningTagFixer extends AbstractFixer implements White
         $lineEnding = $this->whitespacesConfig->getLineEnding();
         $newlineFound = \false;
         foreach ($tokens as $token) {
-            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && strpos($token->getContent(), "\n") !== \false) {
+            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->getContent(), "\n")) {
                 $newlineFound = \true;
                 break;
             }
@@ -60,7 +60,7 @@ final class BlankLineAfterOpeningTagFixer extends AbstractFixer implements White
         }
         $openTagIndex = $tokens[0]->isGivenKind(\T_INLINE_HTML) ? 1 : 0;
         $token = $tokens[$openTagIndex];
-        if (strpos($token->getContent(), "\n") === \false) {
+        if (!str_contains($token->getContent(), "\n")) {
             $tokens[$openTagIndex] = new Token([$token->getId(), rtrim($token->getContent()) . $lineEnding]);
         }
         $newLineIndex = $openTagIndex + 1;
@@ -68,7 +68,7 @@ final class BlankLineAfterOpeningTagFixer extends AbstractFixer implements White
             return;
         }
         if ($tokens[$newLineIndex]->isWhitespace()) {
-            if (strpos($tokens[$newLineIndex]->getContent(), "\n") === \false) {
+            if (!str_contains($tokens[$newLineIndex]->getContent(), "\n")) {
                 $tokens[$newLineIndex] = new Token([\T_WHITESPACE, $lineEnding . $tokens[$newLineIndex]->getContent()]);
             }
         } else {

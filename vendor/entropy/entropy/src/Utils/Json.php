@@ -10,6 +10,7 @@ use ECSPrefix202612\Entropy\Validation\Assert;
  * @api to be used outside
  * @see \Entropy\Tests\Utils\JsonTest
  */
+#[RelatedTest(JsonTest::class)]
 final class Json
 {
     /**

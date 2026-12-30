@@ -110,7 +110,7 @@ final class BlankLinesBeforeNamespaceFixer extends AbstractFixer implements Whit
                 if ($token->isGivenKind(\T_OPEN_TAG)) {
                     $openingToken = $token;
                     $openingTokenIndex = $index - $i;
-                    $newlineInOpening = strpos($token->getContent(), "\n") !== \false;
+                    $newlineInOpening = str_contains($token->getContent(), "\n");
                     if ($newlineInOpening) {
                         ++$precedingNewlines;
                     }
@@ -163,7 +163,7 @@ final class BlankLinesBeforeNamespaceFixer extends AbstractFixer implements Whit
             // Fix the previous whitespace token
             $content = $previous->getContent();
             $pos = strrpos($content, "\n");
-            $content = \false === $pos ? '' : (string) substr($content, $pos + 1);
+            $content = \false === $pos ? '' : substr($content, $pos + 1);
             $tokens[$previousIndex] = new Token([\T_WHITESPACE, str_repeat($lineEnding, $newlinesForWhitespaceToken) . $content]);
         } else {
             // Add a new whitespace token

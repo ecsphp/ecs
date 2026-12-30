@@ -79,10 +79,10 @@ EOF;
             $prefix = '';
             if ('b' === strtolower($content[0])) {
                 $prefix = $content[0];
-                $content = (string) substr($content, 1);
+                $content = substr($content, 1);
             }
-            if ('"' === $content[0] && (\true === $this->configuration['strings_containing_single_quote_chars'] || strpos($content, "'") === \false) && !Preg::match('/(?<!\\\\)(?:\\\\{2})*\\\\(?!["$\\\\])/', $content)) {
-                $content = (string) substr($content, 1, -1);
+            if ('"' === $content[0] && (\true === $this->configuration['strings_containing_single_quote_chars'] || !str_contains($content, "'")) && !Preg::match('/(?<!\\\\)(?:\\\\{2})*\\\\(?!["$\\\\])/', $content)) {
+                $content = substr($content, 1, -1);
                 $content = str_replace(['\"', '\$', '\''], ['"', '$', '\\\''], $content);
                 $tokens[$index] = new Token([\T_CONSTANT_ENCAPSED_STRING, $prefix . '\'' . $content . '\'']);
             }

@@ -7,19 +7,18 @@ use SplFileInfo;
 use Symplify\EasyCodingStandard\Skipper\FileSystem\FnMatchPathNormalizer;
 final class FileInfoMatcher
 {
-    /**
-     * @readonly
-     */
-    private FnMatchPathNormalizer $fnMatchPathNormalizer;
-    public function __construct(FnMatchPathNormalizer $fnMatchPathNormalizer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private FnMatchPathNormalizer $fnMatchPathNormalizer
+    )
     {
-        $this->fnMatchPathNormalizer = $fnMatchPathNormalizer;
     }
     /**
      * @param string[] $filePatterns
-     * @param \SplFileInfo|string $fileInfo
      */
-    public function doesFileInfoMatchPatterns($fileInfo, array $filePatterns): bool
+    public function doesFileInfoMatchPatterns(SplFileInfo|string $fileInfo, array $filePatterns): bool
     {
         $filePath = $fileInfo instanceof SplFileInfo ? $fileInfo->getRealPath() : $fileInfo;
         $ignoredPaths = [];
@@ -60,10 +59,10 @@ final class FileInfoMatcher
      */
     private function doesFilePathMatchPattern(string $filePath, string $ignoredPath): bool
     {
-        if (strncmp($filePath, $ignoredPath, strlen($ignoredPath)) === 0) {
+        if (str_starts_with($filePath, $ignoredPath)) {
             return \true;
         }
-        if (substr_compare($filePath, $ignoredPath, -strlen($ignoredPath)) === 0) {
+        if (str_ends_with($filePath, $ignoredPath)) {
             return \true;
         }
         return $this->matchesFnmatch($ignoredPath, $filePath);
@@ -95,7 +94,7 @@ final class FileInfoMatcher
         if (is_dir($normalizedMatchingPath)) {
             $normalizedMatchingPath = rtrim($normalizedMatchingPath, '/') . '/';
         }
-        return strncmp($normalizedFilePath, $normalizedMatchingPath, strlen($normalizedMatchingPath)) === 0;
+        return str_starts_with($normalizedFilePath, $normalizedMatchingPath);
     }
     private function normalizePath(string $path): string
     {

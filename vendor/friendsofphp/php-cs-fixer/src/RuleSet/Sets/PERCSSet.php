@@ -40,7 +40,7 @@ final class PERCSSet extends AbstractRuleSetDefinition
         static $set = null;
         if (null === $set) {
             $currentSet = $this;
-            $sets = array_filter(RuleSets::getSetDefinitions(), static fn(RuleSetDefinitionInterface $set): bool => !$set instanceof DeprecatedRuleSetDefinitionInterface && $set->isRisky() === $currentSet->isRisky() && $set->getName() !== $currentSet->getName() && strncmp($set->getName(), $currentSet->getName(), strlen($currentSet->getName())) === 0);
+            $sets = array_filter(RuleSets::getSetDefinitions(), static fn(RuleSetDefinitionInterface $set): bool => !$set instanceof DeprecatedRuleSetDefinitionInterface && $set->isRisky() === $currentSet->isRisky() && $set->getName() !== $currentSet->getName() && str_starts_with($set->getName(), $currentSet->getName()));
             ksort($sets, \SORT_NATURAL);
             $set = array_pop($sets);
         }

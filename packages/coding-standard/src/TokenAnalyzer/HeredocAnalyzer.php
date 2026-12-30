@@ -18,7 +18,7 @@ final class HeredocAnalyzer
         if (!$nextToken instanceof Token) {
             return \false;
         }
-        return strpos($nextToken->getContent(), '<<<') !== \false;
+        return \str_contains($nextToken->getContent(), '<<<');
     }
     /**
      * @param Tokens<Token> $tokens

@@ -278,7 +278,7 @@ PHP
         $prevNonWhitespaceToken = $tokens[$prevNonWhitespace];
         if ($prevNonWhitespaceToken->isComment()) {
             for ($j = $prevNonWhitespace - 1; $j >= 0; --$j) {
-                if (strpos($tokens[$j]->getContent(), "\n") !== \false) {
+                if (str_contains($tokens[$j]->getContent(), "\n")) {
                     return \false;
                 }
                 if ($tokens[$j]->isWhitespace() || $tokens[$j]->isComment()) {

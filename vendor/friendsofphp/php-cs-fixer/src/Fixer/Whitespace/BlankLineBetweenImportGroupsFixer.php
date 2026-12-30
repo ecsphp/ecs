@@ -156,7 +156,7 @@ PHP
                 return $index - 1;
             }
             $content = $tokens[$index]->getContent();
-            if (strpos($content, "\n") !== \false) {
+            if (str_contains($content, "\n")) {
                 break;
             }
         }

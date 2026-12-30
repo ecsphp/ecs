@@ -114,7 +114,7 @@ final class BlockFinder
                 $blockEnd = $position;
                 $blockStart = $tokens->findBlockStart($blockType, $blockEnd);
             }
-        } catch (Throwable $exception) {
+        } catch (Throwable) {
             // intentionally, no edge found
             return null;
         }

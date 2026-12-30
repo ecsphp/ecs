@@ -321,7 +321,7 @@ PHP
         if ($tokens[$returnIndex - 1]->isWhitespace()) {
             $content = $tokens[$returnIndex - 1]->getContent();
             $fistLinebreakPos = strrpos($content, "\n");
-            $content = \false === $fistLinebreakPos ? ' ' : (string) substr($content, $fistLinebreakPos);
+            $content = \false === $fistLinebreakPos ? ' ' : substr($content, $fistLinebreakPos);
             $tokens[$returnIndex - 1] = new Token([\T_WHITESPACE, $content]);
         }
         // remove the variable and the assignment

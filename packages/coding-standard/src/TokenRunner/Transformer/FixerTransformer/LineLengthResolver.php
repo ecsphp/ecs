@@ -38,7 +38,7 @@ final class LineLengthResolver
     {
         /** @var Token $currentToken */
         $currentToken = $tokens[$position];
-        if (strncmp($currentToken->getContent(), "\n", strlen("\n")) === 0) {
+        if (\str_starts_with($currentToken->getContent(), "\n")) {
             return \true;
         }
         return $currentToken->isGivenKind(\T_OPEN_TAG);
@@ -75,7 +75,7 @@ final class LineLengthResolver
         $end = $blockInfo->getEnd();
         /** @var Token $currentToken */
         $currentToken = $tokens[$end];
-        while (strncmp($currentToken->getContent(), "\n", strlen("\n")) !== 0) {
+        while (!\str_starts_with($currentToken->getContent(), "\n")) {
             $length += strlen($currentToken->getContent());
             ++$end;
             if (!isset($tokens[$end])) {

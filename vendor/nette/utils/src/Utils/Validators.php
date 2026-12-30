@@ -66,18 +66,17 @@ class Validators
     /**
      * Verifies that the value is of expected types separated by pipe.
      * @throws AssertionException
-     * @param mixed $value
      */
-    public static function assert($value, string $expected, string $label = 'variable'): void
+    public static function assert(mixed $value, string $expected, string $label = 'variable'): void
     {
         if (!static::is($value, $expected)) {
             $expected = str_replace(['|', ':'], [' or ', ' in range '], $expected);
             $translate = ['boolean' => 'bool', 'integer' => 'int', 'double' => 'float', 'NULL' => 'null'];
             $type = $translate[gettype($value)] ?? gettype($value);
             if (is_int($value) || is_float($value) || is_string($value) && strlen($value) < 40) {
-                $type .= ' ' . var_export($value, \true);
+                $type .= ' ' . var_export($value, return: \true);
             } elseif (is_object($value)) {
-                $type .= ' ' . get_class($value);
+                $type .= ' ' . $value::class;
             }
             throw new AssertionException("The {$label} expects to be {$expected}, {$type} given.");
         }
@@ -86,9 +85,8 @@ class Validators
      * Verifies that item $key in array exists and is of expected types separated by pipe.
      * @param  mixed[]  $array
      * @throws AssertionException
-     * @param int|string $key
      */
-    public static function assertField(array $array, $key, ?string $expected = null, string $label = "item '%' in array"): void
+    public static function assertField(array $array, int|string $key, ?string $expected = null, string $label = "item '%' in array"): void
     {
         if (!array_key_exists($key, $array)) {
             throw new AssertionException('Missing ' . str_replace('%', (string) $key, $label) . '.');
@@ -98,18 +96,17 @@ class Validators
     }
     /**
      * Verifies that the value is of expected types separated by pipe.
-     * @param mixed $value
      */
-    public static function is($value, string $expected): bool
+    public static function is(mixed $value, string $expected): bool
     {
         foreach (explode('|', $expected) as $item) {
-            if (substr_compare($item, '[]', -strlen('[]')) === 0) {
-                if (is_iterable($value) && self::everyIs($value, (string) substr($item, 0, -2))) {
+            if (str_ends_with($item, '[]')) {
+                if (is_iterable($value) && self::everyIs($value, substr($item, 0, -2))) {
                     return \true;
                 }
                 continue;
-            } elseif (strncmp($item, '?', strlen('?')) === 0) {
-                $item = (string) substr($item, 1);
+            } elseif (str_starts_with($item, '?')) {
+                $item = substr($item, 1);
                 if ($value === null) {
                     return \true;
                 }
@@ -120,7 +117,7 @@ class Validators
                     if (!static::$validators[$type]($value)) {
                         continue;
                     }
-                } catch (\TypeError $exception) {
+                } catch (\TypeError) {
                     continue;
                 }
             } elseif ($type === 'pattern') {
@@ -164,53 +161,47 @@ class Validators
     /**
      * Checks if the value is an integer or a float.
      * @return ($value is int|float ? true : false)
-     * @param mixed $value
      */
-    public static function isNumber($value): bool
+    public static function isNumber(mixed $value): bool
     {
         return is_int($value) || is_float($value);
     }
     /**
      * Checks if the value is an integer or a integer written in a string.
      * @return ($value is non-empty-string ? bool : ($value is int ? true : false))
-     * @param mixed $value
      */
-    public static function isNumericInt($value): bool
+    public static function isNumericInt(mixed $value): bool
     {
         return is_int($value) || is_string($value) && preg_match('#^[+-]?[0-9]+$#D', $value);
     }
     /**
      * Checks if the value is a number or a number written in a string.
      * @return ($value is non-empty-string ? bool : ($value is int|float ? true : false))
-     * @param mixed $value
      */
-    public static function isNumeric($value): bool
+    public static function isNumeric(mixed $value): bool
     {
         return is_float($value) || is_int($value) || is_string($value) && preg_match('#^[+-]?([0-9]++\.?[0-9]*|\.[0-9]+)$#D', $value);
     }
     /**
      * Checks if the value is a syntactically correct callback.
-     * @param mixed $value
      */
-    public static function isCallable($value): bool
+    public static function isCallable(mixed $value): bool
     {
-        return $value && is_callable($value, \true);
+        return $value && is_callable($value, syntax_only: \true);
     }
     /**
      * Checks if the value is a valid UTF-8 string.
      * @phpstan-assert-if-true =string $value
-     * @param mixed $value
      */
-    public static function isUnicode($value): bool
+    public static function isUnicode(mixed $value): bool
     {
         return is_string($value) && preg_match('##u', $value);
     }
     /**
      * Checks if the value is 0, '', false or null.
      * @return ($value is 0|0.0|''|false|null ? true : false)
-     * @param mixed $value
      */
-    public static function isNone($value): bool
+    public static function isNone(mixed $value): bool
     {
         return $value == null;
         // intentionally ==
@@ -224,9 +215,8 @@ class Validators
      * Checks if a variable is a zero-based integer indexed array.
      * @deprecated  use Nette\Utils\Arrays::isList
      * @return ($value is list ? true : false)
-     * @param mixed $value
      */
-    public static function isList($value): bool
+    public static function isList(mixed $value): bool
     {
         return Arrays::isList($value);
     }
@@ -234,9 +224,8 @@ class Validators
      * Checks if the value is in the given range [min, max], where the upper or lower limit can be omitted (null).
      * Numbers, strings and DateTime objects can be compared.
      * @param  array{int|float|string|\DateTimeInterface|null, int|float|string|\DateTimeInterface|null}  $range
-     * @param mixed $value
      */
-    public static function isInRange($value, array $range): bool
+    public static function isInRange(mixed $value, array $range): bool
     {
         if ($value === null || !(isset($range[0]) || isset($range[1]))) {
             return \false;

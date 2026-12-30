@@ -40,30 +40,6 @@ use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class LineLengthFixer extends AbstractSymplifyFixer implements ConfigurableFixerInterface
 {
     /**
-     * @readonly
-     */
-    private LineLengthTransformer $lineLengthTransformer;
-    /**
-     * @readonly
-     */
-    private BlockFinder $blockFinder;
-    /**
-     * @readonly
-     */
-    private FunctionCallNameMatcher $functionCallNameMatcher;
-    /**
-     * @readonly
-     */
-    private MethodNameResolver $methodNameResolver;
-    /**
-     * @readonly
-     */
-    private HeredocAnalyzer $heredocAnalyzer;
-    /**
-     * @readonly
-     */
-    private ?StandaloneLineConstructorParamFixer $standaloneLineConstructorParamFixer = null;
-    /**
      * @api
      * @var string
      */
@@ -89,14 +65,33 @@ final class LineLengthFixer extends AbstractSymplifyFixer implements Configurabl
     private int $lineLength = self::DEFAULT_LINE_LENGHT;
     private bool $breakLongLines = \true;
     private bool $inlineShortLines = \true;
-    public function __construct(LineLengthTransformer $lineLengthTransformer, BlockFinder $blockFinder, FunctionCallNameMatcher $functionCallNameMatcher, MethodNameResolver $methodNameResolver, HeredocAnalyzer $heredocAnalyzer, ?StandaloneLineConstructorParamFixer $standaloneLineConstructorParamFixer = null)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private LineLengthTransformer $lineLengthTransformer,
+        /**
+         * @readonly
+         */
+        private BlockFinder $blockFinder,
+        /**
+         * @readonly
+         */
+        private FunctionCallNameMatcher $functionCallNameMatcher,
+        /**
+         * @readonly
+         */
+        private MethodNameResolver $methodNameResolver,
+        /**
+         * @readonly
+         */
+        private HeredocAnalyzer $heredocAnalyzer,
+        /**
+         * @readonly
+         */
+        private ?StandaloneLineConstructorParamFixer $standaloneLineConstructorParamFixer = null
+    )
     {
-        $this->lineLengthTransformer = $lineLengthTransformer;
-        $this->blockFinder = $blockFinder;
-        $this->functionCallNameMatcher = $functionCallNameMatcher;
-        $this->methodNameResolver = $methodNameResolver;
-        $this->heredocAnalyzer = $heredocAnalyzer;
-        $this->standaloneLineConstructorParamFixer = $standaloneLineConstructorParamFixer;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

@@ -104,7 +104,7 @@ final class ECSConfigBuilder
         }
         if ($this->parallel !== null) {
             if ($this->parallel) {
-                $ecsConfig->parallel($this->parallelTimeoutSeconds, $this->parallelMaxNumberOfProcess, $this->parallelJobSize);
+                $ecsConfig->parallel(seconds: $this->parallelTimeoutSeconds, maxNumberOfProcess: $this->parallelMaxNumberOfProcess, jobSize: $this->parallelJobSize);
             } else {
                 $ecsConfig->disableParallel();
             }

@@ -15,18 +15,17 @@ use Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory;
  */
 final class BlinkSupportResolver
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator;
-    /**
-     * @readonly
-     */
-    private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory;
-    public function __construct(\Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator, WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Blink\EcsRustBinaryLocator $ecsRustBinaryLocator,
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfigFactory $whitespacesFixerConfigFactory
+    )
     {
-        $this->ecsRustBinaryLocator = $ecsRustBinaryLocator;
-        $this->whitespacesFixerConfigFactory = $whitespacesFixerConfigFactory;
     }
     /**
      * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>} $configData
@@ -57,7 +56,7 @@ final class BlinkSupportResolver
     {
         try {
             $binary = $this->ecsRustBinaryLocator->locate();
-        } catch (EcsRustBinaryNotFoundException $exception) {
+        } catch (EcsRustBinaryNotFoundException) {
             return [];
         }
         $command = escapeshellarg($binary) . ' list-checkers';

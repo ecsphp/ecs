@@ -120,7 +120,7 @@ final class DoctrineAnnotationSpacesFixer extends AbstractDoctrineAnnotationFixe
                 $token = $tokens[$index - 1];
             }
             if ($token->isType(DocLexer::T_NONE)) {
-                if (strpos($token->getContent(), "\n") !== \false) {
+                if (str_contains($token->getContent(), "\n")) {
                     continue;
                 }
                 $token->clear();

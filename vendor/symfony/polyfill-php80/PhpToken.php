@@ -15,7 +15,7 @@ namespace Symfony\Polyfill\Php80;
  *
  * @internal
  */
-class PhpToken
+class PhpToken implements \Stringable
 {
     /**
      * @var int

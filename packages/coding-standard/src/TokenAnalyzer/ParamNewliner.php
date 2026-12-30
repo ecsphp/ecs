@@ -11,18 +11,17 @@ use Symplify\CodingStandard\TokenRunner\Transformer\FixerTransformer\TokensNewli
 use Symplify\CodingStandard\TokenRunner\ValueObject\BlockInfo;
 final class ParamNewliner
 {
-    /**
-     * @readonly
-     */
-    private BlockFinder $blockFinder;
-    /**
-     * @readonly
-     */
-    private TokensNewliner $tokensNewliner;
-    public function __construct(BlockFinder $blockFinder, TokensNewliner $tokensNewliner)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private BlockFinder $blockFinder,
+        /**
+         * @readonly
+         */
+        private TokensNewliner $tokensNewliner
+    )
     {
-        $this->blockFinder = $blockFinder;
-        $this->tokensNewliner = $tokensNewliner;
     }
     /**
      * @param Tokens<Token> $tokens

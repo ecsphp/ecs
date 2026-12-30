@@ -8,9 +8,8 @@ final class PrivatesAccessorHelper
 {
     /**
      * @api used in tests to assert on private checker state
-     * @return mixed
      */
-    public static function getPropertyValue(object $object, string $propertyName)
+    public static function getPropertyValue(object $object, string $propertyName): mixed
     {
         $reflectionProperty = new ReflectionProperty($object, $propertyName);
         if (\PHP_VERSION_ID < 80100) {
@@ -18,10 +17,7 @@ final class PrivatesAccessorHelper
         }
         return $reflectionProperty->getValue($object);
     }
-    /**
-     * @param mixed $value
-     */
-    public static function setPropertyValue(object $object, string $propertyName, $value): void
+    public static function setPropertyValue(object $object, string $propertyName, mixed $value): void
     {
         $reflectionProperty = new ReflectionProperty($object, $propertyName);
         if (\PHP_VERSION_ID < 80100) {

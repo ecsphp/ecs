@@ -20,58 +20,49 @@ use Symplify\EasyCodingStandard\Parallel\ValueObject\Bridge;
 use Symplify\EasyCodingStandard\Reporter\ProcessedFileReporter;
 final class CheckCommand implements CommandInterface, DefaultCommandInterface
 {
-    /**
-     * @readonly
-     */
-    private ProcessedFileReporter $processedFileReporter;
-    /**
-     * @readonly
-     */
-    private MemoryLimitter $memoryLimitter;
-    /**
-     * @readonly
-     */
-    private ConfigInitializer $configInitializer;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardApplication $easyCodingStandardApplication;
-    /**
-     * @readonly
-     */
-    private ConfigurationFactory $configurationFactory;
-    /**
-     * @readonly
-     */
-    private BlinkRunner $blinkRunner;
-    /**
-     * @readonly
-     */
-    private BlinkCommitRunner $blinkCommitRunner;
-    /**
-     * @readonly
-     */
-    private BlinkConfigDumper $blinkConfigDumper;
-    /**
-     * @readonly
-     */
-    private BlinkSupportResolver $blinkSupportResolver;
-    /**
-     * @readonly
-     */
-    private EasyCodingStandardStyle $easyCodingStandardStyle;
-    public function __construct(ProcessedFileReporter $processedFileReporter, MemoryLimitter $memoryLimitter, ConfigInitializer $configInitializer, EasyCodingStandardApplication $easyCodingStandardApplication, ConfigurationFactory $configurationFactory, BlinkRunner $blinkRunner, BlinkCommitRunner $blinkCommitRunner, BlinkConfigDumper $blinkConfigDumper, BlinkSupportResolver $blinkSupportResolver, EasyCodingStandardStyle $easyCodingStandardStyle)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ProcessedFileReporter $processedFileReporter,
+        /**
+         * @readonly
+         */
+        private MemoryLimitter $memoryLimitter,
+        /**
+         * @readonly
+         */
+        private ConfigInitializer $configInitializer,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardApplication $easyCodingStandardApplication,
+        /**
+         * @readonly
+         */
+        private ConfigurationFactory $configurationFactory,
+        /**
+         * @readonly
+         */
+        private BlinkRunner $blinkRunner,
+        /**
+         * @readonly
+         */
+        private BlinkCommitRunner $blinkCommitRunner,
+        /**
+         * @readonly
+         */
+        private BlinkConfigDumper $blinkConfigDumper,
+        /**
+         * @readonly
+         */
+        private BlinkSupportResolver $blinkSupportResolver,
+        /**
+         * @readonly
+         */
+        private EasyCodingStandardStyle $easyCodingStandardStyle
+    )
     {
-        $this->processedFileReporter = $processedFileReporter;
-        $this->memoryLimitter = $memoryLimitter;
-        $this->configInitializer = $configInitializer;
-        $this->easyCodingStandardApplication = $easyCodingStandardApplication;
-        $this->configurationFactory = $configurationFactory;
-        $this->blinkRunner = $blinkRunner;
-        $this->blinkCommitRunner = $blinkCommitRunner;
-        $this->blinkConfigDumper = $blinkConfigDumper;
-        $this->blinkSupportResolver = $blinkSupportResolver;
-        $this->easyCodingStandardStyle = $easyCodingStandardStyle;
     }
     public function getName(): string
     {

@@ -18,10 +18,6 @@ use Symplify\CodingStandard\Utils\Regex;
 final class AddMissingParamNameFixer extends \Symplify\CodingStandard\Fixer\Commenting\AbstractDocBlockFixer
 {
     /**
-     * @readonly
-     */
-    private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Add a missing variable name to a @param annotation';
@@ -40,9 +36,14 @@ final class AddMissingParamNameFixer extends \Symplify\CodingStandard\Fixer\Comm
      * @var string
      */
     private const PARAM_WITH_NAME_REGEX = '#@param(.*?)\$[\w]+(.*?)\n#';
-    public function __construct(TokenReverser $tokenReverser, DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver)
+    public function __construct(
+        TokenReverser $tokenReverser,
+        /**
+         * @readonly
+         */
+        private DocblockRelatedParamNamesResolver $docblockRelatedParamNamesResolver
+    )
     {
-        $this->docblockRelatedParamNamesResolver = $docblockRelatedParamNamesResolver;
         parent::__construct($tokenReverser);
     }
     public function getDefinition(): FixerDefinitionInterface
@@ -111,7 +112,7 @@ final class AddMissingParamNameFixer extends \Symplify\CodingStandard\Fixer\Comm
     }
     private function shouldSkipLine(Line $line): bool
     {
-        if (strpos($line->getContent(), self::PARAM_ANNOTATOIN_START_REGEX) === \false) {
+        if (!\str_contains($line->getContent(), self::PARAM_ANNOTATOIN_START_REGEX)) {
             return \true;
         }
         // already has a param name

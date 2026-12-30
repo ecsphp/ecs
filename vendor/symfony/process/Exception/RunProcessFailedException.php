@@ -16,13 +16,14 @@ use ECSPrefix202612\Symfony\Component\Process\Messenger\RunProcessContext;
  */
 final class RunProcessFailedException extends RuntimeException
 {
-    /**
-     * @readonly
-     */
-    public RunProcessContext $context;
-    public function __construct(ProcessFailedException $exception, RunProcessContext $context)
+    public function __construct(
+        ProcessFailedException $exception,
+        /**
+         * @readonly
+         */
+        public RunProcessContext $context
+    )
     {
-        $this->context = $context;
         parent::__construct($exception->getMessage(), $exception->getCode());
     }
 }

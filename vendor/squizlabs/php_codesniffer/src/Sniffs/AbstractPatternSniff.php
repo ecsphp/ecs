@@ -580,7 +580,7 @@ abstract class AbstractPatternSniff implements \PHP_CodeSniffer\Sniffs\Sniff
             $specialPattern = \false;
             $isLastChar = $i === $length - 1;
             $oldFirstToken = $firstToken;
-            if ((string) substr($pattern, $i, 3) === '...') {
+            if (substr($pattern, $i, 3) === '...') {
                 // It's a skip pattern. The skip pattern requires the
                 // content of the token in the "from" position and the token
                 // to skip to.
@@ -591,12 +591,12 @@ abstract class AbstractPatternSniff implements \PHP_CodeSniffer\Sniffs\Sniff
                 if ($specialPattern['to'] !== 'unknown') {
                     $firstToken++;
                 }
-            } elseif ((string) substr($pattern, $i, 3) === 'abc') {
+            } elseif (substr($pattern, $i, 3) === 'abc') {
                 $specialPattern = ['type' => 'string'];
                 $lastToken = $i - $firstToken;
                 $firstToken = $i + 3;
                 $i += 2;
-            } elseif ((string) substr($pattern, $i, 3) === 'EOL') {
+            } elseif (substr($pattern, $i, 3) === 'EOL') {
                 $specialPattern = ['type' => 'newline'];
                 $lastToken = $i - $firstToken;
                 $firstToken = $i + 3;
@@ -607,14 +607,14 @@ abstract class AbstractPatternSniff implements \PHP_CodeSniffer\Sniffs\Sniff
                 if ($isLastChar === \true) {
                     // Get the string from the end of the last skip pattern, if any,
                     // to the end of the pattern string.
-                    $str = (string) substr($pattern, $oldFirstToken);
+                    $str = substr($pattern, $oldFirstToken);
                 } else if ($lastToken === 0) {
                     // Note that if the last special token was zero characters ago,
                     // there will be nothing to process so we can skip this bit.
                     // This happens if you have something like: EOL... in your pattern.
                     $str = '';
                 } else {
-                    $str = (string) substr($pattern, $oldFirstToken, $lastToken);
+                    $str = substr($pattern, $oldFirstToken, $lastToken);
                 }
                 if ($str !== '') {
                     $tokenPatterns = $this->createTokenPattern($str);

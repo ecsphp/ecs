@@ -28,7 +28,7 @@ final class WhitespacesAnalyzer
                 return '';
             }
             $whitespaceToken = $tokens[$whitespaceIndex];
-            if (strpos($whitespaceToken->getContent(), "\n") !== \false) {
+            if (str_contains($whitespaceToken->getContent(), "\n")) {
                 break;
             }
             $prevToken = $tokens[$whitespaceIndex - 1];

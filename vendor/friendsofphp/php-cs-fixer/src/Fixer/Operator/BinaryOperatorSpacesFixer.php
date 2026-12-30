@@ -322,7 +322,7 @@ PHP
         // fix white space after operator
         if ($tokens[$index + 1]->isWhitespace()) {
             $content = $tokens[$index + 1]->getContent();
-            if (' ' !== $content && strpos($content, "\n") === \false && !$tokens[$tokens->getNextNonWhitespace($index + 1)]->isComment()) {
+            if (' ' !== $content && !str_contains($content, "\n") && !$tokens[$tokens->getNextNonWhitespace($index + 1)]->isComment()) {
                 $tokens[$index + 1] = new Token([\T_WHITESPACE, ' ']);
             }
         } else {
@@ -331,7 +331,7 @@ PHP
         // fix white space before operator
         if ($tokens[$index - 1]->isWhitespace()) {
             $content = $tokens[$index - 1]->getContent();
-            if (' ' !== $content && strpos($content, "\n") === \false && !$tokens[$tokens->getPrevNonWhitespace($index - 1)]->isComment()) {
+            if (' ' !== $content && !str_contains($content, "\n") && !$tokens[$tokens->getPrevNonWhitespace($index - 1)]->isComment()) {
                 $tokens[$index - 1] = new Token([\T_WHITESPACE, ' ']);
             }
         } else {
@@ -354,14 +354,14 @@ PHP
         // fix white space after operator
         if ($tokens[$index + 1]->isWhitespace()) {
             $content = $tokens[$index + 1]->getContent();
-            if (strpos($content, "\n") === \false && !$tokens[$tokens->getNextNonWhitespace($index + 1)]->isComment()) {
+            if (!str_contains($content, "\n") && !$tokens[$tokens->getNextNonWhitespace($index + 1)]->isComment()) {
                 $tokens->clearAt($index + 1);
             }
         }
         // fix white space before operator
         if ($tokens[$index - 1]->isWhitespace()) {
             $content = $tokens[$index - 1]->getContent();
-            if (strpos($content, "\n") === \false && !$tokens[$tokens->getPrevNonWhitespace($index - 1)]->isComment()) {
+            if (!str_contains($content, "\n") && !$tokens[$tokens->getPrevNonWhitespace($index - 1)]->isComment()) {
                 $tokens->clearAt($index - 1);
             }
         }
@@ -458,7 +458,7 @@ PHP
         for ($index = $startAt; $index < $endAt; ++$index) {
             $token = $tokens[$index];
             $content = $token->getContent();
-            if (strpos($content, "\n") !== \false) {
+            if (str_contains($content, "\n")) {
                 $newLineFoundSinceLastPlaceholder = \true;
             }
             if (strtolower($content) === $tokenContent && $this->tokensAnalyzer->isBinaryOperator($index) && ('=' !== $content || \false === $this->isEqualPartOfDeclareStatement($tokens, $index)) && $newLineFoundSinceLastPlaceholder) {
@@ -528,7 +528,7 @@ PHP
         for ($index = $startAt; $index < $endAt; ++$index) {
             $token = $tokens[$index];
             $content = $token->getContent();
-            if (strpos($content, "\n") !== \false) {
+            if (str_contains($content, "\n")) {
                 $newLineFoundSinceLastPlaceholder = \true;
             }
             if ($token->isGivenKind(\T_YIELD)) {
@@ -584,7 +584,7 @@ PHP
             }
             if ($token->equals(',')) {
                 for ($i = $index; $i < $endAt - 1; ++$i) {
-                    if (strpos($tokens[$i]->getContent(), "\n") !== \false) {
+                    if (str_contains($tokens[$i]->getContent(), "\n")) {
                         $newLineFoundSinceLastPlaceholder = \true;
                         break;
                     }
@@ -638,7 +638,7 @@ PHP
             return;
         }
         $content = $tokens[$index - 1]->getContent();
-        if (' ' !== $content && strpos($content, "\n") === \false) {
+        if (' ' !== $content && !str_contains($content, "\n")) {
             $tokens[$index - 1] = new Token([\T_WHITESPACE, ' ']);
         }
     }
@@ -650,7 +650,7 @@ PHP
         $tmpCode = $tokens->generateCode();
         for ($j = 0; $j <= $this->deepestLevel; ++$j) {
             $placeholder = \sprintf(self::ALIGN_PLACEHOLDER, $j);
-            if (strpos($tmpCode, $placeholder) === \false) {
+            if (!str_contains($tmpCode, $placeholder)) {
                 continue;
             }
             $lines = explode("\n", $tmpCode);
@@ -675,9 +675,9 @@ PHP
                         \assert(isset($lines[$index]));
                         $currentPosition = strpos($lines[$index], $placeholder);
                         \assert(\false !== $currentPosition);
-                        $before = (string) substr($lines[$index], 0, $currentPosition);
+                        $before = substr($lines[$index], 0, $currentPosition);
                         if (self::ALIGN_SINGLE_SPACE === $alignStrategy || self::ALIGN_SINGLE_SPACE_BY_SCOPE === $alignStrategy) {
-                            if (substr_compare($before, ' ', -strlen(' ')) !== 0) {
+                            if (!str_ends_with($before, ' ')) {
                                 // if last char of before-content is not ' '; add it
                                 $before .= ' ';
                             }
@@ -714,7 +714,7 @@ PHP
     {
         $position = strpos($haystack, $needle);
         \assert(\is_int($position));
-        $substring = (string) substr($haystack, 0, $position);
+        $substring = substr($haystack, 0, $position);
         return mb_strwidth($substring);
     }
 }

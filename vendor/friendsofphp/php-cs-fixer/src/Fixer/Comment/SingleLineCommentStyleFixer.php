@@ -111,7 +111,7 @@ PHP
             /** @TODO PHP 8.0 - no more need for `?: ''` */
             $commentContent = substr($content, 2, -2) ?: '';
             // @phpstan-ignore-line
-            if ($this->hashEnabled && strncmp($content, '#', strlen('#')) === 0) {
+            if ($this->hashEnabled && str_starts_with($content, '#')) {
                 if (isset($content[1]) && '[' === $content[1]) {
                     continue;
                     // This might be an attribute on PHP8, do not change
@@ -119,7 +119,7 @@ PHP
                 $tokens[$index] = new Token([$token->getId(), '//' . substr($content, 1)]);
                 continue;
             }
-            if (!$this->asteriskEnabled || strpos($commentContent, '?>') !== \false || strncmp($content, '/*', strlen('/*')) !== 0 || Preg::match('/[^\s\*].*\R.*[^\s\*]/s', $commentContent)) {
+            if (!$this->asteriskEnabled || str_contains($commentContent, '?>') || !str_starts_with($content, '/*') || Preg::match('/[^\s\*].*\R.*[^\s\*]/s', $commentContent)) {
                 continue;
             }
             $nextTokenIndex = $index + 1;

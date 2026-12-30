@@ -84,7 +84,7 @@ PHP
         if (substr_count($content, "\n") > 1) {
             // the final bit of the whitespace must be the next statement's indentation
             \assert(\false !== strrpos($content, "\n"));
-            $tokens[$index] = new Token([\T_WHITESPACE, (string) substr($content, strrpos($content, "\n"))]);
+            $tokens[$index] = new Token([\T_WHITESPACE, substr($content, strrpos($content, "\n"))]);
         }
     }
 }

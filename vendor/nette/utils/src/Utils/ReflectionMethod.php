@@ -20,9 +20,9 @@ final class ReflectionMethod extends \ReflectionMethod
      */
     private \ReflectionClass $originalClass;
     /** @param  class-string|object  $objectOrMethod */
-    public function __construct($objectOrMethod, ?string $method = null)
+    public function __construct(object|string $objectOrMethod, ?string $method = null)
     {
-        if (is_string($objectOrMethod) && strpos($objectOrMethod, '::') !== \false) {
+        if (is_string($objectOrMethod) && str_contains($objectOrMethod, '::')) {
             [$objectOrMethod, $method] = explode('::', $objectOrMethod, 2);
         }
         parent::__construct($objectOrMethod, $method);

@@ -158,7 +158,7 @@ PHP
                     $statement = ' const' . $statement;
                     $i += 2;
                 }
-                if ($token->isWhitespace(" \t") || strncmp($tokens[$i - 1]->getContent(), '//', strlen('//')) !== 0) {
+                if ($token->isWhitespace(" \t") || !str_starts_with($tokens[$i - 1]->getContent(), '//')) {
                     continue;
                 }
             }
@@ -208,7 +208,7 @@ PHP
             $indent = WhitespacesAnalyzer::detectIndent($tokens, $index);
             if ($tokens[$i - 1]->isWhitespace()) {
                 $tokens[$i - 1] = new Token([\T_WHITESPACE, $ending . $indent]);
-            } elseif (strpos($tokens[$i - 1]->getContent(), "\n") === \false) {
+            } elseif (!str_contains($tokens[$i - 1]->getContent(), "\n")) {
                 $tokens->insertAt($i, new Token([\T_WHITESPACE, $ending . $indent]));
             }
         }

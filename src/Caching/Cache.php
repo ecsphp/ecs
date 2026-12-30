@@ -6,13 +6,13 @@ namespace Symplify\EasyCodingStandard\Caching;
 use Symplify\EasyCodingStandard\Caching\ValueObject\Storage\FileCacheStorage;
 final class Cache
 {
-    /**
-     * @readonly
-     */
-    private FileCacheStorage $fileCacheStorage;
-    public function __construct(FileCacheStorage $fileCacheStorage)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private FileCacheStorage $fileCacheStorage
+    )
     {
-        $this->fileCacheStorage = $fileCacheStorage;
     }
     /**
      * @api

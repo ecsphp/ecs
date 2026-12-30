@@ -39,6 +39,7 @@ use ECSPrefix202612\Symfony\Component\Filesystem\Exception\IOException;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
+#[AsCommand(name: 'init', description: 'Create config file.')]
 final class InitCommand extends Command
 {
     private const FIXER_FILENAME = '.php-cs-fixer.dist.php';
@@ -170,7 +171,7 @@ final class InitCommand extends Command
         $entries = [['name' => '.php-cs-fixer.cache', 'description' => 'Cache file allowing to skip unchanged files on subsequent runs', 'exists' => \true], ['name' => '.php-cs-fixer.php', 'description' => 'The local configuration that will take precedence over ``.php-cs-fixer.dist.php`` configuration', 'exists' => \true]];
         $entriesToAdd = [];
         foreach ($entries as &$entry) {
-            $entry['exists'] = strpos($currentContent, $entry['name']) !== \false;
+            $entry['exists'] = str_contains($currentContent, $entry['name']);
             if (\false === $entry['exists']) {
                 $entriesToAdd[] = '/' . $entry['name'];
             }

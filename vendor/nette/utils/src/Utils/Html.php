@@ -243,9 +243,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Constructs new HTML element.
      * @param  array<string, mixed>|string|null  $attrs element's attributes or plain text content
-     * @return static
      */
-    public static function el(?string $name = null, $attrs = null)
+    public static function el(?string $name = null, array|string|null $attrs = null): static
     {
         $el = new static();
         $parts = explode(' ', (string) $name, 2);
@@ -265,28 +264,24 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Creates a nameless element (fragment) containing the given children.
      * Everything except HtmlStringable is escaped; use Html::html() for raw HTML. Nulls are skipped.
-     * @param int|string|\Stringable|null ...$children
-     * @return static
      */
-    public static function fragment(...$children)
+    public static function fragment(HtmlStringable|\Stringable|string|int|null ...$children): static
     {
         return (new static())->add(...$children);
     }
     /**
      * Returns an object representing HTML text.
      * @deprecated  use Html::html()
-     * @return static
      */
-    public static function fromHtml(string $html)
+    public static function fromHtml(string $html): static
     {
         return (new static())->setHtml($html);
     }
     /**
      * Returns an object representing plain text.
      * @deprecated  use Html::text()
-     * @return static
      */
-    public static function fromText(string $text)
+    public static function fromText(string $text): static
     {
         return (new static())->setText($text);
     }
@@ -313,9 +308,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Changes element's name.
-     * @return static
      */
-    final public function setName(string $name, ?bool $isEmpty = null)
+    final public function setName(string $name, ?bool $isEmpty = null): static
     {
         $this->name = $name;
         $this->isEmpty = $isEmpty ?? isset(static::$emptyElements[$name]);
@@ -338,20 +332,16 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Sets multiple attributes.
      * @param  array<string, mixed>  $attrs
-     * @return static
      */
-    public function addAttributes(array $attrs)
+    public function addAttributes(array $attrs): static
     {
         $this->attrs = array_merge($this->attrs, $attrs);
         return $this;
     }
     /**
      * Appends value to element's attribute.
-     * @param mixed $value
-     * @param mixed $option
-     * @return static
      */
-    public function appendAttribute(string $name, $value, $option = \true)
+    public function appendAttribute(string $name, mixed $value, mixed $option = \true): static
     {
         if (is_array($value)) {
             $prev = isset($this->attrs[$name]) ? (array) $this->attrs[$name] : [];
@@ -369,27 +359,23 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Sets element's attribute.
-     * @param mixed $value
-     * @return static
      */
-    public function setAttribute(string $name, $value)
+    public function setAttribute(string $name, mixed $value): static
     {
         $this->attrs[$name] = $value;
         return $this;
     }
     /**
      * Returns element's attribute.
-     * @return mixed
      */
-    public function getAttribute(string $name)
+    public function getAttribute(string $name): mixed
     {
         return $this->attrs[$name] ?? null;
     }
     /**
      * Unsets element's attribute.
-     * @return static
      */
-    public function removeAttribute(string $name)
+    public function removeAttribute(string $name): static
     {
         unset($this->attrs[$name]);
         return $this;
@@ -397,9 +383,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Unsets element's attributes.
      * @param  list<string>  $attributes
-     * @return static
      */
-    public function removeAttributes(array $attributes)
+    public function removeAttributes(array $attributes): static
     {
         foreach ($attributes as $name) {
             unset($this->attrs[$name]);
@@ -408,17 +393,15 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Sets element's attribute via property assignment.
-     * @param mixed $value
      */
-    final public function __set(string $name, $value): void
+    final public function __set(string $name, mixed $value): void
     {
         $this->attrs[$name] = $value;
     }
     /**
      * Returns element's attribute via property access.
-     * @return mixed
      */
-    final public function &__get(string $name)
+    final public function &__get(string $name): mixed
     {
         return $this->attrs[$name];
     }
@@ -439,16 +422,15 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Sets or returns element's attribute via method call.
      * @param  mixed[]  $args
-     * @return mixed
      */
-    final public function __call(string $m, array $args)
+    final public function __call(string $m, array $args): mixed
     {
         if ($m === 'text' || $m === 'html') {
             trigger_error("Method \$el->{$m}() is deprecated, use set" . ucfirst($m) . "() for content or setAttribute() for the '{$m}' attribute; Html::{$m}() is a static factory.", \E_USER_DEPRECATED);
         }
         $p = substr($m, 0, 3);
         if ($p === 'get' || $p === 'set' || $p === 'add') {
-            $m = (string) substr($m, 3);
+            $m = substr($m, 3);
             $m[0] = $m[0] | " ";
             if ($p === 'get') {
                 return $this->attrs[$m] ?? null;
@@ -470,25 +452,20 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Creates element with escaped text (Html::text()) or raw HTML (Html::html()) content.
      * @param  mixed[]  $args
-     * @return static
      */
-    final public static function __callStatic(string $name, array $args)
+    final public static function __callStatic(string $name, array $args): static
     {
-        switch ($name) {
-            case 'text':
-                return (new static())->setText(...$args);
-            case 'html':
-                return (new static())->setHtml(...$args);
-            default:
-                return ObjectHelpers::strictStaticCall(static::class, $name);
-        }
+        return match ($name) {
+            'text' => (new static())->setText(...$args),
+            'html' => (new static())->setHtml(...$args),
+            default => ObjectHelpers::strictStaticCall(static::class, $name),
+        };
     }
     /**
      * Special setter for element's attribute.
      * @param  array<string, mixed>  $query
-     * @return static
      */
-    final public function href(string $path, array $query = [])
+    final public function href(string $path, array $query = []): static
     {
         if ($query) {
             $query = http_build_query($query, '', '&');
@@ -501,10 +478,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Setter for data-* attributes. Booleans are converted to 'true' resp. 'false'.
-     * @param mixed $value
-     * @return static
      */
-    public function data(string $name, $value = null)
+    public function data(string $name, mixed $value = null): static
     {
         if (func_num_args() === 1) {
             $this->attrs['data'] = $name;
@@ -515,10 +490,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Sets element's HTML content.
-     * @param mixed $html
-     * @return static
      */
-    final public function setHtml($html)
+    final public function setHtml(mixed $html): static
     {
         $this->children = [(string) $html];
         return $this;
@@ -532,10 +505,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Sets element's textual content.
-     * @param mixed $text
-     * @return static
      */
-    final public function setText($text)
+    final public function setText(mixed $text): static
     {
         if (!$text instanceof HtmlStringable) {
             $text = htmlspecialchars((string) $text, \ENT_NOQUOTES, 'UTF-8');
@@ -552,10 +523,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Appends the given children. Everything except HtmlStringable is escaped; use Html::html() for raw HTML. Nulls are skipped.
-     * @param int|string|\Stringable|null ...$children
-     * @return static
      */
-    public function add(...$children)
+    public function add(HtmlStringable|\Stringable|string|int|null ...$children): static
     {
         foreach ($children as $child) {
             if ($child !== null) {
@@ -566,19 +535,15 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     }
     /**
      * Adds new element's child.
-     * @param \Nette\HtmlStringable|string $child
-     * @return static
      */
-    final public function addHtml($child)
+    final public function addHtml(HtmlStringable|string $child): static
     {
         return $this->insert(null, $child);
     }
     /**
      * Appends plain-text string to element content.
-     * @param int|string|\Stringable|null $text
-     * @return static
      */
-    public function addText($text)
+    public function addText(\Stringable|string|int|null $text): static
     {
         if (!$text instanceof HtmlStringable) {
             $text = htmlspecialchars((string) $text, \ENT_NOQUOTES, 'UTF-8');
@@ -588,19 +553,16 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
     /**
      * Creates and adds a new Html child.
      * @param  array<string, mixed>|string|null  $attrs
-     * @return static
      */
-    final public function create(string $name, $attrs = null)
+    final public function create(string $name, array|string|null $attrs = null): static
     {
         $this->insert(null, $child = static::el($name, $attrs));
         return $child;
     }
     /**
      * Inserts child node.
-     * @param \Nette\HtmlStringable|string $child
-     * @return static
      */
-    public function insert(?int $index, $child, bool $replace = \false)
+    public function insert(?int $index, HtmlStringable|string $child, bool $replace = \false): static
     {
         $child = $child instanceof self ? $child : (string) $child;
         if ($index === null) {
@@ -619,14 +581,13 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
      */
     final public function offsetSet($index, $child): void
     {
-        $this->insert($index, $child, \true);
+        $this->insert($index, $child, replace: \true);
     }
     /**
      * Returns child node (\ArrayAccess implementation).
      * @param  int  $index
      */
-    #[\ReturnTypeWillChange]
-    final public function offsetGet($index)
+    final public function offsetGet($index): self|string
     {
         return $this->children[$index];
     }
@@ -737,7 +698,7 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
                 $s .= ' ' . $key;
                 continue;
             } elseif (is_array($value)) {
-                if (strncmp($key, 'data-', strlen('data-')) === 0) {
+                if (str_starts_with($key, 'data-')) {
                     $value = Json::encode($value);
                 } else {
                     $tmp = null;
@@ -758,8 +719,8 @@ class Html implements \ArrayAccess, \Countable, \IteratorAggregate, HtmlStringab
             } else {
                 $value = (string) $value;
             }
-            $q = strpos($value, '"') !== \false ? "'" : '"';
-            $s .= ' ' . $key . '=' . $q . str_replace(['&', $q], ['&amp;', $q === '"' ? '&quot;' : '&#39;'], $value) . (strpos($value, '`') !== \false && strpbrk($value, ' <>"\'') === \false ? ' ' : '') . $q;
+            $q = str_contains($value, '"') ? "'" : '"';
+            $s .= ' ' . $key . '=' . $q . str_replace(['&', $q], ['&amp;', $q === '"' ? '&quot;' : '&#39;'], $value) . (str_contains($value, '`') && strpbrk($value, ' <>"\'') === \false ? ' ' : '') . $q;
         }
         $s = str_replace('@', '&#64;', $s);
         return $s;

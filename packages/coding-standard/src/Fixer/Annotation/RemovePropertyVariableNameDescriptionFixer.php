@@ -17,10 +17,6 @@ use Symplify\CodingStandard\TokenRunner\Traverser\TokenReverser;
 final class RemovePropertyVariableNameDescriptionFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private TokenReverser $tokenReverser;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Remove useless "$variable" from @var tag';
@@ -33,9 +29,13 @@ final class RemovePropertyVariableNameDescriptionFixer extends AbstractSymplifyF
      * @readonly
      */
     private PropertyNameResolver $propertyNameResolver;
-    public function __construct(TokenReverser $tokenReverser)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private TokenReverser $tokenReverser
+    )
     {
-        $this->tokenReverser = $tokenReverser;
         $this->propertyNameResolver = new PropertyNameResolver();
     }
     public function getDefinition(): FixerDefinitionInterface
@@ -75,7 +75,7 @@ final class RemovePropertyVariableNameDescriptionFixer extends AbstractSymplifyF
             $hasChanged = \false;
             $docblockLines = explode("\n", $originalDocContent);
             foreach ($docblockLines as $key => $docblockLine) {
-                if (substr_compare($docblockLine, ' ' . $propertyName, -strlen(' ' . $propertyName)) !== 0) {
+                if (!str_ends_with($docblockLine, ' ' . $propertyName)) {
                     continue;
                 }
                 if (!preg_match(self::VAR_REGEX, $docblockLine)) {

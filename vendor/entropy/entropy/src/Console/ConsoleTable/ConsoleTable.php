@@ -9,6 +9,7 @@ use ECSPrefix202612\Entropy\Tests\Console\ConsoleTable\ConsoleTableTest;
 /**
  * @see \Entropy\Tests\Console\ConsoleTable\ConsoleTableTest
  */
+#[RelatedTest(ConsoleTableTest::class)]
 final class ConsoleTable
 {
     /**

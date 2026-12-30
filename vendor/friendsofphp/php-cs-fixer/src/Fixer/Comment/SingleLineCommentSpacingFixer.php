@@ -67,11 +67,11 @@ PHP
                 }
                 if ('*' === $content[1]) {
                     // slash asterisk comment
-                    if ($contentLength < 5 || '*' === $content[2] || strpos($content, "\n") !== \false) {
+                    if ($contentLength < 5 || '*' === $content[2] || str_contains($content, "\n")) {
                         continue;
                         // cheap check for "/**/", comment that looks like a PHPDoc, or multi line comment
                     }
-                    $newContent = rtrim((string) substr($content, 0, -2)) . ' ' . substr($content, -2);
+                    $newContent = rtrim(substr($content, 0, -2)) . ' ' . substr($content, -2);
                     $newContent = $this->fixCommentLeadingSpace($newContent, '/*');
                 } else {
                     // double slash comment

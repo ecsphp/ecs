@@ -54,7 +54,7 @@ final class NoTrailingWhitespaceInCommentFixer extends AbstractFixer
                 continue;
             }
             if ($token->isGivenKind(\T_COMMENT)) {
-                if (strncmp($token->getContent(), '/*', strlen('/*')) === 0) {
+                if (str_starts_with($token->getContent(), '/*')) {
                     $tokens[$index] = new Token([\T_COMMENT, Preg::replace('/(*ANY)[\h]+$/m', '', $token->getContent())]);
                 } elseif (isset($tokens[$index + 1]) && $tokens[$index + 1]->isWhitespace()) {
                     $trimmedContent = ltrim($tokens[$index + 1]->getContent(), " \t");

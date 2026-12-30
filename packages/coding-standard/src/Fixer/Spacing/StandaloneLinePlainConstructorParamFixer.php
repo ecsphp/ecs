@@ -26,14 +26,6 @@ use Symplify\CodingStandard\TokenAnalyzer\ParamNewliner;
 final class StandaloneLinePlainConstructorParamFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ParamNewliner $paramNewliner;
-    /**
-     * @readonly
-     */
-    private MethodNameResolver $methodNameResolver;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Constructor param should be on a standalone line to ease git diffs on new dependency';
@@ -46,10 +38,17 @@ final class StandaloneLinePlainConstructorParamFixer extends AbstractSymplifyFix
      * @var int[]
      */
     private const PROMOTION_KINDS = [CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PUBLIC, CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PROTECTED, CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PRIVATE];
-    public function __construct(ParamNewliner $paramNewliner, MethodNameResolver $methodNameResolver)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ParamNewliner $paramNewliner,
+        /**
+         * @readonly
+         */
+        private MethodNameResolver $methodNameResolver
+    )
     {
-        $this->paramNewliner = $paramNewliner;
-        $this->methodNameResolver = $methodNameResolver;
     }
     /**
      * Must run before

@@ -8,14 +8,14 @@ use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 final class ChainMethodCallAnalyzer
 {
-    /**
-     * @readonly
-     */
-    private \Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer $newlineAnalyzer;
     private int $bracketNesting = 0;
-    public function __construct(\Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer $newlineAnalyzer)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private \Symplify\CodingStandard\TokenAnalyzer\NewlineAnalyzer $newlineAnalyzer
+    )
     {
-        $this->newlineAnalyzer = $newlineAnalyzer;
     }
     /**
      * Matches e.g: return app()->some(), app()->some(), (clone app)->some()

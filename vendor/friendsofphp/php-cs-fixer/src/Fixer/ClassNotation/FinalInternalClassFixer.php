@@ -121,8 +121,8 @@ final class FinalInternalClassFixer extends AbstractFixer implements Configurabl
         $annotationsNormalizer = static function (Options $options, array $value): array {
             $newValue = [];
             foreach ($value as $key) {
-                if (strncmp($key, '@', strlen('@')) === 0) {
-                    $key = (string) substr($key, 1);
+                if (str_starts_with($key, '@')) {
+                    $key = substr($key, 1);
                 }
                 $newValue[strtolower($key)] = \true;
             }
@@ -172,7 +172,7 @@ final class FinalInternalClassFixer extends AbstractFixer implements Configurabl
             if (!Preg::match('/@([^\(\s]+)/', $annotation->getContent(), $matches)) {
                 continue;
             }
-            $tag = strtolower((string) substr(array_shift($matches), 1));
+            $tag = strtolower(substr(array_shift($matches), 1));
             $tags[$tag] = \true;
         }
         if (\count(array_intersect_key($this->configuration['exclude'], $tags)) > 0) {

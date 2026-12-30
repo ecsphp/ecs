@@ -14,18 +14,17 @@ use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;
  */
 final class FileCacheStorage
 {
-    /**
-     * @readonly
-     */
-    private string $directory;
-    /**
-     * @readonly
-     */
-    private Filesystem $fileSystem;
-    public function __construct(string $directory, Filesystem $fileSystem)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private string $directory,
+        /**
+         * @readonly
+         */
+        private Filesystem $fileSystem
+    )
     {
-        $this->directory = $directory;
-        $this->fileSystem = $fileSystem;
     }
     public function load(string $key, string $variableKey): ?string
     {
@@ -83,7 +82,7 @@ final class FileCacheStorage
     {
         $keyHash = sha1($key);
         $firstDirectory = sprintf('%s/%s', $this->directory, substr($keyHash, 0, 2));
-        $secondDirectory = sprintf('%s/%s', $firstDirectory, (string) substr($keyHash, 2, 2));
+        $secondDirectory = sprintf('%s/%s', $firstDirectory, substr($keyHash, 2, 2));
         $filePath = sprintf('%s/%s.php', $secondDirectory, $keyHash);
         return new CacheFilePaths($firstDirectory, $secondDirectory, $filePath);
     }

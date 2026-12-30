@@ -19,7 +19,7 @@ See [full benchmark](#blazing-fast-with---blink).
 ## Killer Features
 
 - Blazing fast - fixes all **13,103 files of Symfony in 2.9 s**, 49x faster than php-cs-fixer (141.6 s)
-- Install on **any PHP 7.4-PHP 8.5** project with any dependencies
+- Install on **any PHP 8.0-PHP 8.5** project with any dependencies
 - Use [**13 prepared sets**](#prepared-sets) to save time
 - Use [PHP-CS-Fixer or PHP_CodeSniffer](https://tomasvotruba.com/blog/2017/05/03/combine-power-of-php-code-sniffer-and-php-cs-fixer-in-3-lines/) - anything you like
 
@@ -31,9 +31,9 @@ See [full benchmark](#blazing-fast-with---blink).
 composer require symplify/easy-coding-standard --dev
 ```
 
-### On PHP 5.3 - 7.3
+### On PHP 5.3 - 7.4
 
-ECS itself needs PHP 7.4+. On older PHP, install [blink](https://github.com/TomasVotruba/blink). It is the Rust engine of ECS as a standalone binary for Linux and macOS, so it does not need PHP to run:
+ECS itself needs PHP 8.0+. On older PHP, install [blink](https://github.com/TomasVotruba/blink). It is the Rust engine of ECS as a standalone binary for Linux and macOS, so it does not need PHP to run:
 
 ```bash
 composer config repositories.blink vcs https://github.com/TomasVotruba/blink

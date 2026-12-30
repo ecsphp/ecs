@@ -17,18 +17,17 @@ use Symplify\EasyCodingStandard\ValueObject\Error\SystemError;
 use Throwable;
 final class WorkerRunner
 {
-    /**
-     * @readonly
-     */
-    private SingleFileProcessor $singleFileProcessor;
-    /**
-     * @readonly
-     */
-    private ParametersMerger $parametersMerger;
-    public function __construct(SingleFileProcessor $singleFileProcessor, ParametersMerger $parametersMerger)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private SingleFileProcessor $singleFileProcessor,
+        /**
+         * @readonly
+         */
+        private ParametersMerger $parametersMerger
+    )
     {
-        $this->singleFileProcessor = $singleFileProcessor;
-        $this->parametersMerger = $parametersMerger;
     }
     public function run(Encoder $encoder, Decoder $decoder, Configuration $configuration): void
     {

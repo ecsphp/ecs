@@ -499,10 +499,10 @@ PHP
     private function toComparableNames(array $types, ?string $namespace, ?string $currentSymbol, array $symbolShortNames): array
     {
         if (isset($types[0][0]) && '?' === $types[0][0]) {
-            $types = [(string) substr($types[0], 1), 'null'];
+            $types = [substr($types[0], 1), 'null'];
         }
         $normalized = \array_map(function (string $type) use ($namespace, $currentSymbol, $symbolShortNames): string {
-            if (strpos($type, '&') !== \false) {
+            if (str_contains($type, '&')) {
                 $intersects = explode('&', $type);
                 $intersects = $this->toComparableNames($intersects, $namespace, $currentSymbol, $symbolShortNames);
                 return implode('&', $intersects);
@@ -515,8 +515,8 @@ PHP
                 return $symbolShortNames[$type];
                 // always FQCN /wo leading backslash and in lower-case
             }
-            if (strncmp($type, '\\', strlen('\\')) === 0) {
-                return (string) substr($type, 1);
+            if (str_starts_with($type, '\\')) {
+                return substr($type, 1);
             }
             if (null !== $namespace && !(new TypeAnalysis($type))->isReservedType()) {
                 $type = strtolower($namespace) . '\\' . $type;

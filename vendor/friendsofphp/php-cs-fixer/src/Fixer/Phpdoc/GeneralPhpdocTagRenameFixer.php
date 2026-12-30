@@ -75,7 +75,7 @@ final class GeneralPhpdocTagRenameFixer extends AbstractFixer implements Configu
                 if (!\is_string($from)) {
                     throw new InvalidOptionsException('Tag to replace must be a string.');
                 }
-                if (!Preg::match('#^\S+$#', $to) || strpos($to, '*/') !== \false) {
+                if (!Preg::match('#^\S+$#', $to) || str_contains($to, '*/')) {
                     throw new InvalidOptionsException(\sprintf('Tag "%s" cannot be replaced by invalid tag "%s".', $from, $to));
                 }
                 $from = trim($from);

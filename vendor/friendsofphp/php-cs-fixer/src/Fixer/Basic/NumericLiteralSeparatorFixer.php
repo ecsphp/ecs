@@ -114,34 +114,34 @@ PHP
     private function formatValue(string $value): string
     {
         if (self::STRATEGY_NO_SEPARATOR === $this->configuration['strategy']) {
-            return strpos($value, '_') !== \false ? str_replace('_', '', $value) : $value;
+            return str_contains($value, '_') ? str_replace('_', '', $value) : $value;
         }
         if (\true === $this->configuration['override_existing']) {
             $value = str_replace('_', '', $value);
-        } elseif (strpos($value, '_') !== \false) {
+        } elseif (str_contains($value, '_')) {
             // Keep already underscored literals untouched.
             return $value;
         }
         $lowerValue = strtolower($value);
-        if (strncmp($lowerValue, '0b', strlen('0b')) === 0) {
+        if (str_starts_with($lowerValue, '0b')) {
             // Binary
             return $this->insertEveryRight($value, 8, 2);
         }
-        if (strncmp($lowerValue, '0x', strlen('0x')) === 0) {
+        if (str_starts_with($lowerValue, '0x')) {
             // Hexadecimal
             return $this->insertEveryRight($value, 2, 2);
         }
-        if (strncmp($lowerValue, '0o', strlen('0o')) === 0) {
+        if (str_starts_with($lowerValue, '0o')) {
             // Octal
             return $this->insertEveryRight($value, 3, 2);
         }
-        if (strncmp($lowerValue, '0', strlen('0')) === 0 && strpos($lowerValue, '.') === \false && strpos($lowerValue, 'e') === \false) {
+        if (str_starts_with($lowerValue, '0') && !str_contains($lowerValue, '.') && !str_contains($lowerValue, 'e')) {
             // Octal notation prior PHP 8.1 but still valid
             return $this->insertEveryRight($value, 3, 1);
         }
         // All other types
         /** If its a signed value we need an offset */
-        $signOffset = static fn(string $v): int => strpos($v, '-') !== \false || strpos($v, '+') !== \false ? 1 : 0;
+        $signOffset = static fn(string $v): int => str_contains($v, '-') || str_contains($v, '+') ? 1 : 0;
         Preg::matchAll('/([0-9-_]+)?((\.)([0-9_]*))?((e)([+-]?[0-9_]+))?/i', $value, $result);
         \assert(isset($result[1][0], $result[3][0], $result[4][0], $result[6][0], $result[7][0]));
         $integer = $result[1][0];

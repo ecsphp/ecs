@@ -25,9 +25,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrString($value, $message = ''): ?string
+    public static function nullOrString(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::string($value, $message);
         return $value;
@@ -44,9 +43,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allString($value, $message = ''): iterable
+    public static function allString(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -66,9 +64,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrString($value, $message = ''): iterable
+    public static function allNullOrString(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -88,9 +85,8 @@ trait Mixin
      * @return non-empty-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrStringNotEmpty($value, $message = ''): ?string
+    public static function nullOrStringNotEmpty(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::stringNotEmpty($value, $message);
         return $value;
@@ -107,9 +103,8 @@ trait Mixin
      * @return iterable<non-empty-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allStringNotEmpty($value, $message = ''): iterable
+    public static function allStringNotEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -129,9 +124,8 @@ trait Mixin
      * @return iterable<non-empty-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrStringNotEmpty($value, $message = ''): iterable
+    public static function allNullOrStringNotEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -151,9 +145,8 @@ trait Mixin
      * @return int|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrInteger($value, $message = ''): ?int
+    public static function nullOrInteger(mixed $value, callable|string $message = ''): ?int
     {
         null === $value || static::integer($value, $message);
         return $value;
@@ -170,9 +163,8 @@ trait Mixin
      * @return iterable<int>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allInteger($value, $message = ''): iterable
+    public static function allInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -192,9 +184,8 @@ trait Mixin
      * @return iterable<int|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrInteger($value, $message = ''): iterable
+    public static function allNullOrInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -214,9 +205,8 @@ trait Mixin
      * @return numeric|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIntegerish($value, $message = '')
+    public static function nullOrIntegerish(mixed $value, callable|string $message = ''): string|int|float|null
     {
         null === $value || static::integerish($value, $message);
         return $value;
@@ -233,9 +223,8 @@ trait Mixin
      * @return iterable<numeric>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIntegerish($value, $message = ''): iterable
+    public static function allIntegerish(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -255,9 +244,8 @@ trait Mixin
      * @return iterable<numeric|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIntegerish($value, $message = ''): iterable
+    public static function allNullOrIntegerish(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -277,9 +265,8 @@ trait Mixin
      * @return positive-int|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrPositiveInteger($value, $message = ''): ?int
+    public static function nullOrPositiveInteger(mixed $value, callable|string $message = ''): ?int
     {
         null === $value || static::positiveInteger($value, $message);
         return $value;
@@ -296,9 +283,8 @@ trait Mixin
      * @return iterable<positive-int>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allPositiveInteger($value, $message = ''): iterable
+    public static function allPositiveInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -318,9 +304,8 @@ trait Mixin
      * @return iterable<positive-int|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrPositiveInteger($value, $message = ''): iterable
+    public static function allNullOrPositiveInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -340,9 +325,8 @@ trait Mixin
      * @return non-negative-int|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNotNegativeInteger($value, $message = ''): ?int
+    public static function nullOrNotNegativeInteger(mixed $value, callable|string $message = ''): ?int
     {
         null === $value || static::notNegativeInteger($value, $message);
         return $value;
@@ -359,9 +343,8 @@ trait Mixin
      * @return iterable<non-negative-int>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNotNegativeInteger($value, $message = ''): iterable
+    public static function allNotNegativeInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -381,9 +364,8 @@ trait Mixin
      * @return iterable<non-negative-int|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNotNegativeInteger($value, $message = ''): iterable
+    public static function allNullOrNotNegativeInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -403,9 +385,8 @@ trait Mixin
      * @return negative-int|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNegativeInteger($value, $message = ''): ?int
+    public static function nullOrNegativeInteger(mixed $value, callable|string $message = ''): ?int
     {
         null === $value || static::negativeInteger($value, $message);
         return $value;
@@ -422,9 +403,8 @@ trait Mixin
      * @return iterable<negative-int>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNegativeInteger($value, $message = ''): iterable
+    public static function allNegativeInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -444,9 +424,8 @@ trait Mixin
      * @return iterable<negative-int|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNegativeInteger($value, $message = ''): iterable
+    public static function allNullOrNegativeInteger(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -466,9 +445,8 @@ trait Mixin
      * @return float|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrFloat($value, $message = ''): ?float
+    public static function nullOrFloat(mixed $value, callable|string $message = ''): ?float
     {
         null === $value || static::float($value, $message);
         return $value;
@@ -485,9 +463,8 @@ trait Mixin
      * @return iterable<float>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allFloat($value, $message = ''): iterable
+    public static function allFloat(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -507,9 +484,8 @@ trait Mixin
      * @return iterable<float|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrFloat($value, $message = ''): iterable
+    public static function allNullOrFloat(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -529,9 +505,8 @@ trait Mixin
      * @return numeric|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNumeric($value, $message = '')
+    public static function nullOrNumeric(mixed $value, callable|string $message = ''): string|int|float|null
     {
         null === $value || static::numeric($value, $message);
         return $value;
@@ -548,9 +523,8 @@ trait Mixin
      * @return iterable<numeric>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNumeric($value, $message = ''): iterable
+    public static function allNumeric(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -570,9 +544,8 @@ trait Mixin
      * @return iterable<numeric|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNumeric($value, $message = ''): iterable
+    public static function allNullOrNumeric(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -592,9 +565,8 @@ trait Mixin
      * @return positive-int|0|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNatural($value, $message = ''): ?int
+    public static function nullOrNatural(mixed $value, callable|string $message = ''): ?int
     {
         null === $value || static::natural($value, $message);
         return $value;
@@ -611,9 +583,8 @@ trait Mixin
      * @return iterable<positive-int|0>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNatural($value, $message = ''): iterable
+    public static function allNatural(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -633,9 +604,8 @@ trait Mixin
      * @return iterable<positive-int|0|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNatural($value, $message = ''): iterable
+    public static function allNullOrNatural(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -655,9 +625,8 @@ trait Mixin
      * @return bool|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrBoolean($value, $message = ''): ?bool
+    public static function nullOrBoolean(mixed $value, callable|string $message = ''): ?bool
     {
         null === $value || static::boolean($value, $message);
         return $value;
@@ -674,9 +643,8 @@ trait Mixin
      * @return iterable<bool>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allBoolean($value, $message = ''): iterable
+    public static function allBoolean(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -696,9 +664,8 @@ trait Mixin
      * @return iterable<bool|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrBoolean($value, $message = ''): iterable
+    public static function allNullOrBoolean(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -718,9 +685,8 @@ trait Mixin
      * @return scalar|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrScalar($value, $message = '')
+    public static function nullOrScalar(mixed $value, callable|string $message = ''): string|int|float|bool|null
     {
         null === $value || static::scalar($value, $message);
         return $value;
@@ -737,9 +703,8 @@ trait Mixin
      * @return iterable<scalar>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allScalar($value, $message = ''): iterable
+    public static function allScalar(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -759,9 +724,8 @@ trait Mixin
      * @return iterable<scalar|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrScalar($value, $message = ''): iterable
+    public static function allNullOrScalar(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -781,9 +745,8 @@ trait Mixin
      * @return object|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrObject($value, $message = ''): ?object
+    public static function nullOrObject(mixed $value, callable|string $message = ''): ?object
     {
         null === $value || static::object($value, $message);
         return $value;
@@ -800,9 +763,8 @@ trait Mixin
      * @return iterable<object>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allObject($value, $message = ''): iterable
+    public static function allObject(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -822,9 +784,8 @@ trait Mixin
      * @return iterable<object|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrObject($value, $message = ''): iterable
+    public static function allNullOrObject(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -844,9 +805,8 @@ trait Mixin
      * @return object|class-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrObjectish($value, $message = '')
+    public static function nullOrObjectish(mixed $value, callable|string $message = ''): object|string|null
     {
         null === $value || static::objectish($value, $message);
         return $value;
@@ -863,9 +823,8 @@ trait Mixin
      * @return iterable<object|class-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allObjectish($value, $message = ''): iterable
+    public static function allObjectish(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -885,9 +844,8 @@ trait Mixin
      * @return iterable<object|class-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrObjectish($value, $message = ''): iterable
+    public static function allNullOrObjectish(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -909,9 +867,8 @@ trait Mixin
      * @return resource|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrResource($value, ?string $type = null, $message = '')
+    public static function nullOrResource(mixed $value, ?string $type = null, callable|string $message = ''): mixed
     {
         null === $value || static::resource($value, $type, $message);
         return $value;
@@ -930,9 +887,8 @@ trait Mixin
      * @return iterable<resource>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allResource($value, ?string $type = null, $message = ''): iterable
+    public static function allResource(mixed $value, ?string $type = null, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -954,9 +910,8 @@ trait Mixin
      * @return iterable<resource|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrResource($value, ?string $type = null, $message = ''): iterable
+    public static function allNullOrResource(mixed $value, ?string $type = null, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -976,9 +931,8 @@ trait Mixin
      * @return callable|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsCallable($value, $message = ''): ?callable
+    public static function nullOrIsCallable(mixed $value, callable|string $message = ''): ?callable
     {
         null === $value || static::isCallable($value, $message);
         return $value;
@@ -995,9 +949,8 @@ trait Mixin
      * @return iterable<callable>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsCallable($value, $message = ''): iterable
+    public static function allIsCallable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1017,9 +970,8 @@ trait Mixin
      * @return iterable<callable|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsCallable($value, $message = ''): iterable
+    public static function allNullOrIsCallable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1039,9 +991,8 @@ trait Mixin
      * @return array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsArray($value, $message = ''): ?array
+    public static function nullOrIsArray(mixed $value, callable|string $message = ''): ?array
     {
         null === $value || static::isArray($value, $message);
         return $value;
@@ -1058,9 +1009,8 @@ trait Mixin
      * @return iterable<array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsArray($value, $message = ''): iterable
+    public static function allIsArray(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1080,9 +1030,8 @@ trait Mixin
      * @return iterable<array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsArray($value, $message = ''): iterable
+    public static function allNullOrIsArray(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1102,9 +1051,8 @@ trait Mixin
      * @return array|ArrayAccess|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsArrayAccessible($value, $message = '')
+    public static function nullOrIsArrayAccessible(mixed $value, callable|string $message = ''): ArrayAccess|array|null
     {
         null === $value || static::isArrayAccessible($value, $message);
         return $value;
@@ -1121,9 +1069,8 @@ trait Mixin
      * @return iterable<array|ArrayAccess>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsArrayAccessible($value, $message = ''): iterable
+    public static function allIsArrayAccessible(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1143,9 +1090,8 @@ trait Mixin
      * @return iterable<array|ArrayAccess|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsArrayAccessible($value, $message = ''): iterable
+    public static function allNullOrIsArrayAccessible(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1165,9 +1111,8 @@ trait Mixin
      * @return countable|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsCountable($value, $message = '')
+    public static function nullOrIsCountable(mixed $value, callable|string $message = ''): Countable|array|null
     {
         null === $value || static::isCountable($value, $message);
         return $value;
@@ -1184,9 +1129,8 @@ trait Mixin
      * @return iterable<countable>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsCountable($value, $message = ''): iterable
+    public static function allIsCountable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1206,9 +1150,8 @@ trait Mixin
      * @return iterable<countable|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsCountable($value, $message = ''): iterable
+    public static function allNullOrIsCountable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1228,9 +1171,8 @@ trait Mixin
      * @return iterable|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsIterable($value, $message = ''): ?iterable
+    public static function nullOrIsIterable(mixed $value, callable|string $message = ''): ?iterable
     {
         null === $value || static::isIterable($value, $message);
         return $value;
@@ -1247,9 +1189,8 @@ trait Mixin
      * @return iterable<iterable>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsIterable($value, $message = ''): iterable
+    public static function allIsIterable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1269,9 +1210,8 @@ trait Mixin
      * @return iterable<iterable|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsIterable($value, $message = ''): iterable
+    public static function allNullOrIsIterable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1285,7 +1225,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert T|null $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1293,9 +1233,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsInstanceOf($value, $class, $message = ''): ?object
+    public static function nullOrIsInstanceOf(mixed $value, mixed $class, callable|string $message = ''): ?object
     {
         null === $value || static::isInstanceOf($value, $class, $message);
         return $value;
@@ -1306,7 +1245,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert iterable<T> $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1314,9 +1253,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsInstanceOf($value, $class, $message = ''): iterable
+    public static function allIsInstanceOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1330,7 +1268,7 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<T> $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1338,9 +1276,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsInstanceOf($value, $class, $message = ''): iterable
+    public static function allNullOrIsInstanceOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1351,7 +1288,7 @@ trait Mixin
     /**
      * @template T of object
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1361,9 +1298,8 @@ trait Mixin
      * @return object|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNotInstanceOf($value, $class, $message = ''): ?object
+    public static function nullOrNotInstanceOf(mixed $value, mixed $class, callable|string $message = ''): ?object
     {
         null === $value || static::notInstanceOf($value, $class, $message);
         return $value;
@@ -1371,7 +1307,7 @@ trait Mixin
     /**
      * @template T of object
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1381,9 +1317,8 @@ trait Mixin
      * @return iterable<object>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNotInstanceOf($value, $class, $message = ''): iterable
+    public static function allNotInstanceOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1395,7 +1330,7 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<object|null> $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1405,9 +1340,8 @@ trait Mixin
      * @return iterable<object|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNotInstanceOf($value, $class, $message = ''): iterable
+    public static function allNullOrNotInstanceOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1419,7 +1353,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert T|null $value
      *
-     * @param mixed $classes
+     * @param iterable<class-string<T>> $classes
      * @param string|callable():string  $message
      *
      * @psalm-taint-specialize
@@ -1429,9 +1363,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsInstanceOfAny($value, $classes, $message = ''): ?object
+    public static function nullOrIsInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): ?object
     {
         null === $value || static::isInstanceOfAny($value, $classes, $message);
         return $value;
@@ -1440,7 +1373,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert iterable<T> $value
      *
-     * @param mixed $classes
+     * @param iterable<class-string<T>> $classes
      * @param string|callable():string  $message
      *
      * @psalm-taint-specialize
@@ -1450,9 +1383,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsInstanceOfAny($value, $classes, $message = ''): iterable
+    public static function allIsInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1464,7 +1396,7 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<T> $value
      *
-     * @param mixed $classes
+     * @param iterable<class-string<T>> $classes
      * @param string|callable():string  $message
      *
      * @psalm-taint-specialize
@@ -1474,9 +1406,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsInstanceOfAny($value, $classes, $message = ''): iterable
+    public static function allNullOrIsInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1488,7 +1419,7 @@ trait Mixin
      * @template T
      * @psalm-assert object|class-string|null $value
      *
-     * @param mixed                   $value
+     * @param T|null                   $value
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1498,9 +1429,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $classes
      */
-    public static function nullOrIsNotInstanceOfAny($value, $classes, $message = '')
+    public static function nullOrIsNotInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): mixed
     {
         null === $value || static::isNotInstanceOfAny($value, $classes, $message);
         return $value;
@@ -1509,7 +1439,7 @@ trait Mixin
      * @template T
      * @psalm-assert iterable<object|class-string> $value
      *
-     * @param mixed              $value
+     * @param iterable<T>              $value
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1519,9 +1449,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $classes
      */
-    public static function allIsNotInstanceOfAny($value, $classes, $message = ''): iterable
+    public static function allIsNotInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1533,7 +1462,7 @@ trait Mixin
      * @template T
      * @psalm-assert iterable<object|class-string|null> $value
      *
-     * @param mixed              $value
+     * @param iterable<T>              $value
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -1543,9 +1472,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $classes
      */
-    public static function allNullOrIsNotInstanceOfAny($value, $classes, $message = ''): iterable
+    public static function allNullOrIsNotInstanceOfAny(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1559,7 +1487,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert T|class-string<T>|null $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1567,9 +1495,8 @@ trait Mixin
      * @return T|class-string<T>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsAOf($value, $class, $message = '')
+    public static function nullOrIsAOf(mixed $value, mixed $class, callable|string $message = ''): object|string|null
     {
         null === $value || static::isAOf($value, $class, $message);
         return $value;
@@ -1580,7 +1507,7 @@ trait Mixin
      * @template T of object
      * @psalm-assert iterable<T|class-string<T>> $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1588,9 +1515,8 @@ trait Mixin
      * @return iterable<T|class-string<T>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsAOf($value, $class, $message = ''): iterable
+    public static function allIsAOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1604,7 +1530,7 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<T|class-string<T>|null> $value
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1612,9 +1538,8 @@ trait Mixin
      * @return iterable<T|class-string<T>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsAOf($value, $class, $message = ''): iterable
+    public static function allNullOrIsAOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1627,7 +1552,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed                   $value
+     * @param T|null                   $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1635,9 +1560,8 @@ trait Mixin
      * @return object|class-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $class
      */
-    public static function nullOrIsNotA($value, $class, $message = '')
+    public static function nullOrIsNotA(mixed $value, mixed $class, callable|string $message = ''): object|string|null
     {
         null === $value || static::isNotA($value, $class, $message);
         return $value;
@@ -1647,7 +1571,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed              $value
+     * @param iterable<T>              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1655,9 +1579,8 @@ trait Mixin
      * @return iterable<object|class-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $class
      */
-    public static function allIsNotA($value, $class, $message = ''): iterable
+    public static function allIsNotA(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1671,7 +1594,7 @@ trait Mixin
      * @template T
      * @psalm-assert iterable<object|class-string|null> $value
      *
-     * @param mixed              $value
+     * @param iterable<T>              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1679,9 +1602,8 @@ trait Mixin
      * @return iterable<object|class-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $class
      */
-    public static function allNullOrIsNotA($value, $class, $message = ''): iterable
+    public static function allNullOrIsNotA(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1696,7 +1618,7 @@ trait Mixin
      *
      * @template T as object
      *
-     * @param mixed   $classes
+     * @param array<class-string<T>>   $classes
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1704,9 +1626,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsAnyOf($value, $classes, $message = '')
+    public static function nullOrIsAnyOf(mixed $value, mixed $classes, callable|string $message = ''): object|string|null
     {
         null === $value || static::isAnyOf($value, $classes, $message);
         return $value;
@@ -1718,7 +1639,7 @@ trait Mixin
      *
      * @template T as object
      *
-     * @param mixed   $classes
+     * @param array<class-string<T>>   $classes
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1726,9 +1647,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsAnyOf($value, $classes, $message = ''): iterable
+    public static function allIsAnyOf(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1743,7 +1663,7 @@ trait Mixin
      *
      * @template T as object|null
      *
-     * @param mixed   $classes
+     * @param array<class-string<T>>   $classes
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1751,9 +1671,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsAnyOf($value, $classes, $message = ''): iterable
+    public static function allNullOrIsAnyOf(mixed $value, mixed $classes, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1773,9 +1692,8 @@ trait Mixin
      * @return empty
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrIsEmpty($value, $message = '')
+    public static function nullOrIsEmpty(mixed $value, callable|string $message = ''): mixed
     {
         null === $value || static::isEmpty($value, $message);
         return $value;
@@ -1792,9 +1710,8 @@ trait Mixin
      * @return iterable<empty>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allIsEmpty($value, $message = ''): iterable
+    public static function allIsEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1814,9 +1731,8 @@ trait Mixin
      * @return iterable<empty|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrIsEmpty($value, $message = ''): iterable
+    public static function allNullOrIsEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1834,9 +1750,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNotEmpty($value, $message = '')
+    public static function nullOrNotEmpty(mixed $value, callable|string $message = ''): mixed
     {
         null === $value || static::notEmpty($value, $message);
         return $value;
@@ -1851,9 +1766,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNotEmpty($value, $message = ''): iterable
+    public static function allNotEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1873,9 +1787,8 @@ trait Mixin
      * @return iterable<!empty|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNotEmpty($value, $message = ''): iterable
+    public static function allNullOrNotEmpty(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1895,9 +1808,8 @@ trait Mixin
      * @return iterable<null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNull($value, $message = ''): iterable
+    public static function allNull(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1910,7 +1822,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed         $value
+     * @param iterable<T|null>         $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -1919,7 +1831,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNotNull($value, $message = ''): iterable
+    public static function allNotNull(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1939,9 +1851,8 @@ trait Mixin
      * @return true|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrTrue($value, $message = ''): ?bool
+    public static function nullOrTrue(mixed $value, callable|string $message = ''): ?bool
     {
         null === $value || static::true($value, $message);
         return $value;
@@ -1958,9 +1869,8 @@ trait Mixin
      * @return iterable<true>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allTrue($value, $message = ''): iterable
+    public static function allTrue(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -1980,9 +1890,8 @@ trait Mixin
      * @return iterable<true|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrTrue($value, $message = ''): iterable
+    public static function allNullOrTrue(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2002,9 +1911,8 @@ trait Mixin
      * @return false|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrFalse($value, $message = ''): ?bool
+    public static function nullOrFalse(mixed $value, callable|string $message = ''): ?bool
     {
         null === $value || static::false($value, $message);
         return $value;
@@ -2021,9 +1929,8 @@ trait Mixin
      * @return iterable<false>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allFalse($value, $message = ''): iterable
+    public static function allFalse(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2043,9 +1950,8 @@ trait Mixin
      * @return iterable<false|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrFalse($value, $message = ''): iterable
+    public static function allNullOrFalse(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2058,7 +1964,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed             $value
+     * @param T|false|null             $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2067,7 +1973,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrNotFalse($value, $message = '')
+    public static function nullOrNotFalse(mixed $value, callable|string $message = ''): mixed
     {
         null === $value || static::notFalse($value, $message);
         return $value;
@@ -2077,7 +1983,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed        $value
+     * @param iterable<T|false>        $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2086,7 +1992,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNotFalse($value, $message = ''): iterable
+    public static function allNotFalse(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2101,7 +2007,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed   $value
+     * @param iterable<T|false|null>   $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2110,7 +2016,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrNotFalse($value, $message = ''): iterable
+    public static function allNullOrNotFalse(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2121,7 +2027,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed              $value
+     * @param string|null              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2130,7 +2036,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIp($value, $message = ''): ?string
+    public static function nullOrIp(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::ip($value, $message);
         return $value;
@@ -2138,7 +2044,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed         $value
+     * @param iterable<string>         $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2147,7 +2053,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIp($value, $message = ''): iterable
+    public static function allIp(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2158,7 +2064,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed    $value
+     * @param iterable<string|null>    $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2167,7 +2073,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIp($value, $message = ''): iterable
+    public static function allNullOrIp(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2178,7 +2084,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed              $value
+     * @param string|null              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2187,7 +2093,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIpv4($value, $message = ''): ?string
+    public static function nullOrIpv4(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::ipv4($value, $message);
         return $value;
@@ -2195,7 +2101,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed         $value
+     * @param iterable<string>         $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2204,7 +2110,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIpv4($value, $message = ''): iterable
+    public static function allIpv4(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2215,7 +2121,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed    $value
+     * @param iterable<string|null>    $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2224,7 +2130,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIpv4($value, $message = ''): iterable
+    public static function allNullOrIpv4(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2235,7 +2141,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed              $value
+     * @param string|null              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2244,7 +2150,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIpv6($value, $message = ''): ?string
+    public static function nullOrIpv6(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::ipv6($value, $message);
         return $value;
@@ -2252,7 +2158,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed         $value
+     * @param iterable<string>         $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2261,7 +2167,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIpv6($value, $message = ''): iterable
+    public static function allIpv6(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2272,7 +2178,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed    $value
+     * @param iterable<string|null>    $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2281,7 +2187,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIpv6($value, $message = ''): iterable
+    public static function allNullOrIpv6(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2292,7 +2198,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed              $value
+     * @param string|null              $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2301,7 +2207,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrEmail($value, $message = ''): ?string
+    public static function nullOrEmail(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::email($value, $message);
         return $value;
@@ -2309,7 +2215,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed         $value
+     * @param iterable<string>         $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2318,7 +2224,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allEmail($value, $message = ''): iterable
+    public static function allEmail(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2329,7 +2235,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed    $value
+     * @param iterable<string|null>    $value
      * @param string|callable():string $message
      *
      * @psalm-flow ($value) -> return
@@ -2338,7 +2244,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrEmail($value, $message = ''): iterable
+    public static function allNullOrEmail(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2358,9 +2264,8 @@ trait Mixin
      * @return array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $values
      */
-    public static function nullOrUniqueValues($values, $message = ''): ?array
+    public static function nullOrUniqueValues(mixed $values, callable|string $message = ''): ?array
     {
         null === $values || static::uniqueValues($values, $message);
         return $values;
@@ -2377,9 +2282,8 @@ trait Mixin
      * @return iterable<array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $values
      */
-    public static function allUniqueValues($values, $message = ''): iterable
+    public static function allUniqueValues(mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($values);
         foreach ($values as $entry) {
@@ -2399,9 +2303,8 @@ trait Mixin
      * @return iterable<array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $values
      */
-    public static function allNullOrUniqueValues($values, $message = ''): iterable
+    public static function allNullOrUniqueValues(mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($values);
         foreach ($values as $entry) {
@@ -2419,10 +2322,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function nullOrEq($value, $expect, $message = '')
+    public static function nullOrEq(mixed $value, mixed $expect, callable|string $message = ''): mixed
     {
         null === $value || static::eq($value, $expect, $message);
         return $value;
@@ -2437,10 +2338,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allEq($value, $expect, $message = ''): iterable
+    public static function allEq(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2458,10 +2357,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNullOrEq($value, $expect, $message = ''): iterable
+    public static function allNullOrEq(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2479,10 +2376,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function nullOrNotEq($value, $expect, $message = '')
+    public static function nullOrNotEq(mixed $value, mixed $expect, callable|string $message = ''): mixed
     {
         null === $value || static::notEq($value, $expect, $message);
         return $value;
@@ -2497,10 +2392,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNotEq($value, $expect, $message = ''): iterable
+    public static function allNotEq(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2518,10 +2411,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNullOrNotEq($value, $expect, $message = ''): iterable
+    public static function allNullOrNotEq(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2539,10 +2430,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function nullOrSame($value, $expect, $message = '')
+    public static function nullOrSame(mixed $value, mixed $expect, callable|string $message = ''): mixed
     {
         null === $value || static::same($value, $expect, $message);
         return $value;
@@ -2557,10 +2446,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allSame($value, $expect, $message = ''): iterable
+    public static function allSame(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2578,10 +2465,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNullOrSame($value, $expect, $message = ''): iterable
+    public static function allNullOrSame(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2599,10 +2484,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function nullOrNotSame($value, $expect, $message = '')
+    public static function nullOrNotSame(mixed $value, mixed $expect, callable|string $message = ''): mixed
     {
         null === $value || static::notSame($value, $expect, $message);
         return $value;
@@ -2617,10 +2500,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNotSame($value, $expect, $message = ''): iterable
+    public static function allNotSame(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2638,10 +2519,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $expect
      */
-    public static function allNullOrNotSame($value, $expect, $message = ''): iterable
+    public static function allNullOrNotSame(mixed $value, mixed $expect, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2659,10 +2538,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function nullOrGreaterThan($value, $limit, $message = '')
+    public static function nullOrGreaterThan(mixed $value, mixed $limit, callable|string $message = ''): mixed
     {
         null === $value || static::greaterThan($value, $limit, $message);
         return $value;
@@ -2677,10 +2554,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allGreaterThan($value, $limit, $message = ''): iterable
+    public static function allGreaterThan(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2698,10 +2573,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allNullOrGreaterThan($value, $limit, $message = ''): iterable
+    public static function allNullOrGreaterThan(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2719,10 +2592,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function nullOrGreaterThanEq($value, $limit, $message = '')
+    public static function nullOrGreaterThanEq(mixed $value, mixed $limit, callable|string $message = ''): mixed
     {
         null === $value || static::greaterThanEq($value, $limit, $message);
         return $value;
@@ -2737,10 +2608,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allGreaterThanEq($value, $limit, $message = ''): iterable
+    public static function allGreaterThanEq(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2758,10 +2627,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allNullOrGreaterThanEq($value, $limit, $message = ''): iterable
+    public static function allNullOrGreaterThanEq(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2779,10 +2646,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function nullOrLessThan($value, $limit, $message = '')
+    public static function nullOrLessThan(mixed $value, mixed $limit, callable|string $message = ''): mixed
     {
         null === $value || static::lessThan($value, $limit, $message);
         return $value;
@@ -2797,10 +2662,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allLessThan($value, $limit, $message = ''): iterable
+    public static function allLessThan(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2818,10 +2681,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allNullOrLessThan($value, $limit, $message = ''): iterable
+    public static function allNullOrLessThan(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2839,10 +2700,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function nullOrLessThanEq($value, $limit, $message = '')
+    public static function nullOrLessThanEq(mixed $value, mixed $limit, callable|string $message = ''): mixed
     {
         null === $value || static::lessThanEq($value, $limit, $message);
         return $value;
@@ -2857,10 +2716,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allLessThanEq($value, $limit, $message = ''): iterable
+    public static function allLessThanEq(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2878,10 +2735,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $limit
      */
-    public static function allNullOrLessThanEq($value, $limit, $message = ''): iterable
+    public static function allNullOrLessThanEq(mixed $value, mixed $limit, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2899,11 +2754,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function nullOrRange($value, $min, $max, $message = '')
+    public static function nullOrRange(mixed $value, mixed $min, mixed $max, callable|string $message = ''): mixed
     {
         null === $value || static::range($value, $min, $max, $message);
         return $value;
@@ -2918,11 +2770,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allRange($value, $min, $max, $message = ''): iterable
+    public static function allRange(mixed $value, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2940,11 +2789,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allNullOrRange($value, $min, $max, $message = ''): iterable
+    public static function allNullOrRange(mixed $value, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -2957,7 +2803,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -2965,9 +2811,8 @@ trait Mixin
      * @return TAllowed|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrOneOf($value, $values, $message = '')
+    public static function nullOrOneOf(mixed $value, mixed $values, callable|string $message = ''): mixed
     {
         null === $value || static::oneOf($value, $values, $message);
         return $value;
@@ -2977,7 +2822,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -2985,9 +2830,8 @@ trait Mixin
      * @return iterable<TAllowed>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allOneOf($value, $values, $message = ''): iterable
+    public static function allOneOf(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3000,7 +2844,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -3008,9 +2852,8 @@ trait Mixin
      * @return iterable<TAllowed|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrOneOf($value, $values, $message = ''): iterable
+    public static function allNullOrOneOf(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3023,7 +2866,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -3031,9 +2874,8 @@ trait Mixin
      * @return TAllowed|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrInArray($value, $values, $message = '')
+    public static function nullOrInArray(mixed $value, mixed $values, callable|string $message = ''): mixed
     {
         null === $value || static::inArray($value, $values, $message);
         return $value;
@@ -3043,7 +2885,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -3051,9 +2893,8 @@ trait Mixin
      * @return iterable<TAllowed>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allInArray($value, $values, $message = ''): iterable
+    public static function allInArray(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3066,7 +2907,7 @@ trait Mixin
      *
      * @template TAllowed
      *
-     * @param mixed $values
+     * @param array<array-key, TAllowed> $values
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -3074,9 +2915,8 @@ trait Mixin
      * @return iterable<TAllowed|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrInArray($value, $values, $message = ''): iterable
+    public static function allNullOrInArray(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3094,10 +2934,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function nullOrNotOneOf($value, $values, $message = '')
+    public static function nullOrNotOneOf(mixed $value, mixed $values, callable|string $message = ''): mixed
     {
         null === $value || static::notOneOf($value, $values, $message);
         return $value;
@@ -3112,10 +2950,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function allNotOneOf($value, $values, $message = ''): iterable
+    public static function allNotOneOf(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3133,10 +2969,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function allNullOrNotOneOf($value, $values, $message = ''): iterable
+    public static function allNullOrNotOneOf(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3154,10 +2988,8 @@ trait Mixin
      * @return mixed
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function nullOrNotInArray($value, $values, $message = '')
+    public static function nullOrNotInArray(mixed $value, mixed $values, callable|string $message = ''): mixed
     {
         null === $value || static::notInArray($value, $values, $message);
         return $value;
@@ -3172,10 +3004,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function allNotInArray($value, $values, $message = ''): iterable
+    public static function allNotInArray(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3193,10 +3023,8 @@ trait Mixin
      * @return iterable
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $values
      */
-    public static function allNullOrNotInArray($value, $values, $message = ''): iterable
+    public static function allNullOrNotInArray(mixed $value, mixed $values, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3214,10 +3042,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function nullOrContains($value, $subString, $message = ''): ?string
+    public static function nullOrContains(mixed $value, mixed $subString, callable|string $message = ''): ?string
     {
         null === $value || static::contains($value, $subString, $message);
         return $value;
@@ -3232,10 +3058,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function allContains($value, $subString, $message = ''): iterable
+    public static function allContains(mixed $value, mixed $subString, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3253,10 +3077,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function allNullOrContains($value, $subString, $message = ''): iterable
+    public static function allNullOrContains(mixed $value, mixed $subString, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3274,10 +3096,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function nullOrNotContains($value, $subString, $message = ''): ?string
+    public static function nullOrNotContains(mixed $value, mixed $subString, callable|string $message = ''): ?string
     {
         null === $value || static::notContains($value, $subString, $message);
         return $value;
@@ -3292,10 +3112,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function allNotContains($value, $subString, $message = ''): iterable
+    public static function allNotContains(mixed $value, mixed $subString, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3313,10 +3131,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $subString
      */
-    public static function allNullOrNotContains($value, $subString, $message = ''): iterable
+    public static function allNullOrNotContains(mixed $value, mixed $subString, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3334,9 +3150,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrNotWhitespaceOnly($value, $message = ''): ?string
+    public static function nullOrNotWhitespaceOnly(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::notWhitespaceOnly($value, $message);
         return $value;
@@ -3351,9 +3166,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNotWhitespaceOnly($value, $message = ''): iterable
+    public static function allNotWhitespaceOnly(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3371,9 +3185,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrNotWhitespaceOnly($value, $message = ''): iterable
+    public static function allNullOrNotWhitespaceOnly(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3391,10 +3204,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function nullOrStartsWith($value, $prefix, $message = ''): ?string
+    public static function nullOrStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): ?string
     {
         null === $value || static::startsWith($value, $prefix, $message);
         return $value;
@@ -3409,10 +3220,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function allStartsWith($value, $prefix, $message = ''): iterable
+    public static function allStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3430,10 +3239,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function allNullOrStartsWith($value, $prefix, $message = ''): iterable
+    public static function allNullOrStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3451,10 +3258,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function nullOrNotStartsWith($value, $prefix, $message = ''): ?string
+    public static function nullOrNotStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): ?string
     {
         null === $value || static::notStartsWith($value, $prefix, $message);
         return $value;
@@ -3469,10 +3274,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function allNotStartsWith($value, $prefix, $message = ''): iterable
+    public static function allNotStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3490,10 +3293,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $prefix
      */
-    public static function allNullOrNotStartsWith($value, $prefix, $message = ''): iterable
+    public static function allNullOrNotStartsWith(mixed $value, mixed $prefix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3511,9 +3312,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrStartsWithLetter($value, $message = ''): ?string
+    public static function nullOrStartsWithLetter(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::startsWithLetter($value, $message);
         return $value;
@@ -3528,9 +3328,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allStartsWithLetter($value, $message = ''): iterable
+    public static function allStartsWithLetter(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3548,9 +3347,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrStartsWithLetter($value, $message = ''): iterable
+    public static function allNullOrStartsWithLetter(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3568,10 +3366,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function nullOrEndsWith($value, $suffix, $message = ''): ?string
+    public static function nullOrEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): ?string
     {
         null === $value || static::endsWith($value, $suffix, $message);
         return $value;
@@ -3586,10 +3382,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function allEndsWith($value, $suffix, $message = ''): iterable
+    public static function allEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3607,10 +3401,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function allNullOrEndsWith($value, $suffix, $message = ''): iterable
+    public static function allNullOrEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3628,10 +3420,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function nullOrNotEndsWith($value, $suffix, $message = ''): ?string
+    public static function nullOrNotEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): ?string
     {
         null === $value || static::notEndsWith($value, $suffix, $message);
         return $value;
@@ -3646,10 +3436,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function allNotEndsWith($value, $suffix, $message = ''): iterable
+    public static function allNotEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3667,10 +3455,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $suffix
      */
-    public static function allNullOrNotEndsWith($value, $suffix, $message = ''): iterable
+    public static function allNullOrNotEndsWith(mixed $value, mixed $suffix, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3688,10 +3474,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function nullOrRegex($value, $pattern, $message = ''): ?string
+    public static function nullOrRegex(mixed $value, mixed $pattern, callable|string $message = ''): ?string
     {
         null === $value || static::regex($value, $pattern, $message);
         return $value;
@@ -3706,10 +3490,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function allRegex($value, $pattern, $message = ''): iterable
+    public static function allRegex(mixed $value, mixed $pattern, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3727,10 +3509,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function allNullOrRegex($value, $pattern, $message = ''): iterable
+    public static function allNullOrRegex(mixed $value, mixed $pattern, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3748,10 +3528,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function nullOrNotRegex($value, $pattern, $message = ''): ?string
+    public static function nullOrNotRegex(mixed $value, mixed $pattern, callable|string $message = ''): ?string
     {
         null === $value || static::notRegex($value, $pattern, $message);
         return $value;
@@ -3766,10 +3544,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function allNotRegex($value, $pattern, $message = ''): iterable
+    public static function allNotRegex(mixed $value, mixed $pattern, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3787,10 +3563,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $pattern
      */
-    public static function allNullOrNotRegex($value, $pattern, $message = ''): iterable
+    public static function allNullOrNotRegex(mixed $value, mixed $pattern, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3808,9 +3582,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrUnicodeLetters($value, $message = ''): ?string
+    public static function nullOrUnicodeLetters(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::unicodeLetters($value, $message);
         return $value;
@@ -3825,9 +3598,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allUnicodeLetters($value, $message = ''): iterable
+    public static function allUnicodeLetters(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3845,9 +3617,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrUnicodeLetters($value, $message = ''): iterable
+    public static function allNullOrUnicodeLetters(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3865,9 +3636,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrAlpha($value, $message = ''): ?string
+    public static function nullOrAlpha(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::alpha($value, $message);
         return $value;
@@ -3882,9 +3652,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allAlpha($value, $message = ''): iterable
+    public static function allAlpha(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3902,9 +3671,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrAlpha($value, $message = ''): iterable
+    public static function allNullOrAlpha(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3922,9 +3690,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrDigits($value, $message = ''): ?string
+    public static function nullOrDigits(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::digits($value, $message);
         return $value;
@@ -3939,9 +3706,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allDigits($value, $message = ''): iterable
+    public static function allDigits(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3959,9 +3725,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrDigits($value, $message = ''): iterable
+    public static function allNullOrDigits(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -3979,9 +3744,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrAlnum($value, $message = ''): ?string
+    public static function nullOrAlnum(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::alnum($value, $message);
         return $value;
@@ -3996,9 +3760,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allAlnum($value, $message = ''): iterable
+    public static function allAlnum(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4016,9 +3779,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrAlnum($value, $message = ''): iterable
+    public static function allNullOrAlnum(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4038,9 +3800,8 @@ trait Mixin
      * @return lowercase-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrLower($value, $message = ''): ?string
+    public static function nullOrLower(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::lower($value, $message);
         return $value;
@@ -4057,9 +3818,8 @@ trait Mixin
      * @return iterable<lowercase-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allLower($value, $message = ''): iterable
+    public static function allLower(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4079,9 +3839,8 @@ trait Mixin
      * @return iterable<lowercase-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrLower($value, $message = ''): iterable
+    public static function allNullOrLower(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4099,9 +3858,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrUpper($value, $message = ''): ?string
+    public static function nullOrUpper(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::upper($value, $message);
         return $value;
@@ -4116,9 +3874,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allUpper($value, $message = ''): iterable
+    public static function allUpper(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4138,9 +3895,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrUpper($value, $message = ''): iterable
+    public static function allNullOrUpper(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4158,10 +3914,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $length
      */
-    public static function nullOrLength($value, $length, $message = ''): ?string
+    public static function nullOrLength(mixed $value, mixed $length, callable|string $message = ''): ?string
     {
         null === $value || static::length($value, $length, $message);
         return $value;
@@ -4176,10 +3930,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $length
      */
-    public static function allLength($value, $length, $message = ''): iterable
+    public static function allLength(mixed $value, mixed $length, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4197,10 +3949,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $length
      */
-    public static function allNullOrLength($value, $length, $message = ''): iterable
+    public static function allNullOrLength(mixed $value, mixed $length, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4218,10 +3968,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
      */
-    public static function nullOrMinLength($value, $min, $message = ''): ?string
+    public static function nullOrMinLength(mixed $value, mixed $min, callable|string $message = ''): ?string
     {
         null === $value || static::minLength($value, $min, $message);
         return $value;
@@ -4236,10 +3984,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
      */
-    public static function allMinLength($value, $min, $message = ''): iterable
+    public static function allMinLength(mixed $value, mixed $min, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4257,10 +4003,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
      */
-    public static function allNullOrMinLength($value, $min, $message = ''): iterable
+    public static function allNullOrMinLength(mixed $value, mixed $min, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4278,10 +4022,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $max
      */
-    public static function nullOrMaxLength($value, $max, $message = ''): ?string
+    public static function nullOrMaxLength(mixed $value, mixed $max, callable|string $message = ''): ?string
     {
         null === $value || static::maxLength($value, $max, $message);
         return $value;
@@ -4296,10 +4038,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $max
      */
-    public static function allMaxLength($value, $max, $message = ''): iterable
+    public static function allMaxLength(mixed $value, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4317,10 +4057,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $max
      */
-    public static function allNullOrMaxLength($value, $max, $message = ''): iterable
+    public static function allNullOrMaxLength(mixed $value, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4338,11 +4076,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function nullOrLengthBetween($value, $min, $max, $message = ''): ?string
+    public static function nullOrLengthBetween(mixed $value, mixed $min, mixed $max, callable|string $message = ''): ?string
     {
         null === $value || static::lengthBetween($value, $min, $max, $message);
         return $value;
@@ -4357,11 +4092,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allLengthBetween($value, $min, $max, $message = ''): iterable
+    public static function allLengthBetween(mixed $value, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4379,11 +4111,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allNullOrLengthBetween($value, $min, $max, $message = ''): iterable
+    public static function allNullOrLengthBetween(mixed $value, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4401,9 +4130,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrFileExists($value, $message = ''): ?string
+    public static function nullOrFileExists(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::fileExists($value, $message);
         return $value;
@@ -4418,9 +4146,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allFileExists($value, $message = ''): iterable
+    public static function allFileExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4438,9 +4165,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrFileExists($value, $message = ''): iterable
+    public static function allNullOrFileExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4458,9 +4184,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrFile($value, $message = ''): ?string
+    public static function nullOrFile(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::file($value, $message);
         return $value;
@@ -4475,9 +4200,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allFile($value, $message = ''): iterable
+    public static function allFile(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4495,9 +4219,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrFile($value, $message = ''): iterable
+    public static function allNullOrFile(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4515,9 +4238,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrDirectory($value, $message = ''): ?string
+    public static function nullOrDirectory(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::directory($value, $message);
         return $value;
@@ -4532,9 +4254,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allDirectory($value, $message = ''): iterable
+    public static function allDirectory(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4552,9 +4273,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrDirectory($value, $message = ''): iterable
+    public static function allNullOrDirectory(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4572,9 +4292,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrReadable($value, $message = ''): ?string
+    public static function nullOrReadable(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::readable($value, $message);
         return $value;
@@ -4589,9 +4308,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allReadable($value, $message = ''): iterable
+    public static function allReadable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4609,9 +4327,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrReadable($value, $message = ''): iterable
+    public static function allNullOrReadable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4629,9 +4346,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrWritable($value, $message = ''): ?string
+    public static function nullOrWritable(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::writable($value, $message);
         return $value;
@@ -4646,9 +4362,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allWritable($value, $message = ''): iterable
+    public static function allWritable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4666,9 +4381,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrWritable($value, $message = ''): iterable
+    public static function allNullOrWritable(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4688,9 +4402,8 @@ trait Mixin
      * @return class-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrClassExists($value, $message = ''): ?string
+    public static function nullOrClassExists(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::classExists($value, $message);
         return $value;
@@ -4707,9 +4420,8 @@ trait Mixin
      * @return iterable<class-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allClassExists($value, $message = ''): iterable
+    public static function allClassExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4729,9 +4441,8 @@ trait Mixin
      * @return iterable<class-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrClassExists($value, $message = ''): iterable
+    public static function allNullOrClassExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4745,7 +4456,7 @@ trait Mixin
      * @template ExpectedType of object
      * @psalm-assert class-string<ExpectedType>|null $value
      *
-     * @param mixed $class
+     * @param class-string<ExpectedType> $class
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4753,9 +4464,8 @@ trait Mixin
      * @return class-string<ExpectedType>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrSubclassOf($value, $class, $message = ''): ?string
+    public static function nullOrSubclassOf(mixed $value, mixed $class, callable|string $message = ''): ?string
     {
         null === $value || static::subclassOf($value, $class, $message);
         return $value;
@@ -4766,7 +4476,7 @@ trait Mixin
      * @template ExpectedType of object
      * @psalm-assert iterable<class-string<ExpectedType>> $value
      *
-     * @param mixed $class
+     * @param class-string<ExpectedType> $class
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4774,9 +4484,8 @@ trait Mixin
      * @return iterable<class-string<ExpectedType>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allSubclassOf($value, $class, $message = ''): iterable
+    public static function allSubclassOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4790,7 +4499,7 @@ trait Mixin
      * @template ExpectedType of object|null
      * @psalm-assert iterable<class-string<ExpectedType>|null> $value
      *
-     * @param mixed $class
+     * @param class-string<ExpectedType> $class
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4798,9 +4507,8 @@ trait Mixin
      * @return iterable<class-string<ExpectedType>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrSubclassOf($value, $class, $message = ''): iterable
+    public static function allNullOrSubclassOf(mixed $value, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4820,9 +4528,8 @@ trait Mixin
      * @return class-string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrInterfaceExists($value, $message = ''): ?string
+    public static function nullOrInterfaceExists(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::interfaceExists($value, $message);
         return $value;
@@ -4839,9 +4546,8 @@ trait Mixin
      * @return iterable<class-string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allInterfaceExists($value, $message = ''): iterable
+    public static function allInterfaceExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4861,9 +4567,8 @@ trait Mixin
      * @return iterable<class-string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrInterfaceExists($value, $message = ''): iterable
+    public static function allNullOrInterfaceExists(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4877,7 +4582,7 @@ trait Mixin
      * @template ExpectedType of object
      * @psalm-assert class-string<ExpectedType>|ExpectedType|null $value
      *
-     * @param mixed $interface
+     * @param class-string<ExpectedType> $interface
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4885,9 +4590,8 @@ trait Mixin
      * @return class-string<ExpectedType>|ExpectedType|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrImplementsInterface($value, $interface, $message = '')
+    public static function nullOrImplementsInterface(mixed $value, mixed $interface, callable|string $message = ''): object|string|null
     {
         null === $value || static::implementsInterface($value, $interface, $message);
         return $value;
@@ -4898,7 +4602,7 @@ trait Mixin
      * @template ExpectedType of object
      * @psalm-assert iterable<class-string<ExpectedType>|ExpectedType> $value
      *
-     * @param mixed $interface
+     * @param class-string<ExpectedType> $interface
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4906,9 +4610,8 @@ trait Mixin
      * @return iterable<class-string<ExpectedType>|ExpectedType>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allImplementsInterface($value, $interface, $message = ''): iterable
+    public static function allImplementsInterface(mixed $value, mixed $interface, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4922,7 +4625,7 @@ trait Mixin
      * @template ExpectedType of object|null
      * @psalm-assert iterable<class-string<ExpectedType>|ExpectedType|null> $value
      *
-     * @param mixed $interface
+     * @param class-string<ExpectedType> $interface
      * @param string|callable():string   $message
      *
      * @psalm-flow ($value) -> return
@@ -4930,9 +4633,8 @@ trait Mixin
      * @return iterable<class-string<ExpectedType>|ExpectedType|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrImplementsInterface($value, $interface, $message = ''): iterable
+    public static function allNullOrImplementsInterface(mixed $value, mixed $interface, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -4945,7 +4647,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed                   $classOrObject
+     * @param T|null                   $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -4953,9 +4655,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function nullOrPropertyExists($classOrObject, $property, $message = '')
+    public static function nullOrPropertyExists(mixed $classOrObject, mixed $property, callable|string $message = ''): object|string|null
     {
         null === $classOrObject || static::propertyExists($classOrObject, $property, $message);
         return $classOrObject;
@@ -4965,7 +4666,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -4973,9 +4674,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function allPropertyExists($classOrObject, $property, $message = ''): iterable
+    public static function allPropertyExists(mixed $classOrObject, mixed $property, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -4988,7 +4688,7 @@ trait Mixin
      *
      * @template T as class-string|object|null
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -4996,9 +4696,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function allNullOrPropertyExists($classOrObject, $property, $message = ''): iterable
+    public static function allNullOrPropertyExists(mixed $classOrObject, mixed $property, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5011,7 +4710,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed                   $classOrObject
+     * @param T|null                   $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5019,9 +4718,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function nullOrPropertyNotExists($classOrObject, $property, $message = '')
+    public static function nullOrPropertyNotExists(mixed $classOrObject, mixed $property, callable|string $message = ''): mixed
     {
         null === $classOrObject || static::propertyNotExists($classOrObject, $property, $message);
         return $classOrObject;
@@ -5031,7 +4729,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5039,9 +4737,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function allPropertyNotExists($classOrObject, $property, $message = ''): iterable
+    public static function allPropertyNotExists(mixed $classOrObject, mixed $property, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5054,7 +4751,7 @@ trait Mixin
      *
      * @template T as class-string|object|null
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5062,9 +4759,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $property
      */
-    public static function allNullOrPropertyNotExists($classOrObject, $property, $message = ''): iterable
+    public static function allNullOrPropertyNotExists(mixed $classOrObject, mixed $property, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5077,7 +4773,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed                   $classOrObject
+     * @param T|null                   $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5085,9 +4781,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function nullOrMethodExists($classOrObject, $method, $message = '')
+    public static function nullOrMethodExists(mixed $classOrObject, mixed $method, callable|string $message = ''): object|string|null
     {
         null === $classOrObject || static::methodExists($classOrObject, $method, $message);
         return $classOrObject;
@@ -5097,7 +4792,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5105,9 +4800,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function allMethodExists($classOrObject, $method, $message = ''): iterable
+    public static function allMethodExists(mixed $classOrObject, mixed $method, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5120,7 +4814,7 @@ trait Mixin
      *
      * @template T as class-string|object|null
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5128,9 +4822,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function allNullOrMethodExists($classOrObject, $method, $message = ''): iterable
+    public static function allNullOrMethodExists(mixed $classOrObject, mixed $method, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5143,7 +4836,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed                   $classOrObject
+     * @param T|null                   $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5151,9 +4844,8 @@ trait Mixin
      * @return T|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function nullOrMethodNotExists($classOrObject, $method, $message = '')
+    public static function nullOrMethodNotExists(mixed $classOrObject, mixed $method, callable|string $message = ''): mixed
     {
         null === $classOrObject || static::methodNotExists($classOrObject, $method, $message);
         return $classOrObject;
@@ -5163,7 +4855,7 @@ trait Mixin
      *
      * @template T as class-string|object
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5171,9 +4863,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function allMethodNotExists($classOrObject, $method, $message = ''): iterable
+    public static function allMethodNotExists(mixed $classOrObject, mixed $method, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5186,7 +4877,7 @@ trait Mixin
      *
      * @template T as class-string|object|null
      *
-     * @param mixed              $classOrObject
+     * @param iterable<T>              $classOrObject
      * @param string|callable():string $message
      *
      * @psalm-flow ($classOrObject) -> return
@@ -5194,9 +4885,8 @@ trait Mixin
      * @return iterable<T>
      *
      * @throws InvalidArgumentException
-     * @param mixed $method
      */
-    public static function allNullOrMethodNotExists($classOrObject, $method, $message = ''): iterable
+    public static function allNullOrMethodNotExists(mixed $classOrObject, mixed $method, callable|string $message = ''): iterable
     {
         static::isIterable($classOrObject);
         foreach ($classOrObject as $entry) {
@@ -5215,9 +4905,8 @@ trait Mixin
      * @return array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrKeyExists($array, $key, $message = ''): ?array
+    public static function nullOrKeyExists(mixed $array, string|int $key, callable|string $message = ''): ?array
     {
         null === $array || static::keyExists($array, $key, $message);
         return $array;
@@ -5233,9 +4922,8 @@ trait Mixin
      * @return iterable<array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allKeyExists($array, $key, $message = ''): iterable
+    public static function allKeyExists(mixed $array, string|int $key, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5254,9 +4942,8 @@ trait Mixin
      * @return iterable<array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrKeyExists($array, $key, $message = ''): iterable
+    public static function allNullOrKeyExists(mixed $array, string|int $key, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5267,7 +4954,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed     $keys
+     * @param iterable<string|int>     $keys
      * @param string|callable():string $message
      *
      * @psalm-flow ($array) -> return
@@ -5275,9 +4962,8 @@ trait Mixin
      * @return array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrKeysExist($array, $keys, $message = ''): ?array
+    public static function nullOrKeysExist(mixed $array, mixed $keys, callable|string $message = ''): ?array
     {
         null === $array || static::keysExist($array, $keys, $message);
         return $array;
@@ -5285,7 +4971,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed     $keys
+     * @param iterable<string|int>     $keys
      * @param string|callable():string $message
      *
      * @psalm-flow ($array) -> return
@@ -5293,9 +4979,8 @@ trait Mixin
      * @return iterable<array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allKeysExist($array, $keys, $message = ''): iterable
+    public static function allKeysExist(mixed $array, mixed $keys, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5306,7 +4991,7 @@ trait Mixin
     /**
      * @psalm-pure
      *
-     * @param mixed     $keys
+     * @param iterable<string|int>     $keys
      * @param string|callable():string $message
      *
      * @psalm-flow ($array) -> return
@@ -5314,9 +4999,8 @@ trait Mixin
      * @return iterable<array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrKeysExist($array, $keys, $message = ''): iterable
+    public static function allNullOrKeysExist(mixed $array, mixed $keys, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5335,9 +5019,8 @@ trait Mixin
      * @return array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrKeyNotExists($array, $key, $message = ''): ?array
+    public static function nullOrKeyNotExists(mixed $array, string|int $key, callable|string $message = ''): ?array
     {
         null === $array || static::keyNotExists($array, $key, $message);
         return $array;
@@ -5353,9 +5036,8 @@ trait Mixin
      * @return iterable<array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allKeyNotExists($array, $key, $message = ''): iterable
+    public static function allKeyNotExists(mixed $array, string|int $key, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5374,9 +5056,8 @@ trait Mixin
      * @return iterable<array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrKeyNotExists($array, $key, $message = ''): iterable
+    public static function allNullOrKeyNotExists(mixed $array, string|int $key, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5396,9 +5077,8 @@ trait Mixin
      * @return array-key|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrValidArrayKey($value, $message = '')
+    public static function nullOrValidArrayKey(mixed $value, callable|string $message = ''): string|int|null
     {
         null === $value || static::validArrayKey($value, $message);
         return $value;
@@ -5415,9 +5095,8 @@ trait Mixin
      * @return iterable<array-key>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allValidArrayKey($value, $message = ''): iterable
+    public static function allValidArrayKey(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -5437,9 +5116,8 @@ trait Mixin
      * @return iterable<array-key|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrValidArrayKey($value, $message = ''): iterable
+    public static function allNullOrValidArrayKey(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -5457,10 +5135,8 @@ trait Mixin
      * @return Countable|array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $number
      */
-    public static function nullOrCount($array, $number, $message = '')
+    public static function nullOrCount(mixed $array, mixed $number, callable|string $message = ''): Countable|array|null
     {
         null === $array || static::count($array, $number, $message);
         return $array;
@@ -5475,10 +5151,8 @@ trait Mixin
      * @return iterable<Countable|array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $number
      */
-    public static function allCount($array, $number, $message = ''): iterable
+    public static function allCount(mixed $array, mixed $number, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5496,10 +5170,8 @@ trait Mixin
      * @return iterable<Countable|array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $number
      */
-    public static function allNullOrCount($array, $number, $message = ''): iterable
+    public static function allNullOrCount(mixed $array, mixed $number, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5517,10 +5189,8 @@ trait Mixin
      * @return Countable|array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
      */
-    public static function nullOrMinCount($array, $min, $message = '')
+    public static function nullOrMinCount(mixed $array, mixed $min, callable|string $message = ''): Countable|array|null
     {
         null === $array || static::minCount($array, $min, $message);
         return $array;
@@ -5535,10 +5205,8 @@ trait Mixin
      * @return iterable<Countable|array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
      */
-    public static function allMinCount($array, $min, $message = ''): iterable
+    public static function allMinCount(mixed $array, mixed $min, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5556,10 +5224,8 @@ trait Mixin
      * @return iterable<Countable|array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
      */
-    public static function allNullOrMinCount($array, $min, $message = ''): iterable
+    public static function allNullOrMinCount(mixed $array, mixed $min, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5577,10 +5243,8 @@ trait Mixin
      * @return Countable|array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $max
      */
-    public static function nullOrMaxCount($array, $max, $message = '')
+    public static function nullOrMaxCount(mixed $array, mixed $max, callable|string $message = ''): Countable|array|null
     {
         null === $array || static::maxCount($array, $max, $message);
         return $array;
@@ -5595,10 +5259,8 @@ trait Mixin
      * @return iterable<Countable|array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $max
      */
-    public static function allMaxCount($array, $max, $message = ''): iterable
+    public static function allMaxCount(mixed $array, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5616,10 +5278,8 @@ trait Mixin
      * @return iterable<Countable|array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $max
      */
-    public static function allNullOrMaxCount($array, $max, $message = ''): iterable
+    public static function allNullOrMaxCount(mixed $array, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5637,11 +5297,8 @@ trait Mixin
      * @return Countable|array|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function nullOrCountBetween($array, $min, $max, $message = '')
+    public static function nullOrCountBetween(mixed $array, mixed $min, mixed $max, callable|string $message = ''): Countable|array|null
     {
         null === $array || static::countBetween($array, $min, $max, $message);
         return $array;
@@ -5656,11 +5313,8 @@ trait Mixin
      * @return iterable<Countable|array>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allCountBetween($array, $min, $max, $message = ''): iterable
+    public static function allCountBetween(mixed $array, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5678,11 +5332,8 @@ trait Mixin
      * @return iterable<Countable|array|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
-     * @param mixed $min
-     * @param mixed $max
      */
-    public static function allNullOrCountBetween($array, $min, $max, $message = ''): iterable
+    public static function allNullOrCountBetween(mixed $array, mixed $min, mixed $max, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5702,9 +5353,8 @@ trait Mixin
      * @return list<mixed>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrIsList($array, $message = ''): ?array
+    public static function nullOrIsList(mixed $array, callable|string $message = ''): ?array
     {
         null === $array || static::isList($array, $message);
         return $array;
@@ -5721,9 +5371,8 @@ trait Mixin
      * @return iterable<list<mixed>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allIsList($array, $message = ''): iterable
+    public static function allIsList(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5743,9 +5392,8 @@ trait Mixin
      * @return iterable<list<mixed>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrIsList($array, $message = ''): iterable
+    public static function allNullOrIsList(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5765,9 +5413,8 @@ trait Mixin
      * @return non-empty-list<mixed>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrIsNonEmptyList($array, $message = ''): ?array
+    public static function nullOrIsNonEmptyList(mixed $array, callable|string $message = ''): ?array
     {
         null === $array || static::isNonEmptyList($array, $message);
         return $array;
@@ -5784,9 +5431,8 @@ trait Mixin
      * @return iterable<non-empty-list<mixed>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allIsNonEmptyList($array, $message = ''): iterable
+    public static function allIsNonEmptyList(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5806,9 +5452,8 @@ trait Mixin
      * @return iterable<non-empty-list<mixed>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrIsNonEmptyList($array, $message = ''): iterable
+    public static function allNullOrIsNonEmptyList(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5822,15 +5467,14 @@ trait Mixin
      * @template T of object
      * @psalm-assert list<T>|null $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return list<T>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrIsListOf($array, $class, $message = ''): ?array
+    public static function nullOrIsListOf(mixed $array, mixed $class, callable|string $message = ''): ?array
     {
         null === $array || static::isListOf($array, $class, $message);
         return $array;
@@ -5841,15 +5485,14 @@ trait Mixin
      * @template T of object
      * @psalm-assert iterable<list<T>> $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return iterable<list<T>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allIsListOf($array, $class, $message = ''): iterable
+    public static function allIsListOf(mixed $array, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5863,15 +5506,14 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<list<T>|null> $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return iterable<list<T>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrIsListOf($array, $class, $message = ''): iterable
+    public static function allNullOrIsListOf(mixed $array, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5885,15 +5527,14 @@ trait Mixin
      * @template T of object
      * @psalm-assert non-empty-list<T>|null $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return non-empty-list<T>|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function nullOrIsNonEmptyListOf($array, $class, $message = ''): ?array
+    public static function nullOrIsNonEmptyListOf(mixed $array, mixed $class, callable|string $message = ''): ?array
     {
         null === $array || static::isNonEmptyListOf($array, $class, $message);
         return $array;
@@ -5904,15 +5545,14 @@ trait Mixin
      * @template T of object
      * @psalm-assert iterable<non-empty-list<T>> $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return iterable<non-empty-list<T>>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allIsNonEmptyListOf($array, $class, $message = ''): iterable
+    public static function allIsNonEmptyListOf(mixed $array, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5926,15 +5566,14 @@ trait Mixin
      * @template T of object|null
      * @psalm-assert iterable<non-empty-list<T>|null> $array
      *
-     * @param mixed          $class
+     * @param class-string<T>          $class
      * @param string|callable():string $message
      *
      * @return iterable<non-empty-list<T>|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $array
      */
-    public static function allNullOrIsNonEmptyListOf($array, $class, $message = ''): iterable
+    public static function allNullOrIsNonEmptyListOf(mixed $array, mixed $class, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5948,7 +5587,7 @@ trait Mixin
      * @template T
      * @psalm-assert array<string, T>|null $array
      *
-     * @param mixed $array
+     * @param mixed|array<array-key, T>|null $array
      * @param string|callable():string       $message
      *
      * @psalm-flow ($array) -> return
@@ -5957,7 +5596,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIsMap($array, $message = ''): ?array
+    public static function nullOrIsMap(mixed $array, callable|string $message = ''): ?array
     {
         null === $array || static::isMap($array, $message);
         return $array;
@@ -5968,7 +5607,7 @@ trait Mixin
      * @template T
      * @psalm-assert iterable<array<string, T>> $array
      *
-     * @param mixed $array
+     * @param iterable<mixed|array<array-key, T>> $array
      * @param string|callable():string            $message
      *
      * @psalm-flow ($array) -> return
@@ -5977,7 +5616,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIsMap($array, $message = ''): iterable
+    public static function allIsMap(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -5991,7 +5630,7 @@ trait Mixin
      * @template T
      * @psalm-assert iterable<array<string, T>|null> $array
      *
-     * @param mixed $array
+     * @param iterable<mixed|array<array-key, T>|null> $array
      * @param string|callable():string                 $message
      *
      * @psalm-flow ($array) -> return
@@ -6000,7 +5639,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIsMap($array, $message = ''): iterable
+    public static function allNullOrIsMap(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -6009,7 +5648,7 @@ trait Mixin
         return $array;
     }
     /**
-     * @param mixed            $callable
+     * @param callable|null            $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6020,13 +5659,13 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIsStatic($callable, $message = '')
+    public static function nullOrIsStatic(mixed $callable, callable|string $message = ''): Closure|string|null
     {
         null === $callable || static::isStatic($callable, $message);
         return $callable;
     }
     /**
-     * @param mixed       $callable
+     * @param iterable<callable>       $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6037,7 +5676,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIsStatic($callable, $message = ''): iterable
+    public static function allIsStatic(mixed $callable, callable|string $message = ''): iterable
     {
         static::isIterable($callable);
         foreach ($callable as $entry) {
@@ -6046,7 +5685,7 @@ trait Mixin
         return $callable;
     }
     /**
-     * @param mixed  $callable
+     * @param iterable<callable|null>  $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6057,7 +5696,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIsStatic($callable, $message = ''): iterable
+    public static function allNullOrIsStatic(mixed $callable, callable|string $message = ''): iterable
     {
         static::isIterable($callable);
         foreach ($callable as $entry) {
@@ -6066,7 +5705,7 @@ trait Mixin
         return $callable;
     }
     /**
-     * @param mixed            $callable
+     * @param callable|null            $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6077,13 +5716,13 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrNotStatic($callable, $message = '')
+    public static function nullOrNotStatic(mixed $callable, callable|string $message = ''): Closure|string|null
     {
         null === $callable || static::notStatic($callable, $message);
         return $callable;
     }
     /**
-     * @param mixed       $callable
+     * @param iterable<callable>       $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6094,7 +5733,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNotStatic($callable, $message = ''): iterable
+    public static function allNotStatic(mixed $callable, callable|string $message = ''): iterable
     {
         static::isIterable($callable);
         foreach ($callable as $entry) {
@@ -6103,7 +5742,7 @@ trait Mixin
         return $callable;
     }
     /**
-     * @param mixed  $callable
+     * @param iterable<callable|null>  $callable
      * @param string|callable():string $message
      *
      * @psalm-taint-specialize
@@ -6114,7 +5753,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrNotStatic($callable, $message = ''): iterable
+    public static function allNullOrNotStatic(mixed $callable, callable|string $message = ''): iterable
     {
         static::isIterable($callable);
         foreach ($callable as $entry) {
@@ -6127,7 +5766,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed    $array
+     * @param array<string, T>|null    $array
      * @param string|callable():string $message
      *
      * @psalm-flow ($array) -> return
@@ -6136,7 +5775,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrIsNonEmptyMap($array, $message = ''): ?array
+    public static function nullOrIsNonEmptyMap(mixed $array, callable|string $message = ''): ?array
     {
         null === $array || static::isNonEmptyMap($array, $message);
         return $array;
@@ -6146,7 +5785,7 @@ trait Mixin
      *
      * @template T
      *
-     * @param mixed $array
+     * @param iterable<array<string, T>> $array
      * @param string|callable():string   $message
      *
      * @psalm-flow ($array) -> return
@@ -6155,7 +5794,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allIsNonEmptyMap($array, $message = ''): iterable
+    public static function allIsNonEmptyMap(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -6170,7 +5809,7 @@ trait Mixin
      * @psalm-assert iterable<array<string, T>|null> $array
      * @psalm-assert iterable<!empty|null> $array
      *
-     * @param mixed $array
+     * @param iterable<array<string, T>|null> $array
      * @param string|callable():string        $message
      *
      * @psalm-flow ($array) -> return
@@ -6179,7 +5818,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrIsNonEmptyMap($array, $message = ''): iterable
+    public static function allNullOrIsNonEmptyMap(mixed $array, callable|string $message = ''): iterable
     {
         static::isIterable($array);
         foreach ($array as $entry) {
@@ -6197,9 +5836,8 @@ trait Mixin
      * @return string|null
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function nullOrUuid($value, $message = ''): ?string
+    public static function nullOrUuid(mixed $value, callable|string $message = ''): ?string
     {
         null === $value || static::uuid($value, $message);
         return $value;
@@ -6214,9 +5852,8 @@ trait Mixin
      * @return iterable<string>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allUuid($value, $message = ''): iterable
+    public static function allUuid(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -6234,9 +5871,8 @@ trait Mixin
      * @return iterable<string|null>
      *
      * @throws InvalidArgumentException
-     * @param mixed $value
      */
-    public static function allNullOrUuid($value, $message = ''): iterable
+    public static function allNullOrUuid(mixed $value, callable|string $message = ''): iterable
     {
         static::isIterable($value);
         foreach ($value as $entry) {
@@ -6247,7 +5883,7 @@ trait Mixin
     /**
      * @template T as callable
      *
-     * @param mixed                   $expression
+     * @param T|null                   $expression
      * @param class-string<Throwable>  $class
      * @param string|callable():string $message
      *
@@ -6259,7 +5895,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function nullOrThrows($expression, string $class = 'Throwable', $message = ''): ?callable
+    public static function nullOrThrows(mixed $expression, string $class = 'Throwable', callable|string $message = ''): ?callable
     {
         null === $expression || static::throws($expression, $class, $message);
         return $expression;
@@ -6267,7 +5903,7 @@ trait Mixin
     /**
      * @template T as callable
      *
-     * @param mixed              $expression
+     * @param iterable<T>              $expression
      * @param class-string<Throwable>  $class
      * @param string|callable():string $message
      *
@@ -6279,7 +5915,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allThrows($expression, string $class = 'Throwable', $message = ''): iterable
+    public static function allThrows(mixed $expression, string $class = 'Throwable', callable|string $message = ''): iterable
     {
         static::isIterable($expression);
         foreach ($expression as $entry) {
@@ -6290,7 +5926,7 @@ trait Mixin
     /**
      * @template T as callable|null
      *
-     * @param mixed              $expression
+     * @param iterable<T>              $expression
      * @param class-string<Throwable>  $class
      * @param string|callable():string $message
      *
@@ -6302,7 +5938,7 @@ trait Mixin
      *
      * @throws InvalidArgumentException
      */
-    public static function allNullOrThrows($expression, string $class = 'Throwable', $message = ''): iterable
+    public static function allNullOrThrows(mixed $expression, string $class = 'Throwable', callable|string $message = ''): iterable
     {
         static::isIterable($expression);
         foreach ($expression as $entry) {

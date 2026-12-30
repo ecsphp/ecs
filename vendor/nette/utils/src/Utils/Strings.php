@@ -49,10 +49,7 @@ class Strings
             throw new Nette\NotSupportedException(__METHOD__ . '() requires ICONV extension that is not loaded.');
         }
         $res = iconv('UTF-32BE', 'UTF-8//IGNORE', pack('N', $code));
-        if ($res === \false) {
-            throw new Nette\ShouldNotHappenException();
-        }
-        return $res;
+        return $res === \false ? throw new Nette\ShouldNotHappenException() : $res;
     }
     /**
      * Returns a code point of specific character in UTF-8 (number in range 0x0000..D7FF or 0xE000..10FFFF).
@@ -66,31 +63,28 @@ class Strings
         if ($tmp === \false || $tmp === '') {
             throw new Nette\InvalidArgumentException('Invalid UTF-8 character "' . ($c === '' ? '' : '\x' . strtoupper(bin2hex($c))) . '".');
         }
-        if (!isset(unpack('N', $tmp)[1])) {
-            throw new Nette\ShouldNotHappenException();
-        }
-        return unpack('N', $tmp)[1];
+        return unpack('N', $tmp)[1] ?? throw new Nette\ShouldNotHappenException();
     }
     /**
      * @deprecated use str_starts_with()
      */
     public static function startsWith(string $haystack, string $needle): bool
     {
-        return strncmp($haystack, $needle, strlen($needle)) === 0;
+        return str_starts_with($haystack, $needle);
     }
     /**
      * @deprecated use str_ends_with()
      */
     public static function endsWith(string $haystack, string $needle): bool
     {
-        return substr_compare($haystack, $needle, -strlen($needle)) === 0;
+        return str_ends_with($haystack, $needle);
     }
     /**
      * @deprecated use str_contains()
      */
     public static function contains(string $haystack, string $needle): bool
     {
-        return strpos($haystack, $needle) !== \false;
+        return str_contains($haystack, $needle);
     }
     /**
      * Returns a part of UTF-8 string specified by starting position and length. If start is negative,
@@ -110,10 +104,7 @@ class Strings
             // unifies iconv_substr behavior with mb_substr
         }
         $res = iconv_substr($s, $start, $length, 'UTF-8');
-        if ($res === \false) {
-            throw new Nette\InvalidStateException('iconv_substr() failed.');
-        }
-        return $res;
+        return $res === \false ? throw new Nette\InvalidStateException('iconv_substr() failed.') : $res;
     }
     /**
      * Removes control characters, normalizes line breaks to `\n`, removes leading and trailing blank lines,
@@ -175,10 +166,7 @@ class Strings
             $s = strtr($s, ["®" => '(R)', "©" => '(c)', "…" => '...', "«" => '<<', "»" => '>>', "£" => 'lb', "¥" => 'yen', "²" => '^2', "³" => '^3', "µ" => 'u', "¹" => '^1', "º" => 'o', "¿" => '?', "ˊ" => "'", "ˍ" => '_', "˝" => '"', "`" => '', "€" => 'EUR', "™" => 'TM', "℮" => 'e', "←" => '<-', "↑" => '^', "→" => '->', "↓" => 'V', "↔" => '<->']);
             // ® © … « » £ ¥ ² ³ µ ¹ º ¿ ˊ ˍ ˝ ` € ™ ℮ ← ↑ → ↓ ↔
         }
-        $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII');
-        if ($transliterator === null) {
-            throw new Nette\InvalidStateException('Transliterator::create() failed.');
-        }
+        $transliterator = \Transliterator::create('Any-Latin; Latin-ASCII') ?? throw new Nette\InvalidStateException('Transliterator::create() failed.');
         // long string by pieces, the transliterator needs quadratic time for a long run of some scripts (Greek)
         $s = self::pcre('preg_replace_callback', ['#^.{1,500}$|[^\x00-\x20]{1,500}\pM*+#Dsu', fn(array $m) => $transliterator->transliterate($m[0]), $s]);
         // use iconv because The transliterator leaves some characters out of ASCII, eg → ʾ
@@ -325,7 +313,7 @@ class Strings
                     while ($i && $first[$i - 1] >= "\x80" && $first[$i] >= "\x80" && $first[$i] < "\xc0") {
                         $i--;
                     }
-                    return (string) substr($first, 0, $i);
+                    return substr($first, 0, $i);
                 }
             }
         }
@@ -338,14 +326,11 @@ class Strings
      */
     public static function length(string $s): int
     {
-        switch (\true) {
-            case extension_loaded('mbstring'):
-                return (int) mb_strlen($s, 'UTF-8');
-            case extension_loaded('iconv'):
-                return (int) iconv_strlen($s, 'UTF-8');
-            default:
-                return strlen((string) preg_replace('#[\x80-\xBF]#', '', $s));
-        }
+        return match (\true) {
+            extension_loaded('mbstring') => (int) mb_strlen($s, 'UTF-8'),
+            extension_loaded('iconv') => (int) iconv_strlen($s, 'UTF-8'),
+            default => strlen((string) preg_replace('#[\x80-\xBF]#', '', $s)),
+        };
     }
     /**
      * Removes all left and right side spaces (or the characters passed as second argument) from a UTF-8 encoded string.
@@ -386,10 +371,7 @@ class Strings
             throw new Nette\NotSupportedException(__METHOD__ . '() requires ICONV extension that is not loaded.');
         }
         $tmp = iconv('UTF-8', 'UTF-32BE', $s);
-        if ($tmp === \false) {
-            throw new Nette\InvalidStateException('iconv() failed.');
-        }
-        return (string) iconv('UTF-32LE', 'UTF-8', strrev($tmp));
+        return $tmp === \false ? throw new Nette\InvalidStateException('iconv() failed.') : (string) iconv('UTF-32LE', 'UTF-8', strrev($tmp));
     }
     /**
      * Returns part of $haystack before $nth occurence of $needle or returns null if the needle was not found.
@@ -398,7 +380,7 @@ class Strings
     public static function before(string $haystack, string $needle, int $nth = 1): ?string
     {
         $pos = self::pos($haystack, $needle, $nth);
-        return $pos === null ? null : (string) substr($haystack, 0, $pos);
+        return $pos === null ? null : substr($haystack, 0, $pos);
     }
     /**
      * Returns part of $haystack after $nth occurence of $needle or returns null if the needle was not found.
@@ -407,7 +389,7 @@ class Strings
     public static function after(string $haystack, string $needle, int $nth = 1): ?string
     {
         $pos = self::pos($haystack, $needle, $nth);
-        return $pos === null ? null : (string) substr($haystack, $pos + strlen($needle));
+        return $pos === null ? null : substr($haystack, $pos + strlen($needle));
     }
     /**
      * Returns position in characters of $nth occurence of $needle in $haystack or null if the $needle was not found.
@@ -417,7 +399,7 @@ class Strings
     public static function indexOf(string $haystack, string $needle, int $nth = 1): ?int
     {
         $pos = self::pos($haystack, $needle, $nth);
-        return $pos === null ? null : self::length((string) substr($haystack, 0, $pos));
+        return $pos === null ? null : self::length(substr($haystack, 0, $pos));
     }
     /**
      * Returns position in characters of $nth occurence of $needle in $haystack or null if the needle was not found.
@@ -451,19 +433,8 @@ class Strings
     /**
      * Splits the string by a regular expression. Expressions in parentheses will be captured and returned as well.
      * @return ($captureOffset is true ? list<array{string, int}> : list<string>)
-     * @param bool|int $captureOffset
      */
-    public static function split(
-        string $subject,
-        /**
-         * @language
-         */
-        string $pattern,
-        $captureOffset = \false,
-        bool $skipEmpty = \false,
-        int $limit = -1,
-        bool $utf8 = \false
-    ): array
+    public static function split(string $subject, #[Language('RegExp')] string $pattern, bool|int $captureOffset = \false, bool $skipEmpty = \false, int $limit = -1, bool $utf8 = \false): array
     {
         $flags = is_int($captureOffset) ? $captureOffset : ($captureOffset ? \PREG_SPLIT_OFFSET_CAPTURE : 0) | ($skipEmpty ? \PREG_SPLIT_NO_EMPTY : 0);
         $pattern .= $utf8 ? 'u' : '';
@@ -474,19 +445,8 @@ class Strings
      * Searches the string for the first match of the regular expression and returns
      * an array with the found expression and individual subexpressions, or null.
      * @return ($captureOffset is true ? ?array<array{string, int}> : ?array<string>)
-     * @param bool|int $captureOffset
      */
-    public static function match(
-        string $subject,
-        /**
-         * @language
-         */
-        string $pattern,
-        $captureOffset = \false,
-        int $offset = 0,
-        bool $unmatchedAsNull = \false,
-        bool $utf8 = \false
-    ): ?array
+    public static function match(string $subject, #[Language('RegExp')] string $pattern, bool|int $captureOffset = \false, int $offset = 0, bool $unmatchedAsNull = \false, bool $utf8 = \false): ?array
     {
         $flags = is_int($captureOffset) ? $captureOffset : ($captureOffset ? \PREG_OFFSET_CAPTURE : 0) | ($unmatchedAsNull ? \PREG_UNMATCHED_AS_NULL : 0);
         if ($utf8) {
@@ -510,21 +470,8 @@ class Strings
      * @return ($lazy is true
      *     ? ($captureOffset is true ? \Generator<int, array<array{string, int}>> : \Generator<int, array<string>>)
      *     : ($captureOffset is true ? list<array<array{string, int}>> : list<array<string>>))
-     * @param bool|int $captureOffset
      */
-    public static function matchAll(
-        string $subject,
-        /**
-         * @language
-         */
-        string $pattern,
-        $captureOffset = \false,
-        int $offset = 0,
-        bool $unmatchedAsNull = \false,
-        bool $patternOrder = \false,
-        bool $utf8 = \false,
-        bool $lazy = \false
-    )
+    public static function matchAll(string $subject, #[Language('RegExp')] string $pattern, bool|int $captureOffset = \false, int $offset = 0, bool $unmatchedAsNull = \false, bool $patternOrder = \false, bool $utf8 = \false, bool $lazy = \false): array|\Generator
     {
         if ($utf8) {
             $offset = strlen(self::substring($subject, 0, $offset));
@@ -542,7 +489,7 @@ class Strings
                     $offset = $m[0][1] + strlen($m[0][0]);
                     if ($m[0][0] === '') {
                         // moves on by one character, or past the end
-                        $offset += strlen(self::match($subject, $char, \false, $offset)[0] ?? ' ');
+                        $offset += strlen(self::match($subject, $char, offset: $offset)[0] ?? ' ');
                     }
                     if (!$captureOffset) {
                         $m = array_map(fn($item) => is_string($item) ? $item : $item[0], $m);
@@ -566,20 +513,8 @@ class Strings
      * Replaces all matches of the regular expression $pattern, which can be a string or array in the form `pattern => replacement`.
      * @param  string|array<string, string>  $pattern
      * @param-immediately-invoked-callable  $replacement
-     * @param callable|string $replacement
      */
-    public static function replace(
-        string $subject,
-        /**
-         * @language
-         */
-        $pattern,
-        $replacement = '',
-        int $limit = -1,
-        bool $captureOffset = \false,
-        bool $unmatchedAsNull = \false,
-        bool $utf8 = \false
-    ): string
+    public static function replace(string $subject, #[Language('RegExp')] string|array $pattern, string|callable $replacement = '', int $limit = -1, bool $captureOffset = \false, bool $unmatchedAsNull = \false, bool $utf8 = \false): string
     {
         if (is_object($replacement) || is_array($replacement)) {
             if (!is_callable($replacement, \false, $textual)) {
@@ -626,9 +561,9 @@ class Strings
                     // name of (*MARK) or unmatched group
                     continue;
                 } elseif ($group[1] > $lastBytes) {
-                    $lastChars += self::length((string) substr($s, $lastBytes, $group[1] - $lastBytes));
+                    $lastChars += self::length(substr($s, $lastBytes, $group[1] - $lastBytes));
                 } elseif ($group[1] < $lastBytes) {
-                    $lastChars -= self::length((string) substr($s, $group[1], $lastBytes - $group[1]));
+                    $lastChars -= self::length(substr($s, $group[1], $lastBytes - $group[1]));
                 }
                 $lastBytes = $group[1];
                 $group[1] = $lastChars;
@@ -640,9 +575,8 @@ class Strings
      * @param  callable-string  $func
      * @param  list<mixed>  $args
      * @internal
-     * @return mixed
      */
-    public static function pcre(string $func, array $args)
+    public static function pcre(string $func, array $args): mixed
     {
         $res = Callback::invokeSafe($func, $args, function (string $message) use ($args): void {
             // compile-time error, not detectable by preg_last_error

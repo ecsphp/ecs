@@ -21,11 +21,7 @@ class Mapper extends \IteratorIterator
         parent::__construct($iterator);
         $this->callback = \Closure::fromCallable($callback);
     }
-    /**
-     * @return mixed
-     */
-    #[\ReturnTypeWillChange]
-    public function current()
+    public function current(): mixed
     {
         return ($this->callback)(parent::current(), parent::key());
     }

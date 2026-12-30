@@ -190,14 +190,14 @@ PHP
         // if the function name starts with test it's a test
         $functionNameIndex = $tokens->getNextMeaningfulToken($index);
         $functionName = $tokens[$functionNameIndex]->getContent();
-        if (strncmp($functionName, 'test', strlen('test')) === 0) {
+        if (str_starts_with($functionName, 'test')) {
             return \true;
         }
         if ($this->isTestAttributePresent($tokens, $index)) {
             return \true;
         }
         $docBlockIndex = $this->getDocBlockIndex($tokens, $index);
-        return $tokens[$docBlockIndex]->isGivenKind(\T_DOC_COMMENT) && strpos($tokens[$docBlockIndex]->getContent(), '@test') !== \false;
+        return $tokens[$docBlockIndex]->isGivenKind(\T_DOC_COMMENT) && str_contains($tokens[$docBlockIndex]->getContent(), '@test');
     }
     private function isMethod(Tokens $tokens, int $index): bool
     {
@@ -211,7 +211,7 @@ PHP
         $docBlockNeedsUpdate = \false;
         for ($inc = 0; $inc < \count($lines); ++$inc) {
             $lineContent = $lines[$inc]->getContent();
-            if (strpos($lineContent, '@depends') === \false) {
+            if (!str_contains($lineContent, '@depends')) {
                 continue;
             }
             $newLineContent = Preg::replaceCallback('/(@depends\s+)(.+)(\b)/', fn(array $matches): string => \sprintf('%s%s%s', $matches[1], $this->updateMethodCasing($matches[2]), $matches[3]), $lineContent);

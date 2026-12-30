@@ -172,7 +172,7 @@ PHP
             if ($tokens[$index]->isGivenKind([\T_COMMENT, \T_DOC_COMMENT, \T_ATTRIBUTE])) {
                 return \false;
             }
-            if ($tokens[$index]->isWhitespace() && strpos($tokens[$index]->getContent(), "\n") !== \false) {
+            if ($tokens[$index]->isWhitespace() && str_contains($tokens[$index]->getContent(), "\n")) {
                 $isMultiline = \true;
             }
         }
@@ -184,7 +184,7 @@ PHP
             if (!$tokens[$index]->isWhitespace()) {
                 continue;
             }
-            if (strpos($tokens[$index]->getContent(), "\n") === \false) {
+            if (!str_contains($tokens[$index]->getContent(), "\n")) {
                 continue;
             }
             if ($index === $openParenthesis + 1 || $index === $closeParenthesis - 1) {
@@ -218,7 +218,7 @@ PHP
     }
     private function fixParameter(Tokens $tokens, int $index, string $indent): void
     {
-        if ($this->configuration['keep_blank_lines'] && $tokens[$index]->isWhitespace() && strpos($tokens[$index]->getContent(), "\n") !== \false) {
+        if ($this->configuration['keep_blank_lines'] && $tokens[$index]->isWhitespace() && str_contains($tokens[$index]->getContent(), "\n")) {
             return;
         }
         $tokens->ensureWhitespaceAtIndex($index, 0, $this->whitespacesConfig->getLineEnding() . $indent . $this->whitespacesConfig->getIndent());

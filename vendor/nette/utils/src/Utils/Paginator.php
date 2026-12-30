@@ -34,10 +34,7 @@ class Paginator
     private int $page = 1;
     /** @var ?int<0, max> */
     private ?int $itemCount = null;
-    /**
-     * @return static
-     */
-    public function setPage(int $page)
+    public function setPage(int $page): static
     {
         $this->page = $page;
         return $this;
@@ -70,10 +67,7 @@ class Paginator
     {
         return $this->offset + $this->length;
     }
-    /**
-     * @return static
-     */
-    public function setBase(int $base)
+    public function setBase(int $base): static
     {
         $this->base = $base;
         return $this;
@@ -106,10 +100,7 @@ class Paginator
     {
         return $this->itemCount === null ? null : max(0, (int) ceil($this->itemCount / $this->itemsPerPage));
     }
-    /**
-     * @return static
-     */
-    public function setItemsPerPage(int $itemsPerPage)
+    public function setItemsPerPage(int $itemsPerPage): static
     {
         $this->itemsPerPage = max(1, $itemsPerPage);
         return $this;
@@ -121,10 +112,7 @@ class Paginator
     {
         return $this->itemsPerPage;
     }
-    /**
-     * @return static
-     */
-    public function setItemCount(?int $itemCount = null)
+    public function setItemCount(?int $itemCount = null): static
     {
         $this->itemCount = $itemCount === null ? null : max(0, $itemCount);
         return $this;

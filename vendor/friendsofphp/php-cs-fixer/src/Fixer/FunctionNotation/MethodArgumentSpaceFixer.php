@@ -186,7 +186,7 @@ SAMPLE
     private function ensureSingleLine(Tokens $tokens, int $index): bool
     {
         $previousToken = $tokens[$index - 1];
-        if ($previousToken->isComment() && strncmp($previousToken->getContent(), '/*', strlen('/*')) !== 0) {
+        if ($previousToken->isComment() && !str_starts_with($previousToken->getContent(), '/*')) {
             return \false;
         }
         $content = Preg::replace('/\R\h*/', '', $tokens[$index]->getContent());
@@ -200,7 +200,7 @@ SAMPLE
         do {
             $prevWhitespaceTokenIndex = $tokens->getPrevTokenOfKind($searchIndex, [[\T_ENCAPSED_AND_WHITESPACE], [\T_INLINE_HTML], [\T_WHITESPACE]]);
             $searchIndex = $prevWhitespaceTokenIndex;
-        } while (null !== $prevWhitespaceTokenIndex && strpos($tokens[$prevWhitespaceTokenIndex]->getContent(), "\n") === \false);
+        } while (null !== $prevWhitespaceTokenIndex && !str_contains($tokens[$prevWhitespaceTokenIndex]->getContent(), "\n"));
         if (null === $prevWhitespaceTokenIndex) {
             $existingIndentation = '';
         } elseif (!$tokens[$prevWhitespaceTokenIndex]->isGivenKind(\T_WHITESPACE)) {
@@ -208,7 +208,7 @@ SAMPLE
         } else {
             $existingIndentation = $tokens[$prevWhitespaceTokenIndex]->getContent();
             $lastLineIndex = strrpos($existingIndentation, "\n");
-            $existingIndentation = \false === $lastLineIndex ? $existingIndentation : (string) substr($existingIndentation, $lastLineIndex + 1);
+            $existingIndentation = \false === $lastLineIndex ? $existingIndentation : substr($existingIndentation, $lastLineIndex + 1);
         }
         $indentation = $existingIndentation . $this->whitespacesConfig->getIndent();
         $endFunctionIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $startFunctionIndex);
@@ -330,7 +330,7 @@ SAMPLE
      */
     private function isNewline(Token $token): bool
     {
-        return $token->isWhitespace() && strpos($token->getContent(), "\n") !== \false;
+        return $token->isWhitespace() && str_contains($token->getContent(), "\n");
     }
     /**
      * Check if the argument content should not be collapsed — either spans multiple lines
@@ -386,7 +386,7 @@ SAMPLE
             }
             if ($tokens[$index]->isWhitespace()) {
                 $previousToken = $tokens[$index - 1];
-                if ($previousToken->isComment() && strncmp($previousToken->getContent(), '/*', strlen('/*')) !== 0) {
+                if ($previousToken->isComment() && !str_starts_with($previousToken->getContent(), '/*')) {
                     continue;
                 }
                 $content = Preg::replace('/\R\h*/', '', $tokens[$index]->getContent());

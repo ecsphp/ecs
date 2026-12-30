@@ -67,7 +67,7 @@ final class ToolInfo implements \PhpCsFixer\ToolInfoInterface
     }
     public function isInstalledAsPhar(): bool
     {
-        return strncmp(__DIR__, 'phar://', strlen('phar://')) === 0;
+        return str_starts_with(__DIR__, 'phar://');
     }
     public function isInstalledByComposer(): bool
     {
@@ -82,7 +82,7 @@ final class ToolInfo implements \PhpCsFixer\ToolInfoInterface
      */
     public function isRunInsideDocker(): bool
     {
-        return strncmp(__FILE__, '/fixer/', strlen('/fixer/')) === 0 && is_file('/.dockerenv');
+        return str_starts_with(__FILE__, '/fixer/') && is_file('/.dockerenv');
     }
     public function getPharDownloadUri(string $version): string
     {

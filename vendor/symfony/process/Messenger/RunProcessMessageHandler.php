@@ -20,14 +20,10 @@ final class RunProcessMessageHandler
 {
     public function __invoke(RunProcessMessage $message): RunProcessContext
     {
-        switch ($message->commandLine) {
-            case null:
-                $process = new Process($message->command, $message->cwd, $message->env, $message->input, $message->timeout);
-                break;
-            default:
-                $process = Process::fromShellCommandline($message->commandLine, $message->cwd, $message->env, $message->input, $message->timeout);
-                break;
-        }
+        $process = match ($message->commandLine) {
+            null => new Process($message->command, $message->cwd, $message->env, $message->input, $message->timeout),
+            default => Process::fromShellCommandline($message->commandLine, $message->cwd, $message->env, $message->input, $message->timeout),
+        };
         try {
             return new RunProcessContext($message, $process->mustRun());
         } catch (ProcessFailedException $e) {

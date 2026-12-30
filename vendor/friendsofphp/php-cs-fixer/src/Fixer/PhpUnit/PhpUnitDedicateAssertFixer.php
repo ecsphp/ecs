@@ -218,7 +218,7 @@ PHP
         if (1 !== \count($arguments)) {
             return;
         }
-        $type = (string) substr($content, 3);
+        $type = substr($content, 3);
         $tokens[$assertCall['index']] = new Token([\T_STRING, $isPositive ? 'assertInternalType' : 'assertNotInternalType']);
         $tokens[$testIndex] = new Token([\T_CONSTANT_ENCAPSED_STRING, "'" . $type . "'"]);
         $tokens[$testOpenIndex] = new Token(',');

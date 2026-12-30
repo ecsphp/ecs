@@ -10,20 +10,18 @@ use Symplify\EasyCodingStandard\Skipper\Matcher\FileInfoMatcher;
  */
 final class SkipSkipper
 {
-    /**
-     * @readonly
-     */
-    private FileInfoMatcher $fileInfoMatcher;
-    public function __construct(FileInfoMatcher $fileInfoMatcher)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private FileInfoMatcher $fileInfoMatcher
+    )
     {
-        $this->fileInfoMatcher = $fileInfoMatcher;
     }
     /**
      * @param array<string, string[]|null> $skippedClasses
-     * @param object|string $checker
-     * @param \SplFileInfo|string $file
      */
-    public function doesMatchSkip($checker, $file, array $skippedClasses): bool
+    public function doesMatchSkip(object|string $checker, SplFileInfo|string $file, array $skippedClasses): bool
     {
         foreach ($skippedClasses as $skippedClass => $skippedFiles) {
             if (!is_a($checker, $skippedClass, \true)) {

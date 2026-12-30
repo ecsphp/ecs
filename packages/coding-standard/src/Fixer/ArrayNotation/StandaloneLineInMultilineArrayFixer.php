@@ -22,26 +22,24 @@ use Symplify\CodingStandard\TokenRunner\Wrapper\FixerWrapper\ArrayWrapperFactory
 final class StandaloneLineInMultilineArrayFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private ArrayWrapperFactory $arrayWrapperFactory;
-    /**
-     * @readonly
-     */
-    private TokensNewliner $tokensNewliner;
-    /**
-     * @readonly
-     */
-    private BlockFinder $blockFinder;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Indexed arrays must have 1 item per line';
-    public function __construct(ArrayWrapperFactory $arrayWrapperFactory, TokensNewliner $tokensNewliner, BlockFinder $blockFinder)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private ArrayWrapperFactory $arrayWrapperFactory,
+        /**
+         * @readonly
+         */
+        private TokensNewliner $tokensNewliner,
+        /**
+         * @readonly
+         */
+        private BlockFinder $blockFinder
+    )
     {
-        $this->arrayWrapperFactory = $arrayWrapperFactory;
-        $this->tokensNewliner = $tokensNewliner;
-        $this->blockFinder = $blockFinder;
     }
     public function getDefinition(): FixerDefinitionInterface
     {

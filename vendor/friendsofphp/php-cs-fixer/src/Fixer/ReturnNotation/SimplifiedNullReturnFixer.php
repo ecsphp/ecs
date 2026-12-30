@@ -122,7 +122,7 @@ EOT
             $content .= $tokens[$index]->getContent();
         }
         $lastTokenContent = $tokens[$index]->getContent();
-        $content = (string) substr($content, 0, -\strlen($lastTokenContent));
+        $content = substr($content, 0, -\strlen($lastTokenContent));
         $content = ltrim($content, '(');
         $content = rtrim($content, ')');
         return 'null' === strtolower($content);

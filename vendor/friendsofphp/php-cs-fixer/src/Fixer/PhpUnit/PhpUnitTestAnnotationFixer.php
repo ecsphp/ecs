@@ -166,7 +166,7 @@ PHP
         }
         $docBlockIndex = $this->getDocBlockIndex($tokens, $index);
         // If the function doesn't have test in its name, and no doc block, it is not a test
-        return $tokens[$docBlockIndex]->isGivenKind(\T_DOC_COMMENT) && strpos($tokens[$docBlockIndex]->getContent(), '@test') !== \false;
+        return $tokens[$docBlockIndex]->isGivenKind(\T_DOC_COMMENT) && str_contains($tokens[$docBlockIndex]->getContent(), '@test');
     }
     private function isMethod(Tokens $tokens, int $index): bool
     {
@@ -175,7 +175,7 @@ PHP
     }
     private function hasTestPrefix(string $functionName): bool
     {
-        return strncmp($functionName, 'test', strlen('test')) === 0;
+        return str_starts_with($functionName, 'test');
     }
     private function hasProperTestAnnotation(Tokens $tokens, int $index): bool
     {
@@ -222,12 +222,12 @@ PHP
                 }
                 // One we split it up, we run the function again, so we deal with other things in a proper way
             }
-            if (!$needsAnnotation && strpos($line->getContent(), ' @test') !== \false && strpos($line->getContent(), '@testWith') === \false && strpos($line->getContent(), '@testdox') === \false) {
+            if (!$needsAnnotation && str_contains($line->getContent(), ' @test') && !str_contains($line->getContent(), '@testWith') && !str_contains($line->getContent(), '@testdox')) {
                 // We remove @test from the doc block
                 $lines[$i] = $line = new Line(str_replace(' @test', '', $line->getContent()));
             }
             // ignore the line if it isn't @depends
-            if (strpos($line->getContent(), '@depends') === \false) {
+            if (!str_contains($line->getContent(), '@depends')) {
                 continue;
             }
             $lines[$i] = $this->updateDependsAnnotation($line);

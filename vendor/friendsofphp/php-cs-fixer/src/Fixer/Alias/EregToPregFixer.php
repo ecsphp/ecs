@@ -93,11 +93,11 @@ final class EregToPregFixer extends AbstractFixer
                 if ('b' === $regexTokenContent[0] || 'B' === $regexTokenContent[0]) {
                     $quote = $regexTokenContent[1];
                     $prefix = $regexTokenContent[0];
-                    $string = (string) substr($regexTokenContent, 2, -1);
+                    $string = substr($regexTokenContent, 2, -1);
                 } else {
                     $quote = $regexTokenContent[0];
                     $prefix = '';
-                    $string = (string) substr($regexTokenContent, 1, -1);
+                    $string = substr($regexTokenContent, 1, -1);
                 }
                 $delim = $this->getBestDelimiter($string);
                 $preg = $delim . addcslashes($string, $delim) . $delim . 'D' . $map[2];
@@ -137,7 +137,7 @@ final class EregToPregFixer extends AbstractFixer
         // try to find something that's not used
         $delimiters = [];
         foreach (self::DELIMITERS as $k => $d) {
-            if (strpos($pattern, $d) === \false) {
+            if (!str_contains($pattern, $d)) {
                 return $d;
             }
             $delimiters[$d] = [substr_count($pattern, $d), $k];

@@ -7,23 +7,21 @@ use Symplify\EasyCodingStandard\Parallel\Contract\SerializableInterface;
 use Symplify\EasyCodingStandard\Parallel\ValueObject\Name;
 final class SystemError implements SerializableInterface
 {
-    /**
-     * @readonly
-     */
-    private int $line;
-    /**
-     * @readonly
-     */
-    private string $message;
-    /**
-     * @readonly
-     */
-    private string $relativeFilePath;
-    public function __construct(int $line, string $message, string $relativeFilePath)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private int $line,
+        /**
+         * @readonly
+         */
+        private string $message,
+        /**
+         * @readonly
+         */
+        private string $relativeFilePath
+    )
     {
-        $this->line = $line;
-        $this->message = $message;
-        $this->relativeFilePath = $relativeFilePath;
     }
     public function getMessage(): string
     {

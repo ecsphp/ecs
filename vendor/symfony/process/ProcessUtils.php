@@ -33,9 +33,8 @@ class ProcessUtils
      * @param mixed  $input  The input to validate
      *
      * @throws InvalidArgumentException In case the input is not valid
-     * @return mixed
      */
-    public static function validateInput(string $caller, $input)
+    public static function validateInput(string $caller, mixed $input): mixed
     {
         if (null !== $input) {
             if (\is_resource($input)) {

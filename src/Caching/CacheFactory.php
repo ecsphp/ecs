@@ -12,13 +12,13 @@ use Symplify\EasyCodingStandard\ValueObject\Option;
  */
 final class CacheFactory
 {
-    /**
-     * @readonly
-     */
-    private Filesystem $fileSystem;
-    public function __construct(Filesystem $fileSystem)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private Filesystem $fileSystem
+    )
     {
-        $this->fileSystem = $fileSystem;
     }
     /**
      * @api

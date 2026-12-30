@@ -28,7 +28,7 @@ class CachingIterator extends \CachingIterator implements \Countable
     /** @var int<0, max> */
     private int $counter = 0;
     /** @param  iterable<TKey, TValue>|\stdClass  $iterable */
-    public function __construct($iterable)
+    public function __construct(iterable|\stdClass $iterable)
     {
         $iterable = $iterable instanceof \stdClass ? new \ArrayIterator((array) $iterable) : Nette\Utils\Iterables::toIterator($iterable);
         parent::__construct($iterable, 0);
@@ -92,12 +92,12 @@ class CachingIterator extends \CachingIterator implements \Countable
         $this->counter = parent::valid() ? 1 : 0;
     }
     /** @return TKey */
-    public function getNextKey()
+    public function getNextKey(): mixed
     {
         return $this->getInnerIterator()->key();
     }
     /** @return TValue */
-    public function getNextValue()
+    public function getNextValue(): mixed
     {
         return $this->getInnerIterator()->current();
     }

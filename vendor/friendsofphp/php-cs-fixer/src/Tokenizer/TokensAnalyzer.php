@@ -163,7 +163,7 @@ final class TokensAnalyzer
                 $index = $tokens->findBlockEnd($blockType['type'], $index);
                 continue;
             }
-            if ($token->isWhitespace() && !$tokens[$index - 1]->isGivenKind(\T_END_HEREDOC) && strpos($token->getContent(), "\n") !== \false) {
+            if ($token->isWhitespace() && !$tokens[$index - 1]->isGivenKind(\T_END_HEREDOC) && str_contains($token->getContent(), "\n")) {
                 return \true;
             }
         }

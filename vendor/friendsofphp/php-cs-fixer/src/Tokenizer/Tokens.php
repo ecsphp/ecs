@@ -393,12 +393,12 @@ class Tokens extends \SplFixedArray
         $removeLastCommentLine = static function (self $tokens, int $index, int $indexOffset, string $whitespace): string {
             $token = $tokens[$index];
             if (1 === $indexOffset && $token->isGivenKind(\T_OPEN_TAG)) {
-                if (strncmp($whitespace, "\r\n", strlen("\r\n")) === 0) {
+                if (str_starts_with($whitespace, "\r\n")) {
                     $tokens[$index] = new \PhpCsFixer\Tokenizer\Token([\T_OPEN_TAG, rtrim($token->getContent()) . "\r\n"]);
-                    return \strlen($whitespace) > 2 ? (string) substr($whitespace, 2) : '';
+                    return \strlen($whitespace) > 2 ? substr($whitespace, 2) : '';
                 }
                 $tokens[$index] = new \PhpCsFixer\Tokenizer\Token([\T_OPEN_TAG, rtrim($token->getContent()) . $whitespace[0]]);
-                return \strlen($whitespace) > 1 ? (string) substr($whitespace, 1) : '';
+                return \strlen($whitespace) > 1 ? substr($whitespace, 1) : '';
             }
             return $whitespace;
         };
@@ -1028,7 +1028,7 @@ class Tokens extends \SplFixedArray
     public function isPartialCodeMultiline(int $start, int $end): bool
     {
         for ($i = $start; $i <= $end; ++$i) {
-            if (strpos($this[$i]->getContent(), "\n") !== \false) {
+            if (str_contains($this[$i]->getContent(), "\n")) {
                 return \true;
             }
         }
@@ -1122,7 +1122,7 @@ class Tokens extends \SplFixedArray
             $newContent = '';
             $tokenToCheck = $this[$whitespaceIndex];
             // if the token candidate to remove is preceded by single line comment we do not consider the new line after this comment as part of T_WHITESPACE
-            if (isset($this[$whitespaceIndex - 1]) && $this[$whitespaceIndex - 1]->isComment() && strncmp($this[$whitespaceIndex - 1]->getContent(), '/*', strlen('/*')) !== 0) {
+            if (isset($this[$whitespaceIndex - 1]) && $this[$whitespaceIndex - 1]->isComment() && !str_starts_with($this[$whitespaceIndex - 1]->getContent(), '/*')) {
                 [, $newContent, $whitespacesToCheck] = Preg::split('/^(\R)/', $this[$whitespaceIndex]->getContent(), -1, \PREG_SPLIT_DELIM_CAPTURE);
                 if ('' === $whitespacesToCheck) {
                     return;

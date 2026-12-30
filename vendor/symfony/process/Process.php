@@ -63,7 +63,7 @@ class Process implements \IteratorAggregate
     /** @var \Closure('out'|'err', string):bool|null */
     private ?\Closure $callback = null;
     /** @var string[]|string */
-    private $commandline;
+    private array|string $commandline;
     private ?string $cwd;
     /** @var EnvArray */
     private array $env = [];
@@ -93,10 +93,7 @@ class Process implements \IteratorAggregate
     private array $ignoredSignals = [];
     /** @var list<array{'out'|'err', string, bool}> */
     private array $startOutput = [];
-    /**
-     * @var \Symfony\Component\Process\Pipes\UnixPipes|\Symfony\Component\Process\Pipes\WindowsPipes
-     */
-    private $processPipes;
+    private WindowsPipes|UnixPipes $processPipes;
     private array $sentSignals = [];
     private static ?bool $sigchild = null;
     private static array $executables = [];
@@ -154,7 +151,7 @@ class Process implements \IteratorAggregate
      *
      * @throws LogicException When proc_open is not installed
      */
-    public function __construct(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
+    public function __construct(array $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 60)
     {
         foreach (['proc_open', 'proc_get_status', 'proc_close'] as $function) {
             if (!\function_exists($function)) {
@@ -197,9 +194,8 @@ class Process implements \IteratorAggregate
      * @param int|float|null $timeout The timeout in seconds or null to disable
      *
      * @throws LogicException When proc_open is not installed
-     * @return static
      */
-    public static function fromShellCommandline(string $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
+    public static function fromShellCommandline(string $command, ?string $cwd = null, ?array $env = null, mixed $input = null, ?float $timeout = 60): static
     {
         $process = new static([], $cwd, $env, $input, $timeout);
         $process->commandline = $command;
@@ -275,7 +271,7 @@ class Process implements \IteratorAggregate
      *
      * @final
      */
-    public function mustRun(?callable $callback = null, array $env = [])
+    public function mustRun(?callable $callback = null, array $env = []): static
     {
         if (0 !== $this->run($callback, $env)) {
             throw new ProcessFailedException($this);
@@ -341,10 +337,10 @@ class Process implements \IteratorAggregate
         }
         $envPairs = [];
         foreach ($env as $k => $v) {
-            if (!\is_scalar($v ?? '') && !(is_object($v) && method_exists($v, '__toString'))) {
+            if (!\is_scalar($v ?? '') && !$v instanceof \Stringable) {
                 continue;
             }
-            if (\false !== $v && !\in_array($k = (string) $k, ['', 'argc', 'argv', 'ARGC', 'ARGV'], \true) && strpos($k, '=') === \false && strpos($k, "\x00") === \false) {
+            if (\false !== $v && !\in_array($k = (string) $k, ['', 'argc', 'argv', 'ARGC', 'ARGV'], \true) && !str_contains($k, '=') && !str_contains($k, "\x00")) {
                 $envPairs[] = $k . '=' . $v;
             }
         }
@@ -420,9 +416,8 @@ class Process implements \IteratorAggregate
      * @see start()
      *
      * @final
-     * @return static
      */
-    public function restart(?callable $callback = null, array $env = [])
+    public function restart(?callable $callback = null, array $env = []): static
     {
         if ($this->isRunning()) {
             throw new RuntimeException('Process is already running.');
@@ -571,7 +566,7 @@ class Process implements \IteratorAggregate
      * @throws RuntimeException In case --enable-sigchild is activated and the process can't be killed
      * @throws RuntimeException In case of failure
      */
-    public function signal(int $signal)
+    public function signal(int $signal): static
     {
         $this->doSignal($signal, \true);
         return $this;
@@ -584,7 +579,7 @@ class Process implements \IteratorAggregate
      * @throws RuntimeException In case the process is already running
      * @throws LogicException   if an idle timeout is set
      */
-    public function disableOutput()
+    public function disableOutput(): static
     {
         if ($this->isRunning()) {
             throw new RuntimeException('Disabling output while the process is running is not possible.');
@@ -602,7 +597,7 @@ class Process implements \IteratorAggregate
      *
      * @throws RuntimeException In case the process is already running
      */
-    public function enableOutput()
+    public function enableOutput(): static
     {
         if ($this->isRunning()) {
             throw new RuntimeException('Enabling output while the process is running is not possible.');
@@ -706,7 +701,7 @@ class Process implements \IteratorAggregate
      *
      * @return $this
      */
-    public function clearOutput()
+    public function clearOutput(): static
     {
         ftruncate($this->stdout, 0);
         fseek($this->stdout, 0);
@@ -752,7 +747,7 @@ class Process implements \IteratorAggregate
      *
      * @return $this
      */
-    public function clearErrorOutput()
+    public function clearErrorOutput(): static
     {
         ftruncate($this->stderr, 0);
         fseek($this->stderr, 0);
@@ -981,7 +976,7 @@ class Process implements \IteratorAggregate
      *
      * @throws InvalidArgumentException if the timeout is negative
      */
-    public function setTimeout(?float $timeout)
+    public function setTimeout(?float $timeout): static
     {
         $this->timeout = $this->validateTimeout($timeout);
         return $this;
@@ -996,7 +991,7 @@ class Process implements \IteratorAggregate
      * @throws LogicException           if the output is disabled or the standard streams are inherited
      * @throws InvalidArgumentException if the timeout is negative
      */
-    public function setIdleTimeout(?float $timeout)
+    public function setIdleTimeout(?float $timeout): static
     {
         if (null !== $timeout && $this->outputDisabled) {
             throw new LogicException('Idle timeout cannot be set while the output is disabled.');
@@ -1015,7 +1010,7 @@ class Process implements \IteratorAggregate
      * @throws RuntimeException In case the TTY mode is not supported
      * @throws LogicException   In case the standard streams are inherited
      */
-    public function setTty(bool $tty)
+    public function setTty(bool $tty): static
     {
         if ('\\' === \DIRECTORY_SEPARATOR && $tty) {
             throw new RuntimeException('TTY mode is not supported on Windows platform.');
@@ -1041,7 +1036,7 @@ class Process implements \IteratorAggregate
      *
      * @return $this
      */
-    public function setPty(bool $bool)
+    public function setPty(bool $bool): static
     {
         $this->pty = $bool;
         return $this;
@@ -1066,7 +1061,7 @@ class Process implements \IteratorAggregate
      * @throws RuntimeException In case the process is already running
      * @throws LogicException   In case the TTY mode is enabled or an idle timeout is set
      */
-    public function inheritStdio()
+    public function inheritStdio(): static
     {
         if ($this->isRunning()) {
             throw new RuntimeException('Inheriting the standard streams while the process is running is not possible.');
@@ -1104,7 +1099,7 @@ class Process implements \IteratorAggregate
      *
      * @return $this
      */
-    public function setWorkingDirectory(string $cwd)
+    public function setWorkingDirectory(string $cwd): static
     {
         $this->cwd = $cwd;
         return $this;
@@ -1125,7 +1120,7 @@ class Process implements \IteratorAggregate
      *
      * @return $this
      */
-    public function setEnv(array $env)
+    public function setEnv(array $env): static
     {
         $this->env = $env;
         return $this;
@@ -1144,13 +1139,13 @@ class Process implements \IteratorAggregate
      *
      * This content will be passed to the underlying process standard input.
      *
-     * @param mixed $input The content
+     * @param string|resource|\Traversable|self|null $input The content
      *
      * @return $this
      *
      * @throws LogicException In case the process is running
      */
-    public function setInput($input)
+    public function setInput(mixed $input): static
     {
         if ($this->isRunning()) {
             throw new LogicException('Input cannot be set while the process is running.');
@@ -1278,14 +1273,10 @@ class Process implements \IteratorAggregate
             return static fn($type, $data): bool => null !== $callback && $callback($type, $data);
         }
         return function ($type, $data) use ($callback): bool {
-            switch ($type) {
-                case self::OUT:
-                    $this->addOutput($data);
-                    break;
-                case self::ERR:
-                    $this->addErrorOutput($data);
-                    break;
-            }
+            match ($type) {
+                self::OUT => $this->addOutput($data),
+                self::ERR => $this->addErrorOutput($data),
+            };
             return null !== $callback && $callback($type, $data);
         };
     }
@@ -1328,7 +1319,7 @@ class Process implements \IteratorAggregate
         }
         ob_start();
         phpinfo(\INFO_GENERAL);
-        return self::$sigchild = strpos(ob_get_clean(), '--enable-sigchild') !== \false;
+        return self::$sigchild = str_contains(ob_get_clean(), '--enable-sigchild');
     }
     /**
      * Reads pipes for the freshest output.
@@ -1484,7 +1475,7 @@ class Process implements \IteratorAggregate
     /**
      * @param string|list<string> $commandline
      */
-    private function buildShellCommandline($commandline): string
+    private function buildShellCommandline(string|array $commandline): string
     {
         if (\is_string($commandline)) {
             return $commandline;
@@ -1502,7 +1493,7 @@ class Process implements \IteratorAggregate
      *
      * @param-out EnvArray $env
      */
-    private function prepareWindowsCommandLine($cmd, array &$env): string
+    private function prepareWindowsCommandLine(string|array $cmd, array &$env): string
     {
         $cmd = $this->buildShellCommandline($cmd);
         $uid = '_' . bin2hex(random_bytes(4));
@@ -1521,7 +1512,7 @@ class Process implements \IteratorAggregate
             if (isset($varCache[$m[0]])) {
                 return $varCache[$m[0]];
             }
-            if (strpos($value = $m[1], "\x00") !== \false) {
+            if (str_contains($value = $m[1], "\x00")) {
                 $value = str_replace("\x00", '?', $value);
             }
             if (\false === strpbrk($value, "\"%!\n")) {
@@ -1579,7 +1570,7 @@ class Process implements \IteratorAggregate
         if ('\\' !== \DIRECTORY_SEPARATOR) {
             return "'" . str_replace("'", "'\\''", $argument) . "'";
         }
-        if (strpos($argument, "\x00") !== \false) {
+        if (str_contains($argument, "\x00")) {
             $argument = str_replace("\x00", '?', $argument);
         }
         if (!preg_match('/[()%!^"<>&|\s[\]=;*?\'$]/', $argument)) {
@@ -1615,7 +1606,7 @@ class Process implements \IteratorAggregate
         // vars are exposed through $_SERVER, $_ENV and getenv(), and must not
         // propagate to subprocesses.
         foreach ($env as $k => $v) {
-            if (strncmp($k, 'HTTP_', strlen('HTTP_')) === 0 || strncmp($k, 'ORIG_', strlen('ORIG_')) === 0 || strncmp($k, 'REDIRECT_', strlen('REDIRECT_')) === 0 || \in_array($k, ['AUTH_TYPE', 'CONTENT_LENGTH', 'CONTENT_TYPE', 'DOCUMENT_ROOT', 'DOCUMENT_URI', 'GATEWAY_INTERFACE', 'HTTPS', 'PATH_INFO', 'PATH_TRANSLATED', 'PHP_AUTH_DIGEST', 'PHP_AUTH_PW', 'PHP_AUTH_USER', 'PHP_SELF', 'QUERY_STRING', 'REMOTE_ADDR', 'REMOTE_HOST', 'REMOTE_IDENT', 'REMOTE_PORT', 'REMOTE_USER', 'REQUEST_METHOD', 'REQUEST_SCHEME', 'REQUEST_TIME', 'REQUEST_TIME_FLOAT', 'REQUEST_URI', 'SCRIPT_FILENAME', 'SCRIPT_NAME', 'SCRIPT_URI', 'SCRIPT_URL', 'SERVER_ADDR', 'SERVER_ADMIN', 'SERVER_NAME', 'SERVER_PORT', 'SERVER_PROTOCOL', 'SERVER_SIGNATURE', 'SERVER_SOFTWARE'], \true)) {
+            if (str_starts_with($k, 'HTTP_') || str_starts_with($k, 'ORIG_') || str_starts_with($k, 'REDIRECT_') || \in_array($k, ['AUTH_TYPE', 'CONTENT_LENGTH', 'CONTENT_TYPE', 'DOCUMENT_ROOT', 'DOCUMENT_URI', 'GATEWAY_INTERFACE', 'HTTPS', 'PATH_INFO', 'PATH_TRANSLATED', 'PHP_AUTH_DIGEST', 'PHP_AUTH_PW', 'PHP_AUTH_USER', 'PHP_SELF', 'QUERY_STRING', 'REMOTE_ADDR', 'REMOTE_HOST', 'REMOTE_IDENT', 'REMOTE_PORT', 'REMOTE_USER', 'REQUEST_METHOD', 'REQUEST_SCHEME', 'REQUEST_TIME', 'REQUEST_TIME_FLOAT', 'REQUEST_URI', 'SCRIPT_FILENAME', 'SCRIPT_NAME', 'SCRIPT_URI', 'SCRIPT_URL', 'SERVER_ADDR', 'SERVER_ADMIN', 'SERVER_NAME', 'SERVER_PORT', 'SERVER_PROTOCOL', 'SERVER_SIGNATURE', 'SERVER_SOFTWARE'], \true)) {
                 unset($env[$k]);
             }
         }

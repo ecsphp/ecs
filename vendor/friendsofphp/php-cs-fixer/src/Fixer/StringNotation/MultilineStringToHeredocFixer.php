@@ -80,10 +80,10 @@ EOD
         if ($tokens[$stringStartIndex]->isGivenKind(\T_CONSTANT_ENCAPSED_STRING)) {
             $content = $tokens[$stringStartIndex]->getContent();
             if ('b' === strtolower(substr($content, 0, 1))) {
-                $content = (string) substr($content, 1);
+                $content = substr($content, 1);
             }
-            $isSingleQuoted = strncmp($content, '\'', strlen('\'')) === 0;
-            $content = (string) substr($content, 1, -1);
+            $isSingleQuoted = str_starts_with($content, '\'');
+            $content = substr($content, 1, -1);
             if ($isSingleQuoted) {
                 $content = Preg::replace('~\\\\([\\\\\'])~', '$1', $content);
             } else {
@@ -95,7 +95,7 @@ EOD
             $isSingleQuoted = \false;
             $constantStringToken = null;
         }
-        if (strpos($content, "\n") === \false && strpos($content, "\r") === \false) {
+        if (!str_contains($content, "\n") && !str_contains($content, "\r")) {
             return;
         }
         while (Preg::match('~(^|[\r\n])\s*' . preg_quote($closingMarker, '~') . '(?!\w)~', $content)) {

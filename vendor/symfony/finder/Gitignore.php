@@ -43,12 +43,12 @@ class Gitignore
         $alternatives = [];
         foreach ($gitignoreLines as $line) {
             // only a line starting with "#" is a comment, and only trailing spaces are stripped
-            if (strncmp($line, '#', strlen('#')) === 0) {
+            if (str_starts_with($line, '#')) {
                 continue;
             }
             $line = preg_replace('~(?<!\\\\)((?:\\\\\\\\)*+) +$~', '$1', $line);
-            if (strncmp($line, '!', strlen('!')) === 0) {
-                $line = (string) substr($line, 1);
+            if (str_starts_with($line, '!')) {
+                $line = substr($line, 1);
                 $isNegative = \true;
             } else {
                 $isNegative = \false;
@@ -87,7 +87,7 @@ class Gitignore
         $slashPos = strpos($gitignoreLine, '/');
         if (\false !== $slashPos && \strlen($gitignoreLine) - 1 !== $slashPos) {
             if (0 === $slashPos) {
-                $gitignoreLine = (string) substr($gitignoreLine, 1);
+                $gitignoreLine = substr($gitignoreLine, 1);
             }
             $isAbsolute = \true;
         } else {
@@ -97,7 +97,7 @@ class Gitignore
         // bracket expressions are read as git's wildmatch.c does: a "]" right after "[", "[!" or "[^" is a character, not the end
         foreach (preg_split('~(\\\\.|\[[!^]?+' . self::BRACKET_ITEM . '(?:(?!\])' . self::BRACKET_ITEM . ')*+\])~s', $gitignoreLine, -1, \PREG_SPLIT_DELIM_CAPTURE) as $i => $part) {
             if (!($i % 2)) {
-                if (strpos($part, '[') !== \false || substr_compare($part, '\\', -strlen('\\')) === 0) {
+                if (str_contains($part, '[') || str_ends_with($part, '\\')) {
                     return '$f';
                     // an unterminated bracket expression or a trailing backslash never matches
                 }
@@ -116,7 +116,7 @@ class Gitignore
         $regex = preg_replace('~(?<=^|/|\\\\x2F)(?:(?:\\\\\\*){2,}(/|$|(?=\\\\x2F)))+~', '(?:(?:(?!//).(?<!//))+$1)?', $regex);
         $regex = preg_replace('~(?:\\\\\\*)+~', '[^/]*', $regex);
         $regex = preg_replace('~\\\\\\?~', '[^/]', $regex);
-        return ($isAbsolute ? '' : '(?:[^/]+/)*') . $regex . (substr_compare($gitignoreLine, '/', -strlen('/')) !== 0 ? '(?:$|/)' : '');
+        return ($isAbsolute ? '' : '(?:[^/]+/)*') . $regex . (!str_ends_with($gitignoreLine, '/') ? '(?:$|/)' : '');
     }
     /**
      * Reads a bracket expression as git's wildmatch.c does, or returns null when it uses an unknown character class.
@@ -135,7 +135,7 @@ class Gitignore
             $from = \ord($m[2][-1]);
             $to = isset($m[3]) ? \ord($m[3][-1]) : $from;
             return $from < $to ? \sprintf('\x%02X-\x%02X', $from, $to) : \sprintf('\x%02X', $from);
-        }, (string) substr($bracket, $isNegated ? 2 : 1, -1));
+        }, substr($bracket, $isNegated ? 2 : 1, -1));
         return $isKnown ? '(?!/)[' . ($isNegated ? '^' : '') . $class . ']' : null;
     }
 }

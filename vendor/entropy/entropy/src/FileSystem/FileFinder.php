@@ -8,6 +8,7 @@ use ECSPrefix202612\Entropy\Tests\FileSystem\FileFinder\FileFinderTest;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
+#[RelatedTest(FileFinderTest::class)]
 final class FileFinder
 {
     /**
@@ -76,8 +77,8 @@ final class FileFinder
     private static function resolveRelativePathname(string $filePath, string $baseDirectory): string
     {
         $filePath = str_replace('\\', '/', $filePath);
-        if ($baseDirectory !== '' && strncmp($filePath, $baseDirectory . '/', strlen($baseDirectory . '/')) === 0) {
-            return (string) substr($filePath, strlen($baseDirectory) + 1);
+        if ($baseDirectory !== '' && str_starts_with($filePath, $baseDirectory . '/')) {
+            return substr($filePath, strlen($baseDirectory) + 1);
         }
         return $filePath;
     }
@@ -85,9 +86,9 @@ final class FileFinder
     {
         // Windows uses backslashes
         $filePath = str_replace('\\', '/', $fileInfo->getPathname());
-        if (strpos($filePath, '/ValueObject/') !== \false) {
+        if (str_contains($filePath, '/ValueObject/')) {
             return \true;
         }
-        return strpos($filePath, '/Enum/') !== \false;
+        return str_contains($filePath, '/Enum/');
     }
 }

@@ -12,31 +12,26 @@ use Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaReso
 final class Skipper
 {
     /**
-     * @readonly
-     */
-    private SkippedCriteriaResolver $skippedCriteriaResolver;
-    /**
-     * @readonly
-     */
-    private \Symplify\EasyCodingStandard\Skipper\Skipper\SkipSkipper $skipSkipper;
-    /**
-     * @readonly
-     */
-    private FileInfoMatcher $fileInfoMatcher;
-    /**
      * @var string
      */
     private const FILE_ELEMENT = 'file_elements';
-    public function __construct(SkippedCriteriaResolver $skippedCriteriaResolver, \Symplify\EasyCodingStandard\Skipper\Skipper\SkipSkipper $skipSkipper, FileInfoMatcher $fileInfoMatcher)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private SkippedCriteriaResolver $skippedCriteriaResolver,
+        /**
+         * @readonly
+         */
+        private \Symplify\EasyCodingStandard\Skipper\Skipper\SkipSkipper $skipSkipper,
+        /**
+         * @readonly
+         */
+        private FileInfoMatcher $fileInfoMatcher
+    )
     {
-        $this->skippedCriteriaResolver = $skippedCriteriaResolver;
-        $this->skipSkipper = $skipSkipper;
-        $this->fileInfoMatcher = $fileInfoMatcher;
     }
-    /**
-     * @param object|string $element
-     */
-    public function shouldSkipElement($element): bool
+    public function shouldSkipElement(string|object $element): bool
     {
         return $this->shouldSkipElementAndFilePath($element, __FILE__);
     }
@@ -44,10 +39,7 @@ final class Skipper
     {
         return $this->shouldSkipElementAndFilePath(self::FILE_ELEMENT, $filePath);
     }
-    /**
-     * @param object|string $element
-     */
-    public function shouldSkipElementAndFilePath($element, string $filePath): bool
+    public function shouldSkipElementAndFilePath(string|object $element, string $filePath): bool
     {
         if ($this->shouldSkipClassAndCode($element, $filePath)) {
             return \true;
@@ -60,10 +52,7 @@ final class Skipper
         }
         return $this->shouldSkipPath($filePath);
     }
-    /**
-     * @param object|string $element
-     */
-    private function shouldSkipClassAndCode($element, string $filePath): bool
+    private function shouldSkipClassAndCode(string|object $element, string $filePath): bool
     {
         if (!is_string($element)) {
             return \false;
@@ -82,10 +71,7 @@ final class Skipper
         }
         return $this->fileInfoMatcher->doesFileInfoMatchPatterns($filePath, $skippedPaths);
     }
-    /**
-     * @param object|string $element
-     */
-    private function shouldSkipClass($element, string $filePath): bool
+    private function shouldSkipClass(string|object $element, string $filePath): bool
     {
         if (is_string($element) && !class_exists($element) && !interface_exists($element)) {
             return \false;
@@ -93,10 +79,7 @@ final class Skipper
         $skippedClasses = $this->skippedCriteriaResolver->resolveClasses();
         return $this->skipSkipper->doesMatchSkip($element, $filePath, $skippedClasses);
     }
-    /**
-     * @param object|string $element
-     */
-    private function shouldSkipMessage($element, string $filePath): bool
+    private function shouldSkipMessage(string|object $element, string $filePath): bool
     {
         if (!is_string($element)) {
             return \false;

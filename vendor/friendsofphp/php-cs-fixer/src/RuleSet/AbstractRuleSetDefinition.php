@@ -24,11 +24,11 @@ abstract class AbstractRuleSetDefinition implements \PhpCsFixer\RuleSet\RuleSetD
     }
     public function getName(): string
     {
-        $name = (string) substr(static::class, 1 + (int) strrpos(static::class, '\\'), -3);
+        $name = substr(static::class, 1 + (int) strrpos(static::class, '\\'), -3);
         return '@' . str_replace('Risky', ':risky', $name);
     }
     public function isRisky(): bool
     {
-        return strpos(static::class, 'Risky') !== \false;
+        return str_contains(static::class, 'Risky');
     }
 }

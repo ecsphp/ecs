@@ -20,10 +20,6 @@ use Symplify\CodingStandard\Fixer\AbstractSymplifyFixer;
 final class BlankLineAfterStrictTypesFixer extends AbstractSymplifyFixer
 {
     /**
-     * @readonly
-     */
-    private WhitespacesFixerConfig $whitespacesFixerConfig;
-    /**
      * @var string
      */
     private const ERROR_MESSAGE = 'Strict type declaration has to be followed by empty line';
@@ -34,9 +30,13 @@ final class BlankLineAfterStrictTypesFixer extends AbstractSymplifyFixer
      * @readonly
      */
     private array $declareStrictTypeTokens;
-    public function __construct(WhitespacesFixerConfig $whitespacesFixerConfig)
+    public function __construct(
+        /**
+         * @readonly
+         */
+        private WhitespacesFixerConfig $whitespacesFixerConfig
+    )
     {
-        $this->whitespacesFixerConfig = $whitespacesFixerConfig;
         $this->declareStrictTypeTokens = [new Token([\T_DECLARE, 'declare']), new Token('('), new Token([\T_STRING, 'strict_types']), new Token('='), new Token([\T_LNUMBER, '1']), new Token(')'), new Token(';')];
     }
     public function getDefinition(): FixerDefinitionInterface
