@@ -1312,6 +1312,7 @@ class ComposerStaticInit9119d3258c1d0c7ab580ff2d76c8daa1
         'Symplify\\EasyCodingStandard\\SniffRunner\\Application\\SniffFileProcessor' => __DIR__ . '/../..' . '/src/SniffRunner/Application/SniffFileProcessor.php',
         'Symplify\\EasyCodingStandard\\SniffRunner\\DataCollector\\SniffMetadataCollector' => __DIR__ . '/../..' . '/src/SniffRunner/DataCollector/SniffMetadataCollector.php',
         'Symplify\\EasyCodingStandard\\SniffRunner\\File\\FileFactory' => __DIR__ . '/../..' . '/src/SniffRunner/File/FileFactory.php',
+        'Symplify\\EasyCodingStandard\\SniffRunner\\File\\SniffConfigFactory' => __DIR__ . '/../..' . '/src/SniffRunner/File/SniffConfigFactory.php',
         'Symplify\\EasyCodingStandard\\SniffRunner\\ValueObject\\Error\\CodingStandardError' => __DIR__ . '/../..' . '/src/SniffRunner/ValueObject/Error/CodingStandardError.php',
         'Symplify\\EasyCodingStandard\\SniffRunner\\ValueObject\\File' => __DIR__ . '/../..' . '/src/SniffRunner/ValueObject/File.php',
         'Symplify\\EasyCodingStandard\\Testing\\Contract\\ConfigAwareInterface' => __DIR__ . '/../..' . '/src/Testing/Contract/ConfigAwareInterface.php',

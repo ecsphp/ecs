@@ -3,7 +3,6 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\SniffRunner\ValueObject;
 
-use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\File as BaseFile;
 use PHP_CodeSniffer\Fixer;
 use PHP_CodeSniffer\Sniffs\Sniff;
@@ -13,6 +12,7 @@ use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;
 use Symplify\EasyCodingStandard\FileSystem\StaticRelativeFilePathHelper;
 use Symplify\EasyCodingStandard\Skipper\Skipper\Skipper;
 use Symplify\EasyCodingStandard\SniffRunner\DataCollector\SniffMetadataCollector;
+use Symplify\EasyCodingStandard\SniffRunner\File\SniffConfigFactory;
 use Symplify\EasyCodingStandard\SniffRunner\ValueObject\Error\CodingStandardError;
 /**
  * @api
@@ -51,10 +51,7 @@ final class File extends BaseFile
             define('PHP_CODESNIFFER_CBF', \false);
         }
         // parent required
-        $this->config = new Config([], \false);
-        $this->config->tabWidth = 4;
-        $this->config->annotations = \false;
-        $this->config->encoding = 'UTF-8';
+        $this->config = SniffConfigFactory::create();
     }
     /**
      * Mimics @see

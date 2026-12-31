@@ -1136,6 +1136,7 @@ return array(
     'Symplify\\EasyCodingStandard\\SniffRunner\\Application\\SniffFileProcessor' => $baseDir . '/src/SniffRunner/Application/SniffFileProcessor.php',
     'Symplify\\EasyCodingStandard\\SniffRunner\\DataCollector\\SniffMetadataCollector' => $baseDir . '/src/SniffRunner/DataCollector/SniffMetadataCollector.php',
     'Symplify\\EasyCodingStandard\\SniffRunner\\File\\FileFactory' => $baseDir . '/src/SniffRunner/File/FileFactory.php',
+    'Symplify\\EasyCodingStandard\\SniffRunner\\File\\SniffConfigFactory' => $baseDir . '/src/SniffRunner/File/SniffConfigFactory.php',
     'Symplify\\EasyCodingStandard\\SniffRunner\\ValueObject\\Error\\CodingStandardError' => $baseDir . '/src/SniffRunner/ValueObject/Error/CodingStandardError.php',
     'Symplify\\EasyCodingStandard\\SniffRunner\\ValueObject\\File' => $baseDir . '/src/SniffRunner/ValueObject/File.php',
     'Symplify\\EasyCodingStandard\\Testing\\Contract\\ConfigAwareInterface' => $baseDir . '/src/Testing/Contract/ConfigAwareInterface.php',
