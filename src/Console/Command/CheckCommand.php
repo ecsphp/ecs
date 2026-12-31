@@ -118,6 +118,11 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
         // experimental: hand the resolved config to the ecs-rust binary and skip the PHP engine
         if ($blink) {
             $configData = $this->blinkConfigDumper->dump($configuration->getSources());
+            $ignoredOptions = $this->blinkSupportResolver->resolveIgnoredOptions($configData);
+            if ($ignoredOptions !== []) {
+                $this->easyCodingStandardStyle->error(sprintf('Blink does not support these rule options: %s. Run without --blink to use the PHP engine.', implode(', ', $ignoredOptions)));
+                return ExitCode::CHANGED_CODE_OR_FOUND_ERRORS;
+            }
             if ($commit) {
                 return $this->blinkCommitRunner->run($configData);
             }
@@ -136,7 +141,7 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
             if ($configuration->getOutputFormat() === ConsoleOutputFormatter::NAME) {
                 $missingRules = $this->blinkSupportResolver->resolveRulesMissingInConfiguredBinary($configData);
                 if ($missingRules !== []) {
-                    $this->easyCodingStandardStyle->warning(sprintf('The blink binary does not know these rules, so the slower PHP engine is used: %s. Rebuild the binary with them, or run with "--no-blink" to hide this warning.', implode(', ', $missingRules)));
+                    $this->easyCodingStandardStyle->warning(sprintf('The blink binary does not know these rules or options, so the slower PHP engine is used: %s. Rebuild the binary with them, or run with "--no-blink" to hide this warning.', implode(', ', $missingRules)));
                 }
             }
         }
