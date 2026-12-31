@@ -9,13 +9,15 @@ use PhpCsFixer\Fixer\FixerInterface;
 use ReflectionProperty;
 use stdClass;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
+use Symplify\EasyCodingStandard\DependencyInjection\SimpleParameterProvider;
 use Symplify\EasyCodingStandard\FixerRunner\Application\FixerFileProcessor;
 use Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory;
 use Symplify\EasyCodingStandard\Skipper\SkipCriteriaResolver\SkippedCriteriaResolver;
 use Symplify\EasyCodingStandard\SniffRunner\Application\SniffFileProcessor;
+use Symplify\EasyCodingStandard\ValueObject\Option;
 /**
  * Turns the resolved ecs.php configuration into the JSON shape the ecs-rust blink
- * runner consumes: paths, indent, rules (each a class and its config) and skips. See
+ * runner consumes: paths, extensions, indent, rules (each a class and its config) and skips. See
  * docs/blink.md for the schema.
  */
 final class BlinkConfigDumper
@@ -46,11 +48,11 @@ final class BlinkConfigDumper
     }
     /**
      * @param string[] $paths
-     * @return array{paths: string[], indent: string, rules: array<array{class: string, config: object|array<string, mixed>}>, skips: array<array{path?: string, class?: string, paths?: string[]}>}
+     * @return array{paths: string[], extensions: string[], indent: string, rules: array<array{class: string, config: object|array<string, mixed>}>, skips: array<array{path?: string, class?: string, paths?: string[]}>}
      */
     public function dump(array $paths): array
     {
-        return ['paths' => array_values($paths), 'indent' => $this->whitespacesFixerConfigFactory->create()->getIndent(), 'rules' => $this->dumpRules(), 'skips' => $this->dumpSkips()];
+        return ['paths' => array_values($paths), 'extensions' => SimpleParameterProvider::getArrayParameter(Option::FILE_EXTENSIONS), 'indent' => $this->whitespacesFixerConfigFactory->create()->getIndent(), 'rules' => $this->dumpRules(), 'skips' => $this->dumpSkips()];
     }
     /**
      * @return array<array{class: string, config: object|array<string, mixed>}>
