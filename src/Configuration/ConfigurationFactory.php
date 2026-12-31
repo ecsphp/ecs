@@ -6,6 +6,7 @@ namespace Symplify\EasyCodingStandard\Configuration;
 use Symplify\EasyCodingStandard\Console\Output\OutputFormatterCollector;
 use Symplify\EasyCodingStandard\DependencyInjection\SimpleParameterProvider;
 use Symplify\EasyCodingStandard\Exception\Configuration\SourceNotFoundException;
+use Symplify\EasyCodingStandard\FileSystem\GitDirtyFilesResolver;
 use Symplify\EasyCodingStandard\Finder\SourceFinder;
 use Symplify\EasyCodingStandard\Skipper\Skipper\Skipper;
 use Symplify\EasyCodingStandard\ValueObject\Configuration;
@@ -24,7 +25,11 @@ final class ConfigurationFactory
         /**
          * @readonly
          */
-        private Skipper $skipper
+        private Skipper $skipper,
+        /**
+         * @readonly
+         */
+        private GitDirtyFilesResolver $gitDirtyFilesResolver
     )
     {
     }
@@ -36,11 +41,15 @@ final class ConfigurationFactory
     public function create(array $paths, bool $isFixer, bool $shouldClearCache, bool $noProgressBar, bool $noErrorTable, bool $noDiffs, string $outputFormat, ?string $config, string $parallelPort, string $parallelIdentifier, ?string $memoryLimit, bool $debug, bool $isDirty, bool $intersection = \false): Configuration
     {
         $paths = $this->resolvePaths($paths, $intersection);
+        // keep only files with uncommitted git changes
+        if ($isDirty) {
+            $paths = $this->gitDirtyFilesResolver->filterDirty($this->sourceFinder->find($paths));
+        }
         $showProgressBar = $this->canShowProgressBar($debug, $outputFormat, $noProgressBar);
         $showErrorTable = !$noErrorTable;
         $showDiffs = !$noDiffs;
         $isParallel = SimpleParameterProvider::getBoolParameter(Option::PARALLEL);
-        return new Configuration($isFixer, $shouldClearCache, $showProgressBar, $showErrorTable, $paths, $outputFormat, $isParallel, $config, $parallelPort, $parallelIdentifier, $memoryLimit, $showDiffs, $isDirty);
+        return new Configuration($isFixer, $shouldClearCache, $showProgressBar, $showErrorTable, $paths, $outputFormat, $isParallel, $config, $parallelPort, $parallelIdentifier, $memoryLimit, $showDiffs);
     }
     private function canShowProgressBar(bool $debug, string $outputFormat, bool $noProgressBar): bool
     {

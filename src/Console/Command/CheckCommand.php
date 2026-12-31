@@ -111,7 +111,8 @@ final class CheckCommand implements CommandInterface, DefaultCommandInterface
             return ExitCode::SUCCESS;
         }
         $configuration = $this->configurationFactory->create(array_values($paths), $fix, $clearCache, $noProgressBar, $noErrorTable, $noDiffs, $outputFormat, $config !== '' ? $config : null, $port, $identifier, $memoryLimit !== '' ? $memoryLimit : null, $debug, $dirty, $pathIntersection);
-        if ($pathIntersection && $configuration->getSources() === []) {
+        // blink would check the whole working directory without paths
+        if ($configuration->getSources() === []) {
             return $this->processedFileReporter->report([Bridge::FILES_COUNT => 0], $configuration);
         }
         // experimental: hand the resolved config to the ecs-rust binary and skip the PHP engine

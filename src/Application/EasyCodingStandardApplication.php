@@ -9,7 +9,6 @@ use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 use Symplify\EasyCodingStandard\DependencyInjection\SimpleParameterProvider;
 use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;
 use Symplify\EasyCodingStandard\FileSystem\FileFilter;
-use Symplify\EasyCodingStandard\FileSystem\GitDirtyFilesResolver;
 use Symplify\EasyCodingStandard\FileSystem\StaticRelativeFilePathHelper;
 use Symplify\EasyCodingStandard\Finder\SourceFinder;
 use Symplify\EasyCodingStandard\Parallel\Application\ParallelFileProcessor;
@@ -48,10 +47,6 @@ final class EasyCodingStandardApplication
         /**
          * @readonly
          */
-        private GitDirtyFilesResolver $gitDirtyFilesResolver,
-        /**
-         * @readonly
-         */
         private \Symplify\EasyCodingStandard\Application\SingleFileProcessor $singleFileProcessor,
         /**
          * @readonly
@@ -79,10 +74,6 @@ final class EasyCodingStandardApplication
     {
         // 1. find files in sources
         $filePaths = $this->sourceFinder->find($configuration->getSources());
-        // keep only files with uncommitted git changes
-        if ($configuration->isDirty()) {
-            $filePaths = $this->gitDirtyFilesResolver->filterDirty($filePaths);
-        }
         // 2. clear cache
         if ($configuration->shouldClearCache()) {
             $this->changedFilesDetector->clearCache();

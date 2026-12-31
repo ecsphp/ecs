@@ -57,11 +57,7 @@ final class Configuration
         /**
          * @readonly
          */
-        private bool $showDiffs = \true,
-        /**
-         * @readonly
-         */
-        private bool $isDirty = \false
+        private bool $showDiffs = \true
     )
     {
     }
@@ -84,10 +80,6 @@ final class Configuration
     public function shouldShowDiffs(): bool
     {
         return $this->showDiffs;
-    }
-    public function isDirty(): bool
-    {
-        return $this->isDirty;
     }
     /**
      * @return string[]
