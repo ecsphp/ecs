@@ -15,7 +15,7 @@ final class StaticVersionResolver
      * @api
      * @var string
      */
-    public const PACKAGE_VERSION = '74b1721d4a32e8b1bd6aac3bc65b1f277bbcfe8f';
+    public const PACKAGE_VERSION = '13.4.3';
     /**
      * @api
      * @var string
