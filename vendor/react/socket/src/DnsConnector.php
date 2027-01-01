@@ -1,10 +1,10 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
-use ECSPrefix202612\React\Dns\Resolver\ResolverInterface;
-use ECSPrefix202612\React\Promise;
-use ECSPrefix202612\React\Promise\PromiseInterface;
+use ECSPrefix202701\React\Dns\Resolver\ResolverInterface;
+use ECSPrefix202701\React\Promise;
+use ECSPrefix202701\React\Promise\PromiseInterface;
 final class DnsConnector implements ConnectorInterface
 {
     private $connector;

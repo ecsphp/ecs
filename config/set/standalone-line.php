@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 use Symplify\CodingStandard\Fixer\Spacing\StandaloneLinePlainConstructorParamFixer;
 use Symplify\CodingStandard\Fixer\Spacing\StandaloneLinePromotedPropertyFixer;

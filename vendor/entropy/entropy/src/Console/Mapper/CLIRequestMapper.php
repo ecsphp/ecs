@@ -1,16 +1,16 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Mapper;
+namespace ECSPrefix202701\Entropy\Console\Mapper;
 
-use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202612\Entropy\Console\Exception\ConsoleInputMappingException;
-use ECSPrefix202612\Entropy\Console\ValueObject\CLIRequest;
-use ECSPrefix202612\Entropy\Reflection\OptionNameResolver;
-use ECSPrefix202612\Entropy\Reflection\ParameterOptionMarkerResolver;
-use ECSPrefix202612\Entropy\Tests\Console\Mapper\CLIRequestMapperTest;
-use ECSPrefix202612\Entropy\Validation\Assert;
+use ECSPrefix202701\Entropy\Attribute\RelatedTest;
+use ECSPrefix202701\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202701\Entropy\Console\Exception\ConsoleInputMappingException;
+use ECSPrefix202701\Entropy\Console\ValueObject\CLIRequest;
+use ECSPrefix202701\Entropy\Reflection\OptionNameResolver;
+use ECSPrefix202701\Entropy\Reflection\ParameterOptionMarkerResolver;
+use ECSPrefix202701\Entropy\Tests\Console\Mapper\CLIRequestMapperTest;
+use ECSPrefix202701\Entropy\Validation\Assert;
 use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionType;

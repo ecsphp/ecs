@@ -68,7 +68,7 @@ final class NoExtraBlankLinesFixer extends AbstractFixer implements Configurable
         return new FixerDefinition('Removes extra blank lines and/or blank lines following configuration.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $foo = array("foo");
 $bar = "bar";
@@ -77,7 +77,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 switch ($foo) {
     case 41:
@@ -91,7 +91,7 @@ PHP
 , ['tokens' => ['break']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 for ($i = 0; $i < 9000; ++$i) {
     if (\true) {
@@ -103,7 +103,7 @@ PHP
 , ['tokens' => ['continue']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 for ($i = 0; $i < 9000; ++$i) {
     echo $i;
@@ -113,7 +113,7 @@ PHP
 , ['tokens' => ['curly_brace_block']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $foo = array("foo");
 $bar = "bar";
@@ -122,7 +122,7 @@ PHP
 , ['tokens' => ['extra']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $foo = array("foo");
 
@@ -130,7 +130,7 @@ PHP
 , ['tokens' => ['parenthesis_brace_block']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 function foo($bar)
 {
@@ -141,7 +141,7 @@ PHP
 , ['tokens' => ['return']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $foo = ["foo"];
 
@@ -149,7 +149,7 @@ PHP
 , ['tokens' => ['square_brace_block']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 function foo($bar)
 {
@@ -160,10 +160,10 @@ PHP
 , ['tokens' => ['throw']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612\Foo;
+namespace ECSPrefix202701\Foo;
 
-use ECSPrefix202612\Bar\Baz;
-use ECSPrefix202612\Baz\Bar;
+use ECSPrefix202701\Bar\Baz;
+use ECSPrefix202701\Baz\Bar;
 class Bar
 {
 }
@@ -172,7 +172,7 @@ PHP
 , ['tokens' => ['use']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 switch ($a) {
     case 1:

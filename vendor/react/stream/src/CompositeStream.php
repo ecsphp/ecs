@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Stream;
+namespace ECSPrefix202701\React\Stream;
 
-use ECSPrefix202612\Evenement\EventEmitter;
+use ECSPrefix202701\Evenement\EventEmitter;
 final class CompositeStream extends EventEmitter implements DuplexStreamInterface
 {
     private $readable;

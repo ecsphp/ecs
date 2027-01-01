@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\React\Promise\Internal;
+namespace ECSPrefix202701\React\Promise\Internal;
 
 /**
  * @internal

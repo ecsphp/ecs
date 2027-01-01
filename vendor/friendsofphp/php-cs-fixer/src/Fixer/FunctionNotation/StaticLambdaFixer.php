@@ -30,7 +30,7 @@ final class StaticLambdaFixer extends AbstractFixer
         return new FixerDefinition('Lambdas not (indirectly) referencing `$this` must be declared `static`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $a = function () {
     echo $b;

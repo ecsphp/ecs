@@ -821,32 +821,15 @@ abstract class Tokenizer
                         // So if we find them nested inside another opener, just skip them.
                         continue;
                     }
-                    if ($tokenType === \T_FUNCTION && $this->tokens[$stackPtr]['code'] !== \T_FUNCTION) {
-                        // Probably a closure, so process it manually.
+                    if ($tokenType === \T_FUNCTION && $this->tokens[$stackPtr]['code'] !== \T_FUNCTION || $tokenType === \T_CLASS) {
+                        // Probably a closure or an anonymous class, so process it manually.
                         if (\PHP_CODESNIFFER_VERBOSITY > 1) {
                             $type = $this->tokens[$stackPtr]['type'];
-                            StatusWriter::write("=> Found function before scope opener for {$stackPtr}:{$type}, processing manually", $depth);
+                            $foundType = strtolower(substr($this->tokens[$i]['type'], 2));
+                            StatusWriter::write("=> Found {$foundType} before scope opener for {$stackPtr}:{$type}, processing manually", $depth);
                         }
                         if (isset($this->tokens[$i]['scope_closer']) === \true) {
-                            // We've already processed this closure.
-                            if (\PHP_CODESNIFFER_VERBOSITY > 1) {
-                                StatusWriter::write('* already processed, skipping *', $depth);
-                            }
-                            $i = $this->tokens[$i]['scope_closer'];
-                            continue;
-                        }
-                        $i = self::recurseScopeMap($i, $depth + 1, $ignore);
-                        continue;
-                    }
-                    if ($tokenType === \T_CLASS) {
-                        // Probably an anonymous class inside another anonymous class,
-                        // so process it manually.
-                        if (\PHP_CODESNIFFER_VERBOSITY > 1) {
-                            $type = $this->tokens[$stackPtr]['type'];
-                            StatusWriter::write("=> Found class before scope opener for {$stackPtr}:{$type}, processing manually", $depth);
-                        }
-                        if (isset($this->tokens[$i]['scope_closer']) === \true) {
-                            // We've already processed this anon class.
+                            // We've already processed this construct.
                             if (\PHP_CODESNIFFER_VERBOSITY > 1) {
                                 StatusWriter::write('* already processed, skipping *', $depth);
                             }

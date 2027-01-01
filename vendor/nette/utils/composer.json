@@ -54,7 +54,7 @@
             "src\/"
         ],
         "psr-4": {
-            "ECSPrefix202612\\Nette\\": "src"
+            "ECSPrefix202701\\Nette\\": "src"
         }
     },
     "minimum-stability": "dev",

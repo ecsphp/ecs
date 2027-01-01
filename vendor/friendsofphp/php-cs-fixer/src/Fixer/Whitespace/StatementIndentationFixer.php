@@ -62,7 +62,7 @@ final class StatementIndentationFixer extends AbstractFixer implements Configura
         return new FixerDefinition('Each statement must be indented.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 if ($baz == \true) {
     echo "foo";
@@ -74,7 +74,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 // foo
 if ($foo) {
@@ -88,7 +88,7 @@ PHP
 , ['stick_comment_to_next_continuous_control_statement' => \false]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 // foo
 if ($foo) {

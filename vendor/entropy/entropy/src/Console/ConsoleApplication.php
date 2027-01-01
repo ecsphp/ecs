@@ -1,18 +1,18 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console;
+namespace ECSPrefix202701\Entropy\Console;
 
-use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202612\Entropy\Console\Enum\ExitCode;
-use ECSPrefix202612\Entropy\Console\Exception\ConsoleInputMappingException;
-use ECSPrefix202612\Entropy\Console\Input\InputParser;
-use ECSPrefix202612\Entropy\Console\Mapper\CLIRequestMapper;
-use ECSPrefix202612\Entropy\Console\Output\CommandHelpFactory;
-use ECSPrefix202612\Entropy\Console\Output\HelpPrinter;
-use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
-use ECSPrefix202612\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationTest;
+use ECSPrefix202701\Entropy\Attribute\RelatedTest;
+use ECSPrefix202701\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202701\Entropy\Console\Enum\ExitCode;
+use ECSPrefix202701\Entropy\Console\Exception\ConsoleInputMappingException;
+use ECSPrefix202701\Entropy\Console\Input\InputParser;
+use ECSPrefix202701\Entropy\Console\Mapper\CLIRequestMapper;
+use ECSPrefix202701\Entropy\Console\Output\CommandHelpFactory;
+use ECSPrefix202701\Entropy\Console\Output\HelpPrinter;
+use ECSPrefix202701\Entropy\Console\Output\OutputPrinter;
+use ECSPrefix202701\Entropy\Tests\Console\ConsoleApplication\ConsoleApplicationTest;
 use Throwable;
 #[RelatedTest(ConsoleApplicationTest::class)]
 final class ConsoleApplication

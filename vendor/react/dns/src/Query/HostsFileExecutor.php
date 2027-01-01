@@ -1,11 +1,11 @@
 <?php
 
-namespace ECSPrefix202612\React\Dns\Query;
+namespace ECSPrefix202701\React\Dns\Query;
 
-use ECSPrefix202612\React\Dns\Config\HostsFile;
-use ECSPrefix202612\React\Dns\Model\Message;
-use ECSPrefix202612\React\Dns\Model\Record;
-use ECSPrefix202612\React\Promise;
+use ECSPrefix202701\React\Dns\Config\HostsFile;
+use ECSPrefix202701\React\Dns\Model\Message;
+use ECSPrefix202701\React\Dns\Model\Record;
+use ECSPrefix202701\React\Promise;
 /**
  * Resolves hosts from the given HostsFile or falls back to another executor
  *

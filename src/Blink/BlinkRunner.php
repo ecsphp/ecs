@@ -3,8 +3,8 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Blink;
 
-use ECSPrefix202612\Nette\Utils\FileSystem;
-use ECSPrefix202612\Nette\Utils\Json;
+use ECSPrefix202701\Nette\Utils\FileSystem;
+use ECSPrefix202701\Nette\Utils\Json;
 use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;
 use Symplify\EasyCodingStandard\Console\Output\JsonOutputFormatter;
 use Symplify\EasyCodingStandard\Exception\ShouldNotHappenException;

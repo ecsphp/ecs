@@ -36,7 +36,7 @@ final class PhpdocArrayTypeFixer extends AbstractPhpdocTypesFixer
         return new FixerDefinition('PHPDoc `array<T>` type must be used instead of `T[]`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 /**
  * @param int[] $x

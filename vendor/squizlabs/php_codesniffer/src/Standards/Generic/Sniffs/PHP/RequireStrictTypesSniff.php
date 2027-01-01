@@ -63,7 +63,7 @@ class RequireStrictTypesSniff implements Sniff
         $skip = Tokens::EMPTY_TOKENS;
         $skip[] = \T_EQUAL;
         $valuePtr = $phpcsFile->findNext($skip, $next + 1, null, \true);
-        if ($valuePtr !== \false && $tokens[$valuePtr]['code'] === \T_LNUMBER && $tokens[$valuePtr]['content'] === '0') {
+        if ($valuePtr !== \false && $tokens[$valuePtr]['code'] === \T_LNUMBER && preg_match('`^(?:0[xob]?)?0+$`i', str_replace('_', '', $tokens[$valuePtr]['content'])) === 1) {
             $error = 'Required strict_types declaration found, but strict types is disabled. Set the value to 1 to enable';
             $fix = $phpcsFile->addFixableWarning($error, $valuePtr, 'Disabled');
             if ($fix === \true) {

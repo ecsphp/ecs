@@ -1,9 +1,9 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
-use ECSPrefix202612\Evenement\EventEmitter;
-use ECSPrefix202612\React\EventLoop\LoopInterface;
+use ECSPrefix202701\Evenement\EventEmitter;
+use ECSPrefix202701\React\EventLoop\LoopInterface;
 final class SocketServer extends EventEmitter implements ServerInterface
 {
     private $server;

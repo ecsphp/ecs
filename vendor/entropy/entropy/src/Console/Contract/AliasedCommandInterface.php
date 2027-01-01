@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Contract;
+namespace ECSPrefix202701\Entropy\Console\Contract;
 
 /**
  * Command reachable by short aliases as well, e.g. "p" for "process".

@@ -22,7 +22,11 @@ class FunctionCallSignatureSniff extends PEARFunctionCallSignatureSniff
      */
     public $allowMultipleArguments = \false;
     /**
-     * Processes single-line calls.
+     * Determine if this is a multi-line function call.
+     *
+     * Contrary to the parent sniff, a function call is only considered multi-line when the
+     * argument list itself is split across multiple lines. A single argument being split
+     * across multiple lines does not make the function call multi-line.
      *
      * @param \PHP_CodeSniffer\Files\File $phpcsFile   The file being scanned.
      * @param int                         $stackPtr    The position of the current token

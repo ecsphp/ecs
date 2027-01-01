@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Webmozart\Assert;
+namespace ECSPrefix202701\Webmozart\Assert;
 
 /** @internal Used by the Psalm plugin */
 final class HasAssert

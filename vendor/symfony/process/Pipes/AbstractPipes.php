@@ -8,10 +8,10 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202612\Symfony\Component\Process\Pipes;
+namespace ECSPrefix202701\Symfony\Component\Process\Pipes;
 
-use ECSPrefix202612\Symfony\Component\Process\Exception\InvalidArgumentException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\RuntimeException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\InvalidArgumentException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\RuntimeException;
 /**
  * @author Romain Neutron <imprec@gmail.com>
  *

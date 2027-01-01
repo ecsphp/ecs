@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
 /**
  * Decorates an existing Connector to always use a fixed, preconfigured URI

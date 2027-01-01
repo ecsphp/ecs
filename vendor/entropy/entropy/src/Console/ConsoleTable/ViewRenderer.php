@@ -1,13 +1,13 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\ConsoleTable;
+namespace ECSPrefix202701\Entropy\Console\ConsoleTable;
 
-use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\ConsoleTable\ValueObject\TableRow;
-use ECSPrefix202612\Entropy\Console\ConsoleTable\ValueObject\TableView;
-use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
-use ECSPrefix202612\Entropy\Tests\Console\ConsoleTable\ViewRendererTest;
+use ECSPrefix202701\Entropy\Attribute\RelatedTest;
+use ECSPrefix202701\Entropy\Console\ConsoleTable\ValueObject\TableRow;
+use ECSPrefix202701\Entropy\Console\ConsoleTable\ValueObject\TableView;
+use ECSPrefix202701\Entropy\Console\Output\OutputPrinter;
+use ECSPrefix202701\Entropy\Tests\Console\ConsoleTable\ViewRendererTest;
 /**
  * @see \Entropy\Tests\Console\ConsoleTable\ViewRendererTest
  */

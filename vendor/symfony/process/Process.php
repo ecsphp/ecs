@@ -8,17 +8,17 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202612\Symfony\Component\Process;
+namespace ECSPrefix202701\Symfony\Component\Process;
 
-use ECSPrefix202612\Symfony\Component\Process\Exception\InvalidArgumentException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\LogicException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\ProcessFailedException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\ProcessSignaledException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\ProcessStartFailedException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\ProcessTimedOutException;
-use ECSPrefix202612\Symfony\Component\Process\Exception\RuntimeException;
-use ECSPrefix202612\Symfony\Component\Process\Pipes\UnixPipes;
-use ECSPrefix202612\Symfony\Component\Process\Pipes\WindowsPipes;
+use ECSPrefix202701\Symfony\Component\Process\Exception\InvalidArgumentException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\LogicException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\ProcessFailedException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\ProcessSignaledException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\ProcessStartFailedException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\ProcessTimedOutException;
+use ECSPrefix202701\Symfony\Component\Process\Exception\RuntimeException;
+use ECSPrefix202701\Symfony\Component\Process\Pipes\UnixPipes;
+use ECSPrefix202701\Symfony\Component\Process\Pipes\WindowsPipes;
 /**
  * Process is a thin wrapper around proc_* functions to easily
  * start independent PHP processes.
@@ -1314,7 +1314,7 @@ class Process implements \IteratorAggregate
         if (null !== self::$sigchild) {
             return self::$sigchild;
         }
-        if (!\function_exists('phpinfo') && !\function_exists('ECSPrefix202612\phpinfo')) {
+        if (!\function_exists('phpinfo') && !\function_exists('ECSPrefix202701\phpinfo')) {
             return self::$sigchild = \false;
         }
         ob_start();

@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Output;
+namespace ECSPrefix202701\Entropy\Console\Output;
 
-use ECSPrefix202612\Entropy\Console\Enum\Color;
-use ECSPrefix202612\Entropy\Validation\Assert;
+use ECSPrefix202701\Entropy\Console\Enum\Color;
+use ECSPrefix202701\Entropy\Validation\Assert;
 /**
  * @api used in many ways
  * @see \Entropy\Tests\Console\Output\OutputPrinterTest

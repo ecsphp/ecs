@@ -31,7 +31,7 @@ final class PhpdocTrimFixer extends AbstractFixer
         return new FixerDefinition('PHPDoc should start and end with content, excluding the very first and last line of the docblocks.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 /**
  *
@@ -48,7 +48,7 @@ final class Foo
  *
  *
  */
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 )]);

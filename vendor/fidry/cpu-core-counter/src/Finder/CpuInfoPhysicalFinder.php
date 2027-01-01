@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202612\Fidry\CpuCoreCounter\Finder;
+namespace ECSPrefix202701\Fidry\CpuCoreCounter\Finder;
 
-use ECSPrefix202612\Fidry\CpuCoreCounter\FileReader\FileReader;
-use ECSPrefix202612\Fidry\CpuCoreCounter\FileReader\NativeFileReader;
+use ECSPrefix202701\Fidry\CpuCoreCounter\FileReader\FileReader;
+use ECSPrefix202701\Fidry\CpuCoreCounter\FileReader\NativeFileReader;
 use function count;
 use function explode;
 use function preg_match;

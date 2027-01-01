@@ -35,7 +35,7 @@ final class SelfStaticAccessorFixer extends AbstractFixer
         return new FixerDefinition('Inside an enum or `final`/anonymous class, `self` should be preferred over `static`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 final class Sample
 {
@@ -49,13 +49,13 @@ final class Sample
         return 'test';
     }
 }
-\class_alias('ECSPrefix202612\Sample', 'Sample', \false);
+\class_alias('ECSPrefix202701\Sample', 'Sample', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 final class Foo
 {
@@ -64,13 +64,13 @@ final class Foo
         return new static();
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 final class Foo
 {
@@ -79,13 +79,13 @@ final class Foo
         return $foo instanceof static;
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $a = new class
 {
@@ -99,7 +99,7 @@ PHP
 ), new VersionSpecificCodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 enum Foo
 {

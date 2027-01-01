@@ -31,7 +31,7 @@ final class ReturnToYieldFromFixer extends AbstractFixer
         return new FixerDefinition('If the function explicitly returns an array, and has the return type `iterable`, then `yield from` must be used instead of `return`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 function giveMeData(): iterable
 {

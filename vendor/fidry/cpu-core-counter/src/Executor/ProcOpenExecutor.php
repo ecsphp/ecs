@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202612\Fidry\CpuCoreCounter\Executor;
+namespace ECSPrefix202701\Fidry\CpuCoreCounter\Executor;
 
 use function fclose;
 use function function_exists;

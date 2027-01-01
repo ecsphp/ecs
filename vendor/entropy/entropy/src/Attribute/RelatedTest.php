@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Attribute;
+namespace ECSPrefix202701\Entropy\Attribute;
 
 use Attribute;
 use PHPUnit\Framework\TestCase;

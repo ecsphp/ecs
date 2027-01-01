@@ -47,7 +47,7 @@ final class SingleQuoteFixer extends AbstractFixer implements ConfigurableFixerI
         $codeSample = <<<'EOF'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $a = "sample";
 $b = "sample with 'single-quotes'";

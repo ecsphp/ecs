@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Dns\Model;
+namespace ECSPrefix202701\React\Dns\Model;
 
-use ECSPrefix202612\React\Dns\Query\Query;
+use ECSPrefix202701\React\Dns\Query\Query;
 /**
  * This class represents an outgoing query message or an incoming response message
  *

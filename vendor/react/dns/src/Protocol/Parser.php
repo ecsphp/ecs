@@ -1,10 +1,10 @@
 <?php
 
-namespace ECSPrefix202612\React\Dns\Protocol;
+namespace ECSPrefix202701\React\Dns\Protocol;
 
-use ECSPrefix202612\React\Dns\Model\Message;
-use ECSPrefix202612\React\Dns\Model\Record;
-use ECSPrefix202612\React\Dns\Query\Query;
+use ECSPrefix202701\React\Dns\Model\Message;
+use ECSPrefix202701\React\Dns\Model\Record;
+use ECSPrefix202701\React\Dns\Query\Query;
 use InvalidArgumentException;
 /**
  * DNS protocol parser

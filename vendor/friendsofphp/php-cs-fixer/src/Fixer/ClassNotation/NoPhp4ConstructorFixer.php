@@ -33,7 +33,7 @@ final class NoPhp4ConstructorFixer extends AbstractFixer
         return new FixerDefinition('Convert PHP4-style constructors to `__construct`.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -41,7 +41,7 @@ class Foo
     {
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 )], null, 'Risky when old style constructor being fixed is overridden or overrides parent one.');

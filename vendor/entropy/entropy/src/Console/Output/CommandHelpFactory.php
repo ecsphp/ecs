@@ -1,15 +1,15 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Output;
+namespace ECSPrefix202701\Entropy\Console\Output;
 
-use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202612\Entropy\Console\Mapper\CommandRunParametersMapper;
-use ECSPrefix202612\Entropy\Console\Terminal\Terminal;
-use ECSPrefix202612\Entropy\Console\ValueObject\Argument;
-use ECSPrefix202612\Entropy\Console\ValueObject\Option;
-use ECSPrefix202612\Entropy\Tests\Console\Output\CommandHelpFactory\CommandHelpFactoryTest;
+use ECSPrefix202701\Entropy\Attribute\RelatedTest;
+use ECSPrefix202701\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202701\Entropy\Console\Mapper\CommandRunParametersMapper;
+use ECSPrefix202701\Entropy\Console\Terminal\Terminal;
+use ECSPrefix202701\Entropy\Console\ValueObject\Argument;
+use ECSPrefix202701\Entropy\Console\ValueObject\Option;
+use ECSPrefix202701\Entropy\Tests\Console\Output\CommandHelpFactory\CommandHelpFactoryTest;
 #[RelatedTest(CommandHelpFactoryTest::class)]
 final class CommandHelpFactory
 {

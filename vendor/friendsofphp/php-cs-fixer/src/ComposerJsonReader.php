@@ -12,8 +12,8 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer;
 
-use ECSPrefix202612\Composer\Semver\Semver;
-use ECSPrefix202612\Symfony\Component\Filesystem\Exception\IOException;
+use ECSPrefix202701\Composer\Semver\Semver;
+use ECSPrefix202701\Symfony\Component\Filesystem\Exception\IOException;
 /**
  * @author Dariusz Rumiński <dariusz.ruminski@gmail.com>
  *

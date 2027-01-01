@@ -9,7 +9,7 @@ declare (strict_types=1);
  *
  * @see https://github.com/ergebnis/agent-detector
  */
-namespace ECSPrefix202612\Ergebnis\AgentDetector\Condition;
+namespace ECSPrefix202701\Ergebnis\AgentDetector\Condition;
 
 /**
  * @internal

@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\React\EventLoop;
+namespace ECSPrefix202701\React\EventLoop;
 
 /**
  * @internal

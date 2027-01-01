@@ -1,22 +1,22 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Composer\Pcre\PHPStan;
+namespace ECSPrefix202701\Composer\Pcre\PHPStan;
 
-use ECSPrefix202612\Composer\Pcre\Preg;
-use ECSPrefix202612\PhpParser\Node\Expr\StaticCall;
-use ECSPrefix202612\PHPStan\Analyser\Scope;
-use ECSPrefix202612\PHPStan\Analyser\SpecifiedTypes;
-use ECSPrefix202612\PHPStan\Analyser\TypeSpecifier;
-use ECSPrefix202612\PHPStan\Analyser\TypeSpecifierAwareExtension;
-use ECSPrefix202612\PHPStan\Analyser\TypeSpecifierContext;
-use ECSPrefix202612\PHPStan\Reflection\MethodReflection;
-use ECSPrefix202612\PHPStan\TrinaryLogic;
-use ECSPrefix202612\PHPStan\Type\Constant\ConstantArrayType;
-use ECSPrefix202612\PHPStan\Type\Php\RegexArrayShapeMatcher;
-use ECSPrefix202612\PHPStan\Type\StaticMethodTypeSpecifyingExtension;
-use ECSPrefix202612\PHPStan\Type\TypeCombinator;
-use ECSPrefix202612\PHPStan\Type\Type;
+use ECSPrefix202701\Composer\Pcre\Preg;
+use ECSPrefix202701\PhpParser\Node\Expr\StaticCall;
+use ECSPrefix202701\PHPStan\Analyser\Scope;
+use ECSPrefix202701\PHPStan\Analyser\SpecifiedTypes;
+use ECSPrefix202701\PHPStan\Analyser\TypeSpecifier;
+use ECSPrefix202701\PHPStan\Analyser\TypeSpecifierAwareExtension;
+use ECSPrefix202701\PHPStan\Analyser\TypeSpecifierContext;
+use ECSPrefix202701\PHPStan\Reflection\MethodReflection;
+use ECSPrefix202701\PHPStan\TrinaryLogic;
+use ECSPrefix202701\PHPStan\Type\Constant\ConstantArrayType;
+use ECSPrefix202701\PHPStan\Type\Php\RegexArrayShapeMatcher;
+use ECSPrefix202701\PHPStan\Type\StaticMethodTypeSpecifyingExtension;
+use ECSPrefix202701\PHPStan\Type\TypeCombinator;
+use ECSPrefix202701\PHPStan\Type\Type;
 final class PregMatchTypeSpecifyingExtension implements StaticMethodTypeSpecifyingExtension, TypeSpecifierAwareExtension
 {
     /**

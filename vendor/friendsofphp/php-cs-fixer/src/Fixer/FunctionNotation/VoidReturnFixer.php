@@ -53,7 +53,7 @@ final class VoidReturnFixer extends AbstractFixer implements ConfigurableFixerIn
         $sharedSnipped = <<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -65,7 +65,7 @@ class Foo
         echo $hello('World');
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP;
         return new FixerDefinition('Add `void` return type to functions with missing or empty return statements, but priority is given to `@return` annotations.', [new CodeSample($sharedSnipped), new CodeSample($sharedSnipped, ['fix_lambda' => \false])], null, 'Modifies the signature of functions.');

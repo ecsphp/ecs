@@ -1,15 +1,15 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console;
+namespace ECSPrefix202701\Entropy\Console;
 
-use ECSPrefix202612\Entropy\Console\Contract\AliasedCommandInterface;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202612\Entropy\Console\Contract\DefaultCommandInterface;
-use ECSPrefix202612\Entropy\Console\Contract\HiddenCommandInterface;
-use ECSPrefix202612\Entropy\Console\Exception\InvalidCommandException;
-use ECSPrefix202612\Entropy\Utils\FuzzyMatcher;
-use ECSPrefix202612\Entropy\Validation\Assert;
+use ECSPrefix202701\Entropy\Console\Contract\AliasedCommandInterface;
+use ECSPrefix202701\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202701\Entropy\Console\Contract\DefaultCommandInterface;
+use ECSPrefix202701\Entropy\Console\Contract\HiddenCommandInterface;
+use ECSPrefix202701\Entropy\Console\Exception\InvalidCommandException;
+use ECSPrefix202701\Entropy\Utils\FuzzyMatcher;
+use ECSPrefix202701\Entropy\Validation\Assert;
 final class CommandRegistry
 {
     /**

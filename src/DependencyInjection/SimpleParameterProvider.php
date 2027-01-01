@@ -3,7 +3,7 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\DependencyInjection;
 
-use ECSPrefix202612\Webmozart\Assert\Assert;
+use ECSPrefix202701\Webmozart\Assert\Assert;
 final class SimpleParameterProvider
 {
     /**

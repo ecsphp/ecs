@@ -3,7 +3,7 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Configuration;
 
-use ECSPrefix202612\Nette\Utils\FileSystem;
+use ECSPrefix202701\Nette\Utils\FileSystem;
 use Symplify\EasyCodingStandard\Application\FileProcessorCollector;
 use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 use Symplify\EasyCodingStandard\Contract\Application\FileProcessorInterface;
@@ -25,7 +25,7 @@ final class ConfigInitializer
         /**
          * @readonly
          */
-        private \ECSPrefix202612\Symfony\Component\Filesystem\Filesystem $filesystem
+        private \ECSPrefix202701\Symfony\Component\Filesystem\Filesystem $filesystem
     )
     {
     }

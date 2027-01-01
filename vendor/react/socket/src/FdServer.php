@@ -1,10 +1,10 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
-use ECSPrefix202612\Evenement\EventEmitter;
-use ECSPrefix202612\React\EventLoop\Loop;
-use ECSPrefix202612\React\EventLoop\LoopInterface;
+use ECSPrefix202701\Evenement\EventEmitter;
+use ECSPrefix202701\React\EventLoop\Loop;
+use ECSPrefix202701\React\EventLoop\LoopInterface;
 /**
  * [Internal] The `FdServer` class implements the `ServerInterface` and
  * is responsible for accepting connections from an existing file descriptor.

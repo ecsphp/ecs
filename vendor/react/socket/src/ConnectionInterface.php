@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
-use ECSPrefix202612\React\Stream\DuplexStreamInterface;
+use ECSPrefix202701\React\Stream\DuplexStreamInterface;
 /**
  * Any incoming and outgoing connection is represented by this interface,
  * such as a normal TCP/IP connection.

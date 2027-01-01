@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Stream;
+namespace ECSPrefix202701\React\Stream;
 
-use ECSPrefix202612\Evenement\EventEmitterInterface;
+use ECSPrefix202701\Evenement\EventEmitterInterface;
 /**
  * The `ReadableStreamInterface` is responsible for providing an interface for
  * read-only streams and the readable side of duplex streams.

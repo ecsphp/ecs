@@ -9,10 +9,10 @@
  * the LICENSE file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202612\Composer\XdebugHandler;
+namespace ECSPrefix202701\Composer\XdebugHandler;
 
-use ECSPrefix202612\Composer\Pcre\Preg;
-use ECSPrefix202612\Psr\Log\LoggerInterface;
+use ECSPrefix202701\Composer\Pcre\Preg;
+use ECSPrefix202701\Psr\Log\LoggerInterface;
 /**
  * @author John Stevenson <john-stevenson@blueyonder.co.uk>
  *

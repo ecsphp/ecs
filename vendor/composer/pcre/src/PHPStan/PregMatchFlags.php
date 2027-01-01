@@ -1,19 +1,19 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Composer\Pcre\PHPStan;
+namespace ECSPrefix202701\Composer\Pcre\PHPStan;
 
-use ECSPrefix202612\PHPStan\Analyser\Scope;
-use ECSPrefix202612\PHPStan\Type\ArrayType;
-use ECSPrefix202612\PHPStan\Type\Constant\ConstantArrayType;
-use ECSPrefix202612\PHPStan\Type\Constant\ConstantIntegerType;
-use ECSPrefix202612\PHPStan\Type\IntersectionType;
-use ECSPrefix202612\PHPStan\Type\TypeCombinator;
-use ECSPrefix202612\PHPStan\Type\Type;
-use ECSPrefix202612\PhpParser\Node\Arg;
-use ECSPrefix202612\PHPStan\Type\Php\RegexArrayShapeMatcher;
-use ECSPrefix202612\PHPStan\Type\TypeTraverser;
-use ECSPrefix202612\PHPStan\Type\UnionType;
+use ECSPrefix202701\PHPStan\Analyser\Scope;
+use ECSPrefix202701\PHPStan\Type\ArrayType;
+use ECSPrefix202701\PHPStan\Type\Constant\ConstantArrayType;
+use ECSPrefix202701\PHPStan\Type\Constant\ConstantIntegerType;
+use ECSPrefix202701\PHPStan\Type\IntersectionType;
+use ECSPrefix202701\PHPStan\Type\TypeCombinator;
+use ECSPrefix202701\PHPStan\Type\Type;
+use ECSPrefix202701\PhpParser\Node\Arg;
+use ECSPrefix202701\PHPStan\Type\Php\RegexArrayShapeMatcher;
+use ECSPrefix202701\PHPStan\Type\TypeTraverser;
+use ECSPrefix202701\PHPStan\Type\UnionType;
 final class PregMatchFlags
 {
     public static function getType(?Arg $flagsArg, Scope $scope): ?Type

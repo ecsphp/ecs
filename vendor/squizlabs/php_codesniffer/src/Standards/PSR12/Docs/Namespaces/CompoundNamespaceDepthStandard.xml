@@ -7,19 +7,19 @@
     <code_comparison>
         <code title="Valid: Max depth of 2.">
         <![CDATA[
-use ECSPrefix202612\Vendor\Package\SomeNamespace\{
-    ECSPrefix202612\SubnamespaceOne\ClassA,
-    ECSPrefix202612\SubnamespaceOne\ClassB,
-    ECSPrefix202612\SubnamespaceTwo\ClassY,
+use ECSPrefix202701\Vendor\Package\SomeNamespace\{
+    ECSPrefix202701\SubnamespaceOne\ClassA,
+    ECSPrefix202701\SubnamespaceOne\ClassB,
+    ECSPrefix202701\SubnamespaceTwo\ClassY,
     ClassZ,
 };
         ]]>
         </code>
         <code title="Invalid: Max depth of 3.">
         <![CDATA[
-use ECSPrefix202612\Vendor\Package\SomeNamespace\{
-    <em>ECSPrefix202612\SubnamespaceOne\AnotherNamespace\ClassA,</em>
-    ECSPrefix202612\SubnamespaceOne\ClassB,
+use ECSPrefix202701\Vendor\Package\SomeNamespace\{
+    <em>ECSPrefix202701\SubnamespaceOne\AnotherNamespace\ClassA,</em>
+    ECSPrefix202701\SubnamespaceOne\ClassB,
     ClassZ,
 };
         ]]>

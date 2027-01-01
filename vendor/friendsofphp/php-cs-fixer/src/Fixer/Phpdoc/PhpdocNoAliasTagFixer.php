@@ -51,7 +51,7 @@ final class PhpdocNoAliasTagFixer extends AbstractProxyFixer implements Configur
         return new FixerDefinition('No alias PHPDoc tags should be used.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 /**
  * @property string $foo
@@ -68,13 +68,13 @@ final class Example
  *
  * @link baz
  */
-\class_alias('ECSPrefix202612\Example', 'Example', \false);
+\class_alias('ECSPrefix202701\Example', 'Example', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 /**
  * @property string $foo
@@ -91,7 +91,7 @@ final class Example
  *
  * @link baz
  */
-\class_alias('ECSPrefix202612\Example', 'Example', \false);
+\class_alias('ECSPrefix202701\Example', 'Example', \false);
 
 PHP
 , ['replacements' => ['link' => 'website']])]);

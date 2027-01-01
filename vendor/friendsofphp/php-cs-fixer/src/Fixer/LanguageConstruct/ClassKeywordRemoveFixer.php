@@ -39,9 +39,9 @@ final class ClassKeywordRemoveFixer extends AbstractFixer implements DeprecatedF
         return new FixerDefinition('Converts `::class` keywords to FQCN strings.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
-use ECSPrefix202612\Foo\Bar\Baz;
+use ECSPrefix202701\Foo\Bar\Baz;
 $className = Baz::class;
 
 PHP

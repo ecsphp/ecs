@@ -30,7 +30,7 @@ use PhpCsFixer\Tokenizer\Analyzer\FullyQualifiedNameAnalyzer;
 use PhpCsFixer\Tokenizer\FCT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use ECSPrefix202612\Symfony\Component\OptionsResolver\Options;
+use ECSPrefix202701\Symfony\Component\OptionsResolver\Options;
 /**
  * @phpstan-import-type _AttributeItems from AttributeAnalysis
  *
@@ -61,7 +61,7 @@ final class OrderedAttributesFixer extends AbstractFixer implements Configurable
         return new FixerDefinition('Sorts attributes using the configured sort algorithm.', [new VersionSpecificCodeSample(<<<'EOL'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 #[Foo]
 #[Bar(3)]
@@ -70,33 +70,33 @@ namespace ECSPrefix202612;
 class Sample1
 {
 }
-\class_alias('ECSPrefix202612\Sample1', 'Sample1', \false);
+\class_alias('ECSPrefix202701\Sample1', 'Sample1', \false);
 #[Foo, Bar(3), Qux(new Bar(5)), Corge(a: 'test')]
 class Sample2
 {
 }
-\class_alias('ECSPrefix202612\Sample2', 'Sample2', \false);
+\class_alias('ECSPrefix202701\Sample2', 'Sample2', \false);
 
 EOL
 , new VersionSpecification(80000)), new VersionSpecificCodeSample(<<<'EOL'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
-use ECSPrefix202612\A\B\Foo;
-use ECSPrefix202612\A\B\Bar as BarAlias;
-use ECSPrefix202612\A\B as AB;
+use ECSPrefix202701\A\B\Foo;
+use ECSPrefix202701\A\B\Bar as BarAlias;
+use ECSPrefix202701\A\B as AB;
 #[Foo]
 #[BarAlias(3)]
 #[AB\Qux(new Bar(5))]
-#[\ECSPrefix202612\A\B\Corge(a: 'test')]
+#[\ECSPrefix202701\A\B\Corge(a: 'test')]
 class Sample1
 {
 }
-\class_alias('ECSPrefix202612\Sample1', 'Sample1', \false);
+\class_alias('ECSPrefix202701\Sample1', 'Sample1', \false);
 
 EOL
-, new VersionSpecification(80000), ['sort_algorithm' => self::ORDER_CUSTOM, 'order' => ['ECSPrefix202612\A\B\Qux', 'ECSPrefix202612\A\B\Bar', 'ECSPrefix202612\A\B\Corge']])]);
+, new VersionSpecification(80000), ['sort_algorithm' => self::ORDER_CUSTOM, 'order' => ['ECSPrefix202701\A\B\Qux', 'ECSPrefix202701\A\B\Bar', 'ECSPrefix202701\A\B\Corge']])]);
     }
     /**
      * {@inheritdoc}

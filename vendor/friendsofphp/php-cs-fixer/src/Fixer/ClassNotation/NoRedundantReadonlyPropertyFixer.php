@@ -49,13 +49,13 @@ final class NoRedundantReadonlyPropertyFixer extends AbstractFixer
         return new FixerDefinition('Removes redundant readonly from properties in readonly classes.', [new VersionSpecificCodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 readonly class Foo
 {
     private readonly int $bar;
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 , new VersionSpecification(80200))]);

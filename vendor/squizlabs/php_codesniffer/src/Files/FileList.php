@@ -26,7 +26,7 @@ use RecursiveArrayIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ReturnTypeWillChange;
-class FileList implements Iterator, Countable
+class FileList implements Countable, Iterator
 {
     /**
      * A list of file paths that are included in the list.

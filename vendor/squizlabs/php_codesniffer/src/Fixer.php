@@ -221,7 +221,7 @@ class Fixer
         // while the results are the same (though more code is needed to get the results).
         // This is specifically due to proc_open allowing to set the "bypass_shell" option.
         $filename = escapeshellarg($filename);
-        $cmd = "diff -u -L{$filename} -LPHP_CodeSniffer {$filename} \"{$tempName}\"";
+        $cmd = "diff -u -L{$filename} -LPHP_CodeSniffer -- {$filename} \"{$tempName}\"";
         // Stream 0 = STDIN, 1 = STDOUT, 2 = STDERR.
         $descriptorspec = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
         $options = null;

@@ -8,13 +8,13 @@
  * For the full copyright and license information, please view
  * the LICENSE file that was distributed with this source code.
  */
-namespace ECSPrefix202612\Composer\Semver;
+namespace ECSPrefix202701\Composer\Semver;
 
-use ECSPrefix202612\Composer\Semver\Constraint\Constraint;
-use ECSPrefix202612\Composer\Semver\Constraint\ConstraintInterface;
-use ECSPrefix202612\Composer\Semver\Constraint\MatchAllConstraint;
-use ECSPrefix202612\Composer\Semver\Constraint\MatchNoneConstraint;
-use ECSPrefix202612\Composer\Semver\Constraint\MultiConstraint;
+use ECSPrefix202701\Composer\Semver\Constraint\Constraint;
+use ECSPrefix202701\Composer\Semver\Constraint\ConstraintInterface;
+use ECSPrefix202701\Composer\Semver\Constraint\MatchAllConstraint;
+use ECSPrefix202701\Composer\Semver\Constraint\MatchNoneConstraint;
+use ECSPrefix202701\Composer\Semver\Constraint\MultiConstraint;
 /**
  * Helper class generating intervals from constraints
  *

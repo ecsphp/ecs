@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\ConsoleTable\ValueObject;
+namespace ECSPrefix202701\Entropy\Console\ConsoleTable\ValueObject;
 
-use ECSPrefix202612\Entropy\Validation\Assert;
+use ECSPrefix202701\Entropy\Validation\Assert;
 final class TableView
 {
     private string $title;

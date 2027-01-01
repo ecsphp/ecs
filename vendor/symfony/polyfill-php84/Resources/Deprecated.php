@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 /*
  * This file is part of the Symfony package.
@@ -28,5 +28,5 @@ if (\PHP_VERSION_ID < 80400) {
             $this->since = $since;
         }
     }
-    \class_alias('ECSPrefix202612\Deprecated', 'Deprecated', \false);
+    \class_alias('ECSPrefix202701\Deprecated', 'Deprecated', \false);
 }

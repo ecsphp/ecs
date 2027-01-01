@@ -52,7 +52,7 @@ final class StringImplicitBackslashesFixer extends AbstractFixer implements Conf
         $codeSample = <<<'EOF'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $singleQuoted = 'String with \" and My\Prefix\\';
 $doubleQuoted = "Interpret my \n but not my \\a";

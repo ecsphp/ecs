@@ -53,7 +53,7 @@ class SpaceAfterCastSniff implements Sniff
         if ($this->spacing === 1) {
             $pluralizeSpace = '';
         }
-        if ($tokens[$stackPtr]['code'] === \T_BINARY_CAST && $tokens[$stackPtr]['content'] === 'b') {
+        if ($tokens[$stackPtr]['code'] === \T_BINARY_CAST && strtolower($tokens[$stackPtr]['content']) === 'b') {
             // You can't replace a space after this type of binary casting.
             return;
         }

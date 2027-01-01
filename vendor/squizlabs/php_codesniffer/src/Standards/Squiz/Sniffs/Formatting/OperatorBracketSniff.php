@@ -155,11 +155,9 @@ class OperatorBracketSniff implements Sniff
         if ($lastBracket === \false) {
             // It is not in a bracketed statement at all.
             $this->addMissingBracketsError($phpcsFile, $stackPtr);
-            return;
         } elseif ($tokens[$lastBracket]['parenthesis_closer'] < $stackPtr) {
             // There are a set of brackets in front of it that don't include it.
             $this->addMissingBracketsError($phpcsFile, $stackPtr);
-            return;
         } else {
             // We are enclosed in a set of bracket, so the last thing to
             // check is that we are not also enclosed in square brackets
@@ -172,11 +170,6 @@ class OperatorBracketSniff implements Sniff
                     $this->addMissingBracketsError($phpcsFile, $stackPtr);
                 }
             }
-            return;
-        }
-        $lastAssignment = $phpcsFile->findPrevious(Tokens::ASSIGNMENT_TOKENS, $stackPtr, null, \false, null, \true);
-        if ($lastAssignment !== \false && $lastAssignment > $lastBracket) {
-            $this->addMissingBracketsError($phpcsFile, $stackPtr);
         }
     }
     /**

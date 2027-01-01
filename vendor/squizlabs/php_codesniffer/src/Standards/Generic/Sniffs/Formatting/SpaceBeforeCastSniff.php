@@ -39,9 +39,13 @@ class SpaceBeforeCastSniff implements Sniff
         if ($tokens[$stackPtr]['column'] === 1) {
             return;
         }
+        $errorCodeSuffix = '';
+        if ($tokens[$stackPtr]['code'] === \T_BINARY_CAST && strtolower($tokens[$stackPtr]['content']) === 'b') {
+            $errorCodeSuffix = 'BeforeBinaryTextPrefix';
+        }
         if ($tokens[$stackPtr - 1]['code'] !== \T_WHITESPACE) {
             $error = 'A cast statement must be preceded by a single space';
-            $fix = $phpcsFile->addFixableError($error, $stackPtr, 'NoSpace');
+            $fix = $phpcsFile->addFixableError($error, $stackPtr, 'NoSpace' . $errorCodeSuffix);
             if ($fix === \true) {
                 $phpcsFile->fixer->addContentBefore($stackPtr, ' ');
             }
@@ -51,7 +55,7 @@ class SpaceBeforeCastSniff implements Sniff
         $phpcsFile->recordMetric($stackPtr, 'Spacing before cast statement', $tokens[$stackPtr - 1]['length']);
         if ($tokens[$stackPtr - 1]['column'] !== 1 && $tokens[$stackPtr - 1]['length'] !== 1) {
             $error = 'A cast statement must be preceded by a single space';
-            $fix = $phpcsFile->addFixableError($error, $stackPtr, 'TooMuchSpace');
+            $fix = $phpcsFile->addFixableError($error, $stackPtr, 'TooMuchSpace' . $errorCodeSuffix);
             if ($fix === \true) {
                 $phpcsFile->fixer->replaceToken($stackPtr - 1, ' ');
             }

@@ -74,7 +74,7 @@ final class BracesFixer extends AbstractProxyFixer implements ConfigurableFixerI
         return new FixerDefinition('The body of each structure MUST be enclosed by braces. Braces should be properly placed. Body of braces should be properly indented.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -98,13 +98,13 @@ class Foo
         }
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $positive = function ($item) {
     return $item >= 0;
@@ -117,7 +117,7 @@ PHP
 , ['allow_single_line_closure' => \true]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -141,7 +141,7 @@ class Foo
         }
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 , ['position_after_functions_and_oop_constructs' => self::LINE_SAME])]);

@@ -9,7 +9,7 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202612\Webmozart\Assert;
+namespace ECSPrefix202701\Webmozart\Assert;
 
 use ArrayAccess;
 use Closure;
@@ -2275,7 +2275,7 @@ class Assert
     }
     protected static function strlen(string $value): int
     {
-        if (!\function_exists('mb_detect_encoding') && !\function_exists('ECSPrefix202612\mb_detect_encoding')) {
+        if (!\function_exists('mb_detect_encoding') && !\function_exists('ECSPrefix202701\mb_detect_encoding')) {
             return \strlen($value);
         }
         if (\false === $encoding = \mb_detect_encoding($value)) {

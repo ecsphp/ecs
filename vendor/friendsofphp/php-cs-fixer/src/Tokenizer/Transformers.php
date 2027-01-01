@@ -12,7 +12,7 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer\Tokenizer;
 
-use ECSPrefix202612\Symfony\Component\Finder\Finder;
+use ECSPrefix202701\Symfony\Component\Finder\Finder;
 /**
  * Collection of Transformer classes.
  *

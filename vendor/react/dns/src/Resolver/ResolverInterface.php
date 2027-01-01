@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\React\Dns\Resolver;
+namespace ECSPrefix202701\React\Dns\Resolver;
 
 interface ResolverInterface
 {

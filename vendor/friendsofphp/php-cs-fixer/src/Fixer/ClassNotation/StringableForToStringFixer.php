@@ -33,7 +33,7 @@ final class StringableForToStringFixer extends AbstractFixer
         return new FixerDefinition('A class that implements the `__toString()` method must explicitly implement the `Stringable` interface.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -42,7 +42,7 @@ class Foo
         return "Foo";
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 
 PHP
 )]);

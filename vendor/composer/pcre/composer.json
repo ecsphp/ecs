@@ -30,12 +30,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202612\\Composer\\Pcre\\": "src"
+            "ECSPrefix202701\\Composer\\Pcre\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202612\\Composer\\Pcre\\": "tests"
+            "ECSPrefix202701\\Composer\\Pcre\\": "tests"
         }
     },
     "extra": {

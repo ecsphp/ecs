@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
 /**
  * The `ConnectorInterface` is responsible for providing an interface for

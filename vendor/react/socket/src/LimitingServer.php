@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Socket;
+namespace ECSPrefix202701\React\Socket;
 
-use ECSPrefix202612\Evenement\EventEmitter;
+use ECSPrefix202701\Evenement\EventEmitter;
 use Exception;
 use OverflowException;
 /**

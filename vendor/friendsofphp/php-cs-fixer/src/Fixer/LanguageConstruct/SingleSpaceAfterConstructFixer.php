@@ -63,7 +63,7 @@ final class SingleSpaceAfterConstructFixer extends AbstractProxyFixer implements
         return new FixerDefinition('Ensures a single space after language constructs.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 throw new \Exception();
 
@@ -71,7 +71,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 echo "Hello!";
 
@@ -79,7 +79,7 @@ PHP
 , ['constructs' => ['echo']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 yield from baz();
 

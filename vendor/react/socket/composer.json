@@ -47,12 +47,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ECSPrefix202612\\React\\Socket\\": "src\/"
+            "ECSPrefix202701\\React\\Socket\\": "src\/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ECSPrefix202612\\React\\Tests\\Socket\\": "tests\/"
+            "ECSPrefix202701\\React\\Tests\\Socket\\": "tests\/"
         }
     }
 }

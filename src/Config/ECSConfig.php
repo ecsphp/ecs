@@ -3,9 +3,9 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Config;
 
-use ECSPrefix202612\Entropy\Console\Output\OutputColorizer;
-use ECSPrefix202612\Entropy\Console\Output\OutputPrinter;
-use ECSPrefix202612\Entropy\Container\Container;
+use ECSPrefix202701\Entropy\Console\Output\OutputColorizer;
+use ECSPrefix202701\Entropy\Console\Output\OutputPrinter;
+use ECSPrefix202701\Entropy\Container\Container;
 use Override;
 use PHP_CodeSniffer\Sniffs\Sniff;
 use PhpCsFixer\Fixer\ClassNotation\ClassAttributesSeparationFixer;
@@ -20,8 +20,8 @@ use Symplify\EasyCodingStandard\DependencyInjection\CompilerPass\RemoveExcludedC
 use Symplify\EasyCodingStandard\DependencyInjection\CompilerPass\RemoveMutualCheckersCompilerPass;
 use Symplify\EasyCodingStandard\DependencyInjection\SimpleParameterProvider;
 use Symplify\EasyCodingStandard\ValueObject\Option;
-use ECSPrefix202612\Webmozart\Assert\Assert;
-use ECSPrefix202612\Webmozart\Assert\InvalidArgumentException;
+use ECSPrefix202701\Webmozart\Assert\Assert;
+use ECSPrefix202701\Webmozart\Assert\InvalidArgumentException;
 /**
  * @api
  */

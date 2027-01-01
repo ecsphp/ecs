@@ -28,15 +28,15 @@ use PhpCsFixer\Future;
 use PhpCsFixer\PharChecker;
 use PhpCsFixer\Runner\Parallel\WorkerException;
 use PhpCsFixer\ToolInfo;
-use ECSPrefix202612\Symfony\Component\Console\Application as BaseApplication;
-use ECSPrefix202612\Symfony\Component\Console\Command\Command;
-use ECSPrefix202612\Symfony\Component\Console\Command\CompleteCommand;
-use ECSPrefix202612\Symfony\Component\Console\Command\DumpCompletionCommand;
-use ECSPrefix202612\Symfony\Component\Console\Command\ListCommand;
-use ECSPrefix202612\Symfony\Component\Console\Exception\CommandNotFoundException;
-use ECSPrefix202612\Symfony\Component\Console\Input\InputInterface;
-use ECSPrefix202612\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use ECSPrefix202612\Symfony\Component\Console\Output\OutputInterface;
+use ECSPrefix202701\Symfony\Component\Console\Application as BaseApplication;
+use ECSPrefix202701\Symfony\Component\Console\Command\Command;
+use ECSPrefix202701\Symfony\Component\Console\Command\CompleteCommand;
+use ECSPrefix202701\Symfony\Component\Console\Command\DumpCompletionCommand;
+use ECSPrefix202701\Symfony\Component\Console\Command\ListCommand;
+use ECSPrefix202701\Symfony\Component\Console\Exception\CommandNotFoundException;
+use ECSPrefix202701\Symfony\Component\Console\Input\InputInterface;
+use ECSPrefix202701\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use ECSPrefix202701\Symfony\Component\Console\Output\OutputInterface;
 /**
  * @author Fabien Potencier <fabien@symfony.com>
  * @author Dariusz Rumiński <dariusz.ruminski@gmail.com>

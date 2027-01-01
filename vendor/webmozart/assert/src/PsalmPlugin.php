@@ -1,20 +1,20 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Webmozart\Assert;
+namespace ECSPrefix202701\Webmozart\Assert;
 
-use ECSPrefix202612\Psalm\Internal\Analyzer\Statements\Expression\ExpressionIdentifier;
-use ECSPrefix202612\Psalm\Plugin\EventHandler\AfterMethodCallAnalysisInterface;
-use ECSPrefix202612\Psalm\Plugin\EventHandler\Event\AfterMethodCallAnalysisEvent;
-use ECSPrefix202612\Psalm\Plugin\PluginEntryPointInterface;
-use ECSPrefix202612\Psalm\PluginRegistrationSocket;
-use ECSPrefix202612\Psalm\Type;
-use ECSPrefix202612\Psalm\Type\Atomic\TArray;
-use ECSPrefix202612\Psalm\Type\Atomic\TIterable;
-use ECSPrefix202612\Psalm\Type\Atomic\TKeyedArray;
-use ECSPrefix202612\Psalm\Type\Atomic\TMixed;
-use ECSPrefix202612\Psalm\Type\Atomic\TNonEmptyArray;
-use ECSPrefix202612\Psalm\Type\Union;
+use ECSPrefix202701\Psalm\Internal\Analyzer\Statements\Expression\ExpressionIdentifier;
+use ECSPrefix202701\Psalm\Plugin\EventHandler\AfterMethodCallAnalysisInterface;
+use ECSPrefix202701\Psalm\Plugin\EventHandler\Event\AfterMethodCallAnalysisEvent;
+use ECSPrefix202701\Psalm\Plugin\PluginEntryPointInterface;
+use ECSPrefix202701\Psalm\PluginRegistrationSocket;
+use ECSPrefix202701\Psalm\Type;
+use ECSPrefix202701\Psalm\Type\Atomic\TArray;
+use ECSPrefix202701\Psalm\Type\Atomic\TIterable;
+use ECSPrefix202701\Psalm\Type\Atomic\TKeyedArray;
+use ECSPrefix202701\Psalm\Type\Atomic\TMixed;
+use ECSPrefix202701\Psalm\Type\Atomic\TNonEmptyArray;
+use ECSPrefix202701\Psalm\Type\Union;
 use SimpleXMLElement;
 final class PsalmPlugin implements PluginEntryPointInterface, AfterMethodCallAnalysisInterface
 {
@@ -73,7 +73,7 @@ final class PsalmPlugin implements PluginEntryPointInterface, AfterMethodCallAna
     /**
      * @param list<\PhpParser\Node\Arg> $args
      */
-    private static function getArgument(array $args, string $name, int $position): ?\ECSPrefix202612\PhpParser\Node\Arg
+    private static function getArgument(array $args, string $name, int $position): ?\ECSPrefix202701\PhpParser\Node\Arg
     {
         foreach ($args as $arg) {
             if (!$arg->unpack && $arg->name?->name === $name) {

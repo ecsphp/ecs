@@ -1,5 +1,5 @@
 #!/usr/bin/env php
 <?php 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 require __DIR__ . '/ecs.php';

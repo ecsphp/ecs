@@ -1,6 +1,6 @@
 <?php
 
-namespace ECSPrefix202612\Psr\Log;
+namespace ECSPrefix202701\Psr\Log;
 
 /**
  * Basic Implementation of LoggerAwareInterface.

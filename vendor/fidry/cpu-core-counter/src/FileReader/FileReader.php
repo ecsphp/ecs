@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 declare (strict_types=1);
-namespace ECSPrefix202612\Fidry\CpuCoreCounter\FileReader;
+namespace ECSPrefix202701\Fidry\CpuCoreCounter\FileReader;
 
 interface FileReader
 {

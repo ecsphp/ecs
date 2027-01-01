@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Output;
+namespace ECSPrefix202701\Entropy\Console\Output;
 
-use ECSPrefix202612\Entropy\Console\CommandRegistry;
-use ECSPrefix202612\Entropy\Console\Contract\AliasedCommandInterface;
+use ECSPrefix202701\Entropy\Console\CommandRegistry;
+use ECSPrefix202701\Entropy\Console\Contract\AliasedCommandInterface;
 final class HelpPrinter
 {
     private const MIN_WIDTH = 10;

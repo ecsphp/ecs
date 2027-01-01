@@ -76,7 +76,7 @@ final class PhpdocToCommentFixer extends AbstractFixer implements ConfigurableFi
         return new FixerDefinition('Docblocks should only be used on structural elements.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $first = \true;
 // needed because by default first docblock is never fixed.
@@ -89,7 +89,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $first = \true;
 // needed because by default first docblock is never fixed.
@@ -106,7 +106,7 @@ PHP
 , ['ignored_tags' => ['todo']]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $first = \true;
 // needed because by default first docblock is never fixed.

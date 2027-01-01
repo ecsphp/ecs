@@ -5,10 +5,10 @@ declare (strict_types=1);
  * This file is part of the Nette Framework (https://nette.org)
  * Copyright (c) 2004 David Grudl (https://davidgrudl.com)
  */
-namespace ECSPrefix202612\Nette\Utils;
+namespace ECSPrefix202701\Nette\Utils;
 
-use ECSPrefix202612\Nette;
-use ECSPrefix202612\Nette\MemberAccessException;
+use ECSPrefix202701\Nette;
+use ECSPrefix202701\Nette\MemberAccessException;
 use function strlen;
 /**
  * Nette\SmartObject helpers.

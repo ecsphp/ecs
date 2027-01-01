@@ -68,7 +68,7 @@ final class FunctionDeclarationFixer extends AbstractFixer implements Configurab
         return new FixerDefinition('Spaces should be properly placed in a function declaration.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 class Foo
 {
@@ -77,7 +77,7 @@ class Foo
         return \false;
     }
 }
-\class_alias('ECSPrefix202612\Foo', 'Foo', \false);
+\class_alias('ECSPrefix202701\Foo', 'Foo', \false);
 function foo($bar, $baz)
 {
     return \false;
@@ -87,7 +87,7 @@ PHP
 ), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $f = function () {
 };
@@ -96,7 +96,7 @@ PHP
 , ['closure_function_spacing' => self::SPACING_NONE]), new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
 $f = fn() => null;
 

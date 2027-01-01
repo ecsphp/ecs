@@ -9,7 +9,7 @@ declare (strict_types=1);
  *
  * @see https://github.com/ergebnis/agent-detector
  */
-namespace ECSPrefix202612\Ergebnis\AgentDetector;
+namespace ECSPrefix202701\Ergebnis\AgentDetector;
 
 /**
  * The environment detector is inspired by shipfastlabs/agent-detector, originally licensed under MIT by Pushpak Chhajed.

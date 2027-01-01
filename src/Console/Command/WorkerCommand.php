@@ -3,13 +3,13 @@
 declare (strict_types=1);
 namespace Symplify\EasyCodingStandard\Console\Command;
 
-use ECSPrefix202612\Clue\React\NDJson\Decoder;
-use ECSPrefix202612\Clue\React\NDJson\Encoder;
-use ECSPrefix202612\Entropy\Console\Contract\CommandInterface;
-use ECSPrefix202612\Entropy\Console\Contract\HiddenCommandInterface;
-use ECSPrefix202612\React\EventLoop\StreamSelectLoop;
-use ECSPrefix202612\React\Socket\ConnectionInterface;
-use ECSPrefix202612\React\Socket\TcpConnector;
+use ECSPrefix202701\Clue\React\NDJson\Decoder;
+use ECSPrefix202701\Clue\React\NDJson\Encoder;
+use ECSPrefix202701\Entropy\Console\Contract\CommandInterface;
+use ECSPrefix202701\Entropy\Console\Contract\HiddenCommandInterface;
+use ECSPrefix202701\React\EventLoop\StreamSelectLoop;
+use ECSPrefix202701\React\Socket\ConnectionInterface;
+use ECSPrefix202701\React\Socket\TcpConnector;
 use Symplify\EasyCodingStandard\Configuration\ConfigurationFactory;
 use Symplify\EasyCodingStandard\Console\ExitCode;
 use Symplify\EasyCodingStandard\Console\Output\ConsoleOutputFormatter;

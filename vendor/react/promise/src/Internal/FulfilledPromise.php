@@ -1,9 +1,9 @@
 <?php
 
-namespace ECSPrefix202612\React\Promise\Internal;
+namespace ECSPrefix202701\React\Promise\Internal;
 
-use ECSPrefix202612\React\Promise\PromiseInterface;
-use function ECSPrefix202612\React\Promise\resolve;
+use ECSPrefix202701\React\Promise\PromiseInterface;
+use function ECSPrefix202701\React\Promise\resolve;
 /**
  * @internal
  *

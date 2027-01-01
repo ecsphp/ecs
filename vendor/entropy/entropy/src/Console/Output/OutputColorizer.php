@@ -1,11 +1,11 @@
 <?php
 
 declare (strict_types=1);
-namespace ECSPrefix202612\Entropy\Console\Output;
+namespace ECSPrefix202701\Entropy\Console\Output;
 
-use ECSPrefix202612\Entropy\Attribute\RelatedTest;
-use ECSPrefix202612\Entropy\Console\Enum\Color;
-use ECSPrefix202612\Entropy\Tests\Console\Output\OutputColozierTest;
+use ECSPrefix202701\Entropy\Attribute\RelatedTest;
+use ECSPrefix202701\Entropy\Console\Enum\Color;
+use ECSPrefix202701\Entropy\Tests\Console\Output\OutputColozierTest;
 #[RelatedTest(OutputColozierTest::class)]
 final class OutputColorizer
 {

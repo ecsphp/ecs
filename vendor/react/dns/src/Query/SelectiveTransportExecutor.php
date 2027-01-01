@@ -1,8 +1,8 @@
 <?php
 
-namespace ECSPrefix202612\React\Dns\Query;
+namespace ECSPrefix202701\React\Dns\Query;
 
-use ECSPrefix202612\React\Promise\Promise;
+use ECSPrefix202701\React\Promise\Promise;
 /**
  * Send DNS queries over a UDP or TCP/IP stream transport.
  *

@@ -31,9 +31,9 @@ final class PhpUnitFqcnAnnotationFixer extends AbstractPhpUnitFixer
         return new FixerDefinition('PHPUnit annotations should be a FQCNs including a root namespace.', [new CodeSample(<<<'PHP'
 <?php
 
-namespace ECSPrefix202612;
+namespace ECSPrefix202701;
 
-final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
+final class MyTest extends \ECSPrefix202701\PHPUnit_Framework_TestCase
 {
     /**
      * @expectedException InvalidArgumentException
@@ -45,7 +45,7 @@ final class MyTest extends \ECSPrefix202612\PHPUnit_Framework_TestCase
     {
     }
 }
-\class_alias('ECSPrefix202612\MyTest', 'MyTest', \false);
+\class_alias('ECSPrefix202701\MyTest', 'MyTest', \false);
 
 PHP
 )]);

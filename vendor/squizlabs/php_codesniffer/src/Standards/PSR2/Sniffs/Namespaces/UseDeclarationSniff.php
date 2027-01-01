@@ -16,6 +16,13 @@ use PHP_CodeSniffer\Util\Tokens;
 class UseDeclarationSniff implements Sniff
 {
     /**
+     * Tokens which can be part of an import use statement, except T_SEMICOLON and T_CLOSE_TAG,
+     * which end the statement, and T_CLOSE_USE_GROUP, after which only the end of the statement can follow.
+     *
+     * @var array<int|string, int|string>
+     */
+    private const VALID_TOKENS = Tokens::EMPTY_TOKENS + [\T_STRING => \T_STRING, \T_NAME_QUALIFIED => \T_NAME_QUALIFIED, \T_NAME_FULLY_QUALIFIED => \T_NAME_FULLY_QUALIFIED, \T_NS_SEPARATOR => \T_NS_SEPARATOR, \T_AS => \T_AS, \T_COMMA => \T_COMMA, \T_OPEN_USE_GROUP => \T_OPEN_USE_GROUP];
+    /**
      * Returns an array of tokens this test wants to listen for.
      *
      * @return array<int|string>
@@ -39,12 +46,30 @@ class UseDeclarationSniff implements Sniff
             return;
         }
         $tokens = $phpcsFile->getTokens();
+        $endOfStatement = $phpcsFile->findNext(self::VALID_TOKENS, $stackPtr + 1, null, \true);
+        if ($endOfStatement === \false || $tokens[$endOfStatement]['code'] !== \T_SEMICOLON && $tokens[$endOfStatement]['code'] !== \T_CLOSE_TAG && $tokens[$endOfStatement]['code'] !== \T_CLOSE_USE_GROUP) {
+            // Bow out on parse errors and during live coding. A group use statement missing the semicolon
+            // after the closing curly brace is still accepted.
+            // Note: it is not feasible to detect all parse errors, so some can still slip through.
+            return;
+        }
         // One space after the use keyword.
-        if ($tokens[$stackPtr + 1]['content'] !== ' ') {
+        $tokenAfterUse = $stackPtr + 1;
+        if ($tokens[$tokenAfterUse]['content'] !== ' ') {
             $error = 'There must be a single space after the USE keyword';
             $fix = $phpcsFile->addFixableError($error, $stackPtr, 'SpaceAfterUse');
             if ($fix === \true) {
-                $phpcsFile->fixer->replaceToken($stackPtr + 1, ' ');
+                if ($tokens[$tokenAfterUse]['code'] === \T_WHITESPACE) {
+                    $nextNonWhitespace = $phpcsFile->findNext(\T_WHITESPACE, $tokenAfterUse, null, \true);
+                    $phpcsFile->fixer->beginChangeset();
+                    $phpcsFile->fixer->replaceToken($tokenAfterUse, ' ');
+                    for ($i = $tokenAfterUse + 1; $i < $nextNonWhitespace; $i++) {
+                        $phpcsFile->fixer->replaceToken($i, '');
+                    }
+                    $phpcsFile->fixer->endChangeset();
+                } else {
+                    $phpcsFile->fixer->addContentBefore($tokenAfterUse, ' ');
+                }
             }
         }
         // Only one USE declaration allowed per statement.
@@ -54,15 +79,11 @@ class UseDeclarationSniff implements Sniff
             if ($tokens[$next]['code'] === \T_COMMA) {
                 $fix = $phpcsFile->addFixableError($error, $stackPtr, 'MultipleDeclarations');
                 if ($fix === \true) {
-                    switch ($tokens[$stackPtr + 2]['content']) {
-                        case 'const':
-                            $baseUse = 'use const';
-                            break;
-                        case 'function':
-                            $baseUse = 'use function';
-                            break;
-                        default:
-                            $baseUse = 'use';
+                    $nextNonEmpty = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, $stackPtr + 1, null, \true);
+                    $nextContentLc = strtolower($tokens[$nextNonEmpty]['content']);
+                    $baseUse = $tokens[$stackPtr]['content'];
+                    if ($nextContentLc === 'const' || $nextContentLc === 'function') {
+                        $baseUse .= ' ' . $tokens[$nextNonEmpty]['content'];
                     }
                     if ($tokens[$next + 1]['code'] !== \T_WHITESPACE) {
                         $baseUse .= ' ';
@@ -102,7 +123,8 @@ class UseDeclarationSniff implements Sniff
                                 }
                                 $phpcsFile->fixer->replaceToken($i, '');
                             }
-                            if ($tokens[$next]['content'] === 'const' || $tokens[$next]['content'] === 'function') {
+                            $content = strtolower($tokens[$next]['content']);
+                            if ($content === 'const' || $content === 'function') {
                                 $phpcsFile->fixer->addContentBefore($next, 'use ');
                                 $next = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, $next + 1, $closingCurly, \true);
                                 $phpcsFile->fixer->addContentBefore($next, str_replace('use ', '', $baseUse));

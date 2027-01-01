@@ -8,9 +8,9 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace ECSPrefix202612\Symfony\Component\Finder\Iterator;
+namespace ECSPrefix202701\Symfony\Component\Finder\Iterator;
 
-use ECSPrefix202612\Symfony\Component\Finder\Gitignore;
+use ECSPrefix202701\Symfony\Component\Finder\Gitignore;
 /**
  * @extends \FilterIterator<string, \SplFileInfo>
  */
