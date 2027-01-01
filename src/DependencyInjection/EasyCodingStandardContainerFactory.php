@@ -19,7 +19,10 @@ final class EasyCodingStandardContainerFactory
         $inputConfigFiles = [];
         $rootECSConfig = getcwd() . \DIRECTORY_SEPARATOR . 'ecs.php';
         $commandLineConfigFile = $this->resolveConfigFromArgv($argv);
-        if ($commandLineConfigFile !== null && file_exists($commandLineConfigFile)) {
+        if (in_array('--migrate', $argv, \true)) {
+            // the old config cannot be loaded, CheckCommand only rewrites it
+            $inputConfigFiles = [];
+        } elseif ($commandLineConfigFile !== null && file_exists($commandLineConfigFile)) {
             // must be realpath, so container builder knows the location
             $inputConfigFiles[] = (string) realpath($commandLineConfigFile);
         } elseif (file_exists($rootECSConfig)) {

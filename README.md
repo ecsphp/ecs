@@ -336,6 +336,17 @@ vendor/bin/ecs --output-format=json
 
 ## FAQ
 
+### How do I migrate an old `ecs.php`?
+
+If your config still returns a closure with `ContainerConfigurator` or `ECSConfig`, convert it to `ECSConfig::configure()`:
+
+```bash
+vendor/bin/ecs check --migrate
+```
+
+Code that cannot be converted is reported with its line, and the file stays as it was.
+
+
 ### How do I clear cache?
 
 ```bash

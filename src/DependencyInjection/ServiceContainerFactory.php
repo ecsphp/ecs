@@ -12,6 +12,7 @@ use PhpCsFixer\WhitespacesFixerConfig;
 use Symplify\EasyCodingStandard\Caching\Cache;
 use Symplify\EasyCodingStandard\Caching\CacheFactory;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
+use Symplify\EasyCodingStandard\Configuration\Migration\ConfigFormatGuard;
 use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyle;
 use Symplify\EasyCodingStandard\Console\Style\EasyCodingStandardStyleFactory;
 use Symplify\EasyCodingStandard\FixerRunner\WhitespacesFixerConfigFactory;
@@ -56,10 +57,11 @@ final class ServiceContainerFactory
         foreach ($configFiles as $configFile) {
             $configClosure = require $configFile;
             Assert::isCallable($configClosure);
+            ConfigFormatGuard::ensureIsSupported($configClosure, $configFile);
             if ($configClosure instanceof Closure && !defined('PHPUNIT_COMPOSER_INSTALL')) {
                 /** @var EasyCodingStandardStyle $easyCodingStandardStyle */
                 $easyCodingStandardStyle = $ecsConfig->make(EasyCodingStandardStyle::class);
-                $easyCodingStandardStyle->warning(sprintf('The "return function (ECSConfig $ecsConfig): void {}" config format is deprecated. Use "return ECSConfig::configure()" fluent API instead in "%s".', $configFile));
+                $easyCodingStandardStyle->warning(sprintf('The "return function (ECSConfig $ecsConfig): void {}" config format is deprecated. Use "return ECSConfig::configure()" fluent API instead in "%s". Convert it by running: %s', $configFile, ConfigFormatGuard::createMigrateCommand($configFile)));
                 // give the user a moment to notice the deprecation warning
                 sleep(5);
             }
