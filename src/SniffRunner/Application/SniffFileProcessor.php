@@ -91,9 +91,9 @@ final class SniffFileProcessor implements FileProcessorInterface
         $this->sniffMetadataCollector->reset();
         $errorsAndDiffs = [];
         $file = $this->fileFactory->createFromFile($filePath);
-        $fixedContents = $this->fixFile($file, $filePath, $this->tokenListeners, self::ESCALATE_WARNINGS_SNIFF);
-        // add coding standard errors
-        $codingStandardErrors = $this->sniffMetadataCollector->getCodingStandardErrors();
+        [$fixedContents, $originalContentErrors] = $this->fixFile($file, $filePath, $this->tokenListeners, self::ESCALATE_WARNINGS_SNIFF);
+        // without --fix the file keeps its content, so report the lines of it
+        $codingStandardErrors = $configuration->isFixer() ? $this->sniffMetadataCollector->getCodingStandardErrors() : $originalContentErrors;
         if ($codingStandardErrors !== []) {
             $errorsAndDiffs[Bridge::CODING_STANDARD_ERRORS] = $codingStandardErrors;
         }
@@ -125,11 +125,13 @@ final class SniffFileProcessor implements FileProcessorInterface
      *
      * @param array<int|string, Sniff[]> $tokenListeners
      * @param array<class-string<Sniff>> $reportSniffClassesWarnings
+     * @return array{string, CodingStandardError[]} fixed content and errors of the original one
      */
-    private function fixFile(File $file, string $filePath, array $tokenListeners, array $reportSniffClassesWarnings): string
+    private function fixFile(File $file, string $filePath, array $tokenListeners, array $reportSniffClassesWarnings): array
     {
         $previousContent = FileSystem::read($filePath);
         $firstConflictContent = null;
+        $originalContentErrors = null;
         $this->fixer->loops = 0;
         while (\true) {
             // Only needed once file content has changed.
@@ -138,12 +140,13 @@ final class SniffFileProcessor implements FileProcessorInterface
             PrivatesAccessorHelper::setPropertyValue($this->fixer, 'inConflict', \false);
             $file->setContent($content);
             $file->processWithTokenListenersAndFilePath($tokenListeners, $filePath, $reportSniffClassesWarnings);
+            $originalContentErrors ??= $this->sniffMetadataCollector->getCodingStandardErrors();
             // fixed content
             $previousContent = $this->fixer->getContents();
             ++$this->fixer->loops;
             if ($previousContent === $content) {
                 if (!PrivatesAccessorHelper::getPropertyValue($this->fixer, 'inConflict')) {
-                    return $content;
+                    return [$content, $originalContentErrors];
                 }
                 // a conflict drops the fixes of this loop, the next one still can apply them
                 $firstConflictContent ??= $content;
@@ -151,7 +154,7 @@ final class SniffFileProcessor implements FileProcessorInterface
             if ($this->fixer->loops >= self::MAX_FIXER_LOOPS) {
                 // the sniffs never agree, so keep what they made before the conflict
                 if ($firstConflictContent !== null) {
-                    return $firstConflictContent;
+                    return [$firstConflictContent, $originalContentErrors];
                 }
                 $diff = $this->differ->diff($previousContent, $content);
                 $appliedCheckers = $this->sniffMetadataCollector->getAppliedSniffs();
