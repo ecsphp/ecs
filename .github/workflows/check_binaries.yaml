@@ -3,6 +3,11 @@ name: Check Binaries
 on:
     push:
 
+# a release pushes twice within minutes, only the newest push needs the scarce macOS runners
+concurrency:
+    group: check-binaries-${{ github.ref }}
+    cancel-in-progress: true
+
 # runs each bundled binary on its own platform, darwin-arm64 is not run anywhere else
 jobs:
     check_binaries:
