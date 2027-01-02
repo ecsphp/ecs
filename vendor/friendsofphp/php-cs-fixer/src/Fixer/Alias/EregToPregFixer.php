@@ -89,7 +89,7 @@ final class EregToPregFixer extends AbstractFixer
                     continue;
                 }
                 // convert to PCRE
-                $regexTokenContent = $tokens[$match[2]]->getContent();
+                $regexTokenContent = $tokens[$match[2]]->content;
                 if ('b' === $regexTokenContent[0] || 'B' === $regexTokenContent[0]) {
                     $quote = $regexTokenContent[1];
                     $prefix = $regexTokenContent[0];

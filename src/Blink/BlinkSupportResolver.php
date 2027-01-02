@@ -13,7 +13,7 @@ use Symplify\EasyCodingStandard\ValueObject\Option;
 /**
  * Decides whether blink can fully handle a resolved ECS config: every configured
  * rule must map to a blink fixer. A custom sniff/fixer, any not-yet-ported rule,
- * an option it does not have or a non-default line ending (blink only knows "\n") makes it unsupported, so
+ * an option it does not have, a skipped code of a sniff that fixes or a non-default line ending (blink only knows "\n") makes it unsupported, so
  * the caller falls back to the PHP engine.
  *
  * @see \Symplify\EasyCodingStandard\Tests\Blink\BlinkSupportResolverTest
@@ -33,7 +33,7 @@ final class BlinkSupportResolver
     {
     }
     /**
-     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>} $configData
+     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>, skips?: array<array{path?: string, class?: string, paths?: string[]}>} $configData
      */
     public function isFullySupported(array $configData): bool
     {
@@ -56,7 +56,7 @@ final class BlinkSupportResolver
     /**
      * Rules and options the binary set in ecs.php does not know, e.g. as it was built before they were added
      *
-     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>} $configData
+     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>, skips?: array<array{path?: string, class?: string, paths?: string[]}>} $configData
      * @return string[]
      */
     public function resolveRulesMissingInConfiguredBinary(array $configData): array
@@ -71,17 +71,25 @@ final class BlinkSupportResolver
     /**
      * Without these options, blink would give another result than the PHP engine
      *
-     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>} $configData
+     * @param array{rules: array<array{class: string, config: object|array<string, mixed>}>, skips?: array<array{path?: string, class?: string, paths?: string[]}>} $configData
      * @return string[]
      */
     public function resolveIgnoredOptions(array $configData): array
     {
-        $configuredRules = array_filter($configData['rules'], static fn(array $rule): bool => (array) $rule['config'] !== []);
+        $skips = $configData['skips'] ?? [];
+        // "SomeSniff.SomeCode" => "SomeSniff"
+        $classesWithSkippedCode = [];
+        foreach (array_column($skips, 'class') as $skippedClass) {
+            if (str_contains($skippedClass, '.')) {
+                $classesWithSkippedCode[] = explode('.', $skippedClass)[0];
+            }
+        }
+        $configuredRules = array_filter($configData['rules'], static fn(array $rule): bool => (array) $rule['config'] !== [] || in_array($rule['class'], $classesWithSkippedCode, \true));
         if ($configuredRules === []) {
             return [];
         }
         $configPath = (string) tempnam(sys_get_temp_dir(), 'ecs-blink-');
-        FileSystem::write($configPath, Json::encode(['rules' => array_values($configuredRules)]));
+        FileSystem::write($configPath, Json::encode(['rules' => array_values($configuredRules), 'skips' => $skips]));
         try {
             $outputLines = $this->listCheckers('--ignored-options ' . escapeshellarg($configPath));
         } finally {

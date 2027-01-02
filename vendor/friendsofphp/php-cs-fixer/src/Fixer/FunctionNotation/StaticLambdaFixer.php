@@ -41,7 +41,7 @@ $b = (function () {
 })->bindTo(new \stdClass());
 
 PHP
-)], null, 'Risky when using `->bindTo` on lambdas without referencing to `$this`.');
+)], null, 'Risky when using `->bindTo` on lambdas without referencing `$this`. Making a closure without captured variables static can cause PHP 8.6 and later to reuse the same closure object. This can break code that relies on distinct closure instances, for example when comparing closures with `===` or using them as keys in `WeakMap` or `SplObjectStorage`.');
     }
     public function isCandidate(Tokens $tokens): bool
     {
@@ -64,6 +64,7 @@ PHP
     {
         $analyzer = new TokensAnalyzer($tokens);
         $expectedFunctionKinds = [\T_FUNCTION, \T_FN];
+        $instanceMethods = $this->getInstanceMethods($tokens, $analyzer);
         for ($index = $tokens->count() - 4; $index > 0; --$index) {
             if (!$tokens[$index]->isGivenKind($expectedFunctionKinds) || !$analyzer->isLambda($index)) {
                 continue;
@@ -84,7 +85,7 @@ PHP
                 $lambdaOpenIndex = $tokens->getNextTokenOfKind($argumentsEndIndex, [[\T_DOUBLE_ARROW]]);
                 $lambdaEndIndex = $analyzer->getLastTokenIndexOfArrowFunction($index);
             }
-            if ($this->hasPossibleReferenceToThis($tokens, $lambdaOpenIndex, $lambdaEndIndex)) {
+            if ($this->hasPossibleReferenceToThis($tokens, $lambdaOpenIndex, $lambdaEndIndex, $instanceMethods)) {
                 continue;
             }
             if ($this->isDirectSubjectOfBinding($tokens, $index, $lambdaEndIndex)) {
@@ -128,12 +129,33 @@ PHP
         return $tokens[$methodIndex]->equalsAny([[\T_STRING, 'bindTo'], [\T_STRING, 'call']], \false);
     }
     /**
-     * Returns 'true' if there is a possible reference to '$this' within the given tokens index range.
+     * Returns all methods in the file that are not static, lowercased, each as `self::name`, `static::name` and `class::name`.
+     *
+     * @return array<string, true>
      */
-    private function hasPossibleReferenceToThis(Tokens $tokens, int $startIndex, int $endIndex): bool
+    private function getInstanceMethods(Tokens $tokens, TokensAnalyzer $analyzer): array
+    {
+        $methods = [];
+        foreach ($analyzer->getClassyElements() as $index => $element) {
+            if ('method' === $element['type'] && !$analyzer->getMethodAttributes($index)['static']) {
+                $nameIndex = $tokens->getNextTokenOfKind($index, [[\T_STRING]]);
+                $classNameIndex = $tokens->getNextMeaningfulToken($element['classIndex']);
+                foreach (['self', 'static', $tokens[$classNameIndex]->content] as $className) {
+                    $methods[strtolower($className . '::' . $tokens[$nameIndex]->content)] = \true;
+                }
+            }
+        }
+        return $methods;
+    }
+    /**
+     * Returns 'true' if there is a possible reference to '$this' within the given tokens index range.
+     *
+     * @param array<string, true> $instanceMethods
+     */
+    private function hasPossibleReferenceToThis(Tokens $tokens, int $startIndex, int $endIndex, array $instanceMethods): bool
     {
         for ($i = $startIndex; $i <= $endIndex; ++$i) {
-            if ($tokens[$i]->isGivenKind(\T_VARIABLE) && '$this' === strtolower($tokens[$i]->getContent())) {
+            if ($tokens[$i]->isGivenKind(\T_VARIABLE) && '$this' === strtolower($tokens[$i]->content)) {
                 return \true;
                 // directly accessing '$this'
             }
@@ -155,7 +177,7 @@ PHP
             if ($tokens[$i]->isClassy()) {
                 $openBraceIndex = $tokens->getNextTokenOfKind($i, ['{']);
                 $i = $tokens->getNextMeaningfulToken($i);
-                if ($i <= $openBraceIndex && $this->hasPossibleReferenceToThis($tokens, $i, $openBraceIndex)) {
+                if ($i <= $openBraceIndex && $this->hasPossibleReferenceToThis($tokens, $i, $openBraceIndex, $instanceMethods)) {
                     return \true;
                 }
                 $i = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $openBraceIndex);
@@ -171,6 +193,14 @@ PHP
             if ($tokens[$i]->equals([\T_STRING, 'parent'], \false)) {
                 return \true;
                 // parent:: case
+            }
+            if ($tokens[$i]->isGivenKind(\T_DOUBLE_COLON)) {
+                $classNameIndex = $tokens->getPrevMeaningfulToken($i);
+                $nameIndex = $tokens->getNextMeaningfulToken($i);
+                if ($tokens[$nameIndex]->isGivenKind(\T_STRING) && isset($instanceMethods[strtolower($tokens[$classNameIndex]->content . '::' . $tokens[$nameIndex]->content)]) && $tokens[$tokens->getNextMeaningfulToken($nameIndex)]->equals('(')) {
+                    return \true;
+                    // "self::foo()" case, where "foo" is not static
+                }
             }
         }
         return \false;

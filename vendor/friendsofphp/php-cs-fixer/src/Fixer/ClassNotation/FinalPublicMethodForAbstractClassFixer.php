@@ -93,7 +93,7 @@ PHP
             $nextIndex = $tokens->getNextMeaningfulToken($nextIndex);
             $nextToken = $tokens[$nextIndex];
             // skip magic methods
-            if (isset($this->magicMethods[strtolower($nextToken->getContent())])) {
+            if (isset($this->magicMethods[strtolower($nextToken->content)])) {
                 continue;
             }
             $prevIndex = $tokens->getPrevMeaningfulToken($index);

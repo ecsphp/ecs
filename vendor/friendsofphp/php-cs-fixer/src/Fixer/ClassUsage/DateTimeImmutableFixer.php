@@ -53,7 +53,7 @@ final class DateTimeImmutableFixer extends AbstractFixer
             }
             if ($isInNamespace && $token->isGivenKind(\T_USE)) {
                 $nextIndex = $tokens->getNextMeaningfulToken($index);
-                if ('datetime' !== strtolower($tokens[$nextIndex]->getContent())) {
+                if ('datetime' !== strtolower($tokens[$nextIndex]->content)) {
                     continue;
                 }
                 $nextNextIndex = $tokens->getNextMeaningfulToken($nextIndex);
@@ -70,7 +70,7 @@ final class DateTimeImmutableFixer extends AbstractFixer
             if ($tokens[$prevIndex]->isGivenKind(\T_FUNCTION)) {
                 continue;
             }
-            $lowercaseContent = strtolower($token->getContent());
+            $lowercaseContent = strtolower($token->content);
             if ('datetime' === $lowercaseContent) {
                 $this->fixClassUsage($tokens, $index, $isInNamespace, $isImported);
                 $limit = $tokens->count();

@@ -33,6 +33,7 @@ final class TernaryToNullCoalescingFixer extends AbstractFixer
      * {@inheritdoc}
      *
      * Must run before AssignNullCoalescingToCoalesceEqualFixer.
+     * Must run after NoUnneededControlParenthesesFixer.
      */
     public function getPriority(): int
     {

@@ -78,7 +78,7 @@ EOD
     {
         $closingMarker = 'EOD';
         if ($tokens[$stringStartIndex]->isGivenKind(\T_CONSTANT_ENCAPSED_STRING)) {
-            $content = $tokens[$stringStartIndex]->getContent();
+            $content = $tokens[$stringStartIndex]->content;
             if ('b' === strtolower(substr($content, 0, 1))) {
                 $content = substr($content, 1);
             }
@@ -109,13 +109,13 @@ EOD
         } else {
             for ($i = $stringStartIndex + 1; $i < $stringEndIndex; ++$i) {
                 if ($tokens[$i]->isGivenKind(\T_ENCAPSED_AND_WHITESPACE)) {
-                    $tokens[$i] = new Token([$tokens[$i]->getId(), Preg::replace('~(\\\\\\\\)|\\\\(")~', '$1$2', $tokens[$i]->getContent())]);
+                    $tokens[$i] = new Token([$tokens[$i]->id, Preg::replace('~(\\\\\\\\)|\\\\(")~', '$1$2', $tokens[$i]->content)]);
                 }
             }
             $tokens[$stringStartIndex] = $heredocStartToken;
             $tokens[$stringEndIndex] = $heredocEndToken;
             if ($tokens[$stringEndIndex - 1]->isGivenKind(\T_ENCAPSED_AND_WHITESPACE)) {
-                $tokens[$stringEndIndex - 1] = new Token([$tokens[$stringEndIndex - 1]->getId(), $tokens[$stringEndIndex - 1]->getContent() . "\n"]);
+                $tokens[$stringEndIndex - 1] = new Token([$tokens[$stringEndIndex - 1]->id, $tokens[$stringEndIndex - 1]->content . "\n"]);
             } else {
                 $tokens->insertAt($stringEndIndex, new Token([\T_ENCAPSED_AND_WHITESPACE, "\n"]));
             }

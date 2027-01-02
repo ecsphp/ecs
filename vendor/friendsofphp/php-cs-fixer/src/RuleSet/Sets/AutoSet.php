@@ -33,7 +33,7 @@ final class AutoSet extends AbstractRuleSetDefinition implements AutomaticRuleSe
     {
         $sets = array_filter($this->getCandidates(), fn(RuleSetDefinitionInterface $set): bool => $this->isSetDiscoverable($set));
         $sets = \array_map(static fn(RuleSetDefinitionInterface $set): string => $set->getName(), $sets);
-        return array_combine($sets, array_fill(0, \count($sets), \true));
+        return array_fill_keys($sets, \true);
     }
     public function getDescription(): string
     {
@@ -42,7 +42,7 @@ final class AutoSet extends AbstractRuleSetDefinition implements AutomaticRuleSe
     public function getRulesCandidates(): array
     {
         $sets = \array_map(static fn(RuleSetDefinitionInterface $set): string => $set->getName(), $this->getCandidates());
-        return array_combine($sets, array_fill(0, \count($sets), \true));
+        return array_fill_keys($sets, \true);
     }
     /** @return list<RuleSetDefinitionInterface> */
     private function getCandidates(): array

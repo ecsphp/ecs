@@ -56,7 +56,7 @@ PHP
             if (!$tokens[$index]->isCast()) {
                 continue;
             }
-            $tokens[$index] = new Token([$tokens[$index]->getId(), strtolower($tokens[$index]->getContent())]);
+            $tokens[$index] = new Token([$tokens[$index]->id, strtolower($tokens[$index]->content)]);
         }
     }
 }

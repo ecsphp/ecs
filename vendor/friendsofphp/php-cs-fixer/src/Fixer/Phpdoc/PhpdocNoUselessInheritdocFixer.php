@@ -93,7 +93,7 @@ final class PhpdocNoUselessInheritdocFixer extends AbstractFixer
     private function fixToken(Tokens $tokens, int $tokenIndex): void
     {
         $count = 0;
-        $content = Preg::replaceCallback('#(\h*(?:@{*|{*\h*@)\h*inheritdoc\h*)([^}]*)((?:}*)\h*)#i', static fn(array $matches): string => ' ' . $matches[2], $tokens[$tokenIndex]->getContent(), -1, $count);
+        $content = Preg::replaceCallback('#(\h*(?:@{*|{*\h*@)\h*inheritdoc\h*)([^}]*)((?:}*)\h*)#i', static fn(array $matches): string => ' ' . $matches[2], $tokens[$tokenIndex]->content, -1, $count);
         if ($count > 0) {
             $tokens[$tokenIndex] = new Token([\T_DOC_COMMENT, $content]);
         }

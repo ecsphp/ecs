@@ -16,7 +16,6 @@ use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
-use PhpCsFixer\Tokenizer\Analyzer\ArgumentsAnalyzer;
 use PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer;
 use PhpCsFixer\Tokenizer\Tokens;
 /**
@@ -26,7 +25,7 @@ final class NoUselessSprintfFixer extends AbstractFixer
 {
     public function getDefinition(): FixerDefinitionInterface
     {
-        return new FixerDefinition('There must be no `sprintf` calls with only the first argument.', [new CodeSample("<?php\n\$foo = sprintf('bar');\n")], null, 'Risky when if the `sprintf` function is overridden.');
+        return new FixerDefinition('There must be no `sprintf` calls with only the first argument.', [new CodeSample("<?php\n\$foo = sprintf('bar');\n")], null, 'Risky when the `sprintf` function is overridden.');
     }
     public function isCandidate(Tokens $tokens): bool
     {
@@ -47,24 +46,21 @@ final class NoUselessSprintfFixer extends AbstractFixer
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
-        $functionAnalyzer = new FunctionsAnalyzer();
-        $argumentsAnalyzer = new ArgumentsAnalyzer();
+        $functionsAnalyzer = new FunctionsAnalyzer();
         for ($index = \count($tokens) - 1; $index > 0; --$index) {
             if (!$tokens[$index]->isGivenKind(\T_STRING)) {
                 continue;
             }
-            if ('sprintf' !== strtolower($tokens[$index]->getContent())) {
+            if ('sprintf' !== strtolower($tokens[$index]->content)) {
                 continue;
             }
-            if (!$functionAnalyzer->isGlobalFunctionCall($tokens, $index)) {
+            if (!$functionsAnalyzer->isGlobalFunctionCall($tokens, $index)) {
                 continue;
             }
             $openParenthesisIndex = $tokens->getNextTokenOfKind($index, ['(']);
-            if ($tokens[$tokens->getNextMeaningfulToken($openParenthesisIndex)]->isGivenKind(\T_ELLIPSIS)) {
-                continue;
-            }
             $closeParenthesisIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $openParenthesisIndex);
-            if (1 !== $argumentsAnalyzer->countArguments($tokens, $openParenthesisIndex, $closeParenthesisIndex)) {
+            // only a string literal without a percent sign has neither a conversion specification nor an escaped percent sign, so leave any other argument as is
+            if (!$this->isStringLiteralWithoutPercentSign($tokens, $openParenthesisIndex, $closeParenthesisIndex)) {
                 continue;
             }
             $tokens->clearTokenAndMergeSurroundingWhitespace($closeParenthesisIndex);
@@ -79,5 +75,20 @@ final class NoUselessSprintfFixer extends AbstractFixer
                 $tokens->clearTokenAndMergeSurroundingWhitespace($prevMeaningfulTokenIndex);
             }
         }
+    }
+    private function isStringLiteralWithoutPercentSign(Tokens $tokens, int $openParenthesisIndex, int $closeParenthesisIndex): bool
+    {
+        $argumentIndex = $tokens->getNextMeaningfulToken($openParenthesisIndex);
+        if (!$tokens[$argumentIndex]->isGivenKind(\T_CONSTANT_ENCAPSED_STRING)) {
+            return \false;
+        }
+        if (str_contains($tokens[$argumentIndex]->content, '%')) {
+            return \false;
+        }
+        $nextIndex = $tokens->getNextMeaningfulToken($argumentIndex);
+        if ($tokens[$nextIndex]->equals(',')) {
+            $nextIndex = $tokens->getNextMeaningfulToken($nextIndex);
+        }
+        return $closeParenthesisIndex === $nextIndex;
     }
 }

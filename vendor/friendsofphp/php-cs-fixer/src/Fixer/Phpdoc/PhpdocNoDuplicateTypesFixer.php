@@ -61,7 +61,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->getContent());
+            $doc = new DocBlock($token->content);
             $annotations = $doc->getAnnotationsOfType(Annotation::TAGS_WITH_TYPES);
             if (0 === \count($annotations)) {
                 continue;
@@ -73,7 +73,7 @@ PHP
                 }
                 // fix @method parameters types
                 $line = $doc->getLine($annotation->getStart());
-                $line->setContent(Preg::replaceCallback('/\*\h*@method\h+' . TypeExpression::REGEX_TYPES . '\h+\K(?&callable)/', static function (array $matches): string {
+                $line->setContent(Preg::replaceCallback('/\*\h*@method\h+(?:static\h+(?!(?&name)(?&callable_template)\h*\(\h*(?&callable_arguments)\h*\)(?!\h*:)))?' . TypeExpression::REGEX_TYPES . '\h+\K(?&callable)/', static function (array $matches): string {
                     \assert(isset($matches[0]));
                     $typeExpression = new TypeExpression($matches[0], null, []);
                     return implode('|', $typeExpression->removeDuplicateTypes()->getTypes());

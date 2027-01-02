@@ -1,0 +1,51 @@
+{
+    "name": "php-cs-fixer\/diff",
+    "description": "sebastian\/diff backported to support older PHP",
+    "keywords": [
+        "diff",
+        "udiff",
+        "unidiff",
+        "unified diff"
+    ],
+    "homepage": "https:\/\/github.com\/PHP-CS-Fixer\/diff",
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "Sebastian Bergmann",
+            "email": "sebastian@phpunit.de"
+        },
+        {
+            "name": "Kore Nordmann",
+            "email": "mail@kore-nordmann.de"
+        }
+    ],
+    "prefer-stable": true,
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "symfony\/polyfill-php84": "^1.43"
+    },
+    "require-dev": {
+        "phpunit\/phpunit": "*",
+        "rector\/rector": "^2.9",
+        "symfony\/process": "^5.4.54 || ^6.4.49 || ^7.4.22 || ^8.1.10"
+    },
+    "autoload": {
+        "classmap": [
+            "src\/"
+        ]
+    },
+    "autoload-dev": {
+        "classmap": [
+            "tests\/"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "9.0-dev"
+        }
+    }
+}

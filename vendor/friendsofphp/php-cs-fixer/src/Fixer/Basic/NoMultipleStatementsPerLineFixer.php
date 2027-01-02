@@ -36,7 +36,7 @@ final class NoMultipleStatementsPerLineFixer extends AbstractFixer implements Wh
     /**
      * {@inheritdoc}
      *
-     * Must run before BracesPositionFixer, CurlyBracesPositionFixer.
+     * Must run before BlankLineBetweenStatementGroupsFixer, BracesPositionFixer, CurlyBracesPositionFixer.
      * Must run after ControlStructureBracesFixer, NoEmptyStatementFixer, YieldFromArrayToYieldsFixer.
      */
     public function getPriority(): int
@@ -64,7 +64,7 @@ final class NoMultipleStatementsPerLineFixer extends AbstractFixer implements Wh
             for ($nextIndex = $index + 1; $nextIndex < $max; ++$nextIndex) {
                 $token = $tokens[$nextIndex];
                 if ($token->isWhitespace() || $token->isComment()) {
-                    if (Preg::match('/\R/', $token->getContent())) {
+                    if (Preg::match('/\R/', $token->content)) {
                         break;
                     }
                     continue;

@@ -29,7 +29,7 @@ final class FileReader
     public static function createSingleton(): self
     {
         static $instance = null;
-        if (!$instance) {
+        if (null === $instance) {
             $instance = new self();
         }
         return $instance;

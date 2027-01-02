@@ -50,13 +50,13 @@ PHP
     }
     public function isCandidate(Tokens $tokens): bool
     {
-        return $tokens->isAnyTokenKindsFound(Token::getKeywords());
+        return $tokens->isAnyTokenKindsFound(array_values(Token::getKeywords()));
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
             if ($token->isKeyword() && !$token->isGivenKind(\T_HALT_COMPILER)) {
-                $tokens[$index] = new Token([$token->getId(), strtolower($token->getContent())]);
+                $tokens[$index] = new Token([$token->id, strtolower($token->content)]);
             }
         }
     }

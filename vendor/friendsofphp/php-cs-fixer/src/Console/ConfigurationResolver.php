@@ -20,6 +20,9 @@ use PhpCsFixer\Cache\FileCacheManager;
 use PhpCsFixer\Cache\FileHandler;
 use PhpCsFixer\Cache\NullCacheManager;
 use PhpCsFixer\Cache\Signature;
+use PhpCsFixer\ComposerJsonReader;
+use PhpCsFixer\Config\FixerAnnotationAwareConfigInterface;
+use PhpCsFixer\Config\FixerAnnotationMode;
 use PhpCsFixer\Config\NullRuleCustomisationPolicy;
 use PhpCsFixer\Config\RuleCustomisationPolicyAwareConfigInterface;
 use PhpCsFixer\Config\RuleCustomisationPolicyInterface;
@@ -39,6 +42,7 @@ use PhpCsFixer\FixerFactory;
 use PhpCsFixer\Future;
 use PhpCsFixer\Linter\Linter;
 use PhpCsFixer\Linter\LinterInterface;
+use PhpCsFixer\MinimumPhpVersionAwareConfigInterface;
 use PhpCsFixer\ParallelAwareConfigInterface;
 use PhpCsFixer\RuleSet\RuleSet;
 use PhpCsFixer\RuleSet\RuleSetInterface;
@@ -47,6 +51,7 @@ use PhpCsFixer\Runner\Parallel\ParallelConfig;
 use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
 use PhpCsFixer\StdinFileInfo;
 use PhpCsFixer\ToolInfoInterface;
+use PhpCsFixer\TrimCharacters;
 use PhpCsFixer\UnsupportedPhpVersionAllowedConfigInterface;
 use PhpCsFixer\Utils;
 use PhpCsFixer\WhitespacesFixerConfig;
@@ -59,22 +64,23 @@ use ECSPrefix202701\Symfony\Component\Finder\Finder as SymfonyFinder;
  * @internal
  *
  * @phpstan-type _Options array{
- *      allow-risky: null|string,
- *      cache-file: null|string,
- *      config: null|string,
- *      diff: null|string,
- *      dry-run: null|bool,
- *      format: null|string,
- *      path: list<string>,
- *      path-mode: value-of<self::PATH_MODE_VALUES>,
- *      rules: null|string,
- *      sequential: null|string,
- *      show-progress: null|string,
- *      stop-on-violation: null|bool,
- *      using-cache: null|string,
- *      allow-unsupported-php-version: null|bool,
- *      verbosity: null|string,
- *  }
+ *     allow-risky: null|string,
+ *     fixer-annotation-mode: null|string,
+ *     cache-file: null|string,
+ *     config: null|string,
+ *     diff: null|string,
+ *     dry-run: null|bool,
+ *     format: null|string,
+ *     path: list<string>,
+ *     path-mode: value-of<self::PATH_MODE_VALUES>,
+ *     rules: null|string,
+ *     sequential: null|string,
+ *     show-progress: null|string,
+ *     stop-on-violation: null|bool,
+ *     using-cache: null|string,
+ *     allow-unsupported-php-version: null|bool,
+ *     verbosity: null|string,
+ * }
  *
  * @author Fabien Potencier <fabien@symfony.com>
  * @author Katsuhiro Ogawa <ko.fivestar@gmail.com>
@@ -113,7 +119,7 @@ final class ConfigurationResolver
     /**
      * @var _Options
      */
-    private array $options = ['allow-risky' => null, 'cache-file' => null, 'config' => null, 'diff' => null, 'dry-run' => null, 'format' => null, 'path' => [], 'path-mode' => self::PATH_MODE_OVERRIDE, 'rules' => null, 'sequential' => null, 'show-progress' => null, 'stop-on-violation' => null, 'using-cache' => null, 'allow-unsupported-php-version' => null, 'verbosity' => null];
+    private array $options = ['allow-risky' => null, 'fixer-annotation-mode' => null, 'cache-file' => null, 'config' => null, 'diff' => null, 'dry-run' => null, 'format' => null, 'path' => [], 'path-mode' => self::PATH_MODE_OVERRIDE, 'rules' => null, 'sequential' => null, 'show-progress' => null, 'stop-on-violation' => null, 'using-cache' => null, 'allow-unsupported-php-version' => null, 'verbosity' => null];
     private ?string $cacheFile = null;
     private ?CacheManagerInterface $cacheManager = null;
     private ?DifferInterface $differ = null;
@@ -137,6 +143,10 @@ final class ConfigurationResolver
     private ?bool $isUnsupportedPhpVersionAllowed = null;
     private ?RuleCustomisationPolicyInterface $ruleCustomisationPolicy = null;
     private ?FixerFactory $fixerFactory = null;
+    /**
+     * @var null|FixerAnnotationMode::ALL|FixerAnnotationMode::FORBIDDEN|FixerAnnotationMode::MATCHING
+     */
+    private ?string $fixerAnnotationMode = null;
     /**
      * @param array<string, mixed> $options
      */
@@ -170,7 +180,7 @@ final class ConfigurationResolver
             if (null === $cacheFile) {
                 $this->cacheManager = new NullCacheManager();
             } else {
-                $this->cacheManager = new FileCacheManager(new FileHandler($cacheFile), new Signature(\PHP_VERSION, $this->toolInfo->getVersion(), $this->getConfig()->getIndent(), $this->getConfig()->getLineEnding(), $this->getRules(), $this->getRuleCustomisationPolicy()->getPolicyVersionForCache()), $this->isDryRun(), $this->getDirectory());
+                $this->cacheManager = new FileCacheManager(new FileHandler($cacheFile), new Signature(\PHP_VERSION, $this->toolInfo->getVersion(), $this->getConfig()->getIndent(), $this->getConfig()->getLineEnding(), $this->getRules(), $this->getRuleCustomisationPolicy()->getPolicyVersionForCache(), $this->getFixerAnnotationMode()), $this->isDryRun(), $this->getDirectory());
             }
         }
         return $this->cacheManager;
@@ -203,6 +213,9 @@ final class ConfigurationResolver
                 foreach ($this->config->getCustomRuleSets() as $ruleSet) {
                     RuleSets::registerCustomRuleSet($ruleSet);
                 }
+            }
+            if ($this->config instanceof MinimumPhpVersionAwareConfigInterface) {
+                ComposerJsonReader::setPhpOverride($this->config->getMinimumPhpVersion());
             }
         }
         return $this->config;
@@ -271,7 +284,7 @@ final class ConfigurationResolver
                 $this->path = $this->options['path'];
             } else {
                 $this->path = \array_map(static function (string $rawPath) use ($cwd, $filesystem): string {
-                    $path = trim($rawPath);
+                    $path = trim($rawPath, TrimCharacters::PRESERVE_FORM_FEED);
                     if ('' === $path) {
                         throw new InvalidConfigurationException("Invalid path: \"{$rawPath}\".");
                     }
@@ -389,6 +402,24 @@ final class ConfigurationResolver
         return $this->finder;
     }
     /**
+     * @return FixerAnnotationMode::ALL|FixerAnnotationMode::FORBIDDEN|FixerAnnotationMode::MATCHING
+     */
+    public function getFixerAnnotationMode(): string
+    {
+        if (null === $this->fixerAnnotationMode) {
+            $mode = $this->options['fixer-annotation-mode'];
+            if (null === $mode) {
+                $config = $this->getConfig();
+                $mode = $config instanceof FixerAnnotationAwareConfigInterface ? $config->getFixerAnnotationMode() : FixerAnnotationMode::getDefault();
+            }
+            if (!\in_array($mode, FixerAnnotationMode::all(), \true)) {
+                throw new InvalidConfigurationException(\sprintf('The fixer annotation mode "%s" is not defined, supported are %s.', $mode, Utils::naturalLanguageJoin(FixerAnnotationMode::all())));
+            }
+            $this->fixerAnnotationMode = $mode;
+        }
+        return $this->fixerAnnotationMode;
+    }
+    /**
      * Returns dry-run flag.
      */
     public function isDryRun(): bool
@@ -485,31 +516,41 @@ final class ConfigurationResolver
     private function resolveFormat(): string
     {
         if (null === $this->format) {
-            $formatCandidate = $this->options['format'] ?? $this->getConfig()->getFormat();
-            $parts = explode(',', $formatCandidate);
-            if (\count($parts) > 2) {
-                throw new InvalidConfigurationException(\sprintf('The format "%s" is invalid.', $formatCandidate));
+            $format = $this->resolveFormatCandidate();
+            if ('raw' === $format && !$this->isStdIn()) {
+                throw new InvalidConfigurationException('The format "raw" is available only when the input is read from STDIN.');
             }
-            $this->format = $parts[0];
-            if ('@auto' === $this->format) {
-                if (filter_var(getenv('GITLAB_CI'), \FILTER_VALIDATE_BOOL)) {
-                    $this->format = 'gitlab';
-                    return $this->format;
-                }
-                // @TODO v4: drop v2 of `ergebnis/agent-detector` in `composer.json`
-                if (class_exists(AgentDetector\EnvironmentDetector::class)) {
-                    $agentDetector = new AgentDetector\EnvironmentDetector();
-                } else {
-                    $agentDetector = new AgentDetector\Detector();
-                }
-                if ($agentDetector->isAgentPresent()) {
-                    $this->format = 'json';
-                    return $this->format;
-                }
-                $this->format = $parts[1] ?? 'txt';
-            }
+            $this->format = $format;
         }
         return $this->format;
+    }
+    private function resolveFormatCandidate(): string
+    {
+        $formatCandidate = $this->options['format'] ?? $this->getConfig()->getFormat();
+        $parts = explode(',', $formatCandidate);
+        if (\count($parts) > 2) {
+            throw new InvalidConfigurationException(\sprintf('The format "%s" is invalid.', $formatCandidate));
+        }
+        // @TODO v4: make `raw` the default for STDIN unconditionally and drop the future mode condition
+        if (null === $this->options['format'] && $this->isStdIn() && Future::isFutureModeEnabled()) {
+            return 'raw';
+        }
+        if ('@auto' === $parts[0]) {
+            if (filter_var(getenv('GITLAB_CI'), \FILTER_VALIDATE_BOOL)) {
+                return 'gitlab';
+            }
+            // @TODO v4: drop v2 of `ergebnis/agent-detector` in `composer.json`
+            if (class_exists(AgentDetector\EnvironmentDetector::class)) {
+                $agentDetector = new AgentDetector\EnvironmentDetector();
+            } else {
+                $agentDetector = new AgentDetector\Detector();
+            }
+            if ($agentDetector->isAgentPresent()) {
+                return 'ai';
+            }
+            return $parts[1] ?? 'txt';
+        }
+        return $parts[0];
     }
     private function getRuleSet(): RuleSetInterface
     {
@@ -537,7 +578,7 @@ final class ConfigurationResolver
             $this->configRulesAreOverridden = \false;
             return $this->getConfig()->getRules();
         }
-        $rules = trim($this->options['rules']);
+        $rules = trim($this->options['rules'], TrimCharacters::DEFAULT);
         if ('' === $rules) {
             throw new InvalidConfigurationException('Empty rules value is not allowed.');
         }
@@ -550,7 +591,7 @@ final class ConfigurationResolver
         }
         $rules = [];
         foreach (explode(',', $this->options['rules']) as $rule) {
-            $rule = trim($rule);
+            $rule = trim($rule, TrimCharacters::DEFAULT);
             if ('' === $rule) {
                 throw new InvalidConfigurationException('Empty rule name is not allowed.');
             }
@@ -584,10 +625,10 @@ final class ConfigurationResolver
         }
         $ruleSet = new RuleSet($ruleSet);
         $configuredFixers = array_keys($ruleSet->getRules());
-        $fixers = $this->createFixerFactory()->getFixers();
-        $availableFixers = \array_map(static fn(FixerInterface $fixer): string => $fixer->getName(), $fixers);
-        $unknownFixers = array_diff($configuredFixers, $availableFixers);
+        $fixerFactory = $this->createFixerFactory();
+        $unknownFixers = array_filter($configuredFixers, static fn(string $name): bool => !$fixerFactory->hasRule($name));
         if (\count($unknownFixers) > 0) {
+            $availableFixers = \array_map(static fn(FixerInterface $fixer): string => $fixer->getName(), $fixerFactory->getFixers());
             /**
              * @TODO v4: `renamedRulesFromV2ToV3` no longer needed
              * @TODO v3.99: decide how to handle v3 to v4 (where legacy rules are already removed)
@@ -613,9 +654,13 @@ final class ConfigurationResolver
             }
             throw new InvalidConfigurationException($message);
         }
-        foreach ($fixers as $fixer) {
-            $fixerName = $fixer->getName();
-            if (isset($rules[$fixerName]) && $fixer instanceof DeprecatedFixerInterface) {
+        $fixers = [];
+        foreach (array_keys(array_intersect_key($ruleSet->getRules(), $rules)) as $name) {
+            $fixers[] = $fixerFactory->getFixer($name);
+        }
+        foreach (Utils::sortFixers($fixers) as $fixer) {
+            if ($fixer instanceof DeprecatedFixerInterface) {
+                $fixerName = $fixer->getName();
                 $successors = $fixer->getSuccessorsNames();
                 $messageEnd = [] === $successors ? \sprintf(' and will be removed in version %d.0.', \PhpCsFixer\Console\Application::getMajorVersion() + 1) : \sprintf('. Use %s instead.', str_replace('`', '"', Utils::naturalLanguageJoinWithBackticks($successors)));
                 Future::triggerDeprecation(new \RuntimeException("Rule \"{$fixerName}\" is deprecated{$messageEnd}"));

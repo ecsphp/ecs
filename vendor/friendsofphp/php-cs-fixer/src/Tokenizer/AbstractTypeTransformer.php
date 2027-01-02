@@ -28,6 +28,7 @@ abstract class AbstractTypeTransformer extends \PhpCsFixer\Tokenizer\AbstractTra
         '|',
         '&',
         '(',
+        [\PhpCsFixer\Tokenizer\CT::T_NAMESPACE_OPERATOR],
         ')',
         [\T_CALLABLE],
         [\T_NS_SEPARATOR],
@@ -72,7 +73,7 @@ abstract class AbstractTypeTransformer extends \PhpCsFixer\Tokenizer\AbstractTra
     {
         // return types and non-capturing catches
         $typeColonIndex = $tokens->getTokenNotOfKindSibling($index, -1, self::TYPE_TOKENS);
-        if ($tokens[$typeColonIndex]->isGivenKind([\T_CATCH, \PhpCsFixer\Tokenizer\CT::T_TYPE_COLON, \T_CONST])) {
+        if ($tokens[$typeColonIndex]->isAnyKind([\T_CATCH, \PhpCsFixer\Tokenizer\CT::T_TYPE_COLON, \T_CONST])) {
             return \true;
         }
         // for parameter there will be splat operator or variable after the type ("&" is ambiguous and can be reference or bitwise and)
@@ -86,7 +87,7 @@ abstract class AbstractTypeTransformer extends \PhpCsFixer\Tokenizer\AbstractTra
         $beforeVariableIndex = $tokens->getPrevMeaningfulToken($afterTypeIndex);
         if ($tokens[$beforeVariableIndex]->equals('&')) {
             $prevIndex = $tokens->getPrevTokenOfKind($index, ['{', '}', ';', [\T_CLOSE_TAG], [\T_FN], [\T_FUNCTION]]);
-            return null !== $prevIndex && $tokens[$prevIndex]->isGivenKind([\T_FN, \T_FUNCTION]);
+            return null !== $prevIndex && $tokens[$prevIndex]->isAnyKind([\T_FN, \T_FUNCTION]);
         }
         return $tokens[$beforeVariableIndex]->equalsAny(self::TYPE_END_TOKENS);
     }

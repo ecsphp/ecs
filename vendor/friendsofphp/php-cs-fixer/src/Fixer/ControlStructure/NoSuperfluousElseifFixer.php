@@ -36,7 +36,7 @@ final class NoSuperfluousElseifFixer extends AbstractNoUselessElseFixer
      * {@inheritdoc}
      *
      * Must run before SimplifiedIfReturnFixer.
-     * Must run after NoAlternativeSyntaxFixer.
+     * Must run after ControlStructureBracesFixer, NoAlternativeSyntaxFixer.
      */
     public function getPriority(): int
     {
@@ -64,7 +64,7 @@ final class NoSuperfluousElseifFixer extends AbstractNoUselessElseFixer
         $whitespace = '';
         for ($previous = $index - 1; $previous > 0; --$previous) {
             $token = $tokens[$previous];
-            if ($token->isWhitespace() && Preg::match('/(\R\N*)$/', $token->getContent(), $matches)) {
+            if ($token->isWhitespace() && Preg::match('/(\R\N*)$/', $token->content, $matches)) {
                 $whitespace = $matches[1];
                 break;
             }
@@ -75,7 +75,7 @@ final class NoSuperfluousElseifFixer extends AbstractNoUselessElseFixer
         $previousToken = $tokens[$index - 1];
         if (!$previousToken->isWhitespace()) {
             $tokens->insertAt($index, new Token([\T_WHITESPACE, $whitespace]));
-        } elseif (!Preg::match('/\R/', $previousToken->getContent())) {
+        } elseif (!Preg::match('/\R/', $previousToken->content)) {
             $tokens[$index - 1] = new Token([\T_WHITESPACE, $whitespace]);
         }
     }

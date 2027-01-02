@@ -13,6 +13,7 @@ declare (strict_types=1);
 namespace PhpCsFixer\DocBlock;
 
 use PhpCsFixer\Preg;
+use PhpCsFixer\TrimCharacters;
 /**
  * This represents a line of a docblock.
  *
@@ -54,7 +55,7 @@ final class Line implements \Stringable
      */
     public function containsUsefulContent(): bool
     {
-        return Preg::match('/\*\s*\S+/', $this->content) && '' !== trim(str_replace(['/', '*'], ' ', $this->content));
+        return Preg::match('/\*\s*\S+/', $this->content) && '' !== trim(str_replace(['/', '*'], ' ', $this->content), TrimCharacters::PRESERVE_FORM_FEED);
     }
     /**
      * Does the line contain a tag?
@@ -70,7 +71,7 @@ final class Line implements \Stringable
      */
     public function isTheStart(): bool
     {
-        return str_contains($this->content, '/**');
+        return str_starts_with(ltrim($this->content, TrimCharacters::PRESERVE_FORM_FEED), '/**');
     }
     /**
      * Is the line the end of a docblock?

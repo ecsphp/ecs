@@ -74,7 +74,7 @@ PHP
      */
     private function fixAssertNewNames(Tokens $tokens, array $assertCall): void
     {
-        $replacements = ['assertnotisreadable' => 'assertIsNotReadable', 'assertnotiswritable' => 'assertIsNotWritable', 'assertdirectorynotexists' => 'assertDirectoryDoesNotExist', 'assertfilenotexists' => 'assertFileDoesNotExist', 'assertdirectorynotisreadable' => 'assertDirectoryIsNotReadable', 'assertdirectorynotiswritable' => 'assertDirectoryIsNotWriteable', 'assertfilenotisreadable' => 'assertFileIsNotReadable', 'assertfilenotiswritable' => 'assertFileIsNotWriteable', 'assertregexp' => 'assertMatchesRegularExpression', 'assertnotregexp' => 'assertDoesNotMatchRegularExpression'];
+        $replacements = ['assertnotisreadable' => 'assertIsNotReadable', 'assertnotiswritable' => 'assertIsNotWritable', 'assertdirectorynotexists' => 'assertDirectoryDoesNotExist', 'assertfilenotexists' => 'assertFileDoesNotExist', 'assertdirectorynotisreadable' => 'assertDirectoryIsNotReadable', 'assertdirectorynotiswritable' => 'assertDirectoryIsNotWritable', 'assertfilenotisreadable' => 'assertFileIsNotReadable', 'assertfilenotiswritable' => 'assertFileIsNotWritable', 'assertregexp' => 'assertMatchesRegularExpression', 'assertnotregexp' => 'assertDoesNotMatchRegularExpression'];
         $replacement = $replacements[$assertCall['loweredName']] ?? null;
         if (null === $replacement) {
             return;

@@ -22,6 +22,11 @@ final class PHPUnit10x0MigrationRiskySet extends AbstractMigrationSetDefinition
 {
     public function getRules(): array
     {
-        return ['@PHPUnit9x1Migration:risky' => \true, 'php_unit_data_provider_static' => ['force' => \true]];
+        return [
+            '@PHPUnit9x1Migration:risky' => \true,
+            'php_unit_attributes' => ['keep_annotations' => \true],
+            // Attributes are introduced in PHPUnit 10, while annotations are still supported; ref https://phpunit.de/announcements/phpunit-10.html#metadata
+            'php_unit_data_provider_static' => ['force' => \true],
+        ];
     }
 }

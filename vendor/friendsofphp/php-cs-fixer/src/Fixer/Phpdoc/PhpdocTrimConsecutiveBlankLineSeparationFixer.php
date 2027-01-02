@@ -78,7 +78,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->getContent());
+            $doc = new DocBlock($token->content);
             $summaryEnd = (new ShortDescription($doc))->getEnd();
             if (null !== $summaryEnd) {
                 $this->fixSummary($doc, $summaryEnd);

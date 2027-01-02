@@ -12,6 +12,7 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer\Tokenizer\Analyzer\Analysis;
 
+use PhpCsFixer\TrimCharacters;
 /**
  * @readonly
  *
@@ -31,7 +32,7 @@ final class TypeAnalysis
      * @see https://php.net/manual/en/functions.arguments.php#functions.arguments.type-declaration.types
      * @see https://php.net/manual/en/reserved.other-reserved-words.php
      */
-    private const RESERVED_TYPES = ['array', 'bool', 'callable', 'false', 'float', 'int', 'iterable', 'list', 'mixed', 'never', 'null', 'object', 'parent', 'resource', 'self', 'static', 'string', 'true', 'void'];
+    private const RESERVED_TYPES = ['array', 'bool', 'callable', 'enum', 'false', 'float', 'int', 'iterable', 'list', 'mixed', 'never', 'null', 'numeric', 'object', 'parent', 'resource', 'self', 'static', 'string', 'true', 'void'];
     private string $name;
     private ?int $startIndex;
     private ?int $endIndex;
@@ -46,7 +47,7 @@ final class TypeAnalysis
             $this->nullable = \true;
         } elseif (\PHP_VERSION_ID >= 80000) {
             $this->name = $name;
-            $this->nullable = \in_array('null', \array_map('trim', explode('|', strtolower($name))), \true);
+            $this->nullable = \in_array('null', \array_map(static fn(string $type): string => trim($type, TrimCharacters::DEFAULT), explode('|', strtolower($name))), \true);
         } else {
             $this->name = $name;
             $this->nullable = \false;

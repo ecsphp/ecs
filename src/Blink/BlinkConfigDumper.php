@@ -91,7 +91,26 @@ final class BlinkConfigDumper
                 $skips[] = $paths === null ? ['class' => $checkerClass] : ['class' => $checkerClass, 'paths' => array_values($paths)];
             }
         }
+        // e.g. "SomeSniff.SomeCode"; the resolver also lists file paths with one dot here
+        foreach ($this->skippedCriteriaResolver->resolveClassAndCodes() as $classAndCode => $paths) {
+            if (!$this->isConfiguredSniffCode($classAndCode)) {
+                continue;
+            }
+            $skips[] = $paths === null ? ['class' => $classAndCode] : ['class' => $classAndCode, 'paths' => array_values($paths)];
+        }
         return $skips;
+    }
+    private function isConfiguredSniffCode(string $classAndCode): bool
+    {
+        [$class] = explode('.', $classAndCode);
+        $found = \false;
+        foreach ($this->sniffFileProcessor->getCheckers() as $sniff) {
+            if ($sniff::class === $class) {
+                $found = \true;
+                break;
+            }
+        }
+        return $found;
     }
     /**
      * @return array<class-string>
