@@ -19,6 +19,7 @@ use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Preg;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
+use PhpCsFixer\TrimCharacters;
 /**
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
@@ -58,7 +59,7 @@ PHP
             if (!$token->isGivenKind(\T_COMMENT)) {
                 continue;
             }
-            $content = $token->getContent();
+            $content = $token->content;
             $contentLength = \strlen($content);
             if ('/' === $content[0]) {
                 if ($contentLength < 3) {
@@ -71,7 +72,7 @@ PHP
                         continue;
                         // cheap check for "/**/", comment that looks like a PHPDoc, or multi line comment
                     }
-                    $newContent = rtrim(substr($content, 0, -2)) . ' ' . substr($content, -2);
+                    $newContent = rtrim(substr($content, 0, -2), TrimCharacters::PRESERVE_FORM_FEED) . ' ' . substr($content, -2);
                     $newContent = $this->fixCommentLeadingSpace($newContent, '/*');
                 } else {
                     // double slash comment

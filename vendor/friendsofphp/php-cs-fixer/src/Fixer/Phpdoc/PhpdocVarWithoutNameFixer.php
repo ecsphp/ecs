@@ -87,7 +87,7 @@ PHP
             if (!$tokens[$nextIndex]->isGivenKind(self::PROPERTY_MODIFIER_KINDS)) {
                 continue;
             }
-            $doc = new DocBlock($token->getContent());
+            $doc = new DocBlock($token->content);
             $firstLevelLines = $this->getFirstLevelLines($doc);
             $annotations = $doc->getAnnotationsOfType(['type', 'var']);
             foreach ($annotations as $annotation) {
@@ -114,13 +114,13 @@ PHP
         $lines = $docBlock->getLines();
         foreach ($lines as $index => $line) {
             $content = $line->getContent();
-            if (Preg::match('/\s*\*\s*}$/', $content)) {
+            if (Preg::match('/\s*\*\s*}\r?$/', $content)) {
                 --$nested;
             }
             if ($nested > 0) {
                 unset($lines[$index]);
             }
-            if (Preg::match('/\s\{$/', $content)) {
+            if (Preg::match('/\s\{\r?$/', $content)) {
                 ++$nested;
             }
         }

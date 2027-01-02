@@ -83,12 +83,12 @@ final class MethodChainingIndentationFixer extends AbstractFixer implements Whit
                 if (!$searchToken->isWhitespace()) {
                     continue;
                 }
-                $content = $searchToken->getContent();
+                $content = $searchToken->content;
                 if (!Preg::match('/\R/', $content)) {
                     continue;
                 }
                 $content = Preg::replace('/(\R)' . $currentIndent . '(\h*)$/D', '$1' . $expectedIndent . '$2', $content);
-                $tokens[$searchIndex] = new Token([$searchToken->getId(), $content]);
+                $tokens[$searchIndex] = new Token([$searchToken->id, $content]);
             }
         }
     }
@@ -126,7 +126,7 @@ final class MethodChainingIndentationFixer extends AbstractFixer implements Whit
                 $hasCommentBefore = \true;
                 continue;
             }
-            if ($tokens[$i]->isWhitespace() && Preg::match('/\R/', $tokens[$i]->getContent())) {
+            if ($tokens[$i]->isWhitespace() && Preg::match('/\R/', $tokens[$i]->content)) {
                 return $hasCommentBefore;
             }
         }
@@ -147,9 +147,9 @@ final class MethodChainingIndentationFixer extends AbstractFixer implements Whit
         if (!$tokens[$index]->isGivenKind([\T_WHITESPACE, \T_INLINE_HTML])) {
             return '';
         }
-        $content = $tokens[$index]->getContent();
+        $content = $tokens[$index]->content;
         if ($tokens[$index]->isWhitespace() && $tokens[$index - 1]->isGivenKind(\T_OPEN_TAG)) {
-            $content = $tokens[$index - 1]->getContent() . $content;
+            $content = $tokens[$index - 1]->content . $content;
         }
         if (Preg::match('/\R/', $content)) {
             return $content;

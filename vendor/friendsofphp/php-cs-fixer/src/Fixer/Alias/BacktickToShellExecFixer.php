@@ -98,7 +98,7 @@ EOT
                 $newTokens[] = $token;
                 continue;
             }
-            $content = $token->getContent();
+            $content = $token->content;
             // Escaping special chars depends on the context: too tricky
             if (Preg::match('/[`"\']/u', $content)) {
                 return;

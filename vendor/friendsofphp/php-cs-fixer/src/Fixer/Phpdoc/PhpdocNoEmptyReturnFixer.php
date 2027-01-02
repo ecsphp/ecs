@@ -77,7 +77,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->getContent());
+            $doc = new DocBlock($token->content);
             $annotations = $doc->getAnnotationsOfType('return');
             if (0 === \count($annotations)) {
                 continue;
@@ -86,7 +86,7 @@ PHP
                 $this->fixAnnotation($annotation);
             }
             $newContent = $doc->getContent();
-            if ($newContent === $token->getContent()) {
+            if ($newContent === $token->content) {
                 continue;
             }
             if ('' === $newContent) {

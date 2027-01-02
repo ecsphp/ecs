@@ -19,6 +19,7 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
+use PhpCsFixer\TrimCharacters;
 /**
  * @author Ceeram <ceeram@cakephp.org>
  *
@@ -38,12 +39,12 @@ final class LinebreakAfterOpeningTagFixer extends AbstractFixer implements White
     {
         $openTagIndex = $tokens[0]->isGivenKind(\T_INLINE_HTML) ? 1 : 0;
         // ignore if linebreak already present
-        if (str_contains($tokens[$openTagIndex]->getContent(), "\n")) {
+        if (str_contains($tokens[$openTagIndex]->content, "\n")) {
             return;
         }
         $newlineFound = \false;
         foreach ($tokens as $token) {
-            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->getContent(), "\n")) {
+            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->content, "\n")) {
                 $newlineFound = \true;
                 break;
             }
@@ -52,6 +53,6 @@ final class LinebreakAfterOpeningTagFixer extends AbstractFixer implements White
         if (!$newlineFound) {
             return;
         }
-        $tokens[$openTagIndex] = new Token([\T_OPEN_TAG, rtrim($tokens[$openTagIndex]->getContent()) . $this->whitespacesConfig->getLineEnding()]);
+        $tokens[$openTagIndex] = new Token([\T_OPEN_TAG, rtrim($tokens[$openTagIndex]->content, TrimCharacters::DEFAULT) . $this->whitespacesConfig->getLineEnding()]);
     }
 }

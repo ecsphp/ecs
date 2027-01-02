@@ -27,7 +27,7 @@ final class ClassyAnalyzer
         if (!$token->isGivenKind(\T_STRING)) {
             throw new \LogicException(\sprintf('No T_STRING at given index %d, got "%s".', $index, $tokens[$index]->getName()));
         }
-        if ((new \PhpCsFixer\Tokenizer\Analyzer\Analysis\TypeAnalysis($token->getContent()))->isReservedType()) {
+        if ((new \PhpCsFixer\Tokenizer\Analyzer\Analysis\TypeAnalysis($token->content))->isReservedType()) {
             return \false;
         }
         $next = $tokens->getNextMeaningfulToken($index);
@@ -35,15 +35,15 @@ final class ClassyAnalyzer
         if ($nextToken->isGivenKind(\T_NS_SEPARATOR)) {
             return \false;
         }
-        if ($nextToken->isGivenKind([\T_DOUBLE_COLON, \T_ELLIPSIS, CT::T_TYPE_ALTERNATION, CT::T_TYPE_INTERSECTION, \T_VARIABLE])) {
+        if ($nextToken->isAnyKind([\T_DOUBLE_COLON, \T_ELLIPSIS, CT::T_TYPE_ALTERNATION, CT::T_TYPE_INTERSECTION, \T_VARIABLE])) {
             return \true;
         }
         $prev = $tokens->getPrevMeaningfulToken($index);
-        while ($tokens[$prev]->isGivenKind([CT::T_NAMESPACE_OPERATOR, \T_NS_SEPARATOR, \T_STRING])) {
+        while ($tokens[$prev]->isAnyKind([CT::T_NAMESPACE_OPERATOR, \T_NS_SEPARATOR, \T_STRING])) {
             $prev = $tokens->getPrevMeaningfulToken($prev);
         }
         $prevToken = $tokens[$prev];
-        if ($prevToken->isGivenKind([\T_EXTENDS, \T_INSTANCEOF, \T_INSTEADOF, \T_IMPLEMENTS, \T_NEW, CT::T_NULLABLE_TYPE, CT::T_TYPE_ALTERNATION, CT::T_TYPE_INTERSECTION, CT::T_TYPE_COLON, CT::T_USE_TRAIT])) {
+        if ($prevToken->isAnyKind([\T_EXTENDS, \T_INSTANCEOF, \T_INSTEADOF, \T_IMPLEMENTS, \T_NEW, CT::T_NULLABLE_TYPE, CT::T_TYPE_ALTERNATION, CT::T_TYPE_INTERSECTION, CT::T_TYPE_COLON, CT::T_USE_TRAIT])) {
             return \true;
         }
         if (\PHP_VERSION_ID >= 80000 && $nextToken->equals(')') && $prevToken->equals('(') && $tokens[$tokens->getPrevMeaningfulToken($prev)]->isGivenKind(\T_CATCH)) {
@@ -64,7 +64,7 @@ final class ClassyAnalyzer
         }
         do {
             $prev = $tokens->getPrevMeaningfulToken($prev);
-        } while ($tokens[$prev]->equalsAny([',', [\T_NS_SEPARATOR], [\T_STRING], [CT::T_NAMESPACE_OPERATOR]]));
-        return $tokens[$prev]->isGivenKind([\T_IMPLEMENTS, CT::T_USE_TRAIT]);
+        } while ($tokens[$prev]->isAnyKind([',', \T_NS_SEPARATOR, \T_STRING, CT::T_NAMESPACE_OPERATOR]));
+        return $tokens[$prev]->isAnyKind([\T_EXTENDS, \T_IMPLEMENTS, \T_INSTEADOF, CT::T_USE_TRAIT]);
     }
 }

@@ -73,7 +73,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $content = $token->getContent();
+            $content = $token->content;
             $content = $this->fixStart($content);
             // we need re-parse the docblock after fixing the start before
             // fixing the end in order for the lines to be correctly indexed

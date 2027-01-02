@@ -30,12 +30,14 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
     }
 }
 humbug_phpscoper_expose_class('ECSAutoloadIncluder', 'ECSPrefix202701\ECSAutoloadIncluder');
-humbug_phpscoper_expose_class('ComposerAutoloaderInit41d55080989afc06cfa294a5f57020aa', 'ECSPrefix202701\ComposerAutoloaderInit41d55080989afc06cfa294a5f57020aa');
+humbug_phpscoper_expose_class('ComposerAutoloaderInit030a9b39c49bff3a3ba364a362afed36', 'ECSPrefix202701\ComposerAutoloaderInit030a9b39c49bff3a3ba364a362afed36');
 humbug_phpscoper_expose_class('Sample1', 'ECSPrefix202701\Sample1');
 humbug_phpscoper_expose_class('Sample2', 'ECSPrefix202701\Sample2');
 humbug_phpscoper_expose_class('Foo', 'ECSPrefix202701\Foo');
 humbug_phpscoper_expose_class('Sample', 'ECSPrefix202701\Sample');
 humbug_phpscoper_expose_class('Bar', 'ECSPrefix202701\Bar');
+humbug_phpscoper_expose_class('Qux', 'ECSPrefix202701\Qux');
+humbug_phpscoper_expose_class('Quux', 'ECSPrefix202701\Quux');
 humbug_phpscoper_expose_class('MyApp', 'ECSPrefix202701\MyApp');
 humbug_phpscoper_expose_class('AbstractMachine', 'ECSPrefix202701\AbstractMachine');
 humbug_phpscoper_expose_class('ClassName', 'ECSPrefix202701\ClassName');
@@ -102,6 +104,7 @@ if (!function_exists('fdiv')) { function fdiv() { return \ECSPrefix202701\fdiv(.
 if (!function_exists('fnc')) { function fnc() { return \ECSPrefix202701\fnc(...func_get_args()); } }
 if (!function_exists('foo')) { function foo() { return \ECSPrefix202701\foo(...func_get_args()); } }
 if (!function_exists('fpow')) { function fpow() { return \ECSPrefix202701\fpow(...func_get_args()); } }
+if (!function_exists('g')) { function g() { return \ECSPrefix202701\g(...func_get_args()); } }
 if (!function_exists('generate')) { function generate() { return \ECSPrefix202701\generate(...func_get_args()); } }
 if (!function_exists('getValues')) { function getValues() { return \ECSPrefix202701\getValues(...func_get_args()); } }
 if (!function_exists('get_debug_type')) { function get_debug_type() { return \ECSPrefix202701\get_debug_type(...func_get_args()); } }

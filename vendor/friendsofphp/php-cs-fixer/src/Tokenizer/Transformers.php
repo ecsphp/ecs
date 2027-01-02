@@ -41,7 +41,7 @@ final class Transformers
     public static function createSingleton(): self
     {
         static $instance = null;
-        if (!$instance) {
+        if (null === $instance) {
             $instance = new self();
         }
         return $instance;

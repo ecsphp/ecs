@@ -17,11 +17,13 @@ use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Analyzer\Analysis\NamespaceAnalysis;
+use PhpCsFixer\Tokenizer\Analyzer\GotoLabelAnalyzer;
 use PhpCsFixer\Tokenizer\Analyzer\NamespaceUsesAnalyzer;
 use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\FCT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
+use PhpCsFixer\Tokenizer\TokensAnalyzer;
 /**
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
@@ -54,6 +56,8 @@ final class ClassReferenceNameCasingFixer extends AbstractFixer
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         $namespaceUsesAnalyzer = new NamespaceUsesAnalyzer();
+        $gotoLabelAnalyzer = new GotoLabelAnalyzer();
+        $tokensAnalyzer = new TokensAnalyzer($tokens);
         $classNames = $this->getClassNames();
         foreach ($tokens->getNamespaceDeclarations() as $namespace) {
             $uses = [];
@@ -61,9 +65,9 @@ final class ClassReferenceNameCasingFixer extends AbstractFixer
                 $uses[strtolower($use->getShortName())] = \true;
             }
             foreach ($this->getClassReference($tokens, $namespace) as $reference) {
-                $currentContent = $tokens[$reference]->getContent();
+                $currentContent = $tokens[$reference]->content;
                 $lowerCurrentContent = strtolower($currentContent);
-                if (isset($classNames[$lowerCurrentContent]) && $currentContent !== $classNames[$lowerCurrentContent] && !isset($uses[$lowerCurrentContent])) {
+                if (isset($classNames[$lowerCurrentContent]) && $currentContent !== $classNames[$lowerCurrentContent] && !isset($uses[$lowerCurrentContent]) && !$tokensAnalyzer->isConstantInvocation($reference) && !$gotoLabelAnalyzer->belongsToGoToLabel($tokens, $tokens->getNextMeaningfulToken($reference))) {
                     $tokens[$reference] = new Token([\T_STRING, $classNames[$lowerCurrentContent]]);
                 }
             }

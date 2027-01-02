@@ -49,6 +49,7 @@ use PhpCsFixer\Fixer\Phpdoc\PhpdocScalarFixer;
 use PhpCsFixer\Fixer\PhpTag\NoClosingTagFixer;
 use PhpCsFixer\Fixer\Strict\StrictComparisonFixer;
 use PhpCsFixer\Fixer\StringNotation\SingleQuoteFixer;
+use PhpCsFixer\Fixer\Whitespace\ColonSpaceFixer;
 use PhpCsFixer\Fixer\Whitespace\IndentationTypeFixer;
 use PhpCsFixer\Fixer\Whitespace\LineEndingFixer;
 use PhpCsFixer\Fixer\Whitespace\NoExtraBlankLinesFixer;
@@ -81,6 +82,7 @@ final class RemoveMutualCheckersCompilerPass
         [NoUnusedImportsFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\Namespaces\UnusedUsesSniff'],
         [TrailingCommaInMultilineFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\Arrays\TrailingArrayCommaSniff'],
         [NoUnneededControlParenthesesFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\ControlStructures\LanguageConstructWithParenthesesSniff'],
+        [ColonSpaceFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\TypeHints\ReturnTypeHintSpacingSniff'],
         [ReturnTypeDeclarationFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\TypeHints\ReturnTypeHintSpacingSniff'],
         [FunctionTypehintSpaceFixer::class, 'ECSPrefix202701\SlevomatCodingStandard\Sniffs\TypeHints\ParameterTypeHintSpacingSniff'],
         [FunctionTypehintSpaceFixer::class, FunctionDeclarationArgumentSpacingSniff::class],

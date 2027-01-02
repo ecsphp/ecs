@@ -77,7 +77,7 @@ PHP
                 $nameIndex = $tokens->getNextTokenOfKind($index, [[\T_STRING]]);
                 $startIndex = $tokens->getNextTokenOfKind($nameIndex, ['{']);
                 $endIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $startIndex);
-                $name = $tokens[$nameIndex]->getContent();
+                $name = $tokens[$nameIndex]->content;
                 $this->replaceNameOccurrences($tokens, $namespace->getFullName(), $name, $startIndex, $endIndex);
                 $index = $endIndex;
             }

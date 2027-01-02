@@ -54,11 +54,11 @@ EOT
     /**
      * {@inheritdoc}
      *
-     * Must run after ExplicitStringVariableFixer.
+     * Must run before EscapeImplicitBackslashesFixer, StringImplicitBackslashesFixer.
      */
     public function getPriority(): int
     {
-        return -10;
+        return 17;
     }
     public function isCandidate(Tokens $tokens): bool
     {
@@ -75,12 +75,12 @@ EOT
                 continue;
             }
             $dollarCloseToken = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_COMPLEX_STRING_VARIABLE, $index);
-            $prevTokenContent = $tokens[$index - 1]->getContent();
+            $prevTokenContent = $tokens[$index - 1]->content;
             if (str_ends_with($prevTokenContent, '$') && !str_ends_with($prevTokenContent, '\$')) {
                 $tokens[$index - 1] = new Token([\T_ENCAPSED_AND_WHITESPACE, substr($prevTokenContent, 0, -1) . '\$']);
             }
             $tokens[$index] = new Token([\T_CURLY_OPEN, '{']);
-            $tokens[$index + 1] = new Token([\T_VARIABLE, '$' . $varnameToken->getContent()]);
+            $tokens[$index + 1] = new Token([\T_VARIABLE, '$' . $varnameToken->content]);
             $tokens[$dollarCloseToken] = new Token([CT::T_CURLY_CLOSE, '}']);
         }
     }

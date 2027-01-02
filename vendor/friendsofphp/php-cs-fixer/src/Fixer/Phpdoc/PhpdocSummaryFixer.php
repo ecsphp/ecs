@@ -21,6 +21,7 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
+use PhpCsFixer\TrimCharacters;
 /**
  * @author Graham Campbell <hello@gjcampbell.co.uk>
  *
@@ -65,12 +66,12 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->getContent());
+            $doc = new DocBlock($token->content);
             $end = (new ShortDescription($doc))->getEnd();
             if (null !== $end) {
                 $line = $doc->getLine($end);
-                $content = rtrim($line->getContent());
-                if (!$this->isCorrectlyFormatted($content) && (1 === $end || $doc->isMultiLine() && ':' !== substr(rtrim($doc->getLine(1)->getContent()), -1))) {
+                if (!$this->isCorrectlyFormatted(rtrim($line->getContent(), TrimCharacters::DEFAULT)) && (1 === $end || $doc->isMultiLine() && ':' !== substr(rtrim($doc->getLine(1)->getContent(), TrimCharacters::DEFAULT), -1))) {
+                    $content = rtrim($line->getContent(), TrimCharacters::PRESERVE_FORM_FEED);
                     $line->setContent($content . '.' . $this->whitespacesConfig->getLineEnding());
                     $tokens[$index] = new Token([\T_DOC_COMMENT, $doc->getContent()]);
                 }

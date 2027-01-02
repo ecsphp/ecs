@@ -39,7 +39,7 @@ final class OctalNotationFixer extends AbstractFixer
             if (!$token->isGivenKind(\T_LNUMBER)) {
                 continue;
             }
-            $content = $token->getContent();
+            $content = $token->content;
             $newContent = Preg::replace('#^0_*+([0-7_]+)$#', '0o$1', $content);
             if ($content === $newContent) {
                 continue;

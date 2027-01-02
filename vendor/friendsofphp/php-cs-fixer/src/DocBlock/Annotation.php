@@ -53,6 +53,7 @@ final class Annotation implements \Stringable
      * Lazy loaded, cached types content.
      */
     private ?string $typesContent = null;
+    private string $typesContentPrefix = '';
     /**
      * The cached types.
      *
@@ -179,7 +180,7 @@ final class Annotation implements \Stringable
         \assert(\count($originalTypesLines) === \count($newTypesLines));
         foreach ($newTypesLines as $index => $line) {
             \assert(isset($originalTypesLines[$index]));
-            $pattern = '/' . preg_quote($originalTypesLines[$index], '/') . '/';
+            $pattern = '/' . (0 === $index ? '^' . preg_quote($this->typesContentPrefix, '/') . '\K' : '') . preg_quote($originalTypesLines[$index], '/') . '/';
             \assert(isset($this->lines[$index]));
             $this->lines[$index]->setContent(Preg::replace($pattern, $line, $this->lines[$index]->getContent(), 1));
         }
@@ -196,7 +197,7 @@ final class Annotation implements \Stringable
         if (null === $typeExpression) {
             return [];
         }
-        $normalizedTypeExpression = $typeExpression->mapTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $v) => new \PhpCsFixer\DocBlock\TypeExpression(strtolower($v->toString()), null, []))->sortTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $a, \PhpCsFixer\DocBlock\TypeExpression $b) => $a->toString() <=> $b->toString());
+        $normalizedTypeExpression = $typeExpression->mapTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $v): \PhpCsFixer\DocBlock\TypeExpression => new \PhpCsFixer\DocBlock\TypeExpression(strtolower($v->toString()), null, []))->sortTypes(static fn(\PhpCsFixer\DocBlock\TypeExpression $a, \PhpCsFixer\DocBlock\TypeExpression $b): int => $a->toString() <=> $b->toString());
         return $normalizedTypeExpression->getTypes();
     }
     /**
@@ -204,11 +205,12 @@ final class Annotation implements \Stringable
      */
     public function remove(): void
     {
-        foreach ($this->lines as $line) {
-            if ($line->isTheStart() && $line->isTheEnd()) {
+        foreach ($this->lines as $index => $line) {
+            $isOpeningLine = 0 === $index && $line->isTheStart();
+            if ($isOpeningLine && $line->isTheEnd()) {
                 // Single line doc block, remove entirely
                 $line->remove();
-            } elseif ($line->isTheStart()) {
+            } elseif ($isOpeningLine) {
                 // Multi line doc block, but start is on the same line as the first annotation, keep only the start
                 $content = Preg::replace('#(\s*/\*\*).*#', '$1', $line->getContent());
                 $line->setContent($content);
@@ -246,9 +248,12 @@ final class Annotation implements \Stringable
             if (!$this->supportTypes()) {
                 throw new \RuntimeException('This tag does not support types.');
             }
-            if (Preg::match('{^(?:\h*\*|/\*\*)[\h*]*@' . $name . '\h+' . \PhpCsFixer\DocBlock\TypeExpression::REGEX_TYPES . '(?:(?:[*\h\v]|\&?[\.\$\s]).*)?\r?$}is', $this->getContent(), $matches)) {
-                \assert(isset($matches['types']));
+            // A static modifier needs a return type and method; a callable return type needs ":" to distinguish it from the method signature.
+            $staticModifier = 'method' === $name ? '(?:static\h+(?!(?&name)(?&callable_template)\h*\(\h*(?&callable_arguments)\h*\)(?!\h*:))(?=(?&types)\h+(?&name)(?&callable_template)\h*\())?' : '';
+            if (Preg::match('{(?<prefix>^(?:\h*\*|/\*\*)[\h*]*@' . $name . '\h+' . $staticModifier . ')' . \PhpCsFixer\DocBlock\TypeExpression::REGEX_TYPES . '(?:(?:[*\h\v]|\&?[\.\$\s]).*)?\r?$}is', $this->getContent(), $matches)) {
+                \assert(isset($matches['types'], $matches['prefix']));
                 $this->typesContent = $matches['types'];
+                $this->typesContentPrefix = $matches['prefix'];
             }
         }
         return $this->typesContent;
@@ -257,5 +262,6 @@ final class Annotation implements \Stringable
     {
         $this->types = null;
         $this->typesContent = null;
+        $this->typesContentPrefix = '';
     }
 }

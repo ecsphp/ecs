@@ -69,7 +69,7 @@ final class SingleLineThrowFixer extends AbstractFixer
     private function trimNewLines(Tokens $tokens, int $startIndex, int $endIndex): void
     {
         for ($index = $startIndex; $index < $endIndex; ++$index) {
-            $content = $tokens[$index]->getContent();
+            $content = $tokens[$index]->content;
             if ($tokens[$index]->isGivenKind(\T_COMMENT)) {
                 if (str_starts_with($content, '//')) {
                     $content = '/*' . substr($content, 2) . ' */';

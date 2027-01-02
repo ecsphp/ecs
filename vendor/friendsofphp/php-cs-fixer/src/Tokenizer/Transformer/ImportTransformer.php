@@ -42,22 +42,19 @@ final class ImportTransformer extends AbstractTransformer
     }
     public function isCandidate(Tokens $tokens): bool
     {
-        return $tokens->isAnyTokenKindsFound([\T_CONST, \T_FUNCTION]);
+        return $tokens->isTokenKindFound(\T_USE);
     }
     public function process(Tokens $tokens): void
     {
-        foreach ($tokens as $index => $token) {
-            if (!$token->isGivenKind([\T_CONST, \T_FUNCTION])) {
-                continue;
-            }
-            $prevToken = $tokens[$tokens->getPrevMeaningfulToken($index)];
-            if (!$prevToken->isGivenKind(\T_USE)) {
-                $nextToken = $tokens[$tokens->getNextTokenOfKind($index, ['=', '(', [CT::T_RETURN_REF], [CT::T_GROUP_IMPORT_BRACE_CLOSE]])];
-                if (!$nextToken->isGivenKind(CT::T_GROUP_IMPORT_BRACE_CLOSE)) {
+        foreach (array_keys($tokens->findGivenKind(\T_USE)) as $useIndex) {
+            $endIndex = $tokens->getNextTokenOfKind($useIndex, [';', '(', '{', [CT::T_GROUP_IMPORT_BRACE_CLOSE], [\T_CLOSE_TAG]]);
+            for ($index = $useIndex + 1; $index < $endIndex; ++$index) {
+                $token = $tokens[$index];
+                if (!$token->isAnyKind([\T_CONST, \T_FUNCTION])) {
                     continue;
                 }
+                $tokens[$index] = new Token([$token->isGivenKind(\T_FUNCTION) ? CT::T_FUNCTION_IMPORT : CT::T_CONST_IMPORT, $token->content]);
             }
-            $tokens[$index] = new Token([$token->isGivenKind(\T_FUNCTION) ? CT::T_FUNCTION_IMPORT : CT::T_CONST_IMPORT, $token->getContent()]);
         }
     }
     public function getCustomTokens(): array

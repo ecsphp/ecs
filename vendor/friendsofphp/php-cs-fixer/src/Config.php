@@ -12,6 +12,8 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer;
 
+use PhpCsFixer\Config\FixerAnnotationAwareConfigInterface;
+use PhpCsFixer\Config\FixerAnnotationMode;
 use PhpCsFixer\Config\RuleCustomisationPolicyAwareConfigInterface;
 use PhpCsFixer\Config\RuleCustomisationPolicyInterface;
 use PhpCsFixer\Fixer\FixerInterface;
@@ -27,7 +29,7 @@ use PhpCsFixer\Runner\Parallel\ParallelConfigFactory;
  *
  * @api-extendable
  */
-class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareConfigInterface, \PhpCsFixer\UnsupportedPhpVersionAllowedConfigInterface, \PhpCsFixer\CustomRulesetsAwareConfigInterface, RuleCustomisationPolicyAwareConfigInterface
+class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareConfigInterface, \PhpCsFixer\UnsupportedPhpVersionAllowedConfigInterface, \PhpCsFixer\CustomRulesetsAwareConfigInterface, RuleCustomisationPolicyAwareConfigInterface, FixerAnnotationAwareConfigInterface, \PhpCsFixer\MinimumPhpVersionAwareConfigInterface
 {
     /**
      * @var non-empty-string
@@ -60,6 +62,10 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     private ParallelConfig $parallelConfig;
     private ?string $phpExecutable = null;
     /**
+     * @var null|non-empty-string
+     */
+    private ?string $minimumPhpVersion = null;
+    /**
      * @TODO: 4.0 - update to @PER
      *
      * @var array<string, array<string, mixed>|bool>
@@ -68,6 +74,10 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     private bool $usingCache = \true;
     private bool $isUnsupportedPhpVersionAllowed = \false;
     private ?RuleCustomisationPolicyInterface $ruleCustomisationPolicy = null;
+    /**
+     * @var FixerAnnotationMode::ALL|FixerAnnotationMode::FORBIDDEN|FixerAnnotationMode::MATCHING
+     */
+    private string $fixerAnnotationMode;
     public function __construct(string $name = 'default')
     {
         $this->name = $name . (\PhpCsFixer\Future::isFutureModeEnabled() ? ' (future mode)' : '');
@@ -75,6 +85,7 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
         // @TODO 4.0 | 3.x switch to '@auto' for v4
         $this->format = \PhpCsFixer\Future::getV4OrV3('@auto', 'txt');
         $this->parallelConfig = ParallelConfigFactory::detect();
+        $this->fixerAnnotationMode = FixerAnnotationMode::getDefault();
         // @TODO 4.0 cleanup
         if (\false !== getenv('PHP_CS_FIXER_IGNORE_ENV')) {
             $this->isUnsupportedPhpVersionAllowed = filter_var(getenv('PHP_CS_FIXER_IGNORE_ENV'), \FILTER_VALIDATE_BOOL);
@@ -106,6 +117,13 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     public function getFormat(): string
     {
         return $this->format;
+    }
+    /**
+     * @return FixerAnnotationMode::ALL|FixerAnnotationMode::FORBIDDEN|FixerAnnotationMode::MATCHING
+     */
+    public function getFixerAnnotationMode(): string
+    {
+        return $this->fixerAnnotationMode;
     }
     public function getHideProgress(): bool
     {
@@ -151,6 +169,10 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     {
         return $this->ruleCustomisationPolicy;
     }
+    public function getMinimumPhpVersion(): ?string
+    {
+        return $this->minimumPhpVersion;
+    }
     public function registerCustomFixers(iterable $fixers): \PhpCsFixer\ConfigInterface
     {
         foreach ($fixers as $fixer) {
@@ -184,6 +206,19 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     public function setFormat(string $format): \PhpCsFixer\ConfigInterface
     {
         $this->format = $format;
+        return $this;
+    }
+    /**
+     * @param FixerAnnotationMode::ALL|FixerAnnotationMode::FORBIDDEN|FixerAnnotationMode::MATCHING $fixerAnnotationMode
+     *
+     * @return $this
+     */
+    public function setFixerAnnotationMode(string $fixerAnnotationMode): \PhpCsFixer\ConfigInterface
+    {
+        if (!\in_array($fixerAnnotationMode, FixerAnnotationMode::all(), \true)) {
+            throw new \InvalidArgumentException(\sprintf('Unknown fixer annotation mode "%s".', $fixerAnnotationMode));
+        }
+        $this->fixerAnnotationMode = $fixerAnnotationMode;
         return $this;
     }
     public function setHideProgress(bool $hideProgress): \PhpCsFixer\ConfigInterface
@@ -235,6 +270,11 @@ class Config implements \PhpCsFixer\ConfigInterface, \PhpCsFixer\ParallelAwareCo
     public function setUnsupportedPhpVersionAllowed(bool $isUnsupportedPhpVersionAllowed): \PhpCsFixer\ConfigInterface
     {
         $this->isUnsupportedPhpVersionAllowed = $isUnsupportedPhpVersionAllowed;
+        return $this;
+    }
+    public function setMinimumPhpVersion(?string $minimumPhpVersion): \PhpCsFixer\ConfigInterface
+    {
+        $this->minimumPhpVersion = $minimumPhpVersion;
         return $this;
     }
     public function setRuleCustomisationPolicy(?RuleCustomisationPolicyInterface $ruleCustomisationPolicy): \PhpCsFixer\ConfigInterface

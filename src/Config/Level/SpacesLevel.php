@@ -9,7 +9,6 @@ use PhpCsFixer\Fixer\ClassNotation\NoBlankLinesAfterClassOpeningFixer;
 use PhpCsFixer\Fixer\ClassNotation\SingleTraitInsertPerStatementFixer;
 use PhpCsFixer\Fixer\FixerInterface;
 use PhpCsFixer\Fixer\FunctionNotation\MethodArgumentSpaceFixer;
-use PhpCsFixer\Fixer\FunctionNotation\ReturnTypeDeclarationFixer;
 use PhpCsFixer\Fixer\LanguageConstruct\SingleSpaceAroundConstructFixer;
 use PhpCsFixer\Fixer\NamespaceNotation\NoLeadingNamespaceWhitespaceFixer;
 use PhpCsFixer\Fixer\Operator\BinaryOperatorSpacesFixer;
@@ -20,10 +19,11 @@ use PhpCsFixer\Fixer\Phpdoc\PhpdocSingleLineVarSpacingFixer;
 use PhpCsFixer\Fixer\PhpTag\BlankLineAfterOpeningTagFixer;
 use PhpCsFixer\Fixer\Semicolon\NoSinglelineWhitespaceBeforeSemicolonsFixer;
 use PhpCsFixer\Fixer\Semicolon\SpaceAfterSemicolonFixer;
+use PhpCsFixer\Fixer\Whitespace\ColonSpaceFixer;
 use PhpCsFixer\Fixer\Whitespace\MethodChainingIndentationFixer;
 use PhpCsFixer\Fixer\Whitespace\NoExtraBlankLinesFixer;
-use PhpCsFixer\Fixer\Whitespace\NoSpacesAroundOffsetFixer;
 use PhpCsFixer\Fixer\Whitespace\NoWhitespaceInBlankLineFixer;
+use PhpCsFixer\Fixer\Whitespace\SpacesAroundOffsetFixer;
 use PhpCsFixer\Fixer\Whitespace\TypeDeclarationSpacesFixer;
 use PhpCsFixer\Fixer\Whitespace\TypesSpacesFixer;
 use Symplify\CodingStandard\Fixer\Spacing\NoBlankLineBetweenImportsFixer;
@@ -52,7 +52,7 @@ final class SpacesLevel
         NoLeadingNamespaceWhitespaceFixer::class,
         NoSinglelineWhitespaceBeforeSemicolonsFixer::class,
         NoWhitespaceInBlankLineFixer::class,
-        NoSpacesAroundOffsetFixer::class,
+        SpacesAroundOffsetFixer::class,
         SpaceAfterSemicolonFixer::class,
         NoBlankLinesAfterClassOpeningFixer::class,
         BlankLineAfterOpeningTagFixer::class,
@@ -64,7 +64,7 @@ final class SpacesLevel
         CastSpacesFixer::class,
         NotOperatorWithSuccessorSpaceFixer::class,
         TernaryOperatorSpacesFixer::class,
-        ReturnTypeDeclarationFixer::class,
+        ColonSpaceFixer::class,
         TypeDeclarationSpacesFixer::class,
         TypesSpacesFixer::class,
         // most invasive structural changes

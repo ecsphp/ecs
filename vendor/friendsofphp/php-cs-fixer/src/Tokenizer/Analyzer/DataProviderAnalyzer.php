@@ -47,12 +47,12 @@ final class DataProviderAnalyzer
                         if (null === $dataProviderNameIndex) {
                             continue;
                         }
-                        $dataProviders[substr($tokens[$dataProviderNameIndex]->getContent(), 1, -1)][] = [$dataProviderNameIndex, 0];
+                        $dataProviders[substr($tokens[$dataProviderNameIndex]->content, 1, -1)][] = [$dataProviderNameIndex, 0];
                     }
                 }
             }
             if (null !== $docCommentIndex) {
-                Preg::matchAll('/@dataProvider\h+((' . self::REGEX_CLASS . '::)?' . TypeExpression::REGEX_IDENTIFIER . ')/', $tokens[$docCommentIndex]->getContent(), $matches, \PREG_OFFSET_CAPTURE);
+                Preg::matchAll('/@dataProvider\h+((' . self::REGEX_CLASS . '::)?' . TypeExpression::REGEX_IDENTIFIER . ')/', $tokens[$docCommentIndex]->content, $matches, \PREG_OFFSET_CAPTURE);
                 foreach ($matches[1] as $k => [$matchName]) {
                     \assert(isset($matches[0][$k]));
                     $dataProviders[$matchName][] = [$docCommentIndex, $matches[0][$k][1]];
@@ -65,7 +65,7 @@ final class DataProviderAnalyzer
             if (!\array_key_exists($lowercaseDataProviderName, $methods)) {
                 continue;
             }
-            $dataProviderAnalyses[$methods[$lowercaseDataProviderName]] = new DataProviderAnalysis($tokens[$methods[$lowercaseDataProviderName]]->getContent(), $methods[$lowercaseDataProviderName], $dataProviderUsages);
+            $dataProviderAnalyses[$methods[$lowercaseDataProviderName]] = new DataProviderAnalysis($tokens[$methods[$lowercaseDataProviderName]]->content, $methods[$lowercaseDataProviderName], $dataProviderUsages);
         }
         ksort($dataProviderAnalyses);
         return array_values($dataProviderAnalyses);
@@ -84,7 +84,7 @@ final class DataProviderAnalyzer
             if (!$tokens[$functionNameIndex]->isGivenKind(\T_STRING)) {
                 continue;
             }
-            $functions[strtolower($tokens[$functionNameIndex]->getContent())] = $functionNameIndex;
+            $functions[strtolower($tokens[$functionNameIndex]->content)] = $functionNameIndex;
         }
         return $functions;
     }
@@ -95,7 +95,7 @@ final class DataProviderAnalyzer
     {
         $attributeIndex = null;
         $docCommentIndex = null;
-        while (!$tokens[$index]->equalsAny([';', '{', '}', [\T_OPEN_TAG]])) {
+        while (!$tokens[$index]->isAnyKind([';', '{', '}', \T_OPEN_TAG])) {
             --$index;
             if ($tokens[$index]->isGivenKind(FCT::T_ATTRIBUTE)) {
                 $attributeIndex = $index;

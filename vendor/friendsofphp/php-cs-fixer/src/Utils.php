@@ -48,7 +48,7 @@ final class Utils
         if (!$token->isWhitespace()) {
             throw new \InvalidArgumentException(\sprintf('The given token must be whitespace, got "%s".', $token->getName()));
         }
-        $str = strrchr(str_replace(["\r\n", "\r"], "\n", $token->getContent()), "\n");
+        $str = strrchr(str_replace(["\r\n", "\r"], "\n", $token->content), "\n");
         if (\false === $str) {
             return '';
         }

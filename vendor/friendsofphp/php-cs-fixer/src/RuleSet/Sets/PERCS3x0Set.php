@@ -30,7 +30,7 @@ final class PERCS3x0Set extends AbstractRuleSetDefinition
     }
     public function getRules(): array
     {
-        return ['@PER-CS2x0' => \true, 'nullable_type_declaration' => \true, 'operator_linebreak' => \true, 'ordered_types' => ['null_adjustment' => 'always_last', 'sort_algorithm' => 'none'], 'single_class_element_per_statement' => \true, 'types_spaces' => \true];
+        return ['@PER-CS2x0' => \true, 'exit_parentheses' => \true, 'nullable_type_declaration' => \true, 'operator_linebreak' => \true, 'ordered_types' => ['null_adjustment' => 'always_last', 'sort_algorithm' => 'none'], 'single_class_element_per_statement' => \true, 'types_spaces' => \true];
     }
     public function getDescription(): string
     {
