@@ -12,30 +12,22 @@ declare (strict_types=1);
  */
 namespace PhpCsFixer\Fixer\ControlStructure;
 
-use PhpCsFixer\AbstractProxyFixer;
-use PhpCsFixer\Fixer\DeprecatedFixerInterface;
-use PhpCsFixer\Fixer\Whitespace\ColonSpaceFixer;
+use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
+use PhpCsFixer\Tokenizer\Analyzer\Analysis\SwitchAnalysis;
+use PhpCsFixer\Tokenizer\Analyzer\ControlCaseStructuresAnalyzer;
+use PhpCsFixer\Tokenizer\Tokens;
 /**
  * Fixer for rules defined in PSR2 ¶5.2.
- *
- * @deprecated in favour of ColonSpaceFixer
  *
  * @author Sullivan Senechal <soullivaneuh@gmail.com>
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
-final class SwitchCaseSpaceFixer extends AbstractProxyFixer implements DeprecatedFixerInterface
+final class SwitchCaseSpaceFixer extends AbstractFixer
 {
-    private ColonSpaceFixer $colonSpaceFixer;
-    public function __construct()
-    {
-        $this->colonSpaceFixer = new ColonSpaceFixer();
-        $this->colonSpaceFixer->configure(['space_before_named_argument' => 'ignore', 'space_before_return_type' => 'ignore']);
-        parent::__construct();
-    }
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Removes extra spaces between colon and case value.', [new CodeSample(<<<'PHP'
@@ -53,16 +45,30 @@ switch ($a) {
 PHP
 )]);
     }
-    public function getPriority(): int
+    public function isCandidate(Tokens $tokens): bool
     {
-        return 0;
+        return $tokens->isTokenKindFound(\T_SWITCH);
     }
-    public function getSuccessorsNames(): array
+    protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
-        return [$this->colonSpaceFixer->getName()];
-    }
-    protected function createProxyFixers(): array
-    {
-        return [$this->colonSpaceFixer];
+        /** @var SwitchAnalysis $analysis */
+        foreach (ControlCaseStructuresAnalyzer::findControlStructures($tokens, [\T_SWITCH]) as $analysis) {
+            $default = $analysis->getDefaultAnalysis();
+            if (null !== $default) {
+                $index = $default->getIndex();
+                if ($tokens[$index + 1]->isWhitespace() && $tokens[$index + 2]->equalsAny([':', ';'])) {
+                    $tokens->clearAt($index + 1);
+                }
+            }
+            foreach ($analysis->getCases() as $caseAnalysis) {
+                $colonIndex = $caseAnalysis->getColonIndex();
+                $valueIndex = $tokens->getPrevNonWhitespace($colonIndex);
+                // skip if there is no space between the colon and previous token or is space after comment
+                if ($valueIndex === $colonIndex - 1 || $tokens[$valueIndex]->isComment()) {
+                    continue;
+                }
+                $tokens->clearAt($valueIndex + 1);
+            }
+        }
     }
 }

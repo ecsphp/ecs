@@ -58,7 +58,7 @@ PHP
             if (!$tokens[$index]->isGivenKind(\T_VARIABLE)) {
                 continue;
             }
-            if ('$this' !== strtolower($tokens[$index]->content)) {
+            if ('$this' !== strtolower($tokens[$index]->getContent())) {
                 continue;
             }
             $tokens[$nullsafeObjectOperatorIndex] = new Token([\T_OBJECT_OPERATOR, '->']);

@@ -44,11 +44,11 @@ PHP
     /**
      * {@inheritdoc}
      *
-     * Must run before BracesFixer, ClassAttributesSeparationFixer, SpaceAfterSemicolonFixer.
+     * Must run before BracesFixer, SpaceAfterSemicolonFixer.
      */
     public function getPriority(): int
     {
-        return 56;
+        return 36;
     }
     public function isCandidate(Tokens $tokens): bool
     {
@@ -74,7 +74,7 @@ PHP
             $inserts = [new Token([CT::T_USE_TRAIT, 'use']), new Token([\T_WHITESPACE, ' '])];
             $nextImportStartIndex = $tokens->getNextMeaningfulToken($commaIndex);
             if ($tokens[$nextImportStartIndex - 1]->isWhitespace()) {
-                if (Preg::match('/\R/', $tokens[$nextImportStartIndex - 1]->content)) {
+                if (Preg::match('/\R/', $tokens[$nextImportStartIndex - 1]->getContent())) {
                     array_unshift($inserts, clone $tokens[$useTraitIndex - 1]);
                 }
                 $tokens->clearAt($nextImportStartIndex - 1);

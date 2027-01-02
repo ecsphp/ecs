@@ -37,7 +37,7 @@ final class AlternativeSyntaxAnalyzer
         }
         $openParenthesisIndex = $tokens->findBlockStart(Tokens::BLOCK_TYPE_PARENTHESIS, $prevIndex);
         $beforeOpenParenthesisIndex = $tokens->getPrevMeaningfulToken($openParenthesisIndex);
-        return $tokens[$beforeOpenParenthesisIndex]->isAnyKind([\T_DECLARE, \T_ELSEIF, \T_FOR, \T_FOREACH, \T_IF, \T_SWITCH, \T_WHILE]);
+        return $tokens[$beforeOpenParenthesisIndex]->isGivenKind([\T_DECLARE, \T_ELSEIF, \T_FOR, \T_FOREACH, \T_IF, \T_SWITCH, \T_WHILE]);
     }
     public function findAlternativeSyntaxBlockEnd(Tokens $tokens, int $index): int
     {
@@ -47,37 +47,29 @@ final class AlternativeSyntaxAnalyzer
         if (!$this->isStartOfAlternativeSyntaxBlock($tokens, $index)) {
             throw new \InvalidArgumentException("Token at index {$index} is not the start of an alternative syntax block.");
         }
-        $startTokenKind = $tokens[$index]->id;
+        $startTokenKind = $tokens[$index]->getId();
         if (!isset(self::ALTERNATIVE_SYNTAX_BLOCK_EDGES[$startTokenKind])) {
             throw new \LogicException(\sprintf('Unknown startTokenKind: %s', $tokens[$index]->toJson()));
         }
         $endTokenKinds = self::ALTERNATIVE_SYNTAX_BLOCK_EDGES[$startTokenKind];
-        // block of `elseif` or `else` can contain only a whole nested `if`
-        $findKinds = [[\in_array($startTokenKind, [\T_ELSEIF, \T_ELSE], \true) ? \T_IF : $startTokenKind]];
+        $findKinds = [[$startTokenKind]];
         foreach ($endTokenKinds as $endTokenKind) {
             $findKinds[] = [$endTokenKind];
         }
         while (\true) {
             $index = $tokens->getNextTokenOfKind($index, $findKinds);
-            $isStartOfBlock = $this->isStartOfAlternativeSyntaxBlock($tokens, $index);
-            if ($tokens[$index]->isAnyKind($endTokenKinds)) {
-                if (!$isStartOfBlock && $tokens[$index]->isAnyKind([\T_ELSEIF, \T_ELSE])) {
-                    continue;
-                    // belongs to a nested `if` without alternative syntax
-                }
+            if ($tokens[$index]->isGivenKind($endTokenKinds)) {
                 return $index;
             }
-            if ($isStartOfBlock) {
-                do {
-                    $index = $this->findAlternativeSyntaxBlockEnd($tokens, $index);
-                } while ($tokens[$index]->isAnyKind([\T_ELSEIF, \T_ELSE]));
+            if ($this->isStartOfAlternativeSyntaxBlock($tokens, $index)) {
+                $index = $this->findAlternativeSyntaxBlockEnd($tokens, $index);
             }
         }
     }
     private function isStartOfAlternativeSyntaxBlock(Tokens $tokens, int $index): bool
     {
         $map = self::ALTERNATIVE_SYNTAX_BLOCK_EDGES;
-        $startTokenKind = $tokens[$index]->id;
+        $startTokenKind = $tokens[$index]->getId();
         if (null === $startTokenKind || !isset($map[$startTokenKind])) {
             return \false;
         }

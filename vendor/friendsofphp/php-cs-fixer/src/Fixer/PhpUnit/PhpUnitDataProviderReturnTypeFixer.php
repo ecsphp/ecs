@@ -75,7 +75,7 @@ PHP
     /**
      * {@inheritdoc}
      *
-     * Must run before ColonSpaceFixer, ReturnToYieldFromFixer.
+     * Must run before ReturnToYieldFromFixer, ReturnTypeDeclarationFixer.
      * Must run after CleanNamespaceFixer.
      */
     public function getPriority(): int

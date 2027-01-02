@@ -63,7 +63,7 @@ EOT
                 $openingBrace = CT::T_DYNAMIC_PROP_BRACE_OPEN;
                 $closingBrace = CT::T_DYNAMIC_PROP_BRACE_CLOSE;
             }
-            $tokens->overrideRange($index, $index, [new Token([$openingBrace, '{']), new Token([\T_VARIABLE, $token->content]), new Token([$closingBrace, '}'])]);
+            $tokens->overrideRange($index, $index, [new Token([$openingBrace, '{']), new Token([\T_VARIABLE, $token->getContent()]), new Token([$closingBrace, '}'])]);
         }
     }
 }

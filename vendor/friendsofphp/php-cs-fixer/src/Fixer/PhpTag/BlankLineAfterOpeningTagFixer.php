@@ -19,7 +19,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * @author Ceeram <ceeram@cakephp.org>
  *
@@ -50,7 +49,7 @@ final class BlankLineAfterOpeningTagFixer extends AbstractFixer implements White
         $lineEnding = $this->whitespacesConfig->getLineEnding();
         $newlineFound = \false;
         foreach ($tokens as $token) {
-            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->content, "\n")) {
+            if (($token->isWhitespace() || $token->isGivenKind(\T_OPEN_TAG)) && str_contains($token->getContent(), "\n")) {
                 $newlineFound = \true;
                 break;
             }
@@ -61,16 +60,16 @@ final class BlankLineAfterOpeningTagFixer extends AbstractFixer implements White
         }
         $openTagIndex = $tokens[0]->isGivenKind(\T_INLINE_HTML) ? 1 : 0;
         $token = $tokens[$openTagIndex];
-        if (!str_contains($token->content, "\n")) {
-            $tokens[$openTagIndex] = new Token([$token->id, rtrim($token->content, TrimCharacters::DEFAULT) . $lineEnding]);
+        if (!str_contains($token->getContent(), "\n")) {
+            $tokens[$openTagIndex] = new Token([$token->getId(), rtrim($token->getContent()) . $lineEnding]);
         }
         $newLineIndex = $openTagIndex + 1;
         if (!$tokens->offsetExists($newLineIndex)) {
             return;
         }
         if ($tokens[$newLineIndex]->isWhitespace()) {
-            if (!str_contains($tokens[$newLineIndex]->content, "\n")) {
-                $tokens[$newLineIndex] = new Token([\T_WHITESPACE, $lineEnding . $tokens[$newLineIndex]->content]);
+            if (!str_contains($tokens[$newLineIndex]->getContent(), "\n")) {
+                $tokens[$newLineIndex] = new Token([\T_WHITESPACE, $lineEnding . $tokens[$newLineIndex]->getContent()]);
             }
         } else {
             $tokens->insertAt($newLineIndex, new Token([\T_WHITESPACE, $lineEnding]));

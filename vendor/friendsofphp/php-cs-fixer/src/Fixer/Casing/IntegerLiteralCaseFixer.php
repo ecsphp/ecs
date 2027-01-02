@@ -38,7 +38,7 @@ final class IntegerLiteralCaseFixer extends AbstractFixer
             if (!$token->isGivenKind(\T_LNUMBER)) {
                 continue;
             }
-            $content = $token->content;
+            $content = $token->getContent();
             $newContent = Preg::replaceCallback('#^0([boxBOX])([0-9a-fA-F_]+)$#', static fn(array $matches): string => '0' . strtolower($matches[1]) . strtoupper($matches[2]), $content);
             if ($content === $newContent) {
                 continue;

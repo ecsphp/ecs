@@ -30,6 +30,7 @@ use PhpCsFixer\Tokenizer\Tokens;
  */
 final class UseTransformer extends AbstractTransformer
 {
+    private const CLASS_TYPES = [\T_TRAIT, FCT::T_ENUM];
     public function getPriority(): int
     {
         // Should run after CurlyBraceTransformer and before TypeColonTransformer
@@ -46,23 +47,19 @@ final class UseTransformer extends AbstractTransformer
     public function process(Tokens $tokens): void
     {
         $count = $tokens->count();
-        $remaining = $tokens->countTokenKind(\T_USE);
-        for ($index = 0; $remaining > 0 && $index < $count; ++$index) {
-            $id = $tokens[$index]->id;
-            if (\T_USE === $id) {
-                if ($this->isUseForLambda($tokens, $index)) {
-                    $tokens[$index] = new Token([CT::T_USE_LAMBDA, $tokens[$index]->content]);
-                }
-                --$remaining;
+        for ($index = 0; $index < $count; ++$index) {
+            $token = $tokens[$index];
+            if ($token->isGivenKind(\T_USE) && $this->isUseForLambda($tokens, $index)) {
+                $tokens[$index] = new Token([CT::T_USE_LAMBDA, $token->getContent()]);
                 continue;
             }
             // Only search inside class/trait body for `T_USE` for traits.
             // Cannot import traits inside interfaces or anywhere else
-            if (\T_CLASS === $id) {
+            if ($token->isGivenKind(\T_CLASS)) {
                 if ($tokens[$tokens->getPrevMeaningfulToken($index)]->isGivenKind(\T_DOUBLE_COLON)) {
                     continue;
                 }
-            } elseif (\T_TRAIT !== $id && FCT::T_ENUM !== $id) {
+            } elseif (!$token->isGivenKind(self::CLASS_TYPES)) {
                 continue;
             }
             $openBraceIndex = $index;
@@ -72,17 +69,16 @@ final class UseTransformer extends AbstractTransformer
             }
             $openBraceIndex = $tokens->getNextTokenOfKind($openBraceIndex, ['{']);
             $innerLimit = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $openBraceIndex);
-            while ($remaining > 0 && $index < $innerLimit) {
+            while ($index < $innerLimit) {
                 $token = $tokens[++$index];
-                if (\T_USE !== $token->id) {
+                if (!$token->isGivenKind(\T_USE)) {
                     continue;
                 }
                 if ($this->isUseForLambda($tokens, $index)) {
-                    $tokens[$index] = new Token([CT::T_USE_LAMBDA, $token->content]);
+                    $tokens[$index] = new Token([CT::T_USE_LAMBDA, $token->getContent()]);
                 } else {
-                    $tokens[$index] = new Token([CT::T_USE_TRAIT, $token->content]);
+                    $tokens[$index] = new Token([CT::T_USE_TRAIT, $token->getContent()]);
                 }
-                --$remaining;
             }
         }
     }

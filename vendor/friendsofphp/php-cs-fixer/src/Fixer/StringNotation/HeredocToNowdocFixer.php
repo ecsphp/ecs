@@ -57,7 +57,7 @@ EOF
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
-            if (!$token->isGivenKind(\T_START_HEREDOC) || str_contains($token->content, "'")) {
+            if (!$token->isGivenKind(\T_START_HEREDOC) || str_contains($token->getContent(), "'")) {
                 continue;
             }
             if ($tokens[$index + 1]->isGivenKind(\T_END_HEREDOC)) {
@@ -67,14 +67,14 @@ EOF
             if (!$tokens[$index + 1]->isGivenKind(\T_ENCAPSED_AND_WHITESPACE) || !$tokens[$index + 2]->isGivenKind(\T_END_HEREDOC)) {
                 continue;
             }
-            $content = $tokens[$index + 1]->content;
+            $content = $tokens[$index + 1]->getContent();
             // regex: odd number of backslashes, not followed by dollar
             if (Preg::match('/(?<!\\\\)(?:\\\\{2})*\\\\(?![$\\\\])/', $content)) {
                 continue;
             }
             $tokens[$index] = $this->convertToNowdoc($token);
             $content = str_replace(['\\\\', '\$'], ['\\', '$'], $content);
-            $tokens[$index + 1] = new Token([$tokens[$index + 1]->id, $content]);
+            $tokens[$index + 1] = new Token([$tokens[$index + 1]->getId(), $content]);
         }
     }
     /**
@@ -82,6 +82,6 @@ EOF
      */
     private function convertToNowdoc(Token $token): Token
     {
-        return new Token([$token->id, Preg::replace('/^([Bb]?<<<)(\h*)"?([^\s"]+)"?/', '$1$2\'$3\'', $token->content)]);
+        return new Token([$token->getId(), Preg::replace('/^([Bb]?<<<)(\h*)"?([^\s"]+)"?/', '$1$2\'$3\'', $token->getContent())]);
     }
 }

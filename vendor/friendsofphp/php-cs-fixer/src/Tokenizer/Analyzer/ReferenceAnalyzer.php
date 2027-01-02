@@ -33,12 +33,12 @@ final class ReferenceAnalyzer
         }
         /** @var int $index */
         $index = $tokens->getPrevMeaningfulToken($index);
-        if ($tokens[$index]->isAnyKind(['=', \T_AS, \T_CALLABLE, \T_DOUBLE_ARROW, CT::T_ARRAY_TYPEHINT])) {
+        if ($tokens[$index]->equalsAny(['=', [\T_AS], [\T_CALLABLE], [\T_DOUBLE_ARROW], [CT::T_ARRAY_TYPEHINT]])) {
             return \true;
         }
         if ($tokens[$index]->isGivenKind(\T_STRING)) {
             $index = $tokens->getPrevMeaningfulToken($index);
         }
-        return $tokens[$index]->isAnyKind(['(', ',', \T_NS_SEPARATOR, CT::T_NULLABLE_TYPE]);
+        return $tokens[$index]->equalsAny(['(', ',', [\T_NS_SEPARATOR], [CT::T_NULLABLE_TYPE]]);
     }
 }

@@ -168,6 +168,7 @@ final class Preg
      */
     private static function newPregException(int $error, string $errorMsg, string $method, string $pattern): \PhpCsFixer\PregException
     {
+        $result = null;
         $errorMessage = null;
         try {
             $result = \PhpCsFixer\ExecutorWithoutErrorHandler::execute(static fn() => preg_match($pattern, ''));

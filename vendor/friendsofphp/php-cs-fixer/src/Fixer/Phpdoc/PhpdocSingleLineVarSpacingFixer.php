@@ -19,7 +19,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Preg;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * Fixer for part of rule defined in PSR5 ¶7.22.
  *
@@ -51,7 +50,7 @@ final class PhpdocSingleLineVarSpacingFixer extends AbstractFixer
             if (!$token->isComment()) {
                 continue;
             }
-            $content = $token->content;
+            $content = $token->getContent();
             $fixedContent = $this->fixTokenContent($content);
             if ($content !== $fixedContent) {
                 $tokens[$index] = new Token([\T_DOC_COMMENT, $fixedContent]);
@@ -60,14 +59,14 @@ final class PhpdocSingleLineVarSpacingFixer extends AbstractFixer
     }
     private function fixTokenContent(string $content): string
     {
-        return Preg::replaceCallback('#^/\*\*\h*@var\h+(\S+)\h*(\$\S+)?\h*([^\n]*)\*/$#', static function (array $matches): string {
+        return Preg::replaceCallback('#^/\*\*\h*@var\h+(\S+)\h*(\$\S+)?\h*([^\n]*)\*/$#', static function (array $matches) {
             $content = '/** @var';
             for ($i = 1, $m = \count($matches); $i < $m; ++$i) {
                 if ('' !== $matches[$i]) {
                     $content .= ' ' . $matches[$i];
                 }
             }
-            return rtrim($content, TrimCharacters::PRESERVE_FORM_FEED) . ' */';
+            return rtrim($content) . ' */';
         }, $content);
     }
 }

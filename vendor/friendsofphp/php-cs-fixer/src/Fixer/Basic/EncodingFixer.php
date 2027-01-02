@@ -54,13 +54,13 @@ PHP
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
-        $content = $tokens[0]->content;
+        $content = $tokens[0]->getContent();
         if (str_starts_with($content, $this->bom)) {
             $newContent = substr($content, 3);
             if ('' === $newContent) {
                 $tokens->clearAt(0);
             } else {
-                $tokens[0] = new Token([$tokens[0]->id, $newContent]);
+                $tokens[0] = new Token([$tokens[0]->getId(), $newContent]);
             }
         }
     }

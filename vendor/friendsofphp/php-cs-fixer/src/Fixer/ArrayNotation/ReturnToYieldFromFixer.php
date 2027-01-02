@@ -88,29 +88,10 @@ PHP
         if (!$tokens[$returnTypeIndex]->isGivenKind(\T_STRING)) {
             return \false;
         }
-        if ('iterable' !== strtolower($tokens[$returnTypeIndex]->content)) {
+        if ('iterable' !== strtolower($tokens[$returnTypeIndex]->getContent())) {
             return \false;
         }
         $beforeReturnTypeIndex = $tokens->getPrevMeaningfulToken($returnTypeIndex);
-        return $tokens[$beforeReturnTypeIndex]->isGivenKind(CT::T_TYPE_COLON) && !$this->hasOtherReturnOrYield($tokens, $functionStartIndex, $returnIndex);
-    }
-    /**
-     * With `yield from` the function becomes a generator, values of its other `return` statements would be lost.
-     */
-    private function hasOtherReturnOrYield(Tokens $tokens, int $functionStartIndex, int $returnIndex): bool
-    {
-        for ($index = $functionStartIndex + 1; $index < $returnIndex; ++$index) {
-            if ($tokens[$index]->isGivenKind(\T_FUNCTION)) {
-                $index = $tokens->getNextTokenOfKind($index, ['{', ';']);
-                if ($tokens[$index]->equals('{')) {
-                    $index = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $index);
-                }
-                continue;
-            }
-            if ($tokens[$index]->isGivenKind([\T_RETURN, \T_YIELD, \T_YIELD_FROM])) {
-                return \true;
-            }
-        }
-        return \false;
+        return $tokens[$beforeReturnTypeIndex]->isGivenKind(CT::T_TYPE_COLON);
     }
 }

@@ -30,6 +30,6 @@ final class GotoLabelAnalyzer
             return \false;
         }
         $prevMeaningfulTokenIndex = $tokens->getPrevMeaningfulToken($prevMeaningfulTokenIndex);
-        return $tokens[$prevMeaningfulTokenIndex]->isAnyKind([':', ';', '{', '}', \T_OPEN_TAG]);
+        return $tokens[$prevMeaningfulTokenIndex]->equalsAny([':', ';', '{', '}', [\T_OPEN_TAG]]);
     }
 }

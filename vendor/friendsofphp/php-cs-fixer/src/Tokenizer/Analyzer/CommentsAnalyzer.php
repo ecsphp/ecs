@@ -32,7 +32,7 @@ final class CommentsAnalyzer
     private const SKIP_TYPES = [\T_PRIVATE, \T_PROTECTED, \T_PUBLIC, \T_VAR, \T_FUNCTION, \T_FN, \T_ABSTRACT, \T_CONST, \T_NAMESPACE, \T_REQUIRE, \T_REQUIRE_ONCE, \T_INCLUDE, \T_INCLUDE_ONCE, \T_FINAL, CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PUBLIC, CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PROTECTED, CT::T_CONSTRUCTOR_PROPERTY_PROMOTION_PRIVATE, FCT::T_READONLY, FCT::T_PUBLIC_SET, FCT::T_PROTECTED_SET, FCT::T_PRIVATE_SET];
     public function isHeaderComment(Tokens $tokens, int $index): bool
     {
-        if (!$tokens[$index]->isAnyKind([\T_COMMENT, \T_DOC_COMMENT])) {
+        if (!$tokens[$index]->isGivenKind([\T_COMMENT, \T_DOC_COMMENT])) {
             throw new \InvalidArgumentException('Given index must point to a comment.');
         }
         if (null === $tokens->getNextMeaningfulToken($index)) {
@@ -61,7 +61,7 @@ final class CommentsAnalyzer
     public function isBeforeStructuralElement(Tokens $tokens, int $index): bool
     {
         $token = $tokens[$index];
-        if (!$token->isAnyKind([\T_COMMENT, \T_DOC_COMMENT])) {
+        if (!$token->isGivenKind([\T_COMMENT, \T_DOC_COMMENT])) {
             throw new \InvalidArgumentException('Given index must point to a comment.');
         }
         $nextIndex = $this->getNextTokenIndex($tokens, $index);
@@ -90,7 +90,7 @@ final class CommentsAnalyzer
      */
     public function isBeforeReturn(Tokens $tokens, int $index): bool
     {
-        if (!$tokens[$index]->isAnyKind([\T_COMMENT, \T_DOC_COMMENT])) {
+        if (!$tokens[$index]->isGivenKind([\T_COMMENT, \T_DOC_COMMENT])) {
             throw new \InvalidArgumentException('Given index must point to a comment.');
         }
         $nextIndex = $this->getNextTokenIndex($tokens, $index);
@@ -111,7 +111,7 @@ final class CommentsAnalyzer
         if (!$tokens[$index]->isGivenKind(\T_COMMENT)) {
             throw new \InvalidArgumentException('Given index must point to a comment.');
         }
-        $commentType = $this->getCommentType($tokens[$index]->content);
+        $commentType = $this->getCommentType($tokens[$index]->getContent());
         $indices = [$index];
         if (self::TYPE_SLASH_ASTERISK === $commentType) {
             return $indices;
@@ -120,7 +120,7 @@ final class CommentsAnalyzer
         ++$index;
         for (; $index < $count; ++$index) {
             if ($tokens[$index]->isComment()) {
-                if ($commentType === $this->getCommentType($tokens[$index]->content)) {
+                if ($commentType === $this->getCommentType($tokens[$index]->getContent())) {
                     $indices[] = $index;
                     continue;
                 }
@@ -142,7 +142,7 @@ final class CommentsAnalyzer
             return \true;
         }
         if ($token->isGivenKind(\T_STRING)) {
-            $content = strtolower($token->content);
+            $content = strtolower($token->getContent());
             return 'get' === $content || 'set' === $content;
         }
         if ($token->isGivenKind(\T_CASE)) {
@@ -162,15 +162,15 @@ final class CommentsAnalyzer
      */
     private function isValidControl(Tokens $tokens, Token $docsToken, int $controlIndex): bool
     {
-        if (!$tokens[$controlIndex]->isAnyKind([\T_FOR, \T_FOREACH, \T_IF, \T_SWITCH, \T_WHILE])) {
+        if (!$tokens[$controlIndex]->isGivenKind([\T_FOR, \T_FOREACH, \T_IF, \T_SWITCH, \T_WHILE])) {
             return \false;
         }
         $openParenthesisIndex = $tokens->getNextMeaningfulToken($controlIndex);
         $closeParenthesisIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $openParenthesisIndex);
-        $docsContent = $docsToken->content;
+        $docsContent = $docsToken->getContent();
         for ($index = $openParenthesisIndex + 1; $index < $closeParenthesisIndex; ++$index) {
             $token = $tokens[$index];
-            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->content)) {
+            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->getContent())) {
                 return \true;
             }
         }
@@ -184,15 +184,15 @@ final class CommentsAnalyzer
      */
     private function isValidVariableAssignment(Tokens $tokens, Token $docsToken, int $languageConstructIndex): bool
     {
-        if (!$tokens[$languageConstructIndex]->isAnyKind([\T_LIST, \T_PRINT, \T_ECHO, CT::T_DESTRUCTURING_BRACKET_OPEN])) {
+        if (!$tokens[$languageConstructIndex]->isGivenKind([\T_LIST, \T_PRINT, \T_ECHO, CT::T_DESTRUCTURING_BRACKET_OPEN])) {
             return \false;
         }
         $endKind = $tokens[$languageConstructIndex]->isGivenKind(CT::T_DESTRUCTURING_BRACKET_OPEN) ? [CT::T_DESTRUCTURING_BRACKET_CLOSE] : ')';
         $endIndex = $tokens->getNextTokenOfKind($languageConstructIndex, [$endKind]);
-        $docsContent = $docsToken->content;
+        $docsContent = $docsToken->getContent();
         for ($index = $languageConstructIndex + 1; $index < $endIndex; ++$index) {
             $token = $tokens[$index];
-            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->content)) {
+            if ($token->isGivenKind(\T_VARIABLE) && str_contains($docsContent, $token->getContent())) {
                 return \true;
             }
         }
@@ -209,24 +209,24 @@ final class CommentsAnalyzer
             return \false;
         }
         $nextIndex = $tokens->getNextMeaningfulToken($index);
-        return $tokens[$nextIndex]->isAnyKind([
+        return $tokens[$nextIndex]->equalsAny([
             '=',
             // arithmetic assignments
-            \T_PLUS_EQUAL,
-            \T_MINUS_EQUAL,
-            \T_MUL_EQUAL,
-            \T_DIV_EQUAL,
-            \T_MOD_EQUAL,
-            \T_POW_EQUAL,
+            [\T_PLUS_EQUAL, '+='],
+            [\T_MINUS_EQUAL, '-='],
+            [\T_MUL_EQUAL, '*='],
+            [\T_DIV_EQUAL, '/='],
+            [\T_MOD_EQUAL, '%='],
+            [\T_POW_EQUAL, '**='],
             // bitwise assignments
-            \T_AND_EQUAL,
-            \T_OR_EQUAL,
-            \T_XOR_EQUAL,
-            \T_SL_EQUAL,
-            \T_SR_EQUAL,
+            [\T_AND_EQUAL, '&='],
+            [\T_OR_EQUAL, '|='],
+            [\T_XOR_EQUAL, '^='],
+            [\T_SL_EQUAL, '<<='],
+            [\T_SR_EQUAL, '>>='],
             // other assignments
-            \T_COALESCE_EQUAL,
-            \T_CONCAT_EQUAL,
+            [\T_COALESCE_EQUAL, '??='],
+            [\T_CONCAT_EQUAL, '.='],
         ]);
     }
     private function getCommentType(string $content): int
@@ -243,7 +243,7 @@ final class CommentsAnalyzer
     {
         $lineCount = 0;
         for ($i = $whiteStart; $i < $whiteEnd; ++$i) {
-            $lineCount += Preg::matchAll('/\R/u', $tokens[$i]->content);
+            $lineCount += Preg::matchAll('/\R/u', $tokens[$i]->getContent());
         }
         return $lineCount;
     }

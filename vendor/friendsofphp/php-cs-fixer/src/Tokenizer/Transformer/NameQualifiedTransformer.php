@@ -43,11 +43,11 @@ final class NameQualifiedTransformer extends AbstractTransformer
     {
         $slices = [];
         foreach ($tokens as $index => $token) {
-            $id = $token->id;
+            $id = $token->getId();
             if (FCT::T_NAME_QUALIFIED !== $id && FCT::T_NAME_FULLY_QUALIFIED !== $id && FCT::T_NAME_RELATIVE !== $id) {
                 continue;
             }
-            $content = $token->content;
+            $content = $token->getContent();
             \assert('' !== $content);
             $newTokens = ImportProcessor::tokenizeName($content);
             if (FCT::T_NAME_RELATIVE === $id) {

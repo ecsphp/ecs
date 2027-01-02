@@ -28,16 +28,16 @@ final class WhitespacesAnalyzer
                 return '';
             }
             $whitespaceToken = $tokens[$whitespaceIndex];
-            if (str_contains($whitespaceToken->content, "\n")) {
+            if (str_contains($whitespaceToken->getContent(), "\n")) {
                 break;
             }
             $prevToken = $tokens[$whitespaceIndex - 1];
-            if ($prevToken->isAnyKind([\T_OPEN_TAG, \T_COMMENT]) && "\n" === substr($prevToken->content, -1)) {
+            if ($prevToken->isGivenKind([\T_OPEN_TAG, \T_COMMENT]) && "\n" === substr($prevToken->getContent(), -1)) {
                 break;
             }
             $index = $whitespaceIndex;
         }
-        $explodedContent = explode("\n", $whitespaceToken->content);
+        $explodedContent = explode("\n", $whitespaceToken->getContent());
         return end($explodedContent);
     }
 }

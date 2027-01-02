@@ -45,7 +45,7 @@ final class ImportProcessor
             $tokens->insertAt($prevIndex, Tokens::fromCode("<?php\n?>"));
             $atIndex = $prevIndex + 1;
         }
-        if (!$tokens[$atIndex]->isWhitespace() || !str_contains($tokens[$atIndex]->content, "\n")) {
+        if (!$tokens[$atIndex]->isWhitespace() || !str_contains($tokens[$atIndex]->getContent(), "\n")) {
             $tokens->insertAt($atIndex, new Token([\T_WHITESPACE, $lineEnding]));
         }
         foreach ($imports as $type => $typeImports) {

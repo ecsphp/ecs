@@ -163,7 +163,7 @@ PHP
                 $interface = '';
                 continue;
             }
-            $interface .= $tokens[$index]->content;
+            $interface .= $tokens[$index]->getContent();
         }
         if ('' !== $interface) {
             $interfaces[] = strtolower($interface);

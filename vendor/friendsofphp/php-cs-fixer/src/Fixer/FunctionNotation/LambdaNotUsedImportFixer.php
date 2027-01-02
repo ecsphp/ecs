@@ -31,11 +31,7 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
     private TokensAnalyzer $tokensAnalyzer;
     public function getDefinition(): FixerDefinitionInterface
     {
-        return new FixerDefinition('Lambda must not import variables it doesn\'t use.', [new CodeSample("<?php\n\$foo = function() use (\$bar) {};\n")], null, 'Risky because removing the last captured variable from a static closure can cause PHP 8.6 and later to reuse the same closure object. This can break code that relies on distinct closure instances, for example when comparing closures with `===` or using them as keys in `WeakMap` or `SplObjectStorage`.');
-    }
-    public function isRisky(): bool
-    {
-        return \true;
+        return new FixerDefinition('Lambda must not import variables it doesn\'t use.', [new CodeSample("<?php\n\$foo = function() use (\$bar) {};\n")]);
     }
     /**
      * {@inheritdoc}
@@ -95,15 +91,10 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
         // figure out where the lambda starts ...
         $lambdaOpenIndex = $tokens->getNextTokenOfKind($lambdaUseCloseBraceIndex, ['{']);
         $curlyBracesLevel = 0;
-        $classBodyStarts = [];
         for ($index = $lambdaOpenIndex;; ++$index) {
             // go through the body of the lambda and keep count of the (possible) usages of the imported variables
             $token = $tokens[$index];
             if ($token->equals('{')) {
-                if (isset($classBodyStarts[$index])) {
-                    $index = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $index);
-                    continue;
-                }
                 ++$curlyBracesLevel;
                 continue;
             }
@@ -114,12 +105,22 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
                 }
                 continue;
             }
-            if ($this->functionAnalyzer->isDynamicVariableAccess($tokens, $index)) {
+            if ($token->isGivenKind(\T_STRING) && 'compact' === strtolower($token->getContent()) && $this->functionAnalyzer->isGlobalFunctionCall($tokens, $index)) {
                 return [];
                 // wouldn't touch it with a ten-foot pole
             }
+            if ($token->isGivenKind([CT::T_DYNAMIC_VAR_BRACE_OPEN, \T_EVAL, \T_INCLUDE, \T_INCLUDE_ONCE, \T_REQUIRE, \T_REQUIRE_ONCE])) {
+                return [];
+            }
+            if ($token->equals('$')) {
+                $nextIndex = $tokens->getNextMeaningfulToken($index);
+                if ($tokens[$nextIndex]->isGivenKind(\T_VARIABLE)) {
+                    return [];
+                    // "$$a" case
+                }
+            }
             if ($token->isGivenKind(\T_VARIABLE)) {
-                $content = $token->content;
+                $content = $token->getContent();
                 if (isset($imports[$content])) {
                     unset($imports[$content]);
                     if (0 === \count($imports)) {
@@ -128,7 +129,7 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
                 }
             }
             if ($token->isGivenKind(\T_STRING_VARNAME)) {
-                $content = '$' . $token->content;
+                $content = '$' . $token->getContent();
                 if (isset($imports[$content])) {
                     unset($imports[$content]);
                     if (0 === \count($imports)) {
@@ -137,13 +138,17 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
                 }
             }
             if ($token->isClassy()) {
-                // Constructor arguments are in the enclosing scope. Skip only the class body.
-                $classBodyStart = $tokens->getNextTokenOfKind($index, ['(', '{']);
-                if ($tokens[$classBodyStart]->equals('(')) {
-                    $argumentsEnd = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $classBodyStart);
-                    $classBodyStart = $tokens->getNextTokenOfKind($argumentsEnd, ['{']);
+                // is anonymous class
+                // check if used as argument in the constructor of the anonymous class
+                $index = $tokens->getNextTokenOfKind($index, ['(', '{']);
+                if ($tokens[$index]->equals('(')) {
+                    $closeBraceIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $index);
+                    $arguments = $this->argumentsAnalyzer->getArguments($tokens, $index, $closeBraceIndex);
+                    $imports = $this->countImportsUsedAsArgument($tokens, $imports, $arguments);
+                    $index = $tokens->getNextTokenOfKind($closeBraceIndex, ['{']);
                 }
-                $classBodyStarts[$classBodyStart] = \true;
+                // skip body
+                $index = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $index);
                 continue;
             }
             if ($token->isGivenKind(\T_FUNCTION)) {
@@ -224,13 +229,13 @@ final class LambdaNotUsedImportFixer extends AbstractFixer
                 continue;
             }
             $argumentCandidate = $tokens[$argument];
-            if ('$this' === $argumentCandidate->content) {
+            if ('$this' === $argumentCandidate->getContent()) {
                 continue;
             }
             if ($this->tokensAnalyzer->isSuperGlobal($argument)) {
                 continue;
             }
-            $imports[$argumentCandidate->content] = $argument;
+            $imports[$argumentCandidate->getContent()] = $argument;
         }
         return $imports;
     }

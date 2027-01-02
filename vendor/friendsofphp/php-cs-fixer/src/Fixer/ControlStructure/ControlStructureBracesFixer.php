@@ -31,7 +31,7 @@ final class ControlStructureBracesFixer extends AbstractFixer
      */
     private const CONDITIONLESS_CONTROL_TOKENS = [\T_DO, \T_ELSE, \T_FINALLY, \T_TRY];
     private const CONTROL_CONTINUATION_TOKENS = [\T_IF => [\T_ELSE, \T_ELSEIF], \T_DO => [\T_WHILE], \T_TRY => [\T_CATCH, \T_FINALLY]];
-    private const FINAL_CONTROL_CONTINUATION_TOKENS = [\T_IF => [\T_ELSE], \T_DO => [\T_WHILE], \T_TRY => [\T_FINALLY]];
+    private const FINAL_CONTROL_CONTINUATION_TOKENS = [\T_IF => [\T_ELSE], \T_DO => [], \T_TRY => [\T_FINALLY]];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('The body of each control structure MUST be enclosed within braces.', [new CodeSample("<?php\nif (foo()) echo 'Hello!';\n")]);
@@ -43,11 +43,11 @@ final class ControlStructureBracesFixer extends AbstractFixer
     /**
      * {@inheritdoc}
      *
-     * Must run before BracesPositionFixer, ControlStructureContinuationPositionFixer, CurlyBracesPositionFixer, NoMultipleStatementsPerLineFixer, NoSuperfluousElseifFixer, NoUselessElseFixer.
+     * Must run before BracesPositionFixer, ControlStructureContinuationPositionFixer, CurlyBracesPositionFixer, NoMultipleStatementsPerLineFixer.
      */
     public function getPriority(): int
     {
-        return 40;
+        return 1;
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
@@ -74,12 +74,9 @@ final class ControlStructureBracesFixer extends AbstractFixer
                     $tokens->getNextMeaningfulToken($nextAfterParenthesisEndIndex)
                 );
                 if ($tokens[$tokens->getNextMeaningfulToken($tokenAfterParenthesisBlockEnd)]->equals(':')) {
-                    $statementEndIndex = $nextAfterParenthesisEndIndex;
-                    do {
-                        $statementEndIndex = $alternativeSyntaxAnalyzer->findAlternativeSyntaxBlockEnd($tokens, $statementEndIndex);
-                    } while ($tokens[$statementEndIndex]->isGivenKind([\T_ELSE, \T_ELSEIF]));
+                    $statementEndIndex = $alternativeSyntaxAnalyzer->findAlternativeSyntaxBlockEnd($tokens, $nextAfterParenthesisEndIndex);
                     $tokenAfterStatementEndIndex = $tokens->getNextMeaningfulToken($statementEndIndex);
-                    if ($tokens[$tokenAfterStatementEndIndex]->equalsAny([';', [\T_CLOSE_TAG]])) {
+                    if ($tokens[$tokenAfterStatementEndIndex]->equals(';')) {
                         $statementEndIndex = $tokenAfterStatementEndIndex;
                     }
                 }
@@ -87,7 +84,11 @@ final class ControlStructureBracesFixer extends AbstractFixer
             if (null === $statementEndIndex) {
                 $statementEndIndex = $this->findStatementEnd($tokens, $parenthesisEndIndex);
             }
-            $this->insertClosingBrace($tokens, $statementEndIndex);
+            $tokensToInsertAfterStatement = [new Token([\T_WHITESPACE, ' ']), new Token('}')];
+            if (!$tokens[$statementEndIndex]->equalsAny([';', '}'])) {
+                array_unshift($tokensToInsertAfterStatement, new Token(';'));
+            }
+            $tokens->insertSlices([$statementEndIndex + 1 => $tokensToInsertAfterStatement]);
             // insert opening brace
             $tokens->insertSlices([$parenthesisEndIndex + 1 => [new Token([\T_WHITESPACE, ' ']), new Token('{')]]);
         }
@@ -116,7 +117,7 @@ final class ControlStructureBracesFixer extends AbstractFixer
             $parenthesisEndIndex = $this->findParenthesisEnd($tokens, $nextIndex);
             $endIndex = $this->findStatementEnd($tokens, $parenthesisEndIndex);
             if ($nextToken->isGivenKind([\T_IF, \T_TRY, \T_DO])) {
-                $openingTokenKind = $nextToken->id;
+                $openingTokenKind = $nextToken->getId();
                 while (\true) {
                     $nextIndex = $tokens->getNextMeaningfulToken($endIndex);
                     \assert(isset(self::CONTROL_CONTINUATION_TOKENS[$openingTokenKind]));
@@ -146,28 +147,8 @@ final class ControlStructureBracesFixer extends AbstractFixer
                 return $index;
             }
             if ($token->isGivenKind(\T_CLOSE_TAG)) {
-                return $index;
+                return $tokens->getPrevNonWhitespace($index);
             }
         }
-    }
-    /**
-     * @param int $statementEndIndex index of the last token of the statement, might be the closing tag
-     */
-    private function insertClosingBrace(Tokens $tokens, int $statementEndIndex): void
-    {
-        if (!$tokens[$statementEndIndex]->isGivenKind(\T_CLOSE_TAG)) {
-            $tokens->insertSlices([$statementEndIndex + 1 => [new Token([\T_WHITESPACE, ' ']), new Token('}')]]);
-            return;
-        }
-        $openTagIndex = $tokens->getNextMeaningfulToken($statementEndIndex);
-        if (null !== $openTagIndex && $tokens[$openTagIndex]->isGivenKind(\T_OPEN_TAG)) {
-            $continuationIndex = $tokens->getNextMeaningfulToken($openTagIndex);
-            // closing tag is a semicolon, it must not be between the closing brace and `else`, unless `else` belongs to an outer `if` with alternative syntax
-            if (null !== $continuationIndex && $tokens[$continuationIndex]->isGivenKind([\T_ELSE, \T_ELSEIF]) && !$tokens[$tokens->getNextMeaningfulToken($this->findParenthesisEnd($tokens, $continuationIndex))]->equals(':')) {
-                $tokens->insertSlices([$continuationIndex => [new Token('}'), new Token([\T_WHITESPACE, ' '])]]);
-                return;
-            }
-        }
-        $tokens->insertSlices([$tokens->getPrevMeaningfulToken($statementEndIndex) + 1 => [new Token(';'), new Token([\T_WHITESPACE, ' ']), new Token('}')]]);
     }
 }

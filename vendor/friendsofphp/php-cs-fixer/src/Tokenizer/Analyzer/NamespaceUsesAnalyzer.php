@@ -63,7 +63,7 @@ final class NamespaceUsesAnalyzer
             $endIndex = $tokens->getNextTokenOfKind($index, [';', [\T_CLOSE_TAG]]);
             $declarations = $this->parseDeclarations($index, $endIndex, $tokens);
             if (\false === $allowMultiUses) {
-                $declarations = array_filter($declarations, static fn(NamespaceUseAnalysis $declaration): bool => !$declaration->isInMulti());
+                $declarations = array_filter($declarations, static fn(NamespaceUseAnalysis $declaration) => !$declaration->isInMulti());
             }
             if ([] !== $declarations) {
                 $uses = array_merge($uses, $declarations);
@@ -77,7 +77,8 @@ final class NamespaceUsesAnalyzer
     private function parseDeclarations(int $startIndex, int $endIndex, Tokens $tokens): array
     {
         $type = $this->determineImportType($tokens, $startIndex);
-        $multi = \false;
+        $potentialMulti = $tokens->getNextTokenOfKind($startIndex, [',', [CT::T_GROUP_IMPORT_BRACE_OPEN]]);
+        $multi = null !== $potentialMulti && $potentialMulti < $endIndex;
         $index = $tokens->getNextTokenOfKind($startIndex, [[\T_STRING], [\T_NS_SEPARATOR]]);
         $imports = [];
         while (null !== $index && $index <= $endIndex) {
@@ -95,12 +96,11 @@ final class NamespaceUsesAnalyzer
                     $groupQualifiedName = $this->getNearestQualifiedName($tokens, $chunkStart);
                     \assert('' !== $groupQualifiedName['fullName']);
                     \assert('' !== $groupQualifiedName['shortName']);
-                    $imports[] = new NamespaceUseAnalysis(NamespaceUseAnalysis::TYPE_CLASS === $type ? $this->determineImportType($tokens, $groupIndex) : $type, $qualifiedName['fullName'] . $groupQualifiedName['fullName'], $groupQualifiedName['shortName'], $groupQualifiedName['aliased'], \true, $startIndex, $endIndex, $chunkStart, $tokens->getPrevMeaningfulToken($groupQualifiedName['afterIndex']));
+                    $imports[] = new NamespaceUseAnalysis($type, $qualifiedName['fullName'] . $groupQualifiedName['fullName'], $groupQualifiedName['shortName'], $groupQualifiedName['aliased'], \true, $startIndex, $endIndex, $chunkStart, $tokens->getPrevMeaningfulToken($groupQualifiedName['afterIndex']));
                     $groupIndex = $groupQualifiedName['afterIndex'];
                 }
                 $index = $groupIndex;
-            } elseif ($token->isAnyKind([',', ';', \T_CLOSE_TAG])) {
-                $multi = $multi || $token->equals(',');
+            } elseif ($token->equalsAny([',', ';', [\T_CLOSE_TAG]])) {
                 $previousToken = $tokens->getPrevMeaningfulToken($qualifiedName['afterIndex']);
                 if (!$tokens[$previousToken]->isGivenKind(CT::T_GROUP_IMPORT_BRACE_CLOSE)) {
                     \assert('' !== $qualifiedName['fullName']);
@@ -137,15 +137,15 @@ final class NamespaceUsesAnalyzer
         while (null !== $index) {
             $token = $tokens[$index];
             if ($token->isGivenKind(\T_STRING)) {
-                $shortName = $token->content;
+                $shortName = $token->getContent();
                 if (!$aliased) {
                     $fullName .= $shortName;
                 }
             } elseif ($token->isGivenKind(\T_NS_SEPARATOR)) {
-                $fullName .= $token->content;
+                $fullName .= $token->getContent();
             } elseif ($token->isGivenKind(\T_AS)) {
                 $aliased = \true;
-            } elseif ($token->isAnyKind([',', ';', CT::T_GROUP_IMPORT_BRACE_OPEN, CT::T_GROUP_IMPORT_BRACE_CLOSE, \T_CLOSE_TAG])) {
+            } elseif ($token->equalsAny([',', ';', [CT::T_GROUP_IMPORT_BRACE_OPEN], [CT::T_GROUP_IMPORT_BRACE_CLOSE], [\T_CLOSE_TAG]])) {
                 break;
             }
             $index = $tokens->getNextMeaningfulToken($index);

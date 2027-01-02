@@ -35,7 +35,7 @@ final class StandardizeIncrementFixer extends AbstractIncrementOperatorFixer
      * {@inheritdoc}
      *
      * Must run before IncrementStyleFixer.
-     * Must run after LongToShorthandOperatorFixer, LongToShorthandOperatorForComplexTargetsFixer.
+     * Must run after LongToShorthandOperatorFixer.
      */
     public function getPriority(): int
     {
@@ -54,7 +54,7 @@ final class StandardizeIncrementFixer extends AbstractIncrementOperatorFixer
             }
             $numberIndex = $tokens->getPrevMeaningfulToken($index);
             $number = $tokens[$numberIndex];
-            if (!$number->isGivenKind(\T_LNUMBER) || '1' !== $number->content) {
+            if (!$number->isGivenKind(\T_LNUMBER) || '1' !== $number->getContent()) {
                 continue;
             }
             $operatorIndex = $tokens->getPrevMeaningfulToken($numberIndex);
@@ -63,17 +63,8 @@ final class StandardizeIncrementFixer extends AbstractIncrementOperatorFixer
                 continue;
             }
             $startIndex = $this->findStart($tokens, $operatorIndex);
-            if ($startIndex === $operatorIndex) {
-                continue;
-            }
             $this->clearRangeLeaveComments($tokens, $tokens->getPrevMeaningfulToken($operatorIndex) + 1, $numberIndex);
-            $increment = $operator->isGivenKind(\T_PLUS_EQUAL) ? new Token([\T_INC, '++']) : new Token([\T_DEC, '--']);
-            // `-` followed by `--` would be read as `--` followed by `-`, and `+` followed by `++` as `++` followed by `+`
-            if ($tokens[$startIndex - 1]->equals($increment->isGivenKind(\T_INC) ? '+' : '-')) {
-                $tokens->insertAt($startIndex, [new Token([\T_WHITESPACE, ' ']), $increment]);
-            } else {
-                $tokens->insertAt($startIndex, $increment);
-            }
+            $tokens->insertAt($startIndex, new Token($operator->isGivenKind(\T_PLUS_EQUAL) ? [\T_INC, '++'] : [\T_DEC, '--']));
         }
     }
     /**

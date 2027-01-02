@@ -23,6 +23,6 @@ final class PHPUnit7x5MigrationRiskySet extends AbstractMigrationSetDefinition
 {
     public function getRules(): array
     {
-        return ['@PHPUnit7x2Migration:risky' => \true, 'php_unit_dedicate_assert_internal_type' => ['target' => PhpUnitTargetVersion::VERSION_7_5]];
+        return ['@PHPUnit6x0Migration:risky' => \true, 'php_unit_dedicate_assert_internal_type' => ['target' => PhpUnitTargetVersion::VERSION_7_5]];
     }
 }

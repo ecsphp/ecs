@@ -77,7 +77,7 @@ trait DocBlockAnnotationTrait
      */
     private function updateDocBlockIfNeeded(Tokens $tokens, int $docBlockIndex, string $annotation, array $preventingAnnotations): void
     {
-        $doc = new DocBlock($tokens[$docBlockIndex]->content);
+        $doc = new DocBlock($tokens[$docBlockIndex]->getContent());
         foreach ($preventingAnnotations as $preventingAnnotation) {
             if ([] !== $doc->getAnnotationsOfType($preventingAnnotation)) {
                 return;

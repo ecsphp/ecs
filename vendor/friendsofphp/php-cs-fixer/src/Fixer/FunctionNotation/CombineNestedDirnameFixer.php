@@ -17,7 +17,6 @@ use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer;
-use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 /**
@@ -108,10 +107,6 @@ final class CombineNestedDirnameFixer extends AbstractFixer
             if ($tokens[$next]->equals(')')) {
                 return \false;
             }
-            // Combining calls adds a positional level after the path.
-            if ($tokens[$next]->isGivenKind([CT::T_NAMED_ARGUMENT_NAME, CT::T_PARTIAL_FUNCTION_APPLICATION_PLACEHOLDER, \T_ELLIPSIS])) {
-                return \false;
-            }
             while (!$tokens[$next]->equalsAny([',', ')'])) {
                 $blockType = Tokens::detectBlockType($tokens[$next]);
                 if (null !== $blockType) {
@@ -134,7 +129,7 @@ final class CombineNestedDirnameFixer extends AbstractFixer
             return \false;
         }
         $info['secondArgument'] = $next;
-        $info['levels'] = (int) $tokens[$next]->content;
+        $info['levels'] = (int) $tokens[$next]->getContent();
         $next = $tokens->getNextMeaningfulToken($next);
         if ($tokens[$next]->equals(',')) {
             $info['indices'][] = $next;

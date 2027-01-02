@@ -28,10 +28,6 @@ final class ComposerJsonReader
     private ?string $php = null;
     private ?string $phpUnit = null;
     private static ?self $singleton = null;
-    /**
-     * @var null|non-empty-string
-     */
-    private static ?string $phpOverride = null;
     public static function createSingleton(): self
     {
         if (null === self::$singleton) {
@@ -39,18 +35,8 @@ final class ComposerJsonReader
         }
         return self::$singleton;
     }
-    /**
-     * @param null|non-empty-string $php major.minor version, e.g. "8.1", or null to rely on composer.json detection
-     */
-    public static function setPhpOverride(?string $php): void
-    {
-        self::$phpOverride = $php;
-    }
     public function getPhp(): ?string
     {
-        if (null !== self::$phpOverride) {
-            return self::$phpOverride;
-        }
         $this->processFile();
         return $this->php;
     }
@@ -85,12 +71,11 @@ final class ComposerJsonReader
     }
     private static function getMinSemVer(?string $version): ?string
     {
-        $version = trim($version ?? '', \PhpCsFixer\TrimCharacters::DEFAULT);
-        if ('' === $version) {
+        if ('' === $version || null === $version) {
             return null;
         }
         /** @var non-empty-list<string> $arr */
-        $arr = \PhpCsFixer\Preg::split('/\s*\|\|?\s*/', $version);
+        $arr = \PhpCsFixer\Preg::split('/\s*\|\|?\s*/', trim($version));
         $arr = \array_map(static function ($v) {
             $v = ltrim($v, 'v^~>= ');
             $v = substr($v, 0, strcspn($v, ' ,-'));

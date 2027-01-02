@@ -47,8 +47,8 @@ final class NoTrailingWhitespaceInStringFixer extends AbstractFixer
             }
             $isInlineHtml = $token->isGivenKind(\T_INLINE_HTML);
             $regex = $isInlineHtml && $last ? '/\h+(?=\R|$)/' : '/\h+(?=\R)/';
-            $content = Preg::replace($regex, '', $token->content);
-            if ($token->content === $content) {
+            $content = Preg::replace($regex, '', $token->getContent());
+            if ($token->getContent() === $content) {
                 continue;
             }
             if (!$isInlineHtml || 0 === $index) {
@@ -57,7 +57,7 @@ final class NoTrailingWhitespaceInStringFixer extends AbstractFixer
             }
             $prev = $index - 1;
             if ($tokens[$prev]->equals([\T_CLOSE_TAG, '?>']) && Preg::match('/^\R/', $content, $match)) {
-                $tokens[$prev] = new Token([\T_CLOSE_TAG, $tokens[$prev]->content . $match[0]]);
+                $tokens[$prev] = new Token([\T_CLOSE_TAG, $tokens[$prev]->getContent() . $match[0]]);
                 $content = substr($content, \strlen($match[0]));
                 $content = \false === $content ? '' : $content;
                 // @phpstan-ignore-line due to https://github.com/phpstan/phpstan/issues/1215 , awaiting PHP8 as min requirement of Fixer
@@ -71,6 +71,6 @@ final class NoTrailingWhitespaceInStringFixer extends AbstractFixer
             $tokens->clearAt($index);
             return;
         }
-        $tokens[$index] = new Token([$tokens[$index]->id, $content]);
+        $tokens[$index] = new Token([$tokens[$index]->getId(), $content]);
     }
 }

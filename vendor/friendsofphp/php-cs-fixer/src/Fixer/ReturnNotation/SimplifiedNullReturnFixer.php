@@ -16,7 +16,6 @@ use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
-use PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer;
 use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Tokens;
 /**
@@ -120,9 +119,9 @@ EOT
         $content = '';
         while (!$tokens[$index]->equalsAny([';', [\T_CLOSE_TAG]])) {
             $index = $tokens->getNextMeaningfulToken($index);
-            $content .= $tokens[$index]->content;
+            $content .= $tokens[$index]->getContent();
         }
-        $lastTokenContent = $tokens[$index]->content;
+        $lastTokenContent = $tokens[$index]->getContent();
         $content = substr($content, 0, -\strlen($lastTokenContent));
         $content = ltrim($content, '(');
         $content = rtrim($content, ')');
@@ -141,15 +140,14 @@ EOT
             if (null === $functionIndex) {
                 return \false;
             }
-            $bodyStartIndex = $tokens->getNextTokenOfKind($functionIndex, ['{', ';']);
-            if (null === $bodyStartIndex || $tokens[$bodyStartIndex]->equals(';')) {
-                $closingCurlyBraceIndex = $functionIndex;
-                continue;
-            }
-            $closingCurlyBraceIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $bodyStartIndex);
+            $openingCurlyBraceIndex = $tokens->getNextTokenOfKind($functionIndex, ['{']);
+            $closingCurlyBraceIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $openingCurlyBraceIndex);
         } while ($closingCurlyBraceIndex < $returnIndex);
-        $returnType = (new FunctionsAnalyzer())->getFunctionReturnType($tokens, $functionIndex);
-        return null !== $returnType && 'void' !== strtolower($returnType->getName());
+        $possibleVoidIndex = $tokens->getPrevMeaningfulToken($openingCurlyBraceIndex);
+        $isStrictReturnType = $tokens[$possibleVoidIndex]->isGivenKind([\T_STRING, CT::T_ARRAY_TYPEHINT]) && 'void' !== $tokens[$possibleVoidIndex]->getContent();
+        $nullableTypeIndex = $tokens->getNextTokenOfKind($functionIndex, [[CT::T_NULLABLE_TYPE]]);
+        $isNullableReturnType = null !== $nullableTypeIndex && $nullableTypeIndex < $openingCurlyBraceIndex;
+        return $isStrictReturnType || $isNullableReturnType;
     }
     /**
      * Should we clear the specific token?
@@ -159,7 +157,6 @@ EOT
      * - token is whitespace that is immediately before a comment
      * - token is whitespace that is immediately before the PHP close tag
      * - token is whitespace that is immediately after a comment and before a semicolon
-     * - token is whitespace that ends a single-line comment
      */
     private function shouldClearToken(Tokens $tokens, int $index): bool
     {
@@ -170,7 +167,7 @@ EOT
         if (!$token->isWhitespace()) {
             return \true;
         }
-        if ($tokens[$index + 1]->isComment() || $tokens[$index + 1]->isGivenKind(\T_CLOSE_TAG) || $tokens[$index - 1]->isComment() && $tokens[$index + 1]->equals(';') || $tokens[$index - 1]->isGivenKind(\T_COMMENT) && !str_starts_with($tokens[$index - 1]->content, '/*')) {
+        if ($tokens[$index + 1]->isComment() || $tokens[$index + 1]->isGivenKind(\T_CLOSE_TAG) || $tokens[$index - 1]->isComment() && $tokens[$index + 1]->equals(';')) {
             return \false;
         }
         return \true;

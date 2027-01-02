@@ -41,7 +41,7 @@ final class NamedArgumentTransformer extends AbstractTransformer
     public function process(Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
-            if (!$token->equals(':')) {
+            if (!$tokens[$index]->equals(':')) {
                 continue;
             }
             $stringIndex = $tokens->getPrevMeaningfulToken($index);
@@ -52,10 +52,10 @@ final class NamedArgumentTransformer extends AbstractTransformer
             // if equals any [';', '{', '}', [T_OPEN_TAG]] than it is a goto label
             // if equals ')' than likely it is a type colon, but sure not a name argument
             // if equals '?' than it is part of ternary statement
-            if (!$tokens[$preStringIndex]->isAnyKind([',', '('])) {
+            if (!$tokens[$preStringIndex]->equalsAny([',', '('])) {
                 continue;
             }
-            $tokens[$stringIndex] = new Token([CT::T_NAMED_ARGUMENT_NAME, $tokens[$stringIndex]->content]);
+            $tokens[$stringIndex] = new Token([CT::T_NAMED_ARGUMENT_NAME, $tokens[$stringIndex]->getContent()]);
             $tokens[$index] = new Token([CT::T_NAMED_ARGUMENT_COLON, ':']);
         }
     }

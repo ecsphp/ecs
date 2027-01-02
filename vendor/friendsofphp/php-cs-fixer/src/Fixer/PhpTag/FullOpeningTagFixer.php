@@ -70,7 +70,7 @@ PHP
         $tokensOldContentLength = 0;
         foreach ($newTokens as $index => $token) {
             if ($token->isGivenKind(\T_OPEN_TAG)) {
-                $tokenContent = $token->content;
+                $tokenContent = $token->getContent();
                 $possibleOpenContent = substr($content, $tokensOldContentLength, 5);
                 if (\false === $possibleOpenContent || '<?php' !== strtolower($possibleOpenContent)) {
                     /** @phpstan-ignore-line as pre PHP 8.0 `false` might be returned by substr @TODO clean up when PHP8+ is required */
@@ -82,7 +82,7 @@ PHP
             if ($token->isGivenKind([\T_COMMENT, \T_DOC_COMMENT, \T_CONSTANT_ENCAPSED_STRING, \T_ENCAPSED_AND_WHITESPACE, \T_STRING])) {
                 $tokenContent = '';
                 $tokenContentLength = 0;
-                $parts = explode('<?php', $token->content);
+                $parts = explode('<?php', $token->getContent());
                 $iLast = \count($parts) - 1;
                 foreach ($parts as $i => $part) {
                     $tokenContent .= $part;
@@ -98,10 +98,10 @@ PHP
                         }
                     }
                 }
-                $newTokens[$index] = new Token([$token->id, $tokenContent]);
+                $newTokens[$index] = new Token([$token->getId(), $tokenContent]);
                 $token = $newTokens[$index];
             }
-            $tokensOldContentLength += \strlen($token->content);
+            $tokensOldContentLength += \strlen($token->getContent());
         }
         $tokens->overrideRange(0, $tokens->count() - 1, $newTokens);
     }

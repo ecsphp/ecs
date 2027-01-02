@@ -40,7 +40,7 @@ final class ArrayIndentationFixer extends AbstractFixer implements WhitespacesAw
      * {@inheritdoc}
      *
      * Must run before AlignMultilineCommentFixer, BinaryOperatorSpacesFixer.
-     * Must run after FullyMultilineArrayFixer, MethodArgumentSpaceFixer.
+     * Must run after MethodArgumentSpaceFixer.
      */
     public function getPriority(): int
     {
@@ -72,23 +72,23 @@ final class ArrayIndentationFixer extends AbstractFixer implements WhitespacesAw
             }
             \assert(isset($scopes[$currentScope]));
             if ($token->isWhitespace()) {
-                if (!Preg::match('/\R/', $token->content)) {
+                if (!Preg::match('/\R/', $token->getContent())) {
                     continue;
                 }
                 if ('array' === $scopes[$currentScope]['type']) {
                     $indent = \false;
                     for ($searchEndIndex = $index + 1; $searchEndIndex < $scopes[$currentScope]['end_index']; ++$searchEndIndex) {
                         $searchEndToken = $tokens[$searchEndIndex];
-                        if (!$searchEndToken->isWhitespace() && !$searchEndToken->isComment() || $searchEndToken->isWhitespace() && Preg::match('/\R/', $searchEndToken->content)) {
+                        if (!$searchEndToken->isWhitespace() && !$searchEndToken->isComment() || $searchEndToken->isWhitespace() && Preg::match('/\R/', $searchEndToken->getContent())) {
                             $indent = \true;
                             break;
                         }
                     }
-                    $content = Preg::replace('/(\R+)\h*$/', '$1' . $scopes[$currentScope]['initial_indent'] . ($indent ? $this->whitespacesConfig->getIndent() : ''), $token->content);
-                    $previousLineInitialIndent = $this->extractIndent($token->content);
+                    $content = Preg::replace('/(\R+)\h*$/', '$1' . $scopes[$currentScope]['initial_indent'] . ($indent ? $this->whitespacesConfig->getIndent() : ''), $token->getContent());
+                    $previousLineInitialIndent = $this->extractIndent($token->getContent());
                     $previousLineNewIndent = $this->extractIndent($content);
                 } else {
-                    $content = Preg::replace('/(\R)' . preg_quote($scopes[$currentScope]['initial_indent'], '/') . '(\h*)$/', '$1' . $scopes[$currentScope]['new_indent'] . '$2', $token->content);
+                    $content = Preg::replace('/(\R)' . preg_quote($scopes[$currentScope]['initial_indent'], '/') . '(\h*)$/', '$1' . $scopes[$currentScope]['new_indent'] . '$2', $token->getContent());
                 }
                 $tokens[$index] = new Token([\T_WHITESPACE, $content]);
                 $lastIndent = $this->extractIndent($content);

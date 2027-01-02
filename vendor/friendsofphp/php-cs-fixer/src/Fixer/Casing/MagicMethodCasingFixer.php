@@ -81,7 +81,7 @@ PHP
                 continue;
                 // wrong type
             }
-            $content = $tokens[$index]->content;
+            $content = $tokens[$index]->getContent();
             if (!str_starts_with($content, '__')) {
                 continue;
                 // cheap look ahead

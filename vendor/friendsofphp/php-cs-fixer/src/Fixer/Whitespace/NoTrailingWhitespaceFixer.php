@@ -52,7 +52,7 @@ final class NoTrailingWhitespaceFixer extends AbstractFixer
     {
         for ($index = \count($tokens) - 1; $index >= 0; --$index) {
             $token = $tokens[$index];
-            if ($token->isGivenKind(\T_OPEN_TAG) && $tokens->offsetExists($index + 1) && $tokens[$index + 1]->isWhitespace() && Preg::match('/(.*)\h$/', $token->content, $openTagMatches) && Preg::match('/^(\R)(.*)$/s', $tokens[$index + 1]->content, $whitespaceMatches)) {
+            if ($token->isGivenKind(\T_OPEN_TAG) && $tokens->offsetExists($index + 1) && $tokens[$index + 1]->isWhitespace() && Preg::match('/(.*)\h$/', $token->getContent(), $openTagMatches) && Preg::match('/^(\R)(.*)$/s', $tokens[$index + 1]->getContent(), $whitespaceMatches)) {
                 $tokens[$index] = new Token([\T_OPEN_TAG, $openTagMatches[1] . $whitespaceMatches[1]]);
                 $tokens->ensureWhitespaceAtIndex($index + 1, 0, $whitespaceMatches[2]);
                 continue;
@@ -60,32 +60,27 @@ final class NoTrailingWhitespaceFixer extends AbstractFixer
             if (!$token->isWhitespace()) {
                 continue;
             }
-            $content = $token->content;
-            // a whitespace token contains only spaces, tabs, "\r" and "\n", so skip a token without "\r" and "\n" unless it is at the end of the file
-            if ($tokens->offsetExists($index + 1) && \false === strpbrk($content, "\r\n")) {
-                continue;
-            }
-            $lines = Preg::split('/(\R+)/', $content, -1, \PREG_SPLIT_DELIM_CAPTURE);
+            $lines = Preg::split('/(\R+)/', $token->getContent(), -1, \PREG_SPLIT_DELIM_CAPTURE);
             $linesSize = \count($lines);
-            if (!$tokens[$index - 1]->isGivenKind(\T_OPEN_TAG) || !str_ends_with($tokens[$index - 1]->content, "\n")) {
-                \assert(isset($lines[0]));
-                $lines[0] = rtrim($lines[0], " \t");
-            }
-            for ($i = 1; $i < $linesSize; ++$i) {
-                \assert(isset($lines[$i]));
-                $trimmedLine = rtrim($lines[$i], " \t");
-                if ('' !== $trimmedLine) {
-                    $lines[$i] = $trimmedLine;
+            // fix only multiline whitespaces or singleline whitespaces at the end of file
+            if ($linesSize > 1 || !isset($tokens[$index + 1])) {
+                if (!$tokens[$index - 1]->isGivenKind(\T_OPEN_TAG) || !Preg::match('/(.*)\R$/', $tokens[$index - 1]->getContent())) {
+                    \assert(isset($lines[0]));
+                    $lines[0] = rtrim($lines[0], " \t");
                 }
-            }
-            $newContent = implode('', $lines);
-            if ($content === $newContent) {
-                continue;
-            }
-            if ('' !== $newContent) {
-                $tokens[$index] = new Token([$token->id, $newContent]);
-            } else {
-                $tokens->clearAt($index);
+                for ($i = 1; $i < $linesSize; ++$i) {
+                    \assert(isset($lines[$i]));
+                    $trimmedLine = rtrim($lines[$i], " \t");
+                    if ('' !== $trimmedLine) {
+                        $lines[$i] = $trimmedLine;
+                    }
+                }
+                $content = implode('', $lines);
+                if ('' !== $content) {
+                    $tokens[$index] = new Token([$token->getId(), $content]);
+                } else {
+                    $tokens->clearAt($index);
+                }
             }
         }
     }

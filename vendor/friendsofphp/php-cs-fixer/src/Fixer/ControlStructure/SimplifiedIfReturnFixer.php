@@ -48,7 +48,7 @@ final class SimplifiedIfReturnFixer extends AbstractNoUselessElseFixer
     {
         $slices = [];
         for ($ifIndex = $tokens->count() - 1; 0 <= $ifIndex; --$ifIndex) {
-            $id = $tokens[$ifIndex]->id;
+            $id = $tokens[$ifIndex]->getId();
             // Use direct ID comparisons here; this loop runs for every token and profiling
             // showed it to be measurably faster than Token::isGivenKind().
             if (\T_IF !== $id && \T_ELSEIF !== $id) {
@@ -100,7 +100,7 @@ final class SimplifiedIfReturnFixer extends AbstractNoUselessElseFixer
             // token must exist otherwise $tokens is not valid syntax
         }
         // searching for first return
-        if (\T_RETURN !== $tokens[$start]->id) {
+        if (\T_RETURN !== $tokens[$start]->getId()) {
             return null;
         }
         $indices[] = $start;
@@ -111,11 +111,11 @@ final class SimplifiedIfReturnFixer extends AbstractNoUselessElseFixer
             // not a boolean
             return null;
         }
-        $value1 = $tokens[$bool1]->content;
+        $value1 = $tokens[$bool1]->getContent();
         $semi1 = $tokens->getNextMeaningfulToken($bool1);
         \assert(null !== $semi1);
         // token must exist otherwise $tokens is not valid syntax
-        if (';' !== $tokens[$semi1]->content) {
+        if (';' !== $tokens[$semi1]->getContent()) {
             return null;
         }
         $indices[] = $bool1;
@@ -133,7 +133,7 @@ final class SimplifiedIfReturnFixer extends AbstractNoUselessElseFixer
         }
         // searching for second return
         $isNegative = 'false' === $value1;
-        if (\T_RETURN !== $tokens[$next]->id) {
+        if (\T_RETURN !== $tokens[$next]->getId()) {
             return null;
         }
         $indices[] = $next;
@@ -147,7 +147,7 @@ final class SimplifiedIfReturnFixer extends AbstractNoUselessElseFixer
         $semi2 = $tokens->getNextMeaningfulToken($bool2);
         \assert(null !== $semi2);
         // token must exist otherwise $tokens is not valid syntax
-        if (';' !== $tokens[$semi2]->content) {
+        if (';' !== $tokens[$semi2]->getContent()) {
             return null;
         }
         $indices[] = $bool2;

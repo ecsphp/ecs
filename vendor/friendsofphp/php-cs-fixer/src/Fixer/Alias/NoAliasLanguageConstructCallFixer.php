@@ -45,7 +45,7 @@ PHP
             if (!$token->isGivenKind(\T_EXIT)) {
                 continue;
             }
-            if ('exit' === strtolower($token->content)) {
+            if ('exit' === strtolower($token->getContent())) {
                 continue;
             }
             $tokens[$index] = new Token([\T_EXIT, 'exit']);

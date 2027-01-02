@@ -15,14 +15,11 @@ namespace PhpCsFixer\Fixer\Phpdoc;
 use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\DocBlock\Annotation;
 use PhpCsFixer\DocBlock\DocBlock;
-use PhpCsFixer\DocBlock\DocBlockBoundaryNormalizer;
 use PhpCsFixer\DocBlock\TypeExpression;
-use PhpCsFixer\Fixer\WhitespacesAwareFixerInterface;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Preg;
-use PhpCsFixer\Tokenizer\Analyzer\WhitespacesAnalyzer;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 /**
@@ -30,7 +27,7 @@ use PhpCsFixer\Tokenizer\Tokens;
  *
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
-final class PhpdocParamOrderFixer extends AbstractFixer implements WhitespacesAwareFixerInterface
+final class PhpdocParamOrderFixer extends AbstractFixer
 {
     private const PARAM_TAG = 'param';
     public function isCandidate(Tokens $tokens): bool
@@ -84,17 +81,14 @@ PHP
             if (null === $paramBlockStart) {
                 return;
             }
-            $doc = DocBlockBoundaryNormalizer::normalize($token->content, WhitespacesAnalyzer::detectIndent($tokens, $index), $this->whitespacesConfig->getLineEnding());
-            $normalizedContent = $doc->getContent();
+            $doc = new DocBlock($token->getContent());
             $paramAnnotations = $doc->getAnnotationsOfType(self::PARAM_TAG);
             if ([] === $paramAnnotations) {
                 continue;
             }
             $paramNames = $this->getFunctionParamNames($tokens, $paramBlockStart);
             $doc = $this->rewriteDocBlock($doc, $paramNames, $paramAnnotations);
-            if ($doc->getContent() !== $normalizedContent) {
-                $tokens[$index] = new Token([\T_DOC_COMMENT, $doc->getContent()]);
-            }
+            $tokens[$index] = new Token([\T_DOC_COMMENT, $doc->getContent()]);
         }
     }
     /**
@@ -148,7 +142,7 @@ PHP
     {
         $validParams = [];
         foreach ($funcParamNames as $paramName) {
-            foreach ($this->findParamAnnotationByIdentifier($paramAnnotations, $paramName->content) as $index => $annotation) {
+            foreach ($this->findParamAnnotationByIdentifier($paramAnnotations, $paramName->getContent()) as $index => $annotation) {
                 // Found an exactly matching @param annotation
                 $validParams[$index] = $annotation->getContent();
             }

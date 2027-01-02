@@ -75,34 +75,6 @@ final class ArgumentsAnalyzer
         $arguments[$argumentsStart] = $paramContentIndex - 1;
         return $arguments;
     }
-    /**
-     * @param array<int, int> $arguments Argument ranges returned by getArguments()
-     */
-    public function hasNamedArgument(Tokens $tokens, array $arguments): bool
-    {
-        return $this->hasArgumentStartingWith($tokens, $arguments, CT::T_NAMED_ARGUMENT_NAME);
-    }
-    /**
-     * @param array<int, int> $arguments Argument ranges returned by getArguments()
-     */
-    public function hasUnpackedArgument(Tokens $tokens, array $arguments): bool
-    {
-        return $this->hasArgumentStartingWith($tokens, $arguments, \T_ELLIPSIS);
-    }
-    /**
-     * @param array<int, int> $arguments Argument ranges returned by getArguments()
-     */
-    public function hasPartialFunctionApplicationPlaceholder(Tokens $tokens, array $arguments): bool
-    {
-        foreach ($arguments as $argumentEnd) {
-            // A direct placeholder ends the argument, even when named. A nested call ends with ")".
-            $index = $tokens->getPrevMeaningfulToken($argumentEnd + 1);
-            if ($tokens[$index]->isAnyKind([CT::T_PARTIAL_FUNCTION_APPLICATION_PLACEHOLDER, CT::T_PARTIAL_FUNCTION_APPLICATION_ELLIPSIS])) {
-                return \true;
-            }
-        }
-        return \false;
-    }
     public function getArgumentInfo(Tokens $tokens, int $argumentStart, int $argumentEnd): ArgumentAnalysis
     {
         $info = ['default' => null, 'name' => null, 'name_index' => null, 'type' => null, 'type_index_start' => null, 'type_index_end' => null];
@@ -126,35 +98,23 @@ final class ArgumentsAnalyzer
                 }
                 $sawName = \true;
                 $info['name_index'] = $index;
-                $info['name'] = $token->content;
+                $info['name'] = $token->getContent();
                 continue;
             }
             if ($token->equals('=')) {
                 continue;
             }
             if ($sawName) {
-                $info['default'] .= $token->content;
+                $info['default'] .= $token->getContent();
             } else {
                 $info['type_index_start'] = $info['type_index_start'] > 0 ? $info['type_index_start'] : $index;
                 $info['type_index_end'] = $index;
-                $info['type'] .= $token->content;
+                $info['type'] .= $token->getContent();
             }
         }
         if (null === $info['name']) {
             $info['type'] = null;
         }
         return new ArgumentAnalysis($info['name'], $info['name_index'], $info['default'], null !== $info['type'] ? new TypeAnalysis($info['type'], $info['type_index_start'], $info['type_index_end']) : null);
-    }
-    /**
-     * @param array<int, int> $arguments
-     */
-    private function hasArgumentStartingWith(Tokens $tokens, array $arguments, int $kind): bool
-    {
-        foreach (array_keys($arguments) as $start) {
-            if ($tokens[$tokens->getNextMeaningfulToken($start - 1)]->kind === $kind) {
-                return \true;
-            }
-        }
-        return \false;
     }
 }

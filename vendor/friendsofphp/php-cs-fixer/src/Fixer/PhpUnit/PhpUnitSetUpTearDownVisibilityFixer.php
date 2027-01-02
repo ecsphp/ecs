@@ -72,7 +72,7 @@ PHP
                 continue;
             }
             $functionNameIndex = $tokens->getNextMeaningfulToken($index);
-            $functionName = strtolower($tokens[$functionNameIndex]->content);
+            $functionName = strtolower($tokens[$functionNameIndex]->getContent());
             if ('setup' !== $functionName && 'teardown' !== $functionName) {
                 continue;
             }

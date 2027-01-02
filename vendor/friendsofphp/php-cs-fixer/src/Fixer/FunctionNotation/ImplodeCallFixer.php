@@ -100,12 +100,8 @@ final class ImplodeCallFixer extends AbstractFixer
         $argumentsAnalyzer = new ArgumentsAnalyzer();
         $openParenthesis = $tokens->getNextTokenOfKind($functionNameIndex, ['(']);
         $closeParenthesis = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $openParenthesis);
-        $arguments = $argumentsAnalyzer->getArguments($tokens, $openParenthesis, $closeParenthesis);
-        if ($argumentsAnalyzer->hasNamedArgument($tokens, $arguments) || $argumentsAnalyzer->hasPartialFunctionApplicationPlaceholder($tokens, $arguments) || $argumentsAnalyzer->hasUnpackedArgument($tokens, $arguments)) {
-            return [];
-        }
         $indices = [];
-        foreach ($arguments as $startIndexCandidate => $endIndex) {
+        foreach ($argumentsAnalyzer->getArguments($tokens, $openParenthesis, $closeParenthesis) as $startIndexCandidate => $endIndex) {
             $indices[$tokens->getNextMeaningfulToken($startIndexCandidate - 1)] = $tokens->getPrevMeaningfulToken($endIndex + 1);
         }
         return $indices;

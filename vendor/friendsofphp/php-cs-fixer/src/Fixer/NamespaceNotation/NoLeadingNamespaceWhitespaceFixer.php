@@ -19,7 +19,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * @author Bram Gotink <bram@gotink.me>
  * @author Dariusz Rumiński <dariusz.ruminski@gmail.com>
@@ -55,21 +54,21 @@ PHP
             $beforeNamespaceIndex = $index - 1;
             $beforeNamespace = $tokens[$beforeNamespaceIndex];
             if (!$beforeNamespace->isWhitespace()) {
-                if (!self::endsWithWhitespace($beforeNamespace->content)) {
+                if (!self::endsWithWhitespace($beforeNamespace->getContent())) {
                     $tokens->insertAt($index, new Token([\T_WHITESPACE, $this->whitespacesConfig->getLineEnding()]));
                 }
                 continue;
             }
-            $lastNewline = strrpos($beforeNamespace->content, "\n");
+            $lastNewline = strrpos($beforeNamespace->getContent(), "\n");
             if (\false === $lastNewline) {
                 $beforeBeforeNamespace = $tokens[$index - 2];
-                if (self::endsWithWhitespace($beforeBeforeNamespace->content)) {
+                if (self::endsWithWhitespace($beforeBeforeNamespace->getContent())) {
                     $tokens->clearAt($beforeNamespaceIndex);
                 } else {
                     $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, ' ']);
                 }
             } else {
-                $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, substr($beforeNamespace->content, 0, $lastNewline + 1)]);
+                $tokens[$beforeNamespaceIndex] = new Token([\T_WHITESPACE, substr($beforeNamespace->getContent(), 0, $lastNewline + 1)]);
             }
         }
     }
@@ -78,6 +77,6 @@ PHP
         if ('' === $str) {
             return \false;
         }
-        return '' === trim(substr($str, -1), TrimCharacters::DEFAULT);
+        return '' === trim(substr($str, -1));
     }
 }

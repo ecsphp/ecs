@@ -47,7 +47,7 @@ final class BraceClassInstantiationTransformer extends AbstractTransformer
             if (!$tokens[$index]->equals('(') || !$tokens[$tokens->getNextMeaningfulToken($index)]->isGivenKind(\T_NEW)) {
                 continue;
             }
-            if ($tokens[$tokens->getPrevMeaningfulToken($index)]->isAnyKind([')', ']', CT::T_ARRAY_INDEX_BRACE_CLOSE, CT::T_ARRAY_BRACKET_CLOSE, CT::T_CLASS_INSTANTIATION_PARENTHESIS_CLOSE, \T_ARRAY, \T_CLASS, \T_ELSEIF, \T_FOR, \T_FOREACH, \T_IF, \T_STATIC, \T_STRING, \T_SWITCH, \T_VARIABLE, \T_WHILE])) {
+            if ($tokens[$tokens->getPrevMeaningfulToken($index)]->equalsAny([')', ']', [CT::T_ARRAY_INDEX_BRACE_CLOSE], [CT::T_ARRAY_BRACKET_CLOSE], [CT::T_CLASS_INSTANTIATION_PARENTHESIS_CLOSE], [\T_ARRAY], [\T_CLASS], [\T_ELSEIF], [\T_FOR], [\T_FOREACH], [\T_IF], [\T_STATIC], [\T_STRING], [\T_SWITCH], [\T_VARIABLE], [\T_WHILE]])) {
                 continue;
             }
             $closeIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $index);

@@ -30,7 +30,6 @@ final class StaticPrivateMethodFixer extends AbstractFixer
      * @var array<string, true>
      */
     private const MAGIC_METHODS = ['__clone' => \true, '__construct' => \true, '__destruct' => \true, '__wakeup' => \true];
-    private const CODE_LOADING_KINDS = [\T_EVAL, \T_INCLUDE, \T_INCLUDE_ONCE, \T_REQUIRE, \T_REQUIRE_ONCE];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('Converts private methods to `static` where possible.', [new CodeSample(<<<'PHP'
@@ -85,22 +84,20 @@ PHP
                 }
                 $classOpen = $tokens->getNextTokenOfKind($index, ['{']);
                 $classClose = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $classOpen);
-                $className = $tokensAnalyzer->isAnonymousClass($index) ? null : $tokens[$tokens->getNextMeaningfulToken($index)]->content;
-                $anythingChanged = $this->fixClass($tokens, $tokensAnalyzer, $className, $classOpen, $classClose) || $anythingChanged;
+                $anythingChanged = $this->fixClass($tokens, $tokensAnalyzer, $classOpen, $classClose) || $anythingChanged;
             }
         } while ($anythingChanged);
     }
-    private function fixClass(Tokens $tokens, TokensAnalyzer $tokensAnalyzer, ?string $className, int $classOpen, int $classClose): bool
+    private function fixClass(Tokens $tokens, TokensAnalyzer $tokensAnalyzer, int $classOpen, int $classClose): bool
     {
         $fixedMethods = [];
-        $instanceMethods = $this->getInstanceMethods($tokens, $tokensAnalyzer, $classOpen, $classClose);
         foreach ($this->getClassMethods($tokens, $classOpen, $classClose) as $methodData) {
             [$functionKeywordIndex, $methodOpen, $methodClose] = $methodData;
-            if ($this->skipMethod($tokens, $tokensAnalyzer, $className, $functionKeywordIndex, $methodOpen, $methodClose, $instanceMethods)) {
+            if ($this->skipMethod($tokens, $tokensAnalyzer, $functionKeywordIndex, $methodOpen, $methodClose)) {
                 continue;
             }
             $methodNameIndex = $tokens->getNextMeaningfulToken($functionKeywordIndex);
-            $methodName = strtolower($tokens[$methodNameIndex]->content);
+            $methodName = $tokens[$methodNameIndex]->getContent();
             $fixedMethods[$methodName] = \true;
             $tokens->insertSlices([$functionKeywordIndex => [new Token([\T_STATIC, 'static']), new Token([\T_WHITESPACE, ' '])]]);
         }
@@ -114,89 +111,46 @@ PHP
         }
         return \true;
     }
-    /**
-     * @param array<string, true> $instanceMethods
-     */
-    private function skipMethod(Tokens $tokens, TokensAnalyzer $tokensAnalyzer, ?string $className, int $functionKeywordIndex, int $methodOpen, int $methodClose, array $instanceMethods): bool
+    private function skipMethod(Tokens $tokens, TokensAnalyzer $tokensAnalyzer, int $functionKeywordIndex, int $methodOpen, int $methodClose): bool
     {
         $methodNameIndex = $tokens->getNextMeaningfulToken($functionKeywordIndex);
-        $methodName = strtolower($tokens[$methodNameIndex]->content);
+        $methodName = strtolower($tokens[$methodNameIndex]->getContent());
         if (isset(self::MAGIC_METHODS[$methodName])) {
             return \true;
         }
-        $methodAttributes = $tokensAnalyzer->getMethodAttributes($functionKeywordIndex);
-        if (\T_PRIVATE !== $methodAttributes['visibility'] || $methodAttributes['static']) {
+        $prevTokenIndex = $tokens->getPrevMeaningfulToken($functionKeywordIndex);
+        if ($tokens[$prevTokenIndex]->isGivenKind(\T_FINAL)) {
+            $prevTokenIndex = $tokens->getPrevMeaningfulToken($prevTokenIndex);
+        }
+        if (!$tokens[$prevTokenIndex]->isGivenKind(\T_PRIVATE)) {
             return \true;
         }
-        unset($instanceMethods[$methodName]);
-        // calls to itself stay valid
+        $prePrevTokenIndex = $tokens->getPrevMeaningfulToken($prevTokenIndex);
+        if ($tokens[$prePrevTokenIndex]->isGivenKind(\T_STATIC)) {
+            return \true;
+        }
         for ($index = $methodOpen + 1; $index < $methodClose - 1; ++$index) {
             if ($tokens[$index]->isGivenKind(\T_CLASS) && $tokensAnalyzer->isAnonymousClass($index)) {
                 $anonymousClassOpen = $tokens->getNextTokenOfKind($index, ['{']);
                 $index = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $anonymousClassOpen);
                 continue;
             }
-            if ($tokens[$index]->isGivenKind(\T_FUNCTION) && !$tokens[$tokens->getPrevMeaningfulToken($index)]->isGivenKind(\T_STATIC)) {
+            if ($tokens[$index]->isGivenKind(\T_FUNCTION)) {
                 return \true;
             }
             if ($tokens[$index]->equals([\T_VARIABLE, '$this'])) {
                 $operatorIndex = $tokens->getNextMeaningfulToken($index);
                 $methodNameIndex = $tokens->getNextMeaningfulToken($operatorIndex);
                 $argumentsBraceIndex = $tokens->getNextMeaningfulToken($methodNameIndex);
-                if ($tokens[$index - 1]->isGivenKind(\T_CURLY_OPEN) || !$tokens[$operatorIndex]->isGivenKind(\T_OBJECT_OPERATOR) || $methodName !== strtolower($tokens[$methodNameIndex]->content) || !$tokens[$argumentsBraceIndex]->equals('(')) {
+                if (!$tokens[$operatorIndex]->isGivenKind(\T_OBJECT_OPERATOR) || $methodName !== $tokens[$methodNameIndex]->getContent() || !$tokens[$argumentsBraceIndex]->equals('(')) {
                     return \true;
                 }
             }
             if ($tokens[$index]->equals([\T_STRING, 'debug_backtrace'])) {
                 return \true;
             }
-            if ($tokens[$index]->isGivenKind(self::CODE_LOADING_KINDS)) {
-                return \true;
-                // the loaded code can use "$this"
-            }
-            if ($tokens[$index]->isGivenKind(\T_DOUBLE_COLON) && $this->isInstanceMethodCall($tokens, $className, $index, $instanceMethods)) {
-                return \true;
-            }
         }
         return \false;
-    }
-    /**
-     * @param array<string, true> $instanceMethods
-     */
-    private function isInstanceMethodCall(Tokens $tokens, ?string $className, int $doubleColonIndex, array $instanceMethods): bool
-    {
-        $nameIndex = $tokens->getNextMeaningfulToken($doubleColonIndex);
-        if (!$tokens[$nameIndex]->isGivenKind(\T_STRING) || !$tokens[$tokens->getNextMeaningfulToken($nameIndex)]->equals('(')) {
-            return \false;
-        }
-        $classIndex = $tokens->getPrevMeaningfulToken($doubleColonIndex);
-        if ($tokens[$classIndex]->equals([\T_STRING, 'parent'], \false)) {
-            return \true;
-            // the parent method is not known, it may need the instance
-        }
-        $classNames = [[\T_STRING, 'self'], [\T_STATIC, 'static']];
-        if (null !== $className) {
-            $classNames[] = [\T_STRING, $className];
-        }
-        return $tokens[$classIndex]->equalsAny($classNames, \false) && isset($instanceMethods[strtolower($tokens[$nameIndex]->content)]);
-    }
-    /**
-     * @return array<string, true>
-     */
-    private function getInstanceMethods(Tokens $tokens, TokensAnalyzer $tokensAnalyzer, int $classOpen, int $classClose): array
-    {
-        $methods = [];
-        for ($index = $classOpen + 1; $index < $classClose; ++$index) {
-            if ($tokens[$index]->equals('{')) {
-                $index = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $index);
-                continue;
-            }
-            if ($tokens[$index]->isGivenKind(\T_FUNCTION) && !$tokensAnalyzer->getMethodAttributes($index)['static']) {
-                $nameIndex = $tokens->getNextTokenOfKind($index, [[\T_STRING]]);
-                $methods[strtolower($tokens[$nameIndex]->content)] = \true;
-            }
-        }
-        return $methods;
     }
     /**
      * @param array<string, bool> $fixedMethods
@@ -222,10 +176,6 @@ PHP
             if (!$tokens[$index]->equals([\T_VARIABLE, '$this'])) {
                 continue;
             }
-            if ($tokens[$index - 1]->isGivenKind(\T_CURLY_OPEN)) {
-                continue;
-                // "{self::foo()}" would not be interpolated
-            }
             $objectOperatorIndex = $tokens->getNextMeaningfulToken($index);
             if (!$tokens[$objectOperatorIndex]->isGivenKind(\T_OBJECT_OPERATOR)) {
                 continue;
@@ -235,7 +185,7 @@ PHP
             if (!$tokens[$argumentsBraceIndex]->equals('(')) {
                 continue;
             }
-            $currentMethodName = strtolower($tokens[$methodNameIndex]->content);
+            $currentMethodName = $tokens[$methodNameIndex]->getContent();
             if (!isset($fixedMethods[$currentMethodName])) {
                 continue;
             }

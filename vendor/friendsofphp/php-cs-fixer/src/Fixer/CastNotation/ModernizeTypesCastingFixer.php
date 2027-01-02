@@ -66,8 +66,8 @@ PHP
                 [$functionName, $openParenthesis, $closeParenthesis] = $boundaries;
                 // analysing cursor shift
                 $currIndex = $openParenthesis;
-                $arguments = $argumentsAnalyzer->getArguments($tokens, $openParenthesis, $closeParenthesis);
-                if (1 !== \count($arguments) || $argumentsAnalyzer->hasNamedArgument($tokens, $arguments) || $argumentsAnalyzer->hasPartialFunctionApplicationPlaceholder($tokens, $arguments) || $argumentsAnalyzer->hasUnpackedArgument($tokens, $arguments)) {
+                // indicator that the function is overridden
+                if (1 !== $argumentsAnalyzer->countArguments($tokens, $openParenthesis, $closeParenthesis)) {
                     continue;
                 }
                 $paramContentEnd = $closeParenthesis;

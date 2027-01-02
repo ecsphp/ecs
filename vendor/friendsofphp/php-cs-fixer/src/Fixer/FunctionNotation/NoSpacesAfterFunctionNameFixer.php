@@ -29,19 +29,9 @@ use PhpCsFixer\Tokenizer\Tokens;
 final class NoSpacesAfterFunctionNameFixer extends AbstractFixer
 {
     /**
-     * Token kinds whose condition is wrapped in parentheses, so that a
-     * parenthesis following the closing one opens a statement, not a call.
-     */
-    private const CONTROL_STRUCTURE_TOKEN_KINDS = [\T_CATCH, \T_DECLARE, \T_ELSEIF, \T_FOR, \T_FOREACH, \T_IF, \T_SWITCH, \T_WHILE];
-    /**
-     * Token kinds after which a parenthesis followed by `new` opens an argument
-     * list, not an expression as in `echo (new Foo());`.
-     */
-    private const CLASS_INSTANTIATION_ARGUMENT_TOKEN_KINDS = [\T_EMPTY, \T_EVAL, \T_EXIT, \T_ISSET, CT::T_DYNAMIC_VAR_BRACE_CLOSE];
-    /**
      * Token kinds which can work as function calls.
      */
-    private const FUNCTIONY_TOKEN_KINDS = [\T_ARRAY, \T_CLONE, \T_ECHO, \T_EMPTY, \T_EVAL, \T_EXIT, \T_INCLUDE, \T_INCLUDE_ONCE, \T_ISSET, \T_LIST, \T_PRINT, \T_REQUIRE, \T_REQUIRE_ONCE, \T_UNSET, \T_VARIABLE];
+    private const FUNCTIONY_TOKEN_KINDS = [\T_ARRAY, \T_ECHO, \T_EMPTY, \T_EVAL, \T_EXIT, \T_INCLUDE, \T_INCLUDE_ONCE, \T_ISSET, \T_LIST, \T_PRINT, \T_REQUIRE, \T_REQUIRE_ONCE, \T_UNSET, \T_VARIABLE];
     public function getDefinition(): FixerDefinitionInterface
     {
         return new FixerDefinition('When making a method or function call, there MUST NOT be a space between the method or function name and the opening parenthesis.', [new CodeSample("<?php\nstrlen ('Hello World!');\nfoo (test (3));\nexit  (1);\n\$func ();\n")]);
@@ -63,12 +53,6 @@ final class NoSpacesAfterFunctionNameFixer extends AbstractFixer
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
-            if ($token->isGivenKind(CT::T_CLASS_INSTANTIATION_PARENTHESIS_OPEN)) {
-                if ($tokens[$tokens->getPrevNonWhitespace($index)]->isGivenKind(self::CLASS_INSTANTIATION_ARGUMENT_TOKEN_KINDS)) {
-                    $this->fixFunctionCall($tokens, $index);
-                }
-                continue;
-            }
             // looking for start brace
             if (!$token->equals('(')) {
                 continue;
@@ -92,24 +76,11 @@ final class NoSpacesAfterFunctionNameFixer extends AbstractFixer
                 }
             } elseif ($tokens[$lastTokenIndex]->equalsAny([')', ']', [CT::T_DYNAMIC_VAR_BRACE_CLOSE], [CT::T_ARRAY_INDEX_BRACE_CLOSE]])) {
                 $block = Tokens::detectBlockType($tokens[$lastTokenIndex]);
-                if (Tokens::BLOCK_TYPE_INDEX_BRACE === $block['type'] || Tokens::BLOCK_TYPE_DYNAMIC_VAR_BRACE === $block['type'] || Tokens::BLOCK_TYPE_INDEX_BRACKET === $block['type'] || Tokens::BLOCK_TYPE_PARENTHESIS === $block['type'] && !$this->isControlStructureCondition($tokens, $lastTokenIndex)) {
+                if (Tokens::BLOCK_TYPE_INDEX_BRACE === $block['type'] || Tokens::BLOCK_TYPE_DYNAMIC_VAR_BRACE === $block['type'] || Tokens::BLOCK_TYPE_INDEX_BRACKET === $block['type'] || Tokens::BLOCK_TYPE_PARENTHESIS === $block['type']) {
                     $this->fixFunctionCall($tokens, $index);
                 }
             }
         }
-    }
-    /**
-     * Tells whether the given closing parenthesis closes the condition of a
-     * control structure, e.g. the `)` of `foreach ($a as $b)`.
-     *
-     * @param Tokens $tokens       tokens to handle
-     * @param int    $closingIndex index of the closing parenthesis
-     */
-    private function isControlStructureCondition(Tokens $tokens, int $closingIndex): bool
-    {
-        $openingIndex = $tokens->findBlockStart(Tokens::BLOCK_TYPE_PARENTHESIS, $closingIndex);
-        $beforeOpeningIndex = $tokens->getPrevMeaningfulToken($openingIndex);
-        return null !== $beforeOpeningIndex && $tokens[$beforeOpeningIndex]->isGivenKind(self::CONTROL_STRUCTURE_TOKEN_KINDS);
     }
     /**
      * Fixes whitespaces around braces of a function(y) call.

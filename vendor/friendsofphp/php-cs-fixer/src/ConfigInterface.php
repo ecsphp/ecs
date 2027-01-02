@@ -23,15 +23,8 @@ use PhpCsFixer\Fixer\FixerInterface;
  */
 interface ConfigInterface
 {
-    /**
-     * @internal
-     *
-     * @todo v4: remove me
-     *
-     * @deprecated
-     */
-    public const PHP_VERSION_SYNTAX_SUPPORTED = \PhpCsFixer\Metadata::PHP_MAX_VERSION_SUPPORTED;
-    // @phpstan-ignore shipmonk.deadConstant
+    /** @internal */
+    public const PHP_VERSION_SYNTAX_SUPPORTED = '8.5';
     /**
      * Returns the path to the cache file.
      *

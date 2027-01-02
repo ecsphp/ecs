@@ -16,7 +16,6 @@ use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
-use PhpCsFixer\Preg;
 use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
@@ -44,12 +43,12 @@ EOT
     /**
      * {@inheritdoc}
      *
-     * Must run before EscapeImplicitBackslashesFixer, NoUselessConcatOperatorFixer, StringImplicitBackslashesFixer.
+     * Must run before NoUselessConcatOperatorFixer.
      * Must run after BacktickToShellExecFixer.
      */
     public function getPriority(): int
     {
-        return 16;
+        return 6;
     }
     public function isCandidate(Tokens $tokens): bool
     {
@@ -57,7 +56,6 @@ EOT
     }
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
-        $slices = [];
         $backtickStarted = \false;
         for ($index = \count($tokens) - 1; $index > 0; --$index) {
             $token = $tokens[$index];
@@ -72,55 +70,46 @@ EOT
             if (!$this->isStringPartToken($prevToken)) {
                 continue;
             }
-            // a dollar sign before the opening brace would start a variable variable
-            if ($prevToken->isGivenKind(\T_ENCAPSED_AND_WHITESPACE) && Preg::match('/(?<!\\\\)(?:\\\\\\\\)*\$\z/', $prevToken->content)) {
-                $tokens[$index - 1] = new Token([\T_ENCAPSED_AND_WHITESPACE, substr($prevToken->content, 0, -1) . '\$']);
-            }
             $distinctVariableIndex = $index;
             $variableTokens = [$distinctVariableIndex => ['tokens' => [$index => $token], 'firstVariableTokenIndex' => $index, 'lastVariableTokenIndex' => $index]];
             $nextIndex = $index + 1;
-            while (!isset($slices[$nextIndex]) && !$this->isStringPartToken($tokens[$nextIndex])) {
+            $squareBracketCount = 0;
+            while (!$this->isStringPartToken($tokens[$nextIndex])) {
                 if ($tokens[$nextIndex]->isGivenKind(\T_CURLY_OPEN)) {
                     $nextIndex = $tokens->getNextTokenOfKind($nextIndex, [[CT::T_CURLY_CLOSE]]);
-                } elseif ($tokens[$nextIndex]->isGivenKind(\T_DOLLAR_OPEN_CURLY_BRACES)) {
-                    $nextIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_COMPLEX_STRING_VARIABLE, $nextIndex);
-                } elseif ($tokens[$nextIndex]->isGivenKind(\T_VARIABLE) && !$tokens[$nextIndex - 1]->equals('[')) {
+                } elseif ($tokens[$nextIndex]->isGivenKind(\T_VARIABLE) && 1 !== $squareBracketCount) {
                     $distinctVariableIndex = $nextIndex;
                     $variableTokens[$distinctVariableIndex] = ['tokens' => [$nextIndex => $tokens[$nextIndex]], 'firstVariableTokenIndex' => $nextIndex, 'lastVariableTokenIndex' => $nextIndex];
                 } else {
                     $variableTokens[$distinctVariableIndex]['tokens'][$nextIndex] = $tokens[$nextIndex];
                     $variableTokens[$distinctVariableIndex]['lastVariableTokenIndex'] = $nextIndex;
+                    if ($tokens[$nextIndex]->equalsAny(['[', ']'])) {
+                        ++$squareBracketCount;
+                    }
                 }
                 ++$nextIndex;
             }
+            krsort($variableTokens, \SORT_NUMERIC);
             foreach ($variableTokens as $distinctVariableSet) {
-                $slices[$distinctVariableSet['firstVariableTokenIndex']][] = new Token([\T_CURLY_OPEN, '{']);
-                $slices[$distinctVariableSet['lastVariableTokenIndex'] + 1][] = new Token([CT::T_CURLY_CLOSE, '}']);
-                if (1 !== \count($distinctVariableSet['tokens'])) {
+                if (1 === \count($distinctVariableSet['tokens'])) {
+                    $singleVariableIndex = array_key_first($distinctVariableSet['tokens']);
+                    $singleVariableToken = current($distinctVariableSet['tokens']);
+                    $tokens->overrideRange($singleVariableIndex, $singleVariableIndex, [new Token([\T_CURLY_OPEN, '{']), new Token([\T_VARIABLE, $singleVariableToken->getContent()]), new Token([CT::T_CURLY_CLOSE, '}'])]);
+                } else {
                     foreach ($distinctVariableSet['tokens'] as $variablePartIndex => $variablePartToken) {
                         if ($variablePartToken->isGivenKind(\T_NUM_STRING)) {
-                            $content = $variablePartToken->content;
-                            $isNegative = $tokens[$variablePartIndex - 1]->equals('-');
-                            if ((string) (int) $content === $content && !($isNegative && '0' === $content)) {
-                                $tokens[$variablePartIndex] = new Token([\T_LNUMBER, $content]);
-                                continue;
-                            }
-                            // without braces, a key like `08`, `0x1` or `-0` is a string
-                            if ($isNegative) {
-                                $tokens->clearAt($variablePartIndex - 1);
-                                $content = '-' . $content;
-                            }
-                            $tokens[$variablePartIndex] = new Token([\T_CONSTANT_ENCAPSED_STRING, "'" . $content . "'"]);
+                            $tokens[$variablePartIndex] = new Token([\T_LNUMBER, $variablePartToken->getContent()]);
                             continue;
                         }
                         if ($variablePartToken->isGivenKind(\T_STRING) && $tokens[$variablePartIndex + 1]->equals(']')) {
-                            $tokens[$variablePartIndex] = new Token([\T_CONSTANT_ENCAPSED_STRING, "'" . $variablePartToken->content . "'"]);
+                            $tokens[$variablePartIndex] = new Token([\T_CONSTANT_ENCAPSED_STRING, "'" . $variablePartToken->getContent() . "'"]);
                         }
                     }
+                    $tokens->insertAt($distinctVariableSet['lastVariableTokenIndex'] + 1, new Token([CT::T_CURLY_CLOSE, '}']));
+                    $tokens->insertAt($distinctVariableSet['firstVariableTokenIndex'], new Token([\T_CURLY_OPEN, '{']));
                 }
             }
         }
-        $tokens->insertSlices($slices);
     }
     /**
      * Check if token is a part of a string.
@@ -129,6 +118,6 @@ EOT
      */
     private function isStringPartToken(Token $token): bool
     {
-        return $token->isGivenKind(\T_ENCAPSED_AND_WHITESPACE) || $token->isGivenKind(\T_START_HEREDOC) || '"' === $token->content || 'b"' === strtolower($token->content);
+        return $token->isGivenKind(\T_ENCAPSED_AND_WHITESPACE) || $token->isGivenKind(\T_START_HEREDOC) || '"' === $token->getContent() || 'b"' === strtolower($token->getContent());
     }
 }

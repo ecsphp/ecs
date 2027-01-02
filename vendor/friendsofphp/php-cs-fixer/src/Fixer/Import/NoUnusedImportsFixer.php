@@ -99,7 +99,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
                 continue;
             }
             if ($token->isGivenKind(\T_STRING)) {
-                if (0 !== strcasecmp($import->getShortName(), $token->content)) {
+                if (0 !== strcasecmp($import->getShortName(), $token->getContent())) {
                     continue;
                 }
                 $prevMeaningfulToken = $tokens[$tokens->getPrevMeaningfulToken($index)];
@@ -133,7 +133,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
                 }
                 continue;
             }
-            if ($token->isComment() && Preg::match('/(?<![[:alnum:]\$_])(?<!\\\\)' . $import->getShortName() . '(?![[:alnum:]_])/i', $token->content)) {
+            if ($token->isComment() && Preg::match('/(?<![[:alnum:]\$_])(?<!\\\\)' . $import->getShortName() . '(?![[:alnum:]_])/i', $token->getContent())) {
                 return \true;
             }
         }
@@ -147,14 +147,14 @@ final class NoUnusedImportsFixer extends AbstractFixer
             if ($tokens[$index]->isComment()) {
                 continue;
             }
-            if (!$tokens[$index]->isWhitespace() || !str_contains($tokens[$index]->content, "\n")) {
+            if (!$tokens[$index]->isWhitespace() || !str_contains($tokens[$index]->getContent(), "\n")) {
                 $tokens->clearAt($index);
                 continue;
             }
             // when multi line white space keep the line feed if the previous token is a comment
             $prevIndex = $tokens->getPrevNonWhitespace($index);
             if ($tokens[$prevIndex]->isComment()) {
-                $content = $tokens[$index]->content;
+                $content = $tokens[$index]->getContent();
                 $tokens[$index] = new Token([\T_WHITESPACE, substr($content, strrpos($content, "\n"))]);
                 // preserve indent only
             } else {
@@ -217,7 +217,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
         }
         // Ensure there's a single space where applicable, otherwise no space (before comma, before closing brace)
         for ($index = $beforeChunkIndex; $index <= $afterChunkIndex; ++$index) {
-            if (null === $tokens[$index]->id || !$tokens[$index]->isWhitespace(' ')) {
+            if (null === $tokens[$index]->getId() || !$tokens[$index]->isWhitespace(' ')) {
                 continue;
             }
             $nextTokenIndex = $tokens->getNextMeaningfulToken($index);
@@ -239,7 +239,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
         $prevIndex = $useDeclaration->getStartIndex() - 1;
         $prevToken = $tokens[$prevIndex];
         if ($prevToken->isWhitespace()) {
-            $content = rtrim($prevToken->content, " \t");
+            $content = rtrim($prevToken->getContent(), " \t");
             $tokens->ensureWhitespaceAtIndex($prevIndex, 0, $content);
             $prevToken = $tokens[$prevIndex];
         }
@@ -252,12 +252,12 @@ final class NoUnusedImportsFixer extends AbstractFixer
         }
         $nextToken = $tokens[$nextIndex];
         if ($nextToken->isWhitespace()) {
-            $content = Preg::replace("#^\r\n|^\n#", '', ltrim($nextToken->content, " \t"), 1);
+            $content = Preg::replace("#^\r\n|^\n#", '', ltrim($nextToken->getContent(), " \t"), 1);
             $tokens->ensureWhitespaceAtIndex($nextIndex, 0, $content);
             $nextToken = $tokens[$nextIndex];
         }
         if ($prevToken->isWhitespace() && $nextToken->isWhitespace()) {
-            $content = $prevToken->content . $nextToken->content;
+            $content = $prevToken->getContent() . $nextToken->getContent();
             $tokens->ensureWhitespaceAtIndex($nextIndex, 0, $content);
             $tokens->clearAt($prevIndex);
         }
@@ -275,7 +275,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
         }
         // Second we look for empty groups where all comma-separated chunks were removed (`use;`).
         $beforeSemicolonIndex = $tokens->getPrevMeaningfulToken($useDeclaration->getEndIndex());
-        if ($tokens[$beforeSemicolonIndex]->isGivenKind(\T_USE) || \in_array($tokens[$beforeSemicolonIndex]->content, ['function', 'const'], \true)) {
+        if ($tokens[$beforeSemicolonIndex]->isGivenKind(\T_USE) || \in_array($tokens[$beforeSemicolonIndex]->getContent(), ['function', 'const'], \true)) {
             $this->removeUseDeclaration($tokens, $useDeclaration, \true);
         }
     }
@@ -287,16 +287,7 @@ final class NoUnusedImportsFixer extends AbstractFixer
         $hasNonEmptyTokenBefore = $this->scanForNonEmptyTokensUntilNewLineFound($tokens, $useAnalysis->getChunkStartIndex(), -1);
         $hasNonEmptyTokenAfter = $this->scanForNonEmptyTokensUntilNewLineFound($tokens, $useAnalysis->getChunkEndIndex(), 1);
         if (\is_int($hasNonEmptyTokenBefore[0]) && !$hasNonEmptyTokenBefore[1] && \is_int($hasNonEmptyTokenAfter[0]) && !$hasNonEmptyTokenAfter[1]) {
-            $lineEndIndex = $hasNonEmptyTokenAfter[0];
-            if ($lineEndIndex > $useAnalysis->getEndIndex()) {
-                if ($tokens[$tokens->getPrevNonWhitespace($hasNonEmptyTokenBefore[0])]->isComment()) {
-                    return;
-                    // semicolon must not become a part of the comment
-                }
-                $lineEndIndex = $useAnalysis->getEndIndex();
-                // semicolon must not be removed
-            }
-            $tokens->clearRange($hasNonEmptyTokenBefore[0], $lineEndIndex - 1);
+            $tokens->clearRange($hasNonEmptyTokenBefore[0], $hasNonEmptyTokenAfter[0] - 1);
         }
     }
     /**
@@ -314,12 +305,12 @@ final class NoUnusedImportsFixer extends AbstractFixer
         // Iterate until we find new line OR we get out of $tokens bounds (next sibling index is `null`).
         while (\is_int($index)) {
             $index = $tokens->getNonEmptySibling($index, $direction);
-            if (null === $index || null === $tokens[$index]->id) {
+            if (null === $index || null === $tokens[$index]->getId()) {
                 continue;
             }
             if (!$tokens[$index]->isWhitespace()) {
                 $hasNonEmptyToken = \true;
-            } elseif (str_starts_with($tokens[$index]->content, "\n")) {
+            } elseif (str_starts_with($tokens[$index]->getContent(), "\n")) {
                 $newLineTokenIndex = $index;
                 break;
             }

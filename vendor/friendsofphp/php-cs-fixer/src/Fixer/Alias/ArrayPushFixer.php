@@ -16,7 +16,6 @@ use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
-use PhpCsFixer\Tokenizer\Analyzer\ArgumentsAnalyzer;
 use PhpCsFixer\Tokenizer\Analyzer\FunctionsAnalyzer;
 use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Token;
@@ -41,7 +40,6 @@ final class ArrayPushFixer extends AbstractFixer
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         $functionsAnalyzer = new FunctionsAnalyzer();
-        $argumentsAnalyzer = new ArgumentsAnalyzer();
         for ($index = $tokens->count() - 7; $index > 0; --$index) {
             if (!$tokens[$index]->equals([\T_STRING, 'array_push'], \false)) {
                 continue;
@@ -82,29 +80,12 @@ final class ArrayPushFixer extends AbstractFixer
             // second argument can be about anything but ellipsis, we must make sure there is not
             // a third argument (or more) passed to `array_push`
             $secondArgumentStart = $tokens->getNextMeaningfulToken($firstArgumentStop);
-            if ($secondArgumentStart === $closeBraceIndex) {
-                continue;
-                // trailing comma after the array
-            }
-            $argumentsEndIndex = $closeBraceIndex;
-            $beforeCloseBraceIndex = $tokens->getPrevMeaningfulToken($closeBraceIndex);
-            if ($tokens[$beforeCloseBraceIndex]->equals(',')) {
-                $argumentsEndIndex = $beforeCloseBraceIndex;
-                // trailing comma after the second argument
-            }
-            $secondArgumentStop = $this->getSecondArgumentEnd($tokens, $secondArgumentStart, $argumentsEndIndex);
+            $secondArgumentStop = $this->getSecondArgumentEnd($tokens, $secondArgumentStart, $closeBraceIndex);
             if (null === $secondArgumentStop) {
-                continue;
-            }
-            $secondArgument = [$firstArgumentStop + 1 => $secondArgumentStop - 1];
-            if ($argumentsAnalyzer->hasPartialFunctionApplicationPlaceholder($tokens, $secondArgument)) {
                 continue;
             }
             // candidate is valid, replace tokens
             $tokens->clearTokenAndMergeSurroundingWhitespace($closeBraceIndex);
-            if ($argumentsEndIndex !== $closeBraceIndex) {
-                $tokens->clearTokenAndMergeSurroundingWhitespace($argumentsEndIndex);
-            }
             $tokens->clearTokenAndMergeSurroundingWhitespace($firstArgumentStop);
             $tokens->insertAt($firstArgumentStop, [new Token('['), new Token(']'), new Token([\T_WHITESPACE, ' ']), new Token('=')]);
             $tokens->clearTokenAndMergeSurroundingWhitespace($openBraceIndex);
@@ -149,9 +130,6 @@ final class ArrayPushFixer extends AbstractFixer
                 $index = $tokens->findBlockEnd($blockType['type'], $index);
                 $index = $tokens->getNextMeaningfulToken($index);
                 $blockType = Tokens::detectBlockType($tokens[$index]);
-            }
-            if ($index === $endIndex) {
-                break;
             }
             if ($tokens[$index]->equals(',') || $tokens[$index]->isGivenKind([\T_YIELD, \T_YIELD_FROM, \T_LOGICAL_AND, \T_LOGICAL_OR, \T_LOGICAL_XOR])) {
                 return null;

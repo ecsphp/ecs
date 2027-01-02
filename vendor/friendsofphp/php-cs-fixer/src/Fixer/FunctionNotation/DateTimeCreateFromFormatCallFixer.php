@@ -90,7 +90,7 @@ final class DateTimeCreateFromFormatCallFixer extends AbstractFixer
                 if (null === $argumentIndex) {
                     continue;
                 }
-                $format = $tokens[$argumentIndex]->content;
+                $format = $tokens[$argumentIndex]->getContent();
                 if (\strlen($format) < 3) {
                     continue;
                 }

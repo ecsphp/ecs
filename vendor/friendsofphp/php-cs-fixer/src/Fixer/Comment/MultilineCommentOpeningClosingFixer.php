@@ -53,7 +53,7 @@ EOT
     protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
     {
         foreach ($tokens as $index => $token) {
-            $originalContent = $token->content;
+            $originalContent = $token->getContent();
             if (!$token->isGivenKind(\T_DOC_COMMENT) && !($token->isGivenKind(\T_COMMENT) && str_starts_with($originalContent, '/*'))) {
                 continue;
             }
@@ -65,7 +65,7 @@ EOT
             // Fix closing
             $newContent = Preg::replace('/(?<!\/)\*{2,}\/$/', '*/', $newContent);
             if ($newContent !== $originalContent) {
-                $tokens[$index] = new Token([$token->id, $newContent]);
+                $tokens[$index] = new Token([$token->getId(), $newContent]);
             }
         }
     }

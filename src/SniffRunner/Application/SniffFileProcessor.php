@@ -91,7 +91,7 @@ final class SniffFileProcessor implements FileProcessorInterface
         $this->sniffMetadataCollector->reset();
         $errorsAndDiffs = [];
         $file = $this->fileFactory->createFromFile($filePath);
-        $this->fixFile($file, $filePath, $this->tokenListeners, self::ESCALATE_WARNINGS_SNIFF);
+        $fixedContents = $this->fixFile($file, $filePath, $this->tokenListeners, self::ESCALATE_WARNINGS_SNIFF);
         // add coding standard errors
         $codingStandardErrors = $this->sniffMetadataCollector->getCodingStandardErrors();
         if ($codingStandardErrors !== []) {
@@ -99,14 +99,14 @@ final class SniffFileProcessor implements FileProcessorInterface
         }
         $fileContents = FileSystem::read($filePath);
         // add diff
-        if ($fileContents !== $this->fixer->getContents()) {
-            $diff = $this->differ->diff($fileContents, $this->fixer->getContents());
+        if ($fileContents !== $fixedContents) {
+            $diff = $this->differ->diff($fileContents, $fixedContents);
             $appliedCheckers = $this->sniffMetadataCollector->getAppliedSniffs();
             $fileDiff = $this->fileDiffFactory->createFromDiffAndAppliedCheckers($filePath, $diff, $appliedCheckers);
             $errorsAndDiffs[Bridge::FILE_DIFFS][] = $fileDiff;
         }
         if ($configuration->isFixer()) {
-            FileSystem::write($file->getFilename(), $this->fixer->getContents(), null);
+            FileSystem::write($file->getFilename(), $fixedContents, null);
         }
         return $errorsAndDiffs;
     }
@@ -126,11 +126,12 @@ final class SniffFileProcessor implements FileProcessorInterface
      * @param array<int|string, Sniff[]> $tokenListeners
      * @param array<class-string<Sniff>> $reportSniffClassesWarnings
      */
-    private function fixFile(File $file, string $filePath, array $tokenListeners, array $reportSniffClassesWarnings): void
+    private function fixFile(File $file, string $filePath, array $tokenListeners, array $reportSniffClassesWarnings): string
     {
         $previousContent = FileSystem::read($filePath);
+        $firstConflictContent = null;
         $this->fixer->loops = 0;
-        do {
+        while (\true) {
             // Only needed once file content has changed.
             $content = $previousContent;
             // set property value
@@ -140,11 +141,22 @@ final class SniffFileProcessor implements FileProcessorInterface
             // fixed content
             $previousContent = $this->fixer->getContents();
             ++$this->fixer->loops;
-            if ($previousContent !== $content && $this->fixer->loops >= self::MAX_FIXER_LOOPS) {
+            if ($previousContent === $content) {
+                if (!PrivatesAccessorHelper::getPropertyValue($this->fixer, 'inConflict')) {
+                    return $content;
+                }
+                // a conflict drops the fixes of this loop, the next one still can apply them
+                $firstConflictContent ??= $content;
+            }
+            if ($this->fixer->loops >= self::MAX_FIXER_LOOPS) {
+                // the sniffs never agree, so keep what they made before the conflict
+                if ($firstConflictContent !== null) {
+                    return $firstConflictContent;
+                }
                 $diff = $this->differ->diff($previousContent, $content);
                 $appliedCheckers = $this->sniffMetadataCollector->getAppliedSniffs();
                 throw new RuntimeException(sprintf("Contents of file \"%s\" did not stabilize after %d fix iterations.\nLast diff was:\n%s\n" . "There are probably checkers that cancel changes of each other. Try to reconfigure the checkers.\n" . "Applied checkers:\n" . "- %s\n", $filePath, $this->fixer->loops, $diff, implode("\n- ", array_unique($appliedCheckers))));
             }
-        } while ($previousContent !== $content);
+        }
     }
 }

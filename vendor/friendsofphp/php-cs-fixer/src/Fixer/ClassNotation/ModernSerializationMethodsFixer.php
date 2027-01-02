@@ -67,7 +67,7 @@ PHP
                 $methodsByClass[$element['classIndex']] = [];
             }
             $functionNameIndex = $tokens->getNextMeaningfulToken($index);
-            $functionName = $tokens[$functionNameIndex]->content;
+            $functionName = $tokens[$functionNameIndex]->getContent();
             $methodsByClass[$element['classIndex']][$functionName] = $functionNameIndex;
         }
         $tokensToInsert = [];

@@ -54,7 +54,7 @@ final class NativeFunctionCasingFixer extends AbstractFixer
                 continue;
             }
             // test if the function call is to a native PHP function
-            $lower = strtolower($tokens[$index]->content);
+            $lower = strtolower($tokens[$index]->getContent());
             if (!\array_key_exists($lower, $nativeFunctionNames)) {
                 continue;
             }

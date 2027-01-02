@@ -81,12 +81,12 @@ PHP
             if (!self::isTokenToFix($tokens, $index)) {
                 continue;
             }
-            $tokens[$index] = new Token([$token->id, strtolower($token->content)]);
+            $tokens[$index] = new Token([$token->getId(), strtolower($token->getContent())]);
         }
     }
     private static function isTokenToFix(Tokens $tokens, int $index): bool
     {
-        if ($tokens[$index]->content === strtolower($tokens[$index]->content)) {
+        if ($tokens[$index]->getContent() === strtolower($tokens[$index]->getContent())) {
             return \false;
             // case is already correct
         }
@@ -110,7 +110,7 @@ PHP
         if ($tokens[$prevIndex]->equals('(') && $tokens[$nextIndex]->equals(')')) {
             return \false;
         }
-        if ('static' === strtolower($tokens[$index]->content) && $tokens[$nextIndex]->isGivenKind(\T_VARIABLE)) {
+        if ('static' === strtolower($tokens[$index]->getContent()) && $tokens[$nextIndex]->isGivenKind(\T_VARIABLE)) {
             return \false;
         }
         return \true;

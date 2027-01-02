@@ -48,7 +48,7 @@ final class StringLineEndingFixer extends AbstractFixer implements WhitespacesAw
             if (!$token->isGivenKind([\T_CONSTANT_ENCAPSED_STRING, \T_ENCAPSED_AND_WHITESPACE, \T_INLINE_HTML])) {
                 continue;
             }
-            $tokens[$tokenIndex] = new Token([$token->id, Preg::replace('#\R#u', $ending, $token->content)]);
+            $tokens[$tokenIndex] = new Token([$token->getId(), Preg::replace('#\R#u', $ending, $token->getContent())]);
         }
     }
 }

@@ -66,7 +66,7 @@ final class ControlCaseStructuresAnalyzer
         foreach ($tokens as $index => $token) {
             if ($token->isGivenKind(self::SUPPORTED_TYPES_WITH_CASE_OR_DEFAULT)) {
                 ++$depth;
-                $stack[$depth] = ['kind' => $token->id, 'index' => $index, 'brace_count' => 0, 'cases' => [], 'default' => null, 'alternative_syntax' => \false];
+                $stack[$depth] = ['kind' => $token->getId(), 'index' => $index, 'brace_count' => 0, 'cases' => [], 'default' => null, 'alternative_syntax' => \false];
                 $isTypeOfInterest = \in_array($stack[$depth]['kind'], $types, \true);
                 if ($token->isGivenKind(\T_SWITCH)) {
                     $index = $tokens->getNextMeaningfulToken($index);
@@ -193,7 +193,7 @@ final class ControlCaseStructuresAnalyzer
             --$index;
             while (\true) {
                 ++$index;
-                if ($tokens[$index]->isAnyKind(['(', '{'])) {
+                if ($tokens[$index]->equalsAny(['(', '{'])) {
                     // skip constructs
                     $type = Tokens::detectBlockType($tokens[$index]);
                     $index = $tokens->findBlockEnd($type['type'], $index);
@@ -203,7 +203,7 @@ final class ControlCaseStructuresAnalyzer
                     ++$ternariesCount;
                     continue;
                 }
-                if ($tokens[$index]->isAnyKind([':', ';'])) {
+                if ($tokens[$index]->equalsAny([':', ';'])) {
                     if (0 === $ternariesCount) {
                         break;
                     }

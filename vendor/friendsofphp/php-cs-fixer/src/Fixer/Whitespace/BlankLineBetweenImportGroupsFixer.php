@@ -155,7 +155,7 @@ PHP
             if (!$tokens[$index]->isWhitespace() && !$tokens[$index]->isComment()) {
                 return $index - 1;
             }
-            $content = $tokens[$index]->content;
+            $content = $tokens[$index]->getContent();
             if (str_contains($content, "\n")) {
                 break;
             }

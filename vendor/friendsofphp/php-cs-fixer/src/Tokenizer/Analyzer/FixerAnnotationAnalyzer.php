@@ -40,7 +40,7 @@ final class FixerAnnotationAnalyzer
         $index = 0;
         for (0; $index < $count; ++$index) {
             $token = $tokens[$index];
-            if ($token->isAnyKind([\T_OPEN_TAG, \T_OPEN_TAG_WITH_ECHO, \T_WHITESPACE]) || $token->equals(';')) {
+            if ($token->isGivenKind([\T_OPEN_TAG, \T_OPEN_TAG_WITH_ECHO, \T_WHITESPACE]) || $token->equals(';')) {
                 continue;
             }
             if ($token->isGivenKind(\T_DECLARE)) {
@@ -49,18 +49,18 @@ final class FixerAnnotationAnalyzer
                 continue;
             }
             if ($token->isComment()) {
-                $comments[] = $token->content;
+                $comments[] = $token->getContent();
                 continue;
             }
             break;
         }
         for ($indexBackwards = $count - 1; $indexBackwards > $index; --$indexBackwards) {
             $token = $tokens[$indexBackwards];
-            if ($token->isAnyKind([\T_CLOSE_TAG, \T_WHITESPACE]) || $token->equals(';')) {
+            if ($token->isGivenKind([\T_CLOSE_TAG, \T_WHITESPACE]) || $token->equals(';')) {
                 continue;
             }
             if ($token->isComment()) {
-                $comments[] = $token->content;
+                $comments[] = $token->getContent();
                 continue;
             }
             break;

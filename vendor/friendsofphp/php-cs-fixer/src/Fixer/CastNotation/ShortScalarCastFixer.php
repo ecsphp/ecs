@@ -18,7 +18,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * @no-named-arguments Parameter names are not covered by the backward compatibility promise.
  */
@@ -38,13 +37,13 @@ final class ShortScalarCastFixer extends AbstractFixer
             if (!$tokens[$index]->isCast()) {
                 continue;
             }
-            $castFrom = trim(substr($tokens[$index]->content, 1, -1), TrimCharacters::DEFAULT);
+            $castFrom = trim(substr($tokens[$index]->getContent(), 1, -1));
             $castFromLowered = strtolower($castFrom);
             $castTo = ['boolean' => 'bool', 'integer' => 'int', 'double' => 'float', 'real' => 'float', 'binary' => 'string'][$castFromLowered] ?? null;
             if (null === $castTo) {
                 continue;
             }
-            $tokens[$index] = new Token([$tokens[$index]->id, str_replace($castFrom, $castTo, $tokens[$index]->content)]);
+            $tokens[$index] = new Token([$tokens[$index]->getId(), str_replace($castFrom, $castTo, $tokens[$index]->getContent())]);
         }
     }
 }

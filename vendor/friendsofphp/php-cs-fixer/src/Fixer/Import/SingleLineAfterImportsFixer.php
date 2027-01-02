@@ -20,7 +20,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 use PhpCsFixer\Tokenizer\TokensAnalyzer;
-use PhpCsFixer\TrimCharacters;
 use PhpCsFixer\Utils;
 /**
  * Fixer for rules defined in PSR2 ¶3.
@@ -83,7 +82,7 @@ PHP
             $indent = '';
             // if previous line ends with comment and current line starts with whitespace, use current indent
             if ($tokens[$index - 1]->isWhitespace(" \t") && $tokens[$index - 2]->isGivenKind(\T_COMMENT)) {
-                $indent = $tokens[$index - 1]->content;
+                $indent = $tokens[$index - 1]->getContent();
             } elseif ($tokens[$index - 1]->isWhitespace()) {
                 $indent = Utils::calculateTrailingWhitespaceIndent($tokens[$index - 1]);
             }
@@ -116,16 +115,16 @@ PHP
                 }
                 if ($tokens[$insertIndex]->isWhitespace()) {
                     $nextToken = $tokens[$insertIndex];
-                    if (2 === substr_count($nextToken->content, "\n")) {
+                    if (2 === substr_count($nextToken->getContent(), "\n")) {
                         continue;
                     }
                     $nextMeaningfulAfterUseIndex = $tokens->getNextMeaningfulToken($insertIndex);
                     if (null !== $nextMeaningfulAfterUseIndex && $tokens[$nextMeaningfulAfterUseIndex]->isGivenKind(\T_USE)) {
-                        if (substr_count($nextToken->content, "\n") < 1) {
-                            $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline . $indent . ltrim($nextToken->content, TrimCharacters::DEFAULT)]);
+                        if (substr_count($nextToken->getContent(), "\n") < 1) {
+                            $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline . $indent . ltrim($nextToken->getContent())]);
                         }
                     } else {
-                        $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline . $indent . ltrim($nextToken->content, TrimCharacters::DEFAULT)]);
+                        $tokens[$insertIndex] = new Token([\T_WHITESPACE, $newline . $indent . ltrim($nextToken->getContent())]);
                     }
                 } else {
                     $tokens->insertAt($insertIndex, new Token([\T_WHITESPACE, $newline . $indent]));

@@ -53,16 +53,16 @@ trait IndentationTrait
     }
     private function computeNewLineContent(Tokens $tokens, int $index): string
     {
-        $content = $tokens[$index]->content;
+        $content = $tokens[$index]->getContent();
         if (0 !== $index && $tokens[$index - 1]->isGivenKind([\T_OPEN_TAG, \T_CLOSE_TAG])) {
-            $content = Preg::replace('/\S/', '', $tokens[$index - 1]->content) . $content;
+            $content = Preg::replace('/\S/', '', $tokens[$index - 1]->getContent()) . $content;
         }
         return $content;
     }
     private function isNewLineToken(Tokens $tokens, int $index): bool
     {
         $token = $tokens[$index];
-        if ($token->isGivenKind(\T_OPEN_TAG) && isset($tokens[$index + 1]) && !$tokens[$index + 1]->isWhitespace() && Preg::match('/\R/', $token->content)) {
+        if ($token->isGivenKind(\T_OPEN_TAG) && isset($tokens[$index + 1]) && !$tokens[$index + 1]->isWhitespace() && Preg::match('/\R/', $token->getContent())) {
             return \true;
         }
         if (!$tokens[$index]->isGivenKind([\T_WHITESPACE, \T_INLINE_HTML])) {

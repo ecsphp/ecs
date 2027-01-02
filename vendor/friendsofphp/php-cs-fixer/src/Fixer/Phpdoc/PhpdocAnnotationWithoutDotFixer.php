@@ -20,7 +20,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Preg;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * @author Dariusz Rumiński <dariusz.ruminski@gmail.com>
  *
@@ -69,7 +68,7 @@ PHP
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->content);
+            $doc = new DocBlock($token->getContent());
             $annotations = $doc->getAnnotations();
             if (0 === \count($annotations)) {
                 continue;
@@ -80,14 +79,14 @@ PHP
                 }
                 $lineAfterAnnotation = $doc->getLine($annotation->getEnd() + 1);
                 if (null !== $lineAfterAnnotation) {
-                    $lineAfterAnnotationTrimmed = ltrim($lineAfterAnnotation->getContent(), TrimCharacters::DEFAULT);
+                    $lineAfterAnnotationTrimmed = ltrim($lineAfterAnnotation->getContent());
                     if ('' === $lineAfterAnnotationTrimmed || !str_starts_with($lineAfterAnnotationTrimmed, '*')) {
                         // malformed PHPDoc, missing asterisk !
                         continue;
                     }
                 }
                 $content = $annotation->getContent();
-                if (!Preg::match('/[.。]\h*\r?$/u', $content) || Preg::match('/[.。](?!\h*\r?$)/u', $content, $matches)) {
+                if (!Preg::match('/[.。]\h*$/u', $content) || Preg::match('/[.。](?!\h*$)/u', $content, $matches)) {
                     continue;
                 }
                 $endLine = $doc->getLine($annotation->getEnd());

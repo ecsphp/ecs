@@ -62,7 +62,7 @@ EOT
             if (!$token->isGivenKind(\T_DOC_COMMENT)) {
                 continue;
             }
-            $doc = new DocBlock($token->content);
+            $doc = new DocBlock($token->getContent());
             $annotations = $doc->getAnnotationsOfType('readonly');
             if (0 === \count($annotations)) {
                 continue;

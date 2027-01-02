@@ -16,7 +16,6 @@ use PhpCsFixer\AbstractFixer;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
-use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 use PhpCsFixer\Tokenizer\TokensAnalyzer;
@@ -104,7 +103,7 @@ PHP
                 }
             }
             $classNameIndex = $tokens->getNextMeaningfulToken($index);
-            $className = $tokens[$classNameIndex]->content;
+            $className = $tokens[$classNameIndex]->getContent();
             $classStart = $tokens->getNextTokenOfKind($classNameIndex, ['{']);
             $classEnd = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_BRACE, $classStart);
             $this->fixConstructor($tokens, $className, $classStart, $classEnd);
@@ -129,12 +128,6 @@ PHP
         if (isset($php4['modifiers'][\T_ABSTRACT]) || isset($php4['modifiers'][\T_STATIC])) {
             return;
             // PHP4 constructor can't be abstract or static
-        }
-        $parenthesisOpenIndex = $tokens->getNextTokenOfKind($php4['nameIndex'], ['(']);
-        $afterParametersIndex = $tokens->getNextMeaningfulToken($tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS, $parenthesisOpenIndex));
-        if (null !== $afterParametersIndex && $tokens[$afterParametersIndex]->isGivenKind(CT::T_TYPE_COLON)) {
-            return;
-            // PHP4 constructor can't have a return type, and neither can `__construct`
         }
         $php5 = $this->findFunction($tokens, '__construct', $classStart, $classEnd);
         if (null === $php5) {
@@ -181,7 +174,7 @@ PHP
         // check calls to the parent constructor
         foreach ($tokens->findGivenKind(\T_EXTENDS) as $index => $token) {
             $parentIndex = $tokens->getNextMeaningfulToken($index);
-            $parentClass = $tokens[$parentIndex]->content;
+            $parentClass = $tokens[$parentIndex]->getContent();
             // using parent::ParentClassName() or ParentClassName::ParentClassName()
             $parentSeq = $tokens->findSequence([[\T_STRING], [\T_DOUBLE_COLON], [\T_STRING, $parentClass], '('], $classStart, $classEnd, [2 => \false]);
             if (null !== $parentSeq) {
@@ -265,7 +258,7 @@ PHP
                     $seq[] = ',';
                 }
                 // append variable name to the sequence
-                $seq[] = [\T_VARIABLE, $tokens[$index]->content];
+                $seq[] = [\T_VARIABLE, $tokens[$index]->getContent()];
             }
             // almost done, close the sequence with ); }
             $seq[] = ')';
@@ -312,8 +305,7 @@ PHP
         $modifiers = [];
         $prevBlock = $tokens->getPrevMeaningfulToken($function[0]);
         while (null !== $prevBlock && $tokens[$prevBlock]->isGivenKind($possibleModifiers)) {
-            \assert(\is_int($tokens[$prevBlock]->id));
-            $modifiers[$tokens[$prevBlock]->id] = $prevBlock;
+            $modifiers[$tokens[$prevBlock]->getId()] = $prevBlock;
             $prevBlock = $tokens->getPrevMeaningfulToken($prevBlock);
         }
         if (isset($modifiers[\T_ABSTRACT])) {

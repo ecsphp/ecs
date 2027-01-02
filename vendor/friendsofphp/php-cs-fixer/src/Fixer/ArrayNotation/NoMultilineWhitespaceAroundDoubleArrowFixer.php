@@ -18,7 +18,6 @@ use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
-use PhpCsFixer\TrimCharacters;
 /**
  * @author Carlos Cirello <carlos.cirello.nl@gmail.com>
  * @author Dariusz Rumiński <dariusz.ruminski@gmail.com>
@@ -35,7 +34,7 @@ final class NoMultilineWhitespaceAroundDoubleArrowFixer extends AbstractFixer
     /**
      * {@inheritdoc}
      *
-     * Must run before BinaryOperatorSpacesFixer, FullyMultilineArrayFixer, MethodArgumentSpaceFixer.
+     * Must run before BinaryOperatorSpacesFixer, MethodArgumentSpaceFixer.
      */
     public function getPriority(): int
     {
@@ -51,7 +50,7 @@ final class NoMultilineWhitespaceAroundDoubleArrowFixer extends AbstractFixer
             if (!$token->isGivenKind(\T_DOUBLE_ARROW)) {
                 continue;
             }
-            if (!$tokens[$index - 2]->isComment() || str_starts_with($tokens[$index - 2]->content, '/*')) {
+            if (!$tokens[$index - 2]->isComment() || str_starts_with($tokens[$index - 2]->getContent(), '/*')) {
                 $this->fixWhitespace($tokens, $index - 1);
             }
             // do not move anything about if there is a comment following the whitespace
@@ -64,7 +63,7 @@ final class NoMultilineWhitespaceAroundDoubleArrowFixer extends AbstractFixer
     {
         $token = $tokens[$index];
         if ($token->isWhitespace() && !$token->isWhitespace(" \t")) {
-            $tokens[$index] = new Token([\T_WHITESPACE, rtrim($token->content, TrimCharacters::DEFAULT) . ' ']);
+            $tokens[$index] = new Token([\T_WHITESPACE, rtrim($token->getContent()) . ' ']);
         }
     }
 }

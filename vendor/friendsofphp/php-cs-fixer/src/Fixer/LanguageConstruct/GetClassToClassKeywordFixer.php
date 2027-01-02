@@ -74,14 +74,10 @@ final class GetClassToClassKeywordFixer extends AbstractFixer
                 if (!$tokens[$i]->equalsAny([[\T_WHITESPACE], [\T_COMMENT], [\T_DOC_COMMENT], '(', ')'])) {
                     ++$meaningfulTokensCount;
                 }
-                if ([] !== $variableTokensIndices && $tokens[$i]->equals('(')) {
-                    continue 2;
-                    // get_class($foo())
-                }
                 if (!$tokens[$i]->isGivenKind(\T_VARIABLE)) {
                     continue;
                 }
-                if ('$this' === strtolower($tokens[$i]->content)) {
+                if ('$this' === strtolower($tokens[$i]->getContent())) {
                     continue 2;
                     // get_class($this)
                 }
@@ -104,7 +100,7 @@ final class GetClassToClassKeywordFixer extends AbstractFixer
      */
     private function getReplacementTokenSlices(Tokens $tokens, int $variableIndex): array
     {
-        return [new Token([\T_VARIABLE, $tokens[$variableIndex]->content]), new Token([\T_DOUBLE_COLON, '::']), new Token([CT::T_CLASS_CONSTANT, 'class'])];
+        return [new Token([\T_VARIABLE, $tokens[$variableIndex]->getContent()]), new Token([\T_DOUBLE_COLON, '::']), new Token([CT::T_CLASS_CONSTANT, 'class'])];
     }
     private function clearGetClassCall(Tokens $tokens, int $index, int $braceOpenIndex, int $braceCloseIndex): void
     {
